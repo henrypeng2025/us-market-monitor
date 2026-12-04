@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-04T15:13:01Z",
+ "generated_utc": "2026-12-04T15:16:42Z",
  "asof": "2026-12-03",
  "run": {
   "event": "push",
   "slot": "push",
-  "started_utc": "2026-12-04T15:11:36Z",
-  "finished_utc": "2026-12-04T15:13:01Z",
-  "started_et": "2026-12-04 10:11",
+  "started_utc": "2026-12-04T15:14:58Z",
+  "finished_utc": "2026-12-04T15:16:42Z",
+  "started_et": "2026-12-04 10:14",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -2822,7 +2822,7 @@
    "spx_o2c_pct": 0.55,
    "sigma_session_pct": 1.1,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-13",
@@ -2859,7 +2859,7 @@
    "spx_o2c_pct": -0.724,
    "sigma_session_pct": 1.176,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-16",
@@ -2896,7 +2896,7 @@
    "spx_o2c_pct": -1.296,
    "sigma_session_pct": 1.214,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-17",
@@ -2933,7 +2933,7 @@
    "spx_o2c_pct": -0.951,
    "sigma_session_pct": 1.441,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-18",
@@ -2970,7 +2970,7 @@
    "spx_o2c_pct": -0.436,
    "sigma_session_pct": 1.601,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-19",
@@ -3007,7 +3007,7 @@
    "spx_o2c_pct": -2.888,
    "sigma_session_pct": 1.545,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-20",
@@ -3044,7 +3044,7 @@
    "spx_o2c_pct": -3.356,
    "sigma_session_pct": 1.789,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-23",
@@ -3081,7 +3081,7 @@
    "spx_o2c_pct": 0.135,
    "sigma_session_pct": 2.257,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-24",
@@ -3118,7 +3118,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-25",
@@ -3155,7 +3155,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-27",
@@ -3192,7 +3192,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-11-30",
@@ -3229,7 +3229,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.497,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-12-01",
@@ -3266,7 +3266,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.381,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-12-02",
@@ -3303,7 +3303,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.211,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   },
   {
    "date": "2026-12-03",
@@ -3340,7 +3340,7 @@
    "spx_o2c_pct": 0.669,
    "sigma_session_pct": 1.156,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T15:11:36Z"
+   "run_utc": "2026-12-04T15:14:58Z"
   }
  ],
  "fetch_log": [
