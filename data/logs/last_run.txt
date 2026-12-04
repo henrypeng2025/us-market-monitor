@@ -20,8 +20,8 @@
 [fetch] Cboe SKEW: OK 2026-12-03 
 
 1 Failed download:
-['QQQ']: OperationalError('database is locked')
-[fetch] Yahoo 指数与 ETF: OK 2026-12-03 20/21 成功，缺 ['QQQ']
+['RSP']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF: OK 2026-12-03 20/21 成功，缺 ['RSP']
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-03 503/503 成功
-[done] asof 2026-12-03；采集 23/23 成功；规则等级 L3；短期 62.8 中期 53.5 系统 24.2
+[done] asof 2026-12-03；采集 23/23 成功；规则等级 L3；短期 61.4 中期 52.2 系统 24.1
