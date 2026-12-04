@@ -152,13 +152,19 @@
  {
   "source": "Shiller CAPE",
   "ok": true,
-  "detail": "1750 个月",
+  "detail": "1750 个月；最新 39.37，表内价格 7619.38",
   "last_date": "2026-11-01"
  },
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 31 期，本次新增 0；最新远期市盈率 17.1",
+  "detail": "缓存 31 期，本次新增 31；最新远期市盈率 17.1（对应收盘 7175.83）",
   "last_date": "2026-11-20"
+ },
+ {
+  "source": "FINRA 融资余额（人工录入）",
+  "ok": true,
+  "detail": "13 个月；最新 2026-10 借方余额 1,448,360 百万美元",
+  "last_date": "2026-10-31"
  }
 ]
