@@ -32,7 +32,7 @@ def collect() -> tuple[Data, sources.FetchLog]:
             for sid in sources.FRED_SERIES}
     cboe = {name: sources.fetch_cboe(name, log) for name in sources.CBOE_SERIES}
     tickers = sorted(set(sources.INDEX_TICKERS + sources.SECTOR_SPDRS))
-    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF")
+    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True)
     members = sources.fetch_sp500_list(log)
     constituents = sources.fetch_yahoo(members, log, period="2y", label="Yahoo 标普 500 成分股") if members else {}
     return Data(fred, cboe, prices, constituents), log

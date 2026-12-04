@@ -128,8 +128,13 @@ def fetch_sp500_list(log: FetchLog) -> list[str]:
         return []
 
 
-def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: str = "Yahoo") -> dict[str, pd.DataFrame]:
-    """返回 {ticker: DataFrame[Open, High, Low, Close, Volume]}，未复权收盘价用于指数，ETF/个股用复权价。"""
+def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: str = "Yahoo",
+                strict: bool = False) -> dict[str, pd.DataFrame]:
+    """返回 {ticker: DataFrame[Open, High, Low, Close, Volume]}，未复权收盘价用于指数，ETF/个股用复权价。
+
+    批量下载偶尔会静默丢掉个别代码（例如 yfinance 缓存的 "database is locked"），
+    所以批量后对缺失代码逐个单线程重试。strict=True 时缺任何一个即记为失败；
+    否则缺失超过 2% 记为失败。缺失代码一律写入日志。"""
     import yfinance as yf
 
     out: dict[str, pd.DataFrame] = {}
@@ -157,8 +162,33 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
                     out[t] = sub[["Open", "High", "Low", "Close", "Volume"]].astype(float)
             except Exception:  # noqa: BLE001
                 pass
+    def _take(t, sub):
+        sub = sub.dropna(how="all")
+        sub = sub[sub["Close"].notna()]
+        if len(sub):
+            sub.index = pd.to_datetime(sub.index).tz_localize(None)
+            out[t] = sub[["Open", "High", "Low", "Close", "Volume"]].astype(float)
+
+    retry = [t for t in tickers if t not in out]
+    if 0 < len(retry) <= 60:
+        print(f"[fetch] {label} 批量缺 {len(retry)} 个，逐个重试: {retry[:10]}", flush=True)
+        for t in retry:
+            for attempt in range(3):
+                try:
+                    df = yf.download(t, period=period, auto_adjust=True, progress=False, threads=False)
+                    if df is not None and not df.empty:
+                        if isinstance(df.columns, pd.MultiIndex):
+                            df.columns = df.columns.get_level_values(0)
+                        _take(t, df)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[fetch] yahoo {t} attempt {attempt} failed: {e!r}", flush=True)
+                if t in out:
+                    break
+                time.sleep(3)
+
     missing = [t for t in tickers if t not in out]
+    ok = (not missing) if strict else (len(out) >= 0.98 * len(tickers))
     last = max((d.index[-1] for d in out.values()), default=None)
-    log.add(label, len(out) > 0, f"{len(out)}/{len(tickers)} 成功" + (f"，缺 {missing[:10]}" if missing else ""),
+    log.add(label, ok, f"{len(out)}/{len(tickers)} 成功" + (f"，缺 {missing[:10]}" if missing else ""),
             str(last.date()) if last is not None else None)
     return out
