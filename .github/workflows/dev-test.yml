@@ -3,6 +3,7 @@ name: dev-test
 on:
   push:
     branches: [dev]
+    paths-ignore: ["probe/**", "data/logs/probe_*"]
 permissions:
   contents: write
 concurrency:
