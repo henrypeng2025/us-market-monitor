@@ -37,10 +37,13 @@ jobs:
       - name: Run
         id: run
         continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RUN_EVENT: ${{ github.event_name }}
         run: |
           mkdir -p data/logs
           set -o pipefail
-          python -m monitor.probe 2>&1 | tee data/logs/last_run.txt
+          python -m monitor.run 2>&1 | grep -v "^\[compute\]" | tee data/logs/last_run.txt
 
       - name: Commit results and log
         if: always()
