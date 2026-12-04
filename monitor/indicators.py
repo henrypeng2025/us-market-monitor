@@ -14,12 +14,22 @@ from .sources import FRED_SERIES
 class Data:
     """一次运行采集到的全部数据。"""
 
-    def __init__(self, fred: dict, cboe: dict, prices: dict, constituents: dict):
+    def __init__(self, fred: dict, cboe: dict, prices: dict, constituents: dict,
+                 aaii: pd.DataFrame | None = None, pcr: pd.Series | None = None,
+                 cape: pd.Series | None = None, factset: pd.DataFrame | None = None):
         self.fred = {k: v for k, v in fred.items() if v is not None}
         self.cboe = {k: v for k, v in cboe.items() if v is not None}
         self.prices = prices          # {ticker: OHLCV DataFrame}
         self.constituents = constituents
+        self.aaii = aaii              # 周度：bull / neutral / bear（%）
+        self.pcr = pcr                # 日度：Cboe 股票认沽/认购比
+        self.cape = cape              # 月度：Shiller CAPE
+        self.factset = factset        # 周度：FactSet Earnings Insight 解析结果
         self._breadth = None
+        self._eps4w = None
+        if factset is not None:
+            from .external import eps_4w_change
+            self._eps4w = eps_4w_change(factset)
 
     # ---------- 基础工具 ----------
     def close(self, ticker: str) -> pd.Series | None:
@@ -342,6 +352,47 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
             rising = bool(sma50.iloc[-1] > sma50.iloc[-11])
             put("b_repair", 100 if (above3 and rising) else (60 if above3 else 0), d, "Yahoo ^GSPC")
     extra.pop("_hy_div_cond", None)
+
+    # ---------- 第二批数据源：AAII、Cboe 认沽/认购比、Shiller CAPE、FactSet ----------
+    if data.aaii is not None:
+        a = data.aaii[data.aaii.index <= asof]
+        if len(a) >= 4 and (asof - a.index[-1]).days <= MAX_AGE_DAYS["weekly"]:
+            d = a.index[-1]
+            put("s_aaii_spread", (a["bull"] - a["bear"]).iloc[-4:].mean(), d, "AAII 情绪调查（4 周均值）")
+            put("b_aaii_bear", a["bear"].iloc[-1], d, "AAII 情绪调查")
+            extra["aaii"] = {"date": str(d.date()), "bull": round(float(a["bull"].iloc[-1]), 1),
+                             "neutral": round(float(a["neutral"].iloc[-1]), 1), "bear": round(float(a["bear"].iloc[-1]), 1)}
+    if data.pcr is not None:
+        pc = data.pcr[data.pcr.index <= asof]
+        if len(pc) >= 10 and (asof - pc.index[-1]).days <= MAX_AGE_DAYS["daily"] \
+                and (pc.index[-1] - pc.index[-10]).days <= 20:
+            put("s_pcr10", pc.iloc[-10:].mean(), pc.index[-1], "Cboe 每日期权统计（股票认沽/认购比，10 日均值）")
+            extra["pcr_equity_last"] = round(float(pc.iloc[-1]), 2)
+    if data.cape is not None:
+        cp = data.cape[data.cape.index <= asof]
+        if len(cp) and (asof - cp.index[-1]).days <= MAX_AGE_DAYS["monthly"]:
+            put("v_cape", cp.iloc[-1], cp.index[-1], "Shiller ie_data.xls（月度）")
+    if data.factset is not None:
+        fs = data.factset[data.factset.index <= asof]
+        if len(fs) and (asof - fs.index[-1]).days <= MAX_AGE_DAYS["weekly"]:
+            last = fs.iloc[-1]
+            d = fs.index[-1]
+            src = f"FactSet Earnings Insight {d.date()}"
+            if pd.notna(last["fwd_pe"]):
+                put("v_fwdpe", last["fwd_pe"], d, src)
+                real = fred("DFII10")
+                rv = None if real is None else _value_before(real, d)
+                if rv is not None:
+                    put("v_erp", 100 / last["fwd_pe"] - rv, d, f"{src}；FRED DFII10")
+                extra["factset"] = {"date": str(d.date()), "fwd_pe": float(last["fwd_pe"]),
+                                    "eps_chg_since": last["anchor"], "eps_chg": last["eps_chg"],
+                                    "beat_quarter": last["beat_quarter"], "pct_reported": last["pct_reported"]}
+            if pd.notna(last["beat_reaction"]):
+                put("e_beat_reaction", last["beat_reaction"], d, f"{src}（{last['beat_quarter']} 财报季）")
+        if data._eps4w is not None:
+            e4 = data._eps4w[data._eps4w.index <= asof]
+            if len(e4) and (asof - e4.index[-1]).days <= MAX_AGE_DAYS["weekly"]:
+                put("e_eps4w", e4.iloc[-1], e4.index[-1], "FactSet Earnings Insight（由每周'自上季末以来远期 EPS 变化'推算）")
 
     # ---------- 报告用关键价位 ----------
     levels = {}

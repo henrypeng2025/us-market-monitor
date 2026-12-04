@@ -1,0 +1,251 @@
+"""第二批数据源：AAII 情绪、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight。
+
+这些原先由报告运行时上网补取，2026-12-04 起改由管线直接采集。
+- Cboe 与 FactSet 每次只能按日期逐个下载，所以把解析结果缓存在 data/cache/，每次只补新的日期。
+- 解析失败或数值超出合理范围时记为缺失，不估计、不沿用旧值。
+"""
+from __future__ import annotations
+
+import datetime as dt
+import io
+import re
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+
+from .sources import UA, FetchLog, _get
+
+CACHE = Path(__file__).resolve().parent.parent / "data" / "cache"
+ET = ZoneInfo("America/New_York")
+
+AAII_URL = "https://www.aaii.com/files/surveys/sentiment.xls"
+SHILLER_PAGE = "https://shillerdata.com/"
+CBOE_OPT_URL = "https://cdn.cboe.com/data/us/options/market_statistics/daily/{d}_daily_options"
+FACTSET_URL = ("https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/"
+               "Earnings%20Insight/EarningsInsight_{d:%m%d%y}.pdf")
+
+
+def _today_et() -> dt.date:
+    return dt.datetime.now(ET).date()
+
+
+def _read_misses(path: Path) -> set[str]:
+    return set(path.read_text().split()) if path.exists() else set()
+
+
+# ---------------------------------------------------------------- AAII
+def fetch_aaii(log: FetchLog) -> pd.DataFrame | None:
+    """AAII 每周情绪调查：返回以调查日期为索引的 bull、neutral、bear（单位：%）。"""
+    try:
+        r = _get(AAII_URL, timeout=90)
+        raw = pd.read_excel(io.BytesIO(r.content), sheet_name="SENTIMENT", header=None)
+        head = raw.iloc[:8].astype(str)
+        if not (head[1].str.contains("Bullish").any() and head[3].str.contains("Bearish").any()):
+            raise ValueError("表头不是预期的 Bullish / Neutral / Bearish 结构")
+        dates = pd.to_datetime(raw[0], errors="coerce")
+        body = raw[dates.notna()].copy()
+        body.index = dates[dates.notna()]
+        df = pd.DataFrame({
+            "bull": pd.to_numeric(body[1], errors="coerce") * 100,
+            "neutral": pd.to_numeric(body[2], errors="coerce") * 100,
+            "bear": pd.to_numeric(body[3], errors="coerce") * 100,
+        }).dropna()
+        df = df[~df.index.duplicated(keep="last")].sort_index()
+        total = df.sum(axis=1)
+        df = df[(total > 98) & (total < 102)]
+        log.add("AAII 情绪调查", True, f"{len(df)} 周", str(df.index[-1].date()))
+        return df
+    except Exception as e:  # noqa: BLE001
+        log.add("AAII 情绪调查", False, repr(e))
+        return None
+
+
+# ---------------------------------------------------------------- Shiller CAPE
+def _shiller_date(v) -> pd.Timestamp | None:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    s = f"{f:.2f}"
+    year, month = int(s[:4]), int(s[5:7])
+    if not 1 <= month <= 12:
+        return None
+    return pd.Timestamp(year=year, month=month, day=1)
+
+
+def fetch_shiller_cape(log: FetchLog) -> pd.Series | None:
+    """Shiller 月度 CAPE。下载链接从 shillerdata.com 首页读取（旧的固定地址已停止更新）。"""
+    try:
+        page = _get(SHILLER_PAGE, timeout=60).text
+        links = re.findall(r'((?:https?:)?//img1\.wsimg\.com/blobby/go/[^"\'\s]+?/ie_data\.xls[^"\'\s]*)', page)
+        if not links:
+            raise ValueError("首页里没找到 ie_data.xls 的链接")
+        url = links[0] if links[0].startswith("http") else "https:" + links[0]
+        raw = pd.read_excel(io.BytesIO(_get(url, timeout=120).content), sheet_name="Data", header=None)
+        hdr_rows = raw.index[raw[0].astype(str).str.strip() == "Date"]
+        if not len(hdr_rows):
+            raise ValueError("没找到表头行 Date")
+        hr = hdr_rows[0]
+        cols = [str(c).strip() for c in raw.loc[hr]]
+        ci = cols.index("CAPE")
+        out = {}
+        for v, c in zip(raw.loc[hr + 1:, 0], raw.loc[hr + 1:, ci]):
+            d = _shiller_date(v)
+            c = pd.to_numeric(c, errors="coerce")
+            if d is not None and pd.notna(c) and 5 < c < 80:
+                out[d] = float(c)
+        s = pd.Series(out).sort_index()
+        log.add("Shiller CAPE", True, f"{len(s)} 个月", str(s.index[-1].date()))
+        return s
+    except Exception as e:  # noqa: BLE001
+        log.add("Shiller CAPE", False, repr(e))
+        return None
+
+
+# ---------------------------------------------------------------- Cboe 认沽/认购比
+def fetch_cboe_pcr(log: FetchLog, start: dt.date) -> pd.Series | None:
+    """Cboe 每日期权统计里的股票认沽/认购比（EQUITY PUT/CALL RATIO），带缓存。"""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cpath, mpath = CACHE / "cboe_pcr.csv", CACHE / "cboe_pcr_missing.txt"
+    cache = pd.read_csv(cpath, dtype={"date": str}) if cpath.exists() else pd.DataFrame(columns=["date", "equity", "total"])
+    have, misses = set(cache["date"]), _read_misses(mpath)
+    today = _today_et()
+    new_rows, new_miss, errors = [], [], 0
+    with requests.Session() as sess:
+        sess.headers.update(UA)
+        for d in pd.bdate_range(start, today):
+            ds = d.strftime("%Y-%m-%d")
+            if ds in have or ds in misses:
+                continue
+            try:
+                r = sess.get(CBOE_OPT_URL.format(d=ds), timeout=30)
+                if r.status_code == 200:
+                    ratios = {x["name"]: x["value"] for x in r.json().get("ratios", [])}
+                    eq = pd.to_numeric(ratios.get("EQUITY PUT/CALL RATIO"), errors="coerce")
+                    tot = pd.to_numeric(ratios.get("TOTAL PUT/CALL RATIO"), errors="coerce")
+                    if pd.notna(eq) and 0.1 < eq < 3:
+                        new_rows.append({"date": ds, "equity": float(eq), "total": None if pd.isna(tot) else float(tot)})
+                elif r.status_code in (403, 404) and (today - d.date()).days > 4:
+                    new_miss.append(ds)   # 假日或无数据；超过 4 天仍没有就不再重试
+            except Exception:  # noqa: BLE001
+                errors += 1
+            time.sleep(0.05)
+    if new_rows:
+        cache = pd.concat([cache, pd.DataFrame(new_rows)]).drop_duplicates("date", keep="last").sort_values("date")
+        cache.to_csv(cpath, index=False)
+    if new_miss:
+        mpath.write_text("\n".join(sorted(misses | set(new_miss))) + "\n")
+    if cache.empty:
+        log.add("Cboe 认沽/认购比", False, f"无数据（错误 {errors} 次）")
+        return None
+    s = pd.Series(cache["equity"].astype(float).values, index=pd.to_datetime(cache["date"])).sort_index()
+    log.add("Cboe 认沽/认购比", True, f"缓存 {len(s)} 天，本次新增 {len(new_rows)}，错误 {errors}", str(s.index[-1].date()))
+    return s
+
+
+# ---------------------------------------------------------------- FactSet Earnings Insight
+_NUM = r"(\d+(?:\.\d+)?)"
+
+
+def parse_factset(text: str) -> dict:
+    """从 Earnings Insight 正文里取关键数字；取不到的项为 None。"""
+    t = re.sub(r"\s+", " ", text)
+    out = {"fwd_pe": None, "anchor": None, "price_chg": None, "eps_chg": None,
+           "beat_reaction": None, "beat_quarter": None, "pct_reported": None}
+    m = re.search(r"forward 12-month P/E ratio for the S&P 500 is\s*" + _NUM, t)
+    if m and 8 < float(m.group(1)) < 40:
+        out["fwd_pe"] = float(m.group(1))
+    m = re.search(r"Since (?:the end of the \w+ quarter )?\(?([A-Z][a-z]+ \d{1,2})\)?, the price of the index has "
+                  r"(increased|decreased) by " + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate has "
+                  r"(increased|decreased) by " + _NUM + "%", t)
+    if m:
+        sp = 1 if m.group(2) == "increased" else -1
+        se = 1 if m.group(4) == "increased" else -1
+        out.update(anchor=m.group(1), price_chg=sp * float(m.group(3)), eps_chg=se * float(m.group(5)))
+    m = re.search(r"positive earnings surprises for (Q\d \d{4}) have seen an average price (increase|decrease) of "
+                  r"[+\-−]?" + _NUM + "%", t)
+    if m:
+        sign = 1 if m.group(2) == "increase" else -1
+        out.update(beat_quarter=m.group(1), beat_reaction=sign * float(m.group(3)))
+    m = re.search(r"with " + _NUM + r"% of S&P 500 companies reporting actual results", t)
+    if m:
+        out["pct_reported"] = float(m.group(1))
+    return out
+
+
+def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
+    """FactSet 每周 Earnings Insight（通常周五发布）。解析结果缓存在 data/cache/factset.csv。"""
+    try:
+        from pdfminer.high_level import extract_text
+    except ImportError as e:
+        log.add("FactSet Earnings Insight", False, repr(e))
+        return None
+    import logging
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cpath, mpath = CACHE / "factset.csv", CACHE / "factset_missing.txt"
+    cols = ["pdf_date", "fwd_pe", "anchor", "price_chg", "eps_chg", "beat_reaction", "beat_quarter", "pct_reported"]
+    cache = pd.read_csv(cpath, dtype={"pdf_date": str}) if cpath.exists() else pd.DataFrame(columns=cols)
+    have, misses = set(cache["pdf_date"]), _read_misses(mpath)
+    today = _today_et()
+    new_rows, new_miss, errors = [], [], []
+    with requests.Session() as sess:
+        sess.headers.update(UA)
+        for d in pd.bdate_range(start, today):
+            ds = d.strftime("%Y-%m-%d")
+            if ds in have or ds in misses:
+                continue
+            try:
+                r = sess.get(FACTSET_URL.format(d=d), timeout=60)
+                if r.status_code == 200 and r.content[:4] == b"%PDF":
+                    buf = io.BytesIO(r.content)
+                    rec = parse_factset(extract_text(buf, maxpages=16))
+                    rec["pdf_date"] = ds
+                    new_rows.append(rec)
+                elif r.status_code in (403, 404) and (today - d.date()).days > 6:
+                    new_miss.append(ds)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{ds}: {e!r}"[:120])
+    if new_rows:
+        cache = pd.concat([cache, pd.DataFrame(new_rows)[cols]]).drop_duplicates("pdf_date", keep="last")
+        cache = cache.sort_values("pdf_date")
+        cache.to_csv(cpath, index=False)
+    if new_miss:
+        mpath.write_text("\n".join(sorted(misses | set(new_miss))) + "\n")
+    if cache.empty:
+        log.add("FactSet Earnings Insight", False, "无可用报告" + (f"；{errors[:2]}" if errors else ""))
+        return None
+    df = cache.copy()
+    df.index = pd.to_datetime(df["pdf_date"])
+    df = df.sort_index()
+    for c in ("fwd_pe", "price_chg", "eps_chg", "beat_reaction", "pct_reported"):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    last = df.iloc[-1]
+    detail = (f"缓存 {len(df)} 期，本次新增 {len(new_rows)}；最新远期市盈率 {last['fwd_pe']}"
+              + (f"；错误 {len(errors)} 次" if errors else ""))
+    ok = pd.notna(last["fwd_pe"])
+    log.add("FactSet Earnings Insight", bool(ok), detail if ok else detail + "；最新一期没解析出远期市盈率",
+            str(df.index[-1].date()))
+    return df
+
+
+def eps_4w_change(fs: pd.DataFrame) -> pd.Series:
+    """远期 12 个月 EPS 近 4 周变化（%）。
+
+    FactSet 每周给出"自上季末以来远期 EPS 累计变化"。同一个起点（anchor）下，
+    取 21–35 天前、最接近 28 天的那期，用 (1+现值)/(1+旧值)−1 得到 4 周变化。
+    跨季度换了起点时无法精确换算，记为缺失。
+    """
+    out = {}
+    rows = fs.dropna(subset=["eps_chg", "anchor"])
+    for t, r in rows.iterrows():
+        prior = rows[(rows.index <= t - pd.Timedelta(days=21)) & (rows.index >= t - pd.Timedelta(days=35))
+                     & (rows["anchor"] == r["anchor"])]
+        if prior.empty:
+            continue
+        p = prior.iloc[(abs((prior.index - (t - pd.Timedelta(days=28))).days)).argmin()]
+        out[t] = ((1 + r["eps_chg"] / 100) / (1 + p["eps_chg"] / 100) - 1) * 100
+    return pd.Series(list(out.values()), index=pd.DatetimeIndex(list(out.keys())), dtype=float).sort_index()

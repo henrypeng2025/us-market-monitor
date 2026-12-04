@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import sources
+from . import external, sources
 from .indicators import Data, compute
 from .rules import LEVEL_NAMES, READINGS, RULES_VERSION
 from .scoring import compute_reading, hard_triggers, run_level_state
@@ -35,7 +35,12 @@ def collect() -> tuple[Data, sources.FetchLog]:
     prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True)
     members = sources.fetch_sp500_list(log)
     constituents = sources.fetch_yahoo(members, log, period="2y", label="Yahoo 标普 500 成分股") if members else {}
-    return Data(fred, cboe, prices, constituents), log
+    start = (datetime.now(timezone.utc) - pd.Timedelta(days=BACKFILL_DAYS * 7 // 5 + 70)).date()
+    aaii = external.fetch_aaii(log)
+    pcr = external.fetch_cboe_pcr(log, start)
+    cape = external.fetch_shiller_cape(log)
+    factset = external.fetch_factset(log, start)
+    return Data(fred, cboe, prices, constituents, aaii=aaii, pcr=pcr, cape=cape, factset=factset), log
 
 
 def indicator_table(ind: dict) -> dict:
@@ -159,10 +164,10 @@ def main() -> int:
         "rules_version": RULES_VERSION,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asof": str(asof.date()),
-        "note": "所有读数为数据管线按评分规则计算；status=external 的指标需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
+        "note": "所有读数为数据管线按评分规则计算；status=external 的指标（FINRA 融资余额、ETF 资金流）需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
         "readings": readings,
         "top_risk": {"score": top, "fragility": readings["top_fragility"]["score"], "trigger": readings["top_trigger"]["score"],
-                     "note": "脆弱度全部为外部指标，需报告补取后计算顶部风险总分" if top is None else ""},
+                     "note": "脆弱度没有有效指标，顶部风险总分无法计算" if top is None else ""},
         "systemic_level": {
             "rule_level": last["level_rule"], "rule_level_name": LEVEL_NAMES.get(last["level_rule"] or "", None),
             "weighted_level": last["level_raw"], "computed_level": last["level_computed"],
