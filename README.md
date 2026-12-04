@@ -45,6 +45,8 @@ tools/
   should_run.py   定时采集的闸门
   add_manual.py   录入 FINRA 融资余额（周度报告用）
   render_rules.py 生成 docs/design/评分规则_程序版.md
+  check_rules_doc.py 核对说明书"评分规则"页（备份的 PDF）与 rules.py 是否逐项一致
+  gen_task_prompts.py 生成四个定时任务的指令文本（docs/tasks/）
   backup_doc.py、backup_report.py   说明书与报告的备份
   analyze_thresholds.py  2026-12-04 调整规则时用的取证分析
 data/
@@ -56,6 +58,10 @@ data/
   logs/                   采集日志与取证分析结果
 docs/design/   说明书备份      docs/tasks/   四个定时任务指令的备份      reports/   报告备份
 ```
+
+## 改程序的做法
+
+先推到 `dev` 分支：`.github/workflows/dev-test.yml` 会用真实数据跑测试和一次完整采集，结果只写回 `dev`，不影响 `main` 和四份报告。核对无误后再合并到 `main`。
 
 ## 本地运行
 
