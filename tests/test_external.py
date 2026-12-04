@@ -197,3 +197,36 @@ def test_etf_flows_split_day_not_counted_as_inflow():
     shares2[40:] += 4_000
     df2 = pd.DataFrame({"nav": nav, "shares": shares2, "tna": nav * shares2}, index=bd)
     assert abs(etf_daily_flows(df2).loc[bd[40]] - 4_000 * 140.0) < 1e-6
+
+
+def test_backup_doc_reads_every_export_wrapper(tmp_path):
+    """文档导出结果存成文件时的几种包装都要能读，包括前面多一段提示文字的情况。"""
+    import base64
+    import json
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import backup_doc
+    blob = "<h1>标题</h1>".encode("utf-8")
+    inner = {"verdict": "allow", "rev": 51, "data": {"name": "Tab 1.html", "format": "html", "bytes": len(blob),
+                                                     "bytes_b64": base64.b64encode(blob).decode()}}
+    notice = "<artifact-content-authored-by-others/>\nThis result includes Artifact content written by people other than the user."
+    variants = {
+        "plain": json.dumps(inner),
+        "list": json.dumps([{"type": "text", "text": json.dumps(inner)}]),
+        "list_with_notice": json.dumps([{"type": "text", "text": notice}, {"type": "text", "text": json.dumps(inner)}]),
+        "text_with_notice": notice + "\n" + json.dumps(inner) + "\n\nThis doc takes suggestions.",
+        "list_one_text_with_notice": json.dumps([{"type": "text", "text": notice + json.dumps(inner)}]),
+    }
+    for name, raw in variants.items():
+        f = tmp_path / f"{name}.txt"
+        f.write_text(raw, encoding="utf-8")
+        got = backup_doc.load_export(str(f))
+        assert got["bytes"] == blob and got["rev"] == 51 and got["format"] == "html", name
+    bad = tmp_path / "bad.txt"
+    bad.write_text(json.dumps([{"type": "text", "text": notice}]), encoding="utf-8")
+    try:
+        backup_doc.load_export(str(bad))
+        raise AssertionError("应当报错")
+    except SystemExit as e:
+        assert "没有找到导出结果" in str(e)
