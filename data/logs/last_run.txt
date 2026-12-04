@@ -18,10 +18,6 @@
 [fetch] Cboe VIX3M: OK 2026-12-03 
 [fetch] Cboe VVIX: OK 2026-12-03 
 [fetch] Cboe SKEW: OK 2026-12-03 
-
-1 Failed download:
-['XLC']: OperationalError('database is locked')
-[fetch] Yahoo 指数与 ETF 批量缺 1 个，逐个重试: ['XLC']
 [fetch] Yahoo 指数与 ETF: OK 2026-12-04 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-04 503/503 成功
@@ -34,4 +30,4 @@
 [fetch] FactSet Earnings Insight: OK 2026-11-20 缓存 31 期，本次新增 0；最新远期市盈率 17.1（对应收盘 7175.83）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-10-31 13 个月；最新 2026-10 借方余额 1,448,360 百万美元
 [fetch] 道富 ETF 净值与份额: OK 2026-12-03 17/17 只
-[done] asof 2026-12-03；采集 30/30 成功；完整；规则等级 L3；市场状态 趋势转换；短期 61.5 中期 53.5 系统 23.1
+[done] asof 2026-12-03；采集 30/30 成功；完整；规则等级 L3；市场状态 趋势转换；短期 61.2 中期 53.5 系统 23.1
