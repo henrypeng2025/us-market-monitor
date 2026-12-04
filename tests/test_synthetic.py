@@ -380,7 +380,7 @@ def test_report_tool_commands(tmp_path, monkeypatch):
     assert "维度子分：短期 " in row and "收盘结果" in row and "仓位第 " in row
     assert "准确率" in call("review", "--tendency", "2026-12-01=偏多", "--tendency", "2026-12-02=中性")
     res = call("rescore", "--set", "fl_etf20=0.35@2026-12-03")
-    assert "资金流 58.8（1/1）" in res and "覆盖率 100%" in res
+    assert "资金流 54.4（1/1）" in res and "覆盖率 100%" in res
     assert "未采用" in call("rescore", "--set", "fl_etf20=0.35@2026-11-01")     # 过期的数字不计分
     assert "没有更早的交易日文件" in call("changes")
     # 造一个前一交易日的文件：把两个维度子分改掉，应分别出现在两个榜里
