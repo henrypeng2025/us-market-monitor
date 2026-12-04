@@ -35,6 +35,13 @@ def test_parse_factset_variants():
     assert r["beat_reaction"] == -0.2 and r["beat_quarter"] == "Q3 2026"
 
 
+def test_parse_factset_less_than():
+    r = parse_factset("Since the end of the second quarter (June 30), the price of the index has decreased by less than "
+                      "0.1% (through Wednesday), while the forward 12-month EPS estimate has increased by 1.6% "
+                      "(through Wednesday).")
+    assert r["anchor"] == "June 30" and r["price_chg"] == -0.1 and r["eps_chg"] == 1.6
+
+
 def test_parse_factset_missing_parts():
     r = parse_factset("Nothing useful here. The forward 12-month P/E ratio for the S&P 500 is 99.0.")
     assert r["fwd_pe"] is None and r["eps_chg"] is None and r["beat_reaction"] is None

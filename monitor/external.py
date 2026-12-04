@@ -151,7 +151,7 @@ def fetch_cboe_pcr(log: FetchLog, start: dt.date) -> pd.Series | None:
 
 # ---------------------------------------------------------------- FactSet Earnings Insight
 _NUM = r"(\d+(?:\.\d+)?)"
-FACTSET_PARSER_VERSION = 2   # 解析规则改动时加 1，缓存里旧版本解析的期数会重新下载解析
+FACTSET_PARSER_VERSION = 3   # 解析规则改动时加 1，缓存里旧版本解析的期数会重新下载解析
 
 
 def parse_factset(text: str) -> dict:
@@ -166,8 +166,8 @@ def parse_factset(text: str) -> dict:
         out["fwd_pe"] = float(m.group(1))
     # 估值一节的标准句；同一期里可能还有"年初以来"之类的句子，取最后一处（估值一节在正文靠后）
     ms = list(re.finditer(r"Since (?:the end of the \w+ quarter )?\(?([A-Z][a-z]+ \d{1,2})\)?, the price of the index has "
-                          r"(increased|decreased) by " + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate has "
-                          r"(increased|decreased) by " + _NUM + "%", t))
+                          r"(increased|decreased) by (?:less than )?" + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate "
+                          r"has (increased|decreased) by (?:less than )?" + _NUM + "%", t))
     m = ms[-1] if ms else None
     if m:
         sp = 1 if m.group(2) == "increased" else -1
@@ -219,7 +219,7 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
                 r = sess.get(FACTSET_URL.format(d=d), timeout=60)
                 if r.status_code == 200 and r.content[:4] == b"%PDF":
                     buf = io.BytesIO(r.content)
-                    rec = parse_factset(extract_text(buf, maxpages=16))
+                    rec = parse_factset(extract_text(buf))
                     rec["pdf_date"] = ds
                     rec["parser_version"] = FACTSET_PARSER_VERSION
                     new_rows.append(rec)
