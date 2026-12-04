@@ -4,7 +4,7 @@
 
   python tools/report_tool.py brief
       打印 data/latest.json 的要点：数据日期与运行是否完整、各读数与维度子分、顶部标签、风险等级与降级进度、
-      硬触发逐条检查、市场状态与进入条件、当日对账、下一交易日的 σ 与前两个倾向信号、缺失指标。
+      硬触发逐条检查、市场状态与进入条件、仓位档位、ETF 资金流、当日对账、下一交易日的 σ 与前两个倾向信号、缺失指标。
 
   python tools/report_tool.py premarket --signal3 偏多|偏空|中性
       盘前倾向与置信度（信号一、二取管线结果，信号三由报告判定后传入），并给出写入日志的"三个信号读数"。
@@ -22,8 +22,8 @@
   python tools/report_tool.py review --tendency 2026-12-01=偏多 --tendency 2026-12-02=中性 ...
       周报错误复盘：逐日结果（正确 / 误报 / 漏报 / 过早 / 未兑现）与准确率。
 
-  python tools/report_tool.py rescore --set fl_etf20=0.35@2026-12-03 [--set 指标=数值@数据日期 ...]
-      报告从网上拿到管线没有的指标时，按同一套规则重算读数与覆盖率（不改仓库里的文件）。
+  python tools/report_tool.py rescore --set e_beat_reaction=0.4@2026-12-03 [--set 指标=数值@数据日期 ...]
+      管线缺某个指标、报告从官方来源拿到时，按同一套规则重算读数与覆盖率（不改仓库里的文件）。
 
 规则数字全部在 monitor/rules.py，这里不重复。
 """
@@ -40,9 +40,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from monitor import judge  # noqa: E402
-from monitor.rules import (DOWNGRADE_DAYS, JUDGE, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE, READINGS,  # noqa: E402
-                           RULES_VERSION, TOP_WEIGHTS)
+from monitor import judge, position  # noqa: E402
+from monitor.rules import (DOWNGRADE_DAYS, JUDGE, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE, POSITION_TIERS,  # noqa: E402
+                           READINGS, RULES_VERSION, TOP_WEIGHTS)
 from monitor.scoring import compute_reading, level_of  # noqa: E402
 
 DATA = Path(os.environ.get("MONITOR_DATA_DIR") or ROOT / "data")     # 测试时可指到别的目录
@@ -137,6 +137,40 @@ def cmd_brief(a):
         ok = sum(1 for c in checks if c["ok"])
         p(f"  {st}进入条件 {ok}/{len(checks)}：" + "；".join(f"{'✓' if c['ok'] else '✗'} {c['cond']}（{c['value']}）" for c in checks))
 
+    pos = L.get("position") or {}
+    p(f"\n== 仓位档位（你 {pos.get('confirmed', '?')} 确认的纪律；系统不读持仓，不是买卖建议）==")
+    if pos.get("tier") is None:
+        p(pos.get("basis") or "管线结果里没有仓位档位（旧版数据）")
+    else:
+        p(f"第 {pos['tier']} 档（{pos['when']}）：总敞口上限 {pos['exposure_cap_pct']}%　融资：{pos['margin']}　"
+          f"价值仓补仓：{pos['value_add_now']}")
+        p("依据：" + pos["basis"])
+        if pos.get("changed"):
+            p("较前一交易日：" + pos["change_text"])
+        elif pos.get("prev_tier") is not None:
+            p("较前一交易日：未变")
+        wk = last_week_tier(L["asof"])
+        if wk:
+            p(wk)
+
+    fl = (L.get("extra") or {}).get("etf_flows")
+    p("\n== ETF 资金流（道富 SPDR 系列，按每日份额 × 净值计算）==")
+    if not fl:
+        p("未获取（道富的净值历史文件没有取到，或数据日超过 6 天）")
+    else:
+        sc = fl["score"]
+        p(f"数据日期 {fl['date']}（通常在下一个交易日上午更新，所以可能比 asof 早一天）")
+        p(f"计分指标：{'、'.join(sc['funds'])} 近 {sc['window']} 日净流入 {sc['flow_bn']:+.2f} 十亿美元，占 {sc['window']} 日前净资产 "
+          f"{sc['flow_pct']:+.2f}%")
+        p("分组（净流入占比 %，括号内为十亿美元）：")
+        for g in fl["groups"]:
+            cells = "　".join(f"{k} 日 {n(g.get(f'flow{k}_pct'), 2)}%（{n(g.get(f'flow{k}_bn'), 2)}）" for k in (5, 20, 60))
+            p(f"  {g['name']}（{'、'.join(g['funds']) or '无'}；净资产 {n(g['aum_bn'])}）：{cells}"
+              + (f"　缺：{'、'.join(g['missing'])}" if g.get("missing") else ""))
+        p("各基金近 20 日（净流入占比 % / 净值涨跌 %）："
+          + "；".join(f"{t} {n(v.get('flow20_pct'), 2)} / {n(v.get('nav_chg20_pct'), 2)}" for t, v in fl["funds"].items()))
+        p("范围：" + fl["not_covered"] + "；这些只能上网查，查到的只作文字解读。")
+
     s, nx = j["session"], j["next_session"]
     p("\n== 当日对账（asof 这个交易日）==")
     p(f"{s['date']} 标普开盘到收盘 {n(s['open_to_close_pct'], 2)}%，σ = {n(s['sigma_pct'], 3)}%（VIX {s.get('sigma_vix_date')} 收盘 ÷ "
@@ -165,6 +199,23 @@ def cmd_brief(a):
         p("\n== 失败的数据源 ==")
         for e in bad:
             p(f"  {e['source']}：{e['detail'][:100]}")
+
+
+def last_week_tier(asof: str) -> str | None:
+    """上周最后一个交易日落在哪一档（按 readings.csv 当天的规则等级和市场状态查表），周报比较用。"""
+    if not HISTORY.exists():
+        return None
+    d = dt.date.fromisoformat(asof)
+    monday = d - dt.timedelta(days=d.weekday())
+    rows = [r for r in read_history() if r["date"] < monday.isoformat()]
+    if not rows:
+        return None
+    r = rows[-1]
+    tier, _, _ = position.tier_of(r.get("level_rule") or None, r.get("market_state") or None)
+    if tier is None:
+        return None
+    cap = next(x["exposure_cap"] for x in POSITION_TIERS if x["tier"] == tier)
+    return f"上周最后一个交易日（{r['date']}，{r.get('level_rule')}、{r.get('market_state') or '状态缺失'}）：第 {tier} 档，上限 {cap}%"
 
 
 def cmd_premarket(a):
@@ -208,7 +259,10 @@ def cmd_logrow(a):
         vals = [dim(*d) if isinstance(d, tuple) else dim(key, d) for d in dims]
         parts.append(f"{label} " + "/".join(vals))
     trig = "；".join(x["rule"] for x in lvl["hard_triggers_today"]) or "无"
-    level_text = (f"{lvl['rule_level']}（加权分对应 {lvl['weighted_level']}；降级进度 {lvl['downgrade_progress']}；今日硬触发：{trig}）")
+    pos = L.get("position") or {}
+    tier_text = f"；仓位第 {pos['tier']} 档，上限 {pos['exposure_cap_pct']}%" if pos.get("tier") else ""
+    level_text = (f"{lvl['rule_level']}（加权分对应 {lvl['weighted_level']}；降级进度 {lvl['downgrade_progress']}；今日硬触发：{trig}"
+                  f"{tier_text}）")
     cov = (f"短期 {R['short_trend']['coverage']:.0f}% / 中期 {R['mid_trend']['coverage']:.0f}% / 脆弱度 {R['top_fragility']['coverage']:.0f}% / "
            f"触发 {R['top_trigger']['coverage']:.0f}% / 底部 {R['bottom']['coverage']:.0f}% / 系统 {R['systemic']['coverage']:.0f}%")
     state = ms["state"] + (f"（自 {ms['since']}）" if ms.get("since") else "")
@@ -247,6 +301,18 @@ def cmd_changes(a):
         print(f"  {r['name']} {n(r['score'])}（前一日 {n(o.get('score'))}，{'—' if d is None else f'{d:+.1f}'}）")
     t, o = L["top_risk"]["score"], (P.get("top_risk") or {}).get("score")
     print(f"  顶部风险 {n(t)}（前一日 {n(o)}，{'—' if t is None or o is None else f'{t - o:+.1f}'}）")
+    pos, ppos = L.get("position") or {}, P.get("position") or {}
+    if pos.get("tier"):
+        if pos.get("changed"):
+            print(f"\n仓位档位：{pos['change_text']}")
+        else:
+            print(f"\n仓位档位：第 {pos['tier']} 档（上限 {pos['exposure_cap_pct']}%），较前一交易日未变"
+                  + ("" if ppos.get("tier") or pos.get("prev_tier") else "（前一日的文件里没有档位）"))
+    fl, pfl = (L.get("extra") or {}).get("etf_flows"), (P.get("extra") or {}).get("etf_flows")
+    if fl:
+        now_v, old_v = fl["score"]["flow_pct"], (pfl or {}).get("score", {}).get("flow_pct")
+        print(f"ETF 资金流（{'、'.join(fl['score']['funds'])} 近 {fl['score']['window']} 日净流入占比，数据日 {fl['date']}）：{now_v:+.2f}%"
+              + (f"（前一日文件 {old_v:+.2f}%，数据日 {pfl['date']}）" if old_v is not None else "（前一日文件里没有）"))
     moves, bottom = [], []
     for k, r in L["readings"].items():
         for dk, d in r["dims"].items():
@@ -350,7 +416,7 @@ def cmd_rescore(a):
             val, date = rest.split("@", 1)
             val, d = float(val), dt.date.fromisoformat(date)
         except ValueError:
-            sys.exit(f"写法不对：{item}（应为 指标=数值@数据日期，如 fl_etf20=0.35@2026-12-03）")
+            sys.exit(f"写法不对：{item}（应为 指标=数值@数据日期，如 e_beat_reaction=0.4@2026-12-03）")
         if iid not in known:
             sys.exit(f"规则里没有指标 {iid}")
         age, limit = (asof - d).days, MAX_AGE_DAYS[OVERRIDE_FREQ.get(iid, "daily")]

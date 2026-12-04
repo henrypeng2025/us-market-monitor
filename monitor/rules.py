@@ -1,4 +1,4 @@
-"""评分规则 v0.3 的机器可读版本：程序计分、判定所用的全部数字都在这个文件里。
+"""评分规则 v0.4 的机器可读版本：程序计分、判定所用的全部数字都在这个文件里。
 
 与设计说明书"评分规则"标签页一一对应。改动锚点、权重、阈值或指标时，必须同步改说明书并升级 RULES_VERSION，
 然后运行 python tools/render_rules.py 重新生成 docs/design/评分规则_程序版.md（测试会检查两者一致）。
@@ -6,14 +6,18 @@
 来源类型：
   pipeline  管线自动采集并计算
   manual    月度数字，由周度报告核对后录入 data/manual/，管线读取（目前只有 FINRA 融资余额）
-  external  管线不采集（目前只有 ETF 资金流）；报告拿到数字时用 tools/report_tool.py rescore 重算
+  external  管线不采集（目前没有这类指标）；报告拿到数字时用 tools/report_tool.py rescore 重算
+
+v0.4（2026-12-05）：资金流指标改为 SPY 近 20 日净流入占净资产，由管线按道富公布的每日份额 × 净值计算
+（原定义含 IVV、VOO、QQQ，没有可核对的免费日度份额历史，故不用）；新增仓位档位表（用户确认的仓位纪律）。
+依据见 data/logs/analysis_flows.txt。
 
 v0.3（2026-12-04）：CAPE 上限锚点由 35 延伸到 45；CAPE 与远期市盈率按当日收盘折算；
 SOFR − IORB 硬触发由"连续 3 天高于 10bp"改为"近 10 日中位数高于 10bp，或连续 3 天高于 25bp"；
 市场状态改为逐日推算；依据见 data/logs/analysis_2026-12-04.txt、analysis_2026-12-04b.txt。
 """
 
-RULES_VERSION = "v0.3"
+RULES_VERSION = "v0.4"
 
 # 每个读数：维度（名称、权重）→ 指标列表
 # 指标：id, 名称, 计分锚点 [(数值, 分数), ...], 单位, 来源类型
@@ -38,7 +42,7 @@ READINGS = {
                 ("rr_hyg_ief20", "HYG 相对 IEF 近 20 日超额收益", [(-3, 0), (0, 50), (3, 100)], "%", "pipeline"),
             ]),
             "flows": ("资金流", 0.15, [
-                ("fl_etf20", "SPY/IVV/VOO/QQQ 近 20 日净流入占 AUM", [(-2, 0), (0, 50), (2, 100)], "%", "external"),
+                ("fl_etf20", "SPY 近 20 日净流入占净资产", [(-2, 0), (0, 50), (2, 100)], "%", "pipeline"),
             ]),
         },
     },
@@ -220,4 +224,36 @@ BANDS = {
     "trend": [(70, "强上升趋势"), (55, "偏强"), (45, "无明确方向"), (30, "偏弱"), (0, "下降趋势")],
     "top": [(85, "极高"), (70, "高"), (50, "风险在积累"), (30, "正常"), (0, "低")],
     "bottom": [(70, "反转确认度高"), (50, "底部形成中"), (30, "超卖但未确认"), (0, "未见底部特征")],
+}
+
+# ETF 资金流：只用道富（State Street SPDR）在基金页面公布的净值历史文件（每日净值、份额、净资产，含完整历史）。
+# 每日净流入 = 当日份额变化 × 当日净值（拆股日按拆股比例还原）；N 日净流入占比 = N 日净流入合计 ÷ N 日前的净资产。
+# score_basket 进入计分（fl_etf20）；groups 只在报告里做文字分析，不计分。
+ETF_FLOWS = {
+    "score_basket": ["SPY"],
+    "score_window": 20,
+    "windows": [5, 20, 60],
+    "groups": {
+        "宽基": ["SPY", "DIA", "MDY"],
+        "行业": ["XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY"],
+        "信用债": ["JNK"],
+        "国债与现金": ["BIL", "SPTL"],
+    },
+    "not_covered": "只含道富 SPDR 系列；贝莱德 iShares、先锋、景顺的基金（IVV、VOO、QQQ 等）和杠杆 ETF 没有采集",
+}
+
+# 仓位档位：用户 2026-12-05 确认的仓位纪律。系统不读持仓，只按风险等级和市场状态给出当前落在哪一档。
+# 档位 = 风险等级对应的档与市场状态对应的档中较严的一档。
+POSITION_TIERS = [
+    {"tier": 1, "when": "L1 且牛市", "exposure_cap": 110, "margin": "允许", "value_add": "按七档估值正常执行"},
+    {"tier": 2, "when": "L2，或 L1 但不是牛市", "exposure_cap": 100, "margin": "不新增", "value_add": "正常执行"},
+    {"tier": 3, "when": "L3，或趋势转换", "exposure_cap": 80, "margin": "不允许，逐步还清", "value_add": "只用现金，每次减半"},
+    {"tier": 4, "when": "L4，或熊市", "exposure_cap": 60, "margin": "不允许", "value_add": "暂停，除非底部形成不低于 60"},
+    {"tier": 5, "when": "L5", "exposure_cap": 40, "margin": "不允许", "value_add": "暂停"},
+]
+POSITION = {
+    "confirmed": "2026-12-05",
+    "level_tier": {"L1": 1, "L2": 2, "L3": 3, "L4": 4, "L5": 5},
+    "state_tier": {"牛市": 1, "震荡": 2, "未定": 2, "趋势转换": 3, "熊市": 4},
+    "bottom_resume": 60,          # 第 4 档的例外：底部形成读数不低于 60（且覆盖率达标）
 }

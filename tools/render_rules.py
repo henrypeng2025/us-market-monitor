@@ -105,6 +105,25 @@ def render() -> str:
     names = {"trend": "短期与中期趋势", "top": "顶部风险", "bottom": "底部形成"}
     for k, bands in R.BANDS.items():
         L.append(f"- {names[k]}：" + "；".join(f"{lab}（≥ {lo}）" for lo, lab in bands) + "。")
+    F = R.ETF_FLOWS
+    L += ["", "## ETF 资金流", "",
+          "- 数据：道富（State Street SPDR）基金页面公布的净值历史文件（每日净值、份额、净资产）。",
+          "- 每日净流入 = 当日份额变化 × 当日净值；拆股或并股日先按比例还原。",
+          "- N 日净流入占比 = N 日净流入合计 ÷ N 日前的净资产；一组基金按合计计算。",
+          f"- 计分（fl_etf20）：{'、'.join(F['score_basket'])}，{F['score_window']} 日。",
+          "- 只做文字分析、不计分的分组（" + "、".join(f"{w} 日" for w in F["windows"]) + "）："
+          + "；".join(f"{k}（{'、'.join(v)}）" for k, v in F["groups"].items()) + "。",
+          f"- 范围：{F['not_covered']}。"]
+    P = R.POSITION
+    L += ["", f"## 仓位档位（用户 {P['confirmed']} 确认）", "",
+          "| 档 | 适用情形 | 总敞口上限 | 融资 | 价值仓补仓 |", "| --- | --- | --- | --- | --- |"]
+    for t in R.POSITION_TIERS:
+        L.append(f"| {t['tier']} | {t['when']} | {t['exposure_cap']}% | {t['margin']} | {t['value_add']} |")
+    L += ["",
+          "- 档位 = 风险等级对应的档（" + "、".join(f"{k} → {v}" for k, v in P["level_tier"].items()) + "）与市场状态对应的档（"
+          + "、".join(f"{k} → {v}" for k, v in P["state_tier"].items()) + "）中较严的一档；第 1 档必须同时满足 L1 和牛市。",
+          f"- 第 4 档的例外：底部形成读数不低于 {P['bottom_resume']} 且覆盖率不低于 {R.MIN_COVERAGE}%。",
+          "- 系统不读持仓，只给出当前落在哪一档。"]
     return "\n".join(L) + "\n"
 
 

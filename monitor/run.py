@@ -22,9 +22,9 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import external, judge, sources, state as mstate
+from . import external, judge, position, sources, state as mstate
 from .indicators import Data, compute
-from .rules import DOWNGRADE_DAYS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
+from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,7 +78,10 @@ def collect() -> tuple[Data, sources.FetchLog]:
     cape = external.fetch_shiller(log)
     factset = external.fetch_factset(log, start)
     margin = external.load_finra_margin(log)
-    return Data(fred, cboe, prices, constituents, aaii=aaii, pcr=pcr, cape=cape, factset=factset, margin=margin), log
+    flow_funds = sorted({t for g in ETF_FLOWS["groups"].values() for t in g} | set(ETF_FLOWS["score_basket"]))
+    etf = external.fetch_etf_shares(flow_funds, ETF_FLOWS["score_basket"], log)
+    return Data(fred, cboe, prices, constituents, aaii=aaii, pcr=pcr, cape=cape, factset=factset, margin=margin,
+                etf=etf), log
 
 
 def indicator_table(ind: dict) -> dict:
@@ -285,8 +288,9 @@ def main() -> int:
             "complete": not issues, "issues": issues, "warnings": warnings,
         },
         "note": ("所有读数、风险等级、市场状态和报告判定都由数据管线按评分规则计算，报告直接采用，不要手算。"
-                 "status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入；status=external 的指标"
-                 "（ETF 资金流）管线不采集，报告拿到数字时用 python tools/report_tool.py rescore 重算。"
+                 "status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入。"
+                 "ETF 资金流只含道富 SPDR 系列（见 extra.etf_flows），数据日通常比 asof 晚一个交易日更新。"
+                 "position 是用户确认的仓位档位表查表结果，不是买卖建议。"
                  "回填历史（live=0）用的是当前已修订数据，非时点数据。"),
         "readings": readings,
         "top_risk": {"score": top, "fragility": readings["top_fragility"]["score"],
@@ -312,6 +316,10 @@ def main() -> int:
                               "reasons": [x for x in [(last_event or {}).get("reason"), market_state.get("explain")] if x],
                               "note": "与 market_state 相同；状态由管线逐日推算，不再是临时判定"},
         "judgement": judge.build(readings, top, extra),
+        "position": position.build(
+            last["level_rule"], market_state["state"], readings.get("bottom"),
+            rows[-2]["level_rule"] if len(rows) > 1 else None,
+            state_days[-2]["market_state"] if len(state_days) > 1 else None),
         "sigma_pct": extra.get("sigma_pct"),
         "key_levels": extra.get("key_levels"),
         "breadth": extra.get("breadth"),

@@ -141,3 +141,59 @@ def test_load_finra_margin(tmp_path):
     assert list(df.index) == [pd.Timestamp("2025-10-31"), pd.Timestamp("2026-10-31")]
     assert df["debit_musd"].iloc[-1] == 1448360
     assert load_finra_margin(FetchLog(), tmp_path / "none.csv") is None
+
+
+def _navhist_xlsx(rows, header=("Date", "NAV", "Shares Outstanding", "Total Net Assets")):
+    import io
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Fund Name:", "State Street SPDR S&P 500 ETF Trust"])
+    ws.append(["Ticker Symbol:", "SPY"])
+    ws.append([])
+    ws.append(list(header))
+    for r in rows:
+        ws.append(list(r))
+    ws.append([])
+    ws.append(["Past performance is not a reliable indicator of future performance."])
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_parse_ssga_navhist_and_flows():
+    import pytest
+    from monitor.external import etf_daily_flows, parse_ssga_navhist
+    bd = pd.bdate_range("2026-08-03", periods=90)
+    shares = [1_000_000 + 5_000 * i for i in range(90)]
+    rows = [(d.strftime("%d-%b-%Y"), 500.0, sh, 500.0 * sh) for d, sh in zip(bd, shares)][::-1]     # 文件里最新的在最上面
+    df = parse_ssga_navhist(_navhist_xlsx(rows))
+    assert len(df) == 90 and df.index.is_monotonic_increasing and df.index[-1] == bd[-1]
+    flow = etf_daily_flows(df)
+    assert len(flow) == 89 and abs(flow.iloc[-1] - 5_000 * 500.0) < 1e-6
+    with pytest.raises(ValueError):
+        parse_ssga_navhist(_navhist_xlsx(rows, header=("Date", "NAV", "Market Price", "Total Net Assets")))
+    with pytest.raises(ValueError):
+        parse_ssga_navhist(_navhist_xlsx(rows[:30]))                 # 历史太短
+    bad = [(d, nav, sh, tna * 3) for d, nav, sh, tna in rows]         # 净资产与净值 × 份额对不上
+    with pytest.raises(ValueError):
+        parse_ssga_navhist(_navhist_xlsx(bad))
+
+
+def test_etf_flows_split_day_not_counted_as_inflow():
+    from monitor.external import etf_daily_flows
+    bd = pd.bdate_range("2026-01-05", periods=80)
+    shares = np.full(80, 1_000_000.0)
+    nav = np.full(80, 280.0)
+    shares[40:] *= 2          # 第 40 天 1 拆 2：份额翻倍、净值减半
+    nav[40:] /= 2
+    shares[41:] += 10_000     # 次日有 1 万份真实申购
+    df = pd.DataFrame({"nav": nav, "shares": shares, "tna": nav * shares}, index=bd)
+    flow = etf_daily_flows(df)
+    assert abs(flow.loc[bd[40]]) < 1e-6                       # 拆股日不算流入
+    assert abs(flow.loc[bd[41]] - 10_000 * 140.0) < 1e-6
+    # 拆股当天同时有申购：只把超出拆股比例的部分算作流入
+    shares2 = shares.copy()
+    shares2[40:] += 4_000
+    df2 = pd.DataFrame({"nav": nav, "shares": shares2, "tna": nav * shares2}, index=bd)
+    assert abs(etf_daily_flows(df2).loc[bd[40]] - 4_000 * 140.0) < 1e-6

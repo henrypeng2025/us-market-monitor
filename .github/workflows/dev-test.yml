@@ -3,7 +3,6 @@ name: dev-test
 on:
   push:
     branches: [dev]
-    paths-ignore: ["probe/**", "data/logs/probe_*"]
 permissions:
   contents: write
 concurrency:
@@ -28,6 +27,9 @@ jobs:
           for t in 2026-12-04T12:35:00Z 2026-12-04T15:55:00Z 2026-12-04T22:15:00Z 2026-12-05T07:30:00Z 2026-07-06T14:35:00Z; do
             MONITOR_NOW_UTC=$t python3 tools/should_run.py schedule data/latest.json | tr '\n' ' '; echo " <- $t"
           done | tee data/logs/dev_gate.txt
+      - name: ETF flow distribution (evidence for the fl_etf20 anchors)
+        continue-on-error: true
+        run: python tools/analyze_flows.py > /dev/null 2>&1 || true
       - name: Run
         continue-on-error: true
         env:

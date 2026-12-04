@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .rules import HARD_TRIGGERS, JUDGE, MAX_AGE_DAYS
+from .rules import ETF_FLOWS, HARD_TRIGGERS, JUDGE, MAX_AGE_DAYS
 from .sources import FRED_SERIES
 
 
@@ -17,7 +17,7 @@ class Data:
     def __init__(self, fred: dict, cboe: dict, prices: dict, constituents: dict,
                  aaii: pd.DataFrame | None = None, pcr: pd.Series | None = None,
                  cape: pd.DataFrame | None = None, factset: pd.DataFrame | None = None,
-                 margin: pd.DataFrame | None = None):
+                 margin: pd.DataFrame | None = None, etf: dict | None = None):
         self.fred = {k: v for k, v in fred.items() if v is not None}
         self.cboe = {k: v for k, v in cboe.items() if v is not None}
         self.prices = prices          # {ticker: OHLCV DataFrame}
@@ -27,6 +27,8 @@ class Data:
         self.cape = cape              # 月度：Shiller 的 cape 与当月价格 price（用于按当日收盘折算）
         self.factset = factset        # 周度：FactSet Earnings Insight 解析结果
         self.margin = margin          # 月度：FINRA 融资余额（人工录入，含 available_from）
+        self.etf = etf or {}          # 日度：道富 ETF 的净值、份额、净资产 {ticker: DataFrame}
+        self._flows = None
         self._breadth = None
         self._eps4w = None
         if factset is not None:
@@ -65,6 +67,74 @@ class Data:
         out["adv_ratio_ema10"] = ratio.ewm(span=10, adjust=False).mean()
         self._breadth = out
         return out
+
+
+def etf_flow_panel(data: "Data", asof: pd.Timestamp) -> dict | None:
+    """ETF 资金流面板：计分篮子的 20 日净流入占比，以及各组、各基金的 5/20/60 日数字。
+
+    N 日净流入占比 = 截至数据日的 N 个交易日净流入合计 ÷ N 个交易日前的净资产。
+    """
+    from .external import etf_daily_flows
+    if not data.etf:
+        return None
+    if data._flows is None:
+        data._flows = {t: (etf_daily_flows(df), df["tna"], df["nav"]) for t, df in data.etf.items()}
+    basket = ETF_FLOWS["score_basket"]
+    if any(t not in data._flows for t in basket):
+        return None
+    ref = data._flows[basket[0]][0]
+    ref = ref[ref.index <= asof]
+    if not len(ref):
+        return None
+    date = ref.index[-1]
+
+    def one(t, n):
+        """返回（N 日净流入, N 日前净资产, 净值 N 日变化 %），数据不够或日期对不上返回 None。"""
+        flow, tna, nav = data._flows[t]
+        f, a, v = flow[flow.index <= date], tna[tna.index <= date], nav[nav.index <= date]
+        if len(f) < n or len(a) < n + 1 or f.index[-1] != date:
+            return None
+        return float(f.iloc[-n:].sum()), float(a.iloc[-n - 1]), float(v.iloc[-1] / v.iloc[-n - 1] - 1) * 100
+
+    def agg(funds, n):
+        parts = [one(t, n) for t in funds if t in data._flows]
+        parts = [x for x in parts if x is not None]
+        if not parts:
+            return None, None
+        fl, base = sum(x[0] for x in parts), sum(x[1] for x in parts)
+        return fl, (fl / base * 100 if base else None)
+
+    wins = ETF_FLOWS["windows"]
+    nscore = ETF_FLOWS["score_window"]
+    sfl, spct = agg(basket, nscore)
+    if spct is None or any(one(t, nscore) is None for t in basket):
+        return None
+    out = {"date": str(date.date()),
+           "source": "道富（State Street）基金页面公布的净值历史文件",
+           "method": "每日净流入 = 份额变化 × 净值；N 日净流入占比 = N 日净流入合计 ÷ N 日前净资产",
+           "not_covered": ETF_FLOWS["not_covered"],
+           "score": {"funds": basket, "window": nscore, "flow_pct": round(spct, 3), "flow_bn": round(sfl / 1e9, 2)},
+           "groups": [], "funds": {}}
+    for name, funds in ETF_FLOWS["groups"].items():
+        have = [t for t in funds if t in data._flows and one(t, 1) is not None]
+        g = {"name": name, "funds": have, "missing": [t for t in funds if t not in have],
+             "aum_bn": round(sum(float(data._flows[t][1][data._flows[t][1].index <= date].iloc[-1]) for t in have) / 1e9, 1)}
+        for n in wins:
+            fl, pct = agg(have, n)
+            g[f"flow{n}_bn"] = None if fl is None else round(fl / 1e9, 2)
+            g[f"flow{n}_pct"] = None if pct is None else round(pct, 2)
+        out["groups"].append(g)
+        for t in have:
+            tna = data._flows[t][1]
+            row = {"group": name, "aum_bn": round(float(tna[tna.index <= date].iloc[-1]) / 1e9, 2)}
+            for n in wins:
+                x = one(t, n)
+                row[f"flow{n}_pct"] = None if x is None else round(x[0] / x[1] * 100, 2)
+                if n == nscore:
+                    row["flow20_bn"] = None if x is None else round(x[0] / 1e9, 2)
+                    row["nav_chg20_pct"] = None if x is None else round(x[2], 2)
+            out["funds"][t] = row
+    return out
 
 
 def _upto(s: pd.Series | None, asof: pd.Timestamp) -> pd.Series | None:
@@ -446,6 +516,16 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
                 put("s_margin_yoy", (now_v / old_v - 1) * 100, d,
                     f"FINRA 融资统计（{d:%Y-%m} 借方余额 {now_v:,.0f} 百万美元，上年同月 {old_v:,.0f}；人工录入）")
                 extra["margin"] = {"month": f"{d:%Y-%m}", "debit_musd": now_v, "year_ago_musd": old_v}
+
+    # ---------- ETF 资金流（道富每日份额 × 净值）----------
+    panel = etf_flow_panel(data, asof)
+    if panel is not None:
+        d = pd.Timestamp(panel["date"])
+        if (asof - d).days <= MAX_AGE_DAYS["daily"]:
+            sc = panel["score"]
+            put("fl_etf20", sc["flow_pct"], d,
+                f"道富净值历史文件（{'、'.join(sc['funds'])}；近 {sc['window']} 日净流入 {sc['flow_bn']:+.2f} 十亿美元）")
+            extra["etf_flows"] = panel
 
     # ---------- 报告用关键价位 ----------
     levels = {}

@@ -8,7 +8,18 @@ from monitor.indicators import Data
 from monitor.scoring import interp, run_level_state, level_of
 
 
-def synth():
+def synth_etf(bd, growth=0.0005):
+    """道富净值历史的合成版：净值不变，份额每天按 growth 增长（即每天净流入占比约 growth）。"""
+    from monitor.rules import ETF_FLOWS
+    funds = sorted({t for g in ETF_FLOWS["groups"].values() for t in g} | set(ETF_FLOWS["score_basket"]))
+    out = {}
+    for i, t in enumerate(funds):
+        shares = 1e8 * (1 + i) * (1 + growth) ** np.arange(len(bd))
+        out[t] = pd.DataFrame({"nav": 100.0, "shares": shares, "tna": shares * 100.0}, index=bd)
+    return out
+
+
+def synth(with_etf=False):
     rng = np.random.default_rng(0)
     bd = pd.bdate_range("2023-11-01", "2026-12-03")
     def walk(start, vol, drift=0.0):
@@ -38,7 +49,7 @@ def synth():
     vix = pd.Series(16 + np.abs(np.cumsum(rng.normal(0, 0.3, len(bd)))) % 10, index=bd)
     vix.iloc[-30:-20] = 30  # 制造一段 VIX 期限结构倒挂
     cboe = {"VIX": vix, "VIX3M": vix * 0 + 20, "VVIX": vix * 5, "SKEW": vix * 0 + 140}
-    return Data(fred, cboe, prices, members)
+    return Data(fred, cboe, prices, members, etf=synth_etf(bd[-300:]) if with_etf else None)
 
 
 def test_interp():
@@ -300,7 +311,7 @@ def test_full_run(tmp_path, monkeypatch):
         assert r[k]["score"] is not None, k
         assert 0 <= r[k]["score"] <= 100
     assert r["top_fragility"]["score"] is None          # 合成数据里没有估值与情绪指标
-    assert r["short_trend"]["missing_external"] == ["fl_etf20"]
+    assert r["short_trend"]["missing_external"] == [] and "fl_etf20" in r["short_trend"]["missing_pipeline"]
     assert r["systemic"]["coverage"] == 100.0
     assert out["systemic_level"]["rule_level"] in ("L1", "L2", "L3", "L4", "L5")
     assert out["key_levels"]["^GSPC"]["close_location"] is not None
@@ -313,7 +324,11 @@ def test_full_run(tmp_path, monkeypatch):
     assert j["next_session"]["signal_1_short_trend"]["verdict"] in ("偏多", "偏空", "中性")
     assert out["run"]["slot"] == "evening" and out["run"]["complete"] is False      # 合成数据没有认沽/认购比
     assert out["indicators"]["s_margin_yoy"]["status"] == "manual"
-    assert out["indicators"]["fl_etf20"]["status"] == "external"
+    assert out["indicators"]["fl_etf20"]["status"] == "missing"       # 合成数据默认不带道富的份额文件
+    pos = out["position"]
+    assert pos["tier"] in (1, 2, 3, 4, 5) and pos["exposure_cap_pct"] in (110, 100, 80, 60, 40)
+    assert pos["level"] == out["systemic_level"]["rule_level"] and pos["state"] == out["market_state"]["state"]
+    assert "prev_tier" in pos and len(pos["table"]) == 5
     hist = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
     assert len(hist) == 60 and hist["live"].tolist()[-1] == 1 and hist["live"].sum() == 1
     for c in ("market_state", "state_days", "spx_o2c_pct", "sigma_session_pct", "rules_version", "downgrade_floor"):
@@ -356,12 +371,13 @@ def test_report_tool_commands(tmp_path, monkeypatch):
         return r.stdout
 
     out = call("brief")
-    for word in ("== 读数 ==", "硬触发逐条检查", "== 市场状态 ==", "信号一", "== 关键价位 =="):
+    for word in ("== 读数 ==", "硬触发逐条检查", "== 市场状态 ==", "信号一", "== 关键价位 ==", "== 仓位档位", "总敞口上限",
+                 "== ETF 资金流", "未获取（道富的净值历史文件没有取到"):
         assert word in out
     assert "倾向：" in call("premarket", "--signal3", "中性")
     assert "写入日志：" in call("intraday", "--tendency", "偏空", "--open", "7400", "--now", "7370", "--base-case", "yes")
     row = call("logrow")
-    assert "维度子分：短期 " in row and "收盘结果" in row
+    assert "维度子分：短期 " in row and "收盘结果" in row and "仓位第 " in row
     assert "准确率" in call("review", "--tendency", "2026-12-01=偏多", "--tendency", "2026-12-02=中性")
     res = call("rescore", "--set", "fl_etf20=0.35@2026-12-03")
     assert "资金流 58.8（1/1）" in res and "覆盖率 100%" in res
@@ -385,3 +401,45 @@ def test_json_safe():
                          "d": {"e": None, "f": "x"}})
     assert out == {"a": None, "b": [1.5, 2, None], "c": "2026-12-03 00:00:00", "d": {"e": None, "f": "x"}}
     json.dumps(out, allow_nan=False)
+
+
+def test_position_tiers():
+    from monitor.position import build, tier_of
+    assert [tier_of("L1", st)[0] for st in ("牛市", "震荡", "未定", "趋势转换", "熊市", None)] == [1, 2, 2, 3, 4, 2]
+    assert [tier_of(lv, "牛市")[0] for lv in ("L1", "L2", "L3", "L4", "L5")] == [1, 2, 3, 4, 5]
+    assert tier_of("L2", "熊市")[0] == 4 and tier_of("L5", "牛市")[0] == 5 and tier_of(None, "牛市")[0] is None
+    p = build("L3", "趋势转换", {"score": 6.1, "coverage": 100}, "L2", "牛市")
+    assert (p["tier"], p["exposure_cap_pct"], p["margin"]) == (3, 80, "不允许，逐步还清")
+    assert p["changed"] and p["prev_tier"] == 2 and "收紧" in p["change_text"]
+    assert "未到 60" in build("L4", "震荡", {"score": 30, "coverage": 100})["value_add_now"]
+    assert "例外条件成立" in build("L3", "熊市", {"score": 60, "coverage": 100})["value_add_now"]
+    assert "无法判断" in build("L4", "熊市", {"score": 80, "coverage": 50})["value_add_now"]      # 覆盖率不足不算
+    assert build(None, "牛市", None)["tier"] is None
+
+
+def test_etf_flows_in_full_run(tmp_path, monkeypatch):
+    """带道富份额数据时：资金流指标计分，面板写进 extra，brief 和 changes 能打印。"""
+    import subprocess
+    import sys
+    from pathlib import Path
+    data = synth(with_etf=True)
+    monkeypatch.setattr(run, "collect", lambda: (data, sources.FetchLog()))
+    monkeypatch.setattr(run, "DATA", tmp_path)
+    monkeypatch.setenv("RUN_EVENT", "schedule")
+    run.BACKFILL_DAYS = 30
+    assert run.main() == 0
+    out = json.loads((tmp_path / "latest.json").read_text())
+    ind = out["indicators"]["fl_etf20"]
+    expect = ((1.0005 ** 20) - 1) * 100                       # 20 天份额增长 ÷ 20 天前净资产
+    assert ind["status"] == "ok" and abs(ind["value"] - expect) < 0.01 and ind["data_date"] == "2026-12-03"
+    assert out["readings"]["short_trend"]["coverage"] == 100.0
+    fl = out["extra"]["etf_flows"]
+    assert fl["score"]["funds"] == ["SPY"] and [g["name"] for g in fl["groups"]] == ["宽基", "行业", "信用债", "国债与现金"]
+    assert all(not g["missing"] and abs(g["flow20_pct"] - expect) < 0.02 for g in fl["groups"])
+    assert abs(fl["funds"]["XLK"]["flow60_pct"] - ((1.0005 ** 60) - 1) * 100) < 0.02 and fl["funds"]["XLK"]["nav_chg20_pct"] == 0
+    tool = str(Path(__file__).resolve().parents[1] / "tools" / "report_tool.py")
+    env = dict(__import__("os").environ, MONITOR_DATA_DIR=str(tmp_path))
+    r = subprocess.run([sys.executable, tool, "brief"], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr[-800:]
+    assert "计分指标：SPY 近 20 日净流入" in r.stdout and "国债与现金（BIL、SPTL" in r.stdout
+    assert "fl_etf20" not in r.stdout.split("== 没有数值的指标 ==")[1]

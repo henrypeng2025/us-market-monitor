@@ -325,3 +325,74 @@ def eps_4w_change(fs: pd.DataFrame) -> pd.Series:
         p = prior.iloc[(abs((prior.index - (t - pd.Timedelta(days=28))).days)).argmin()]
         out[t] = ((1 + r["eps_chg"] / 100) / (1 + p["eps_chg"] / 100) - 1) * 100
     return pd.Series(list(out.values()), index=pd.DatetimeIndex(list(out.keys())), dtype=float).sort_index()
+
+
+# ---------------------------------------------------------------- 道富 ETF 净值、份额（算资金流）
+SSGA_NAVHIST = ("https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/"
+                "navhist-us-en-{}.xlsx")
+SPLIT_RATIOS = [2, 3, 4, 5, 6, 8, 10]
+
+
+def parse_ssga_navhist(content: bytes) -> pd.DataFrame:
+    """道富基金页面的"净值历史"文件：Date / NAV / Shares Outstanding / Total Net Assets。
+
+    返回按日期升序的 nav、shares、tna（美元）。表头不是预期结构时抛错，不猜列。
+    """
+    raw = pd.read_excel(io.BytesIO(content), header=None)
+    first = raw[0].astype(str).str.strip()
+    hdr = raw.index[first == "Date"]
+    if not len(hdr):
+        raise ValueError("没有找到 Date 表头行")
+    h = hdr[0]
+    names = [str(x).strip() for x in raw.loc[h, :3].tolist()]
+    if names[1] != "NAV" or "Shares Outstanding" not in names[2] or "Total Net Assets" not in names[3]:
+        raise ValueError(f"表头不是预期的 NAV / Shares Outstanding / Total Net Assets：{names}")
+    body = raw.loc[h + 1:, :3]
+    dates = pd.to_datetime(body[0], format="%d-%b-%Y", errors="coerce")
+    if dates.notna().sum() == 0:
+        dates = pd.to_datetime(body[0], errors="coerce")
+    df = pd.DataFrame({"nav": pd.to_numeric(body[1], errors="coerce"),
+                       "shares": pd.to_numeric(body[2], errors="coerce"),
+                       "tna": pd.to_numeric(body[3], errors="coerce")})
+    df.index = dates
+    df = df[df.index.notna()].dropna()
+    df = df[(df["nav"] > 0) & (df["shares"] > 0) & (df["tna"] > 0)]
+    df = df[~df.index.duplicated(keep="first")].sort_index()
+    if len(df) < 70:
+        raise ValueError(f"只有 {len(df)} 个交易日的数据，不足 70")
+    # 自洽性：净资产 ≈ 净值 × 份额（最近 20 行），不符说明列读错了
+    tail = df.tail(20)
+    if ((tail["nav"] * tail["shares"] / tail["tna"] - 1).abs() > 0.02).any():
+        raise ValueError("净值 × 份额 与 净资产对不上")
+    return df
+
+
+def etf_daily_flows(df: pd.DataFrame) -> pd.Series:
+    """每日净流入（美元）= 当日份额变化 × 当日净值。拆股或并股日先按比例还原前一日份额。"""
+    shares, nav = df["shares"], df["nav"]
+    prev = shares.shift(1)
+    s_ratio, n_ratio = shares / prev, nav / nav.shift(1)
+    factor = pd.Series(1.0, index=df.index)
+    for k in SPLIT_RATIOS:
+        for f in (float(k), 1.0 / k):                       # f>1 拆股，f<1 并股
+            hit = ((s_ratio / f - 1).abs() < 0.08) & ((n_ratio * f - 1).abs() < 0.12)
+            factor[hit] = f
+    flow = (shares - prev * factor) * nav
+    return flow.dropna()
+
+
+def fetch_etf_shares(tickers: list[str], required: list[str], log: FetchLog) -> dict[str, pd.DataFrame] | None:
+    """逐只下载道富的净值历史文件。required 里的基金缺一只就记为失败（计分指标不可用）。"""
+    out, failed = {}, []
+    for tk in tickers:
+        try:
+            r = _get(SSGA_NAVHIST.format(tk.lower()), timeout=90, retries=3 if tk in required else 2)
+            out[tk] = parse_ssga_navhist(r.content).tail(900)
+        except Exception as e:  # noqa: BLE001
+            failed.append(f"{tk}（{str(e)[:60]}）")
+        time.sleep(0.4)
+    ok = all(t in out for t in required)
+    last = max((df.index[-1] for df in out.values()), default=None)
+    detail = f"{len(out)}/{len(tickers)} 只" + ("；缺：" + "、".join(failed) if failed else "")
+    log.add("道富 ETF 净值与份额", ok, detail, None if last is None else str(last.date()))
+    return out or None
