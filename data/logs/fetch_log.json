@@ -164,8 +164,8 @@
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 31 期，本次新增 0；最新远期市盈率 17.1（对应收盘 7175.83）",
-  "last_date": "2026-11-20"
+  "detail": "缓存 32 期，本次新增 1；最新远期市盈率 17.5（对应收盘 7405.98）",
+  "last_date": "2026-12-04"
  },
  {
   "source": "FINRA 融资余额（人工录入）",
