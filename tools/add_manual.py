@@ -23,6 +23,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gitpush import commit_and_push  # noqa: E402
 FILE = ROOT / "data" / "manual" / "finra_margin.csv"
 COLUMNS = ["month", "debit_musd", "available_from", "source", "entered_utc"]
 
@@ -101,15 +103,14 @@ def main() -> int:
         return 0
     git("add", str(FILE.relative_to(ROOT)))
     msg = f"Add FINRA margin debt for {a.month}"
-    if git("commit", "-q", "-m", msg, check=False).returncode != 0:
+    ok, detail = commit_and_push(ROOT, msg)
+    if detail == "nothing":
         print("没有需要提交的变化")
         return 0
-    for _ in range(3):
-        if git("push", "-q", check=False).returncode == 0:
-            print("已推送")
-            return 0
-        git("pull", "-q", "--rebase", check=False)
-    sys.exit("推送失败：数据已写入本地文件但没有推送成功")
+    if ok:
+        print("已推送")
+        return 0
+    sys.exit(f"数据已写入本地文件但没有推送成功：{detail}")
 
 
 if __name__ == "__main__":

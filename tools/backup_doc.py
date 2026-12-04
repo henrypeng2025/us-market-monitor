@@ -31,6 +31,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gitpush import commit_and_push  # noqa: E402
 OUT = ROOT / "docs" / "design"
 TABS = {
     "main": ("设计说明书", "主标签页"),
@@ -230,18 +232,14 @@ def main():
     if a.no_push:
         return
     git("add", "docs/design")
-    if not git("diff", "--cached", "--quiet", check=False).returncode:
-        print("[backup] 没有需要提交的变化")
-        return
     msg = f"Back up {label} (rev {rev}){' — ' + a.note if a.note else ''}"
-    git("commit", "-q", "-m", msg)
-    for attempt in range(3):
-        r = git("push", "-q", check=False)
-        if r.returncode == 0:
-            print(f"[backup] 已推送：{msg}")
-            return
-        git("pull", "-q", "--rebase", check=False)
-    sys.exit(f"[backup] 推送失败：{r.stderr.strip()[:300]}")
+    ok, detail = commit_and_push(ROOT, msg)
+    if detail == "nothing":
+        print("[backup] 没有需要提交的变化")
+    elif ok:
+        print(f"[backup] 已推送：{msg}")
+    else:
+        sys.exit(f"[backup] {detail}")
 
 
 if __name__ == "__main__":
