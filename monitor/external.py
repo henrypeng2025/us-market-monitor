@@ -1,4 +1,4 @@
-"""第二批数据源：AAII 情绪、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight。
+"""第二批数据源：AAII 情绪、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight（2026-12-04 接入）。
 
 这些原先由报告运行时上网补取，2026-12-04 起改由管线直接采集。
 - Cboe 与 FactSet 每次只能按日期逐个下载，所以把解析结果缓存在 data/cache/，每次只补新的日期。
