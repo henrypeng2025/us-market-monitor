@@ -1,6 +1,6 @@
 {
  "rules_version": "v0.2",
- "generated_utc": "2026-12-04T11:12:57Z",
+ "generated_utc": "2026-12-04T11:14:52Z",
  "asof": "2026-12-03",
  "note": "所有读数为数据管线按评分规则计算；status=external 的指标（FINRA 融资余额、ETF 资金流）需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
  "readings": {
@@ -47,7 +47,7 @@
   },
   "mid_trend": {
    "name": "中期趋势",
-   "score": 53.5,
+   "score": 53.6,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -61,7 +61,7 @@
     "breadth": {
      "name": "宽度",
      "weight": 0.3,
-     "score": 72.2,
+     "score": 72.3,
      "valid": 2,
      "total": 2
     },
@@ -300,14 +300,14 @@
   }
  },
  "breadth": {
-  "above20": 61.48,
-  "above50": 64.6,
-  "above200": 63.05,
+  "above20": 61.4,
+  "above50": 64.73,
+  "above200": 63.18,
   "new_highs": 20,
   "new_lows": 1,
-  "adv": 260,
+  "adv": 259,
   "dec": 237,
-  "n": 502,
+  "n": 501,
   "adv_ratio_ema10": 0.55
  },
  "extra": {
@@ -470,10 +470,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 61.477,
+   "value": 61.4,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）",
-   "score": 64.3,
+   "source": "标普 500 成分股自算（501 只）",
+   "score": 64.2,
    "status": "ok"
   },
   "br_above50": {
@@ -496,10 +496,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 64.6,
+   "value": 64.7295,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）",
-   "score": 70.9,
+   "source": "标普 500 成分股自算（501 只）",
+   "score": 71.0,
    "status": "ok"
   },
   "br_nhnl": {
@@ -524,7 +524,7 @@
    "source_type": "pipeline",
    "value": 0.9524,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）",
+   "source": "标普 500 成分股自算（501 只）",
    "score": 95.2,
    "status": "ok"
   },
@@ -782,10 +782,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 63.0522,
+   "value": 63.1791,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）",
-   "score": 71.8,
+   "source": "标普 500 成分股自算（501 只）",
+   "score": 72.0,
    "status": "ok"
   },
   "br_sectors200": {
@@ -1040,7 +1040,7 @@
    "source_type": "pipeline",
    "value": null,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）；距高点超过 3%，按规则记 25",
+   "source": "标普 500 成分股自算（501 只）；距高点超过 3%，按规则记 25",
    "score": 25.0,
    "status": "ok"
   },
@@ -1298,9 +1298,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 64.6,
+   "value": 64.7295,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（502 只）",
+   "source": "标普 500 成分股自算（501 只）",
    "score": 0.0,
    "status": "ok"
   },
@@ -2211,7 +2211,7 @@
   {
    "date": "2026-11-20",
    "live": 0,
-   "short_trend": 14.1,
+   "short_trend": 14.2,
    "mid_trend": 34.6,
    "top_fragility": 32.1,
    "top_trigger": 36.9,
@@ -2231,13 +2231,13 @@
    "vix": 35.89,
    "sigma_pct": 2.257,
    "hy_oas": 3.76,
-   "above200": 48.39
+   "above200": 48.49
   },
   {
    "date": "2026-11-23",
    "live": 0,
-   "short_trend": 31.2,
-   "mid_trend": 43.6,
+   "short_trend": 31.3,
+   "mid_trend": 43.7,
    "top_fragility": 32.2,
    "top_trigger": 39.8,
    "top_risk": 36.8,
@@ -2256,12 +2256,12 @@
    "vix": 26.62,
    "sigma_pct": 1.674,
    "hy_oas": 3.63,
-   "above200": 55.42
+   "above200": 55.53
   },
   {
    "date": "2026-11-24",
    "live": 0,
-   "short_trend": 35.6,
+   "short_trend": 35.7,
    "mid_trend": 43.2,
    "top_fragility": 33.2,
    "top_trigger": 38.6,
@@ -2281,7 +2281,7 @@
    "vix": 26.36,
    "sigma_pct": 1.658,
    "hy_oas": 3.72,
-   "above200": 55.42
+   "above200": 55.53
   },
   {
    "date": "2026-11-25",
@@ -2306,12 +2306,12 @@
    "vix": 28.29,
    "sigma_pct": 1.779,
    "hy_oas": 3.77,
-   "above200": 58.23
+   "above200": 58.35
   },
   {
    "date": "2026-11-27",
    "live": 0,
-   "short_trend": 50.2,
+   "short_trend": 50.3,
    "mid_trend": 47.8,
    "top_fragility": 33.1,
    "top_trigger": 37.7,
@@ -2331,13 +2331,13 @@
    "vix": 23.81,
    "sigma_pct": 1.497,
    "hy_oas": 3.68,
-   "above200": 62.05
+   "above200": 62.17
   },
   {
    "date": "2026-11-30",
    "live": 0,
-   "short_trend": 55.1,
-   "mid_trend": 47.8,
+   "short_trend": 55.2,
+   "mid_trend": 47.9,
    "top_fragility": 33.4,
    "top_trigger": 39.1,
    "top_risk": 36.8,
@@ -2356,13 +2356,13 @@
    "vix": 21.96,
    "sigma_pct": 1.381,
    "hy_oas": 3.6,
-   "above200": 60.44
+   "above200": 60.56
   },
   {
    "date": "2026-12-01",
    "live": 0,
    "short_trend": 61.2,
-   "mid_trend": 50.9,
+   "mid_trend": 51.0,
    "top_fragility": 34.5,
    "top_trigger": 41.9,
    "top_risk": 38.9,
@@ -2381,13 +2381,13 @@
    "vix": 19.26,
    "sigma_pct": 1.211,
    "hy_oas": 3.51,
-   "above200": 61.24
+   "above200": 61.37
   },
   {
    "date": "2026-12-02",
    "live": 0,
    "short_trend": 62.3,
-   "mid_trend": 53.0,
+   "mid_trend": 53.1,
    "top_fragility": 35.5,
    "top_trigger": 42.8,
    "top_risk": 39.9,
@@ -2406,13 +2406,13 @@
    "vix": 18.38,
    "sigma_pct": 1.156,
    "hy_oas": 3.48,
-   "above200": 62.05
+   "above200": 62.17
   },
   {
    "date": "2026-12-03",
    "live": 0,
    "short_trend": 62.8,
-   "mid_trend": 53.5,
+   "mid_trend": 53.6,
    "top_fragility": 39.7,
    "top_trigger": 42.7,
    "top_risk": 41.5,
@@ -2431,7 +2431,7 @@
    "vix": 18.46,
    "sigma_pct": 1.161,
    "hy_oas": 3.48,
-   "above200": 63.05
+   "above200": 63.18
   }
  ],
  "fetch_log": [
@@ -2582,7 +2582,7 @@
   {
    "source": "Cboe 认沽/认购比",
    "ok": true,
-   "detail": "缓存 174 天，本次新增 174，错误 0",
+   "detail": "缓存 174 天，本次新增 0，错误 0",
    "last_date": "2026-12-03"
   },
   {
@@ -2594,7 +2594,7 @@
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 31 期，本次新增 31；最新远期市盈率 17.1；错误 1 次",
+   "detail": "缓存 31 期，本次新增 0；最新远期市盈率 17.1",
    "last_date": "2026-11-20"
   }
  ]
