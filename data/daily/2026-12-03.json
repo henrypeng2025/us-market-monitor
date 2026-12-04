@@ -1,6 +1,6 @@
 {
  "rules_version": "v0.2",
- "generated_utc": "2026-12-04T11:14:52Z",
+ "generated_utc": "2026-12-04T11:16:47Z",
  "asof": "2026-12-03",
  "note": "所有读数为数据管线按评分规则计算；status=external 的指标（FINRA 融资余额、ETF 资金流）需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
  "readings": {
@@ -47,7 +47,7 @@
   },
   "mid_trend": {
    "name": "中期趋势",
-   "score": 53.6,
+   "score": 53.5,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -61,7 +61,7 @@
     "breadth": {
      "name": "宽度",
      "weight": 0.3,
-     "score": 72.3,
+     "score": 72.2,
      "valid": 2,
      "total": 2
     },
@@ -79,15 +79,15 @@
   },
   "top_fragility": {
    "name": "顶部脆弱度",
-   "score": 39.7,
-   "coverage": 66.7,
-   "low_confidence": true,
+   "score": 50.5,
+   "coverage": 83.3,
+   "low_confidence": false,
    "dims": {
     "valuation": {
      "name": "估值",
      "weight": 0.5,
-     "score": 34.7,
-     "valid": 2,
+     "score": 56.5,
+     "valid": 3,
      "total": 3
     },
     "sentiment": {
@@ -101,9 +101,7 @@
    "missing_external": [
     "s_margin_yoy"
    ],
-   "missing_pipeline": [
-    "v_cape"
-   ],
+   "missing_pipeline": [],
    "note": ""
   },
   "top_trigger": {
@@ -241,8 +239,8 @@
   }
  },
  "top_risk": {
-  "score": 41.5,
-  "fragility": 39.7,
+  "score": 45.8,
+  "fragility": 50.5,
   "trigger": 42.7,
   "note": ""
  },
@@ -300,14 +298,14 @@
   }
  },
  "breadth": {
-  "above20": 61.4,
-  "above50": 64.73,
-  "above200": 63.18,
+  "above20": 61.48,
+  "above50": 64.6,
+  "above200": 63.05,
   "new_highs": 20,
   "new_lows": 1,
-  "adv": 259,
+  "adv": 260,
   "dec": 237,
-  "n": 501,
+  "n": 502,
   "adv_ratio_ema10": 0.55
  },
  "extra": {
@@ -470,10 +468,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 61.4,
+   "value": 61.477,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）",
-   "score": 64.2,
+   "source": "标普 500 成分股自算（502 只）",
+   "score": 64.3,
    "status": "ok"
   },
   "br_above50": {
@@ -496,10 +494,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 64.7295,
+   "value": 64.6,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）",
-   "score": 71.0,
+   "source": "标普 500 成分股自算（502 只）",
+   "score": 70.9,
    "status": "ok"
   },
   "br_nhnl": {
@@ -524,7 +522,7 @@
    "source_type": "pipeline",
    "value": 0.9524,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）",
+   "source": "标普 500 成分股自算（502 只）",
    "score": 95.2,
    "status": "ok"
   },
@@ -782,10 +780,10 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 63.1791,
+   "value": 63.0522,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）",
-   "score": 72.0,
+   "source": "标普 500 成分股自算（502 只）",
+   "score": 71.8,
    "status": "ok"
   },
   "br_sectors200": {
@@ -934,11 +932,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": null,
-   "data_date": null,
-   "source": null,
-   "score": null,
-   "status": "missing"
+   "value": 39.3745,
+   "data_date": "2026-11-01",
+   "source": "Shiller ie_data.xls（月度）",
+   "score": 100.0,
+   "status": "ok"
   },
   "s_aaii_spread": {
    "reading": "顶部脆弱度",
@@ -1040,7 +1038,7 @@
    "source_type": "pipeline",
    "value": null,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）；距高点超过 3%，按规则记 25",
+   "source": "标普 500 成分股自算（502 只）；距高点超过 3%，按规则记 25",
    "score": 25.0,
    "status": "ok"
   },
@@ -1298,9 +1296,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 64.7295,
+   "value": 64.6,
    "data_date": "2026-12-03",
-   "source": "标普 500 成分股自算（501 只）",
+   "source": "标普 500 成分股自算（502 只）",
    "score": 0.0,
    "status": "ok"
   },
@@ -2063,9 +2061,9 @@
    "live": 0,
    "short_trend": 61.1,
    "mid_trend": 63.5,
-   "top_fragility": 36.1,
-   "top_trigger": 54.8,
-   "top_risk": 47.3,
+   "top_fragility": 46.2,
+   "top_trigger": 54.9,
+   "top_risk": 51.4,
    "bottom": 8.4,
    "systemic": 20.6,
    "level_raw": "L2",
@@ -2074,7 +2072,7 @@
    "hard_triggers": "",
    "cov_short": 85.0,
    "cov_mid": 100.0,
-   "cov_trigger": 91.7,
+   "cov_trigger": 100.0,
    "cov_bottom": 100.0,
    "cov_systemic": 100.0,
    "spx_close": 7592.4,
@@ -2088,9 +2086,9 @@
    "live": 0,
    "short_trend": 62.2,
    "mid_trend": 62.7,
-   "top_fragility": 42.1,
+   "top_fragility": 50.2,
    "top_trigger": 43.0,
-   "top_risk": 42.6,
+   "top_risk": 45.9,
    "bottom": 12.2,
    "systemic": 19.5,
    "level_raw": "L1",
@@ -2113,9 +2111,9 @@
    "live": 0,
    "short_trend": 48.1,
    "mid_trend": 57.9,
-   "top_fragility": 41.7,
+   "top_fragility": 49.9,
    "top_trigger": 39.7,
-   "top_risk": 40.5,
+   "top_risk": 43.8,
    "bottom": 13.9,
    "systemic": 24.2,
    "level_raw": "L2",
@@ -2138,9 +2136,9 @@
    "live": 0,
    "short_trend": 30.8,
    "mid_trend": 52.4,
-   "top_fragility": 41.2,
+   "top_fragility": 49.3,
    "top_trigger": 41.5,
-   "top_risk": 41.4,
+   "top_risk": 44.6,
    "bottom": 14.3,
    "systemic": 25.3,
    "level_raw": "L2",
@@ -2163,9 +2161,9 @@
    "live": 0,
    "short_trend": 31.8,
    "mid_trend": 51.0,
-   "top_fragility": 39.8,
+   "top_fragility": 47.9,
    "top_trigger": 41.6,
-   "top_risk": 40.9,
+   "top_risk": 44.1,
    "bottom": 13.6,
    "systemic": 25.4,
    "level_raw": "L2",
@@ -2188,9 +2186,9 @@
    "live": 0,
    "short_trend": 22.2,
    "mid_trend": 44.5,
-   "top_fragility": 41.1,
+   "top_fragility": 49.3,
    "top_trigger": 41.2,
-   "top_risk": 41.2,
+   "top_risk": 44.4,
    "bottom": 14.1,
    "systemic": 28.3,
    "level_raw": "L2",
@@ -2211,11 +2209,11 @@
   {
    "date": "2026-11-20",
    "live": 0,
-   "short_trend": 14.2,
+   "short_trend": 14.1,
    "mid_trend": 34.6,
-   "top_fragility": 32.1,
+   "top_fragility": 43.0,
    "top_trigger": 36.9,
-   "top_risk": 35.0,
+   "top_risk": 39.3,
    "bottom": 20.8,
    "systemic": 33.0,
    "level_raw": "L2",
@@ -2231,16 +2229,16 @@
    "vix": 35.89,
    "sigma_pct": 2.257,
    "hy_oas": 3.76,
-   "above200": 48.49
+   "above200": 48.39
   },
   {
    "date": "2026-11-23",
    "live": 0,
-   "short_trend": 31.3,
-   "mid_trend": 43.7,
-   "top_fragility": 32.2,
+   "short_trend": 31.2,
+   "mid_trend": 43.6,
+   "top_fragility": 43.0,
    "top_trigger": 39.8,
-   "top_risk": 36.8,
+   "top_risk": 41.1,
    "bottom": 17.3,
    "systemic": 29.6,
    "level_raw": "L2",
@@ -2256,16 +2254,16 @@
    "vix": 26.62,
    "sigma_pct": 1.674,
    "hy_oas": 3.63,
-   "above200": 55.53
+   "above200": 55.42
   },
   {
    "date": "2026-11-24",
    "live": 0,
-   "short_trend": 35.7,
+   "short_trend": 35.6,
    "mid_trend": 43.2,
-   "top_fragility": 33.2,
+   "top_fragility": 44.0,
    "top_trigger": 38.6,
-   "top_risk": 36.4,
+   "top_risk": 40.8,
    "bottom": 16.3,
    "systemic": 29.8,
    "level_raw": "L2",
@@ -2281,16 +2279,16 @@
    "vix": 26.36,
    "sigma_pct": 1.658,
    "hy_oas": 3.72,
-   "above200": 55.53
+   "above200": 55.42
   },
   {
    "date": "2026-11-25",
    "live": 0,
    "short_trend": 38.9,
    "mid_trend": 44.5,
-   "top_fragility": 32.9,
+   "top_fragility": 43.8,
    "top_trigger": 37.9,
-   "top_risk": 35.9,
+   "top_risk": 40.3,
    "bottom": 17.1,
    "systemic": 31.2,
    "level_raw": "L2",
@@ -2306,16 +2304,16 @@
    "vix": 28.29,
    "sigma_pct": 1.779,
    "hy_oas": 3.77,
-   "above200": 58.35
+   "above200": 58.23
   },
   {
    "date": "2026-11-27",
    "live": 0,
-   "short_trend": 50.3,
+   "short_trend": 50.2,
    "mid_trend": 47.8,
-   "top_fragility": 33.1,
+   "top_fragility": 43.9,
    "top_trigger": 37.7,
-   "top_risk": 35.9,
+   "top_risk": 40.2,
    "bottom": 16.5,
    "systemic": 28.2,
    "level_raw": "L2",
@@ -2331,16 +2329,16 @@
    "vix": 23.81,
    "sigma_pct": 1.497,
    "hy_oas": 3.68,
-   "above200": 62.17
+   "above200": 62.05
   },
   {
    "date": "2026-11-30",
    "live": 0,
-   "short_trend": 55.2,
-   "mid_trend": 47.9,
-   "top_fragility": 33.4,
+   "short_trend": 55.1,
+   "mid_trend": 47.8,
+   "top_fragility": 44.3,
    "top_trigger": 39.1,
-   "top_risk": 36.8,
+   "top_risk": 41.2,
    "bottom": 15.9,
    "systemic": 25.8,
    "level_raw": "L2",
@@ -2356,16 +2354,16 @@
    "vix": 21.96,
    "sigma_pct": 1.381,
    "hy_oas": 3.6,
-   "above200": 60.56
+   "above200": 60.44
   },
   {
    "date": "2026-12-01",
    "live": 0,
    "short_trend": 61.2,
-   "mid_trend": 51.0,
-   "top_fragility": 34.5,
+   "mid_trend": 50.9,
+   "top_fragility": 45.3,
    "top_trigger": 41.9,
-   "top_risk": 38.9,
+   "top_risk": 43.3,
    "bottom": 8.2,
    "systemic": 23.0,
    "level_raw": "L2",
@@ -2381,16 +2379,16 @@
    "vix": 19.26,
    "sigma_pct": 1.211,
    "hy_oas": 3.51,
-   "above200": 61.37
+   "above200": 61.24
   },
   {
    "date": "2026-12-02",
    "live": 0,
    "short_trend": 62.3,
-   "mid_trend": 53.1,
-   "top_fragility": 35.5,
+   "mid_trend": 53.0,
+   "top_fragility": 46.3,
    "top_trigger": 42.8,
-   "top_risk": 39.9,
+   "top_risk": 44.2,
    "bottom": 7.8,
    "systemic": 23.0,
    "level_raw": "L2",
@@ -2406,16 +2404,16 @@
    "vix": 18.38,
    "sigma_pct": 1.156,
    "hy_oas": 3.48,
-   "above200": 62.17
+   "above200": 62.05
   },
   {
    "date": "2026-12-03",
    "live": 0,
    "short_trend": 62.8,
-   "mid_trend": 53.6,
-   "top_fragility": 39.7,
+   "mid_trend": 53.5,
+   "top_fragility": 50.5,
    "top_trigger": 42.7,
-   "top_risk": 41.5,
+   "top_risk": 45.8,
    "bottom": 6.1,
    "systemic": 24.1,
    "level_raw": "L2",
@@ -2431,7 +2429,7 @@
    "vix": 18.46,
    "sigma_pct": 1.161,
    "hy_oas": 3.48,
-   "above200": 63.18
+   "above200": 63.05
   }
  ],
  "fetch_log": [
@@ -2587,14 +2585,14 @@
   },
   {
    "source": "Shiller CAPE",
-   "ok": false,
-   "detail": "ValueError(\"invalid literal for int() with base 10: 'nan'\")",
-   "last_date": null
+   "ok": true,
+   "detail": "1750 个月",
+   "last_date": "2026-11-01"
   },
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 31 期，本次新增 0；最新远期市盈率 17.1",
+   "detail": "缓存 31 期，本次新增 31；最新远期市盈率 17.1",
    "last_date": "2026-11-20"
   }
  ]
