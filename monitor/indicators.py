@@ -224,21 +224,21 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         now = float(hy.iloc[-1])
         put("s_hy", now, d, "FRED BAMLH0A0HYM2")
         extra["hy_oas"] = round(now, 3)
-        v1m = _value_before(hy, asof - pd.Timedelta(days=30))
-        v3m = _value_before(hy, asof - pd.Timedelta(days=91))
+        v1m = _value_before(hy, d - pd.Timedelta(days=30))
+        v3m = _value_before(hy, d - pd.Timedelta(days=91))
         if v1m is not None:
             put("s_hy1m", (now - v1m) * 100, d, "FRED BAMLH0A0HYM2")
         if v3m is not None:
             put("cr_hy3m_chg", (now - v3m) * 100, d, "FRED BAMLH0A0HYM2")
-        w6 = hy[hy.index >= asof - pd.Timedelta(days=182)]
+        w6 = hy[hy.index >= d - pd.Timedelta(days=182)]
         if len(w6) > 20:
             put("t_hy_from6mmin", (now - w6.min()) * 100, d, "FRED BAMLH0A0HYM2")
-        w3 = hy[hy.index >= asof - pd.Timedelta(days=91)]
+        w3 = hy[hy.index >= d - pd.Timedelta(days=91)]
         if len(w3) > 20:
             put("b_hy_from_peak", (w3.max() - now) * 100, d, "FRED BAMLH0A0HYM2")
             peak_date = w3.idxmax()
             recent = hy[hy.index > peak_date]
-            cond = (now < w3.max()) and len(recent) >= 10 and (hy[hy.index >= asof - pd.Timedelta(days=14)].max() < w3.max())
+            cond = (now < w3.max()) and len(recent) >= 10 and (hy[hy.index >= d - pd.Timedelta(days=14)].max() < w3.max())
             extra["_hy_div_cond"] = bool(cond)
     ig = fred("BAMLC0A0CM")
     if ig is not None:
@@ -248,12 +248,12 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         put("s_baa", baa.iloc[-1], baa.index[-1], "FRED BAA10Y")
     real = fred("DFII10")
     if real is not None:
-        v = _value_before(real, asof - pd.Timedelta(days=91))
+        v = _value_before(real, real.index[-1] - pd.Timedelta(days=91))
         if v is not None:
             put("t_real3m", (real.iloc[-1] - v) * 100, real.index[-1], "FRED DFII10")
     dgs2 = fred("DGS2")
     if dgs2 is not None:
-        v = _value_before(dgs2, asof - pd.Timedelta(days=91))
+        v = _value_before(dgs2, dgs2.index[-1] - pd.Timedelta(days=91))
         if v is not None:
             put("e_dgs2_3m", (dgs2.iloc[-1] - v) * 100, dgs2.index[-1], "FRED DGS2")
     t10y3m = fred("T10Y3M")
@@ -263,7 +263,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
     if stl is not None:
         d = stl.index[-1]
         put("s_stlfsi", stl.iloc[-1], d, "FRED STLFSI4")
-        w3 = stl[stl.index >= asof - pd.Timedelta(days=91)]
+        w3 = stl[stl.index >= d - pd.Timedelta(days=91)]
         if len(w3) >= 4:
             put("b_stl_from_peak", w3.max() - stl.iloc[-1], d, "FRED STLFSI4")
         full = data.fred["STLFSI4"]
@@ -290,7 +290,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
                 extra["net_liquidity_bn"] = round(float(nl.iloc[-1]), 1)
     dxy = fred("DTWEXBGS")
     if dxy is not None:
-        v = _value_before(dxy, asof - pd.Timedelta(days=30))
+        v = _value_before(dxy, dxy.index[-1] - pd.Timedelta(days=30))
         if v is not None:
             put("s_dxy1m", (dxy.iloc[-1] / v - 1) * 100, dxy.index[-1], "FRED DTWEXBGS")
     sahm = fred("SAHMREALTIME")

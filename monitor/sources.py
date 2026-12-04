@@ -24,7 +24,7 @@ FRED_SERIES = {
     "SOFR": ("SOFR", "daily"),
     "IORB": ("准备金利率 IORB", "daily"),
     "RRPONTSYD": ("隔夜逆回购（十亿美元）", "daily"),
-    "DTWEXBGS": ("广义美元指数", "daily"),
+    "DTWEXBGS": ("广义美元指数", "weekly"),  # 日度数据，但每周一才发布上周数据，按周频判断时效
     "STLFSI4": ("圣路易斯联储金融压力指数", "weekly"),
     "NFCI": ("芝加哥联储金融条件指数", "weekly"),
     "WALCL": ("美联储总资产（百万美元）", "weekly"),
