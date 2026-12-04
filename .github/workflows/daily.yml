@@ -1,0 +1,54 @@
+name: daily-data
+
+on:
+  schedule:
+    # 23:00 UTC = 美东 18:00（冬令时）/ 19:00（夏令时），周一至周五收盘后
+    - cron: "0 23 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - "monitor/**"
+      - ".github/workflows/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run
+        id: run
+        continue-on-error: true
+        run: |
+          mkdir -p data/logs
+          set -o pipefail
+          python -m monitor.probe 2>&1 | tee data/logs/last_run.log
+
+      - name: Commit results and log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "event=${{ github.event_name }} run_id=${{ github.run_id }} outcome=${{ steps.run.outcome }} utc=$(date -u +%FT%TZ)" > data/logs/last_run_meta.txt
+          git add data
+          git commit -m "data: ${{ github.event_name }} run $(date -u +%F)" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
