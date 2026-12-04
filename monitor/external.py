@@ -79,8 +79,10 @@ def _shiller_date(v) -> pd.Timestamp | None:
     return pd.Timestamp(year=year, month=month, day=1)
 
 
-def fetch_shiller_cape(log: FetchLog) -> pd.Series | None:
-    """Shiller 月度 CAPE。下载链接从 shillerdata.com 首页读取（旧的固定地址已停止更新）。"""
+def fetch_shiller(log: FetchLog) -> pd.DataFrame | None:
+    """Shiller 月度数据：cape（CAPE）和 price（表内当月标普价格，CAPE 的分子）。
+
+    下载链接从 shillerdata.com 首页读取（旧的固定地址已停止更新）。price 用来把月度 CAPE 按当日收盘折算。"""
     try:
         page = _get(SHILLER_PAGE, timeout=60).text
         links = re.findall(r'((?:https?:)?//img1\.wsimg\.com/blobby/go/[^"\'\s]+?/ie_data\.xls[^"\'\s]*)', page)
@@ -94,17 +96,64 @@ def fetch_shiller_cape(log: FetchLog) -> pd.Series | None:
         hr = hdr_rows[0]
         cols = [str(c).strip() for c in raw.loc[hr]]
         ci = cols.index("CAPE")
+        pi = cols.index("P") if "P" in cols else None
         out = {}
-        for v, c in zip(raw.loc[hr + 1:, 0], raw.loc[hr + 1:, ci]):
-            d = _shiller_date(v)
-            c = pd.to_numeric(c, errors="coerce")
-            if d is not None and pd.notna(c) and 5 < c < 80:
-                out[d] = float(c)
-        s = pd.Series(out).sort_index()
-        log.add("Shiller CAPE", True, f"{len(s)} 个月", str(s.index[-1].date()))
-        return s
+        for i in raw.index[raw.index > hr]:
+            d = _shiller_date(raw.at[i, 0])
+            c = pd.to_numeric(raw.at[i, ci], errors="coerce")
+            if d is None or pd.isna(c) or not 5 < c < 80:
+                continue
+            price = pd.to_numeric(raw.at[i, pi], errors="coerce") if pi is not None else float("nan")
+            out[d] = {"cape": float(c), "price": float(price) if pd.notna(price) and price > 0 else float("nan")}
+        df = pd.DataFrame.from_dict(out, orient="index").sort_index()
+        if df.empty:
+            raise ValueError("没读到任何 CAPE 数值")
+        log.add("Shiller CAPE", True, f"{len(df)} 个月；最新 {df['cape'].iloc[-1]:.2f}，表内价格 {df['price'].iloc[-1]:.2f}",
+                str(df.index[-1].date()))
+        return df
     except Exception as e:  # noqa: BLE001
         log.add("Shiller CAPE", False, repr(e))
+        return None
+
+
+def fetch_shiller_cape(log: FetchLog) -> pd.Series | None:
+    """只要 CAPE 序列时用（取证分析脚本）。"""
+    df = fetch_shiller(log)
+    return None if df is None else df["cape"]
+
+
+# ---------------------------------------------------------------- FINRA 融资余额（人工录入）
+MANUAL = Path(__file__).resolve().parent.parent / "data" / "manual"
+FINRA_FILE = MANUAL / "finra_margin.csv"
+FINRA_COLUMNS = ["month", "debit_musd", "available_from", "source", "entered_utc"]
+
+
+def load_finra_margin(log: FetchLog, path: Path | None = None) -> pd.DataFrame | None:
+    """读取 data/manual/finra_margin.csv：FINRA 每月公布的客户融资账户借方余额（百万美元）。
+
+    FINRA 网站拦截 GitHub 的访问，所以这份数据由周度报告核对后用 tools/add_manual.py 录入。
+    返回以月末日期为索引的表：debit_musd、available_from（公布后可用的日期）。"""
+    path = path or FINRA_FILE
+    try:
+        if not path.exists():
+            log.add("FINRA 融资余额（人工录入）", False, "data/manual/finra_margin.csv 不存在")
+            return None
+        raw = pd.read_csv(path, dtype=str)
+        df = pd.DataFrame({
+            "debit_musd": pd.to_numeric(raw["debit_musd"], errors="coerce"),
+            "available_from": pd.to_datetime(raw["available_from"], errors="coerce"),
+        })
+        df.index = pd.to_datetime(raw["month"] + "-01", errors="coerce") + pd.offsets.MonthEnd(0)
+        df = df[df.index.notna()].dropna().sort_index()
+        df = df[~df.index.duplicated(keep="last")]
+        df = df[(df["debit_musd"] > 1e5) & (df["debit_musd"] < 1e7)]
+        if df.empty:
+            raise ValueError("没有有效行")
+        log.add("FINRA 融资余额（人工录入）", True, f"{len(df)} 个月；最新 {df.index[-1]:%Y-%m} 借方余额 "
+                f"{df['debit_musd'].iloc[-1]:,.0f} 百万美元", str(df.index[-1].date()))
+        return df
+    except Exception as e:  # noqa: BLE001
+        log.add("FINRA 融资余额（人工录入）", False, repr(e))
         return None
 
 
@@ -151,7 +200,7 @@ def fetch_cboe_pcr(log: FetchLog, start: dt.date) -> pd.Series | None:
 
 # ---------------------------------------------------------------- FactSet Earnings Insight
 _NUM = r"(\d+(?:\.\d+)?)"
-FACTSET_PARSER_VERSION = 3   # 解析规则改动时加 1，缓存里旧版本解析的期数会重新下载解析
+FACTSET_PARSER_VERSION = 4   # 解析规则改动时加 1，缓存里旧版本解析的期数会重新下载解析
 
 
 def parse_factset(text: str) -> dict:
@@ -159,11 +208,19 @@ def parse_factset(text: str) -> dict:
     t = re.sub(r"\s+", " ", text)
     t = re.sub(r"(\d)- (month|year|week|day)", r"\1-\2", t)   # PDF 换行把 "12-month" 断成 "12- month"
     t = t.replace("−", "-")
-    out = {"fwd_pe": None, "anchor": None, "price_chg": None, "eps_chg": None,
+    out = {"fwd_pe": None, "ref_close": None, "anchor": None, "price_chg": None, "eps_chg": None,
            "beat_reaction": None, "beat_quarter": None, "pct_reported": None}
     m = re.search(r"forward 12-month P/E ratio for the S&P 500 is\s*" + _NUM, t)
     if m and 8 < float(m.group(1)) < 40:
         out["fwd_pe"] = float(m.group(1))
+    # 报告引用的标普收盘价（市盈率对应的价格），三种写法：
+    # "above the closing price of 7,175.83"、"above the closing price (on Wednesday) of 7498.96"、
+    # "above the (Wednesday) closing price of 7,651.54"
+    m = re.search(r"above the (?:\(\w+\) )?closing price(?: \(on \w+\))? of (\d[\d,]*(?:\.\d+)?)", t)
+    if m:
+        v = float(m.group(1).replace(",", ""))
+        if 1000 < v < 30000:
+            out["ref_close"] = v
     # 估值一节的标准句；同一期里可能还有"年初以来"之类的句子，取最后一处（估值一节在正文靠后）
     ms = list(re.finditer(r"Since (?:the end of the \w+ quarter )?\(?([A-Z][a-z]+ \d{1,2})\)?, the price of the index has "
                           r"(increased|decreased) by (?:less than )?" + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate "
@@ -200,11 +257,12 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
     logging.getLogger("pdfminer").setLevel(logging.ERROR)
     CACHE.mkdir(parents=True, exist_ok=True)
     cpath, mpath = CACHE / "factset.csv", CACHE / "factset_missing.txt"
-    cols = ["pdf_date", "fwd_pe", "anchor", "price_chg", "eps_chg", "beat_reaction", "beat_quarter", "pct_reported",
-            "parser_version"]
+    cols = ["pdf_date", "fwd_pe", "ref_close", "anchor", "price_chg", "eps_chg", "beat_reaction", "beat_quarter",
+            "pct_reported", "parser_version"]
     cache = pd.read_csv(cpath, dtype={"pdf_date": str}) if cpath.exists() else pd.DataFrame(columns=cols)
-    if "parser_version" not in cache.columns:
-        cache["parser_version"] = 1
+    for c in cols:
+        if c not in cache.columns:
+            cache[c] = 1 if c == "parser_version" else None
     stale = pd.to_numeric(cache["parser_version"], errors="coerce").fillna(1) < FACTSET_PARSER_VERSION
     have, misses = set(cache.loc[~stale, "pdf_date"]), _read_misses(mpath)
     today = _today_et()
@@ -228,7 +286,7 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{ds}: {e!r}"[:120])
     if new_rows:
-        cache = pd.concat([cache, pd.DataFrame(new_rows)[cols]]).drop_duplicates("pdf_date", keep="last")
+        cache = pd.concat([cache[cols], pd.DataFrame(new_rows)[cols]]).drop_duplicates("pdf_date", keep="last")
         cache = cache.sort_values("pdf_date")
         cache.to_csv(cpath, index=False)
     if new_miss:
@@ -239,10 +297,10 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
     df = cache.copy()
     df.index = pd.to_datetime(df["pdf_date"])
     df = df.sort_index()
-    for c in ("fwd_pe", "price_chg", "eps_chg", "beat_reaction", "pct_reported"):
+    for c in ("fwd_pe", "ref_close", "price_chg", "eps_chg", "beat_reaction", "pct_reported"):
         df[c] = pd.to_numeric(df[c], errors="coerce")
     last = df.iloc[-1]
-    detail = (f"缓存 {len(df)} 期，本次新增 {len(new_rows)}；最新远期市盈率 {last['fwd_pe']}"
+    detail = (f"缓存 {len(df)} 期，本次新增 {len(new_rows)}；最新远期市盈率 {last['fwd_pe']}（对应收盘 {last['ref_close']}）"
               + (f"；错误 {len(errors)} 次" if errors else ""))
     ok = pd.notna(last["fwd_pe"])
     log.add("FactSet Earnings Insight", bool(ok), detail if ok else detail + "；最新一期没解析出远期市盈率",

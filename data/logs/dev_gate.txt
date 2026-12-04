@@ -1,0 +1,5 @@
+run=true slot=premarket reason=本时段第一次运行  <- 2026-12-04T13:05:00Z
+run=true slot=midday reason=本时段第一次运行  <- 2026-12-04T15:40:00Z
+run=true slot=evening reason=本时段第一次运行  <- 2026-12-04T22:15:00Z
+run=true slot=weekend reason=上一次运行不完整，周度报告前重跑  <- 2026-12-05T07:30:00Z
+run=true slot=premarket reason=本时段第一次运行  <- 2026-07-06T12:05:00Z

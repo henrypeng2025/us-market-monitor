@@ -1,16 +1,36 @@
 name: daily-data
 
+# GitHub 的定时用 UTC，不随美国夏令时变化，而且经常延迟。所以每个时段排几个时间点，
+# 每次启动先由 tools/should_run.py 按"实际的美东时间"判断要不要运行（时段定义见该文件）：
+#   premarket 美东 08:05–08:45  供盘前报告（08:59）
+#   midday    美东 10:35–11:30  供睡前报告（11:45）
+#   evening   美东 17:00–20:00  供盘后报告（20:15），未完整时由后面的时间点重跑
+#   weekend   周六美东 02:00–04:45  供周度报告（04:59），只在上一次运行不完整时重跑
 on:
   schedule:
-    # 23:00 UTC = 美东 18:00（冬令时）/ 19:00（夏令时），周一至周五收盘后，供盘后报告使用
-    - cron: "0 23 * * 1-5"
-    # 11:00 UTC = 美东 06:00 / 07:00，周二至周六早上，补上次日才更新的 FRED 数据，供盘前报告使用
-    - cron: "0 11 * * 2-6"
+    # premarket：冬令时 13:05 / 13:20 UTC，夏令时 12:05 / 12:20 UTC
+    - cron: "5 12 * * 1-5"
+    - cron: "20 12 * * 1-5"
+    - cron: "5 13 * * 1-5"
+    - cron: "20 13 * * 1-5"
+    # midday：冬令时 15:40 / 15:58 UTC，夏令时 14:40 / 14:58 UTC
+    - cron: "40 14 * * 1-5"
+    - cron: "58 14 * * 1-5"
+    - cron: "40 15 * * 1-5"
+    - cron: "58 15 * * 1-5"
+    # evening：冬令时 22:15、23:45、次日 00:30 UTC（美东 17:15、18:45、19:30）；
+    #          夏令时 21:15、22:15、23:45 UTC（美东 17:15、18:15、19:45）
+    - cron: "15 21 * * 1-5"
+    - cron: "15 22 * * 1-5"
+    - cron: "45 23 * * 1-5"
+    - cron: "30 0 * * 2-6"
+    # weekend：周六 07:30 UTC = 美东 02:30（冬令时）/ 03:30（夏令时）
+    - cron: "30 7 * * 6"
   push:
     branches: [main]
     paths:
       - "monitor/**"
-      - ".github/workflows/**"
+      - ".github/workflows/daily.yml"
       - "requirements.txt"
   workflow_dispatch:
 
@@ -28,32 +48,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Decide whether to run
+        id: gate
+        run: python3 tools/should_run.py "${{ github.event_name }}" data/latest.json
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Run
         id: run
+        if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RUN_EVENT: ${{ github.event_name }}
+          RUN_SLOT: ${{ steps.gate.outputs.slot }}
         run: |
           mkdir -p data/logs
           set -o pipefail
           python -m monitor.run 2>&1 | grep -v "^\[compute\]" | tee data/logs/last_run.txt
 
       - name: Commit results and log
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "event=${{ github.event_name }} run_id=${{ github.run_id }} outcome=${{ steps.run.outcome }} utc=$(date -u +%FT%TZ)" > data/logs/last_run_meta.txt
+          echo "event=${{ github.event_name }} slot=${{ steps.gate.outputs.slot }} run_id=${{ github.run_id }} outcome=${{ steps.run.outcome }} utc=$(date -u +%FT%TZ)" > data/logs/last_run_meta.txt
           git add data
-          git commit -m "data: ${{ github.event_name }} run $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "data: ${{ github.event_name }} ${{ steps.gate.outputs.slot }} run $(date -u +%F)" || echo "nothing to commit"
           git pull --rebase origin main || true
           git push origin HEAD:main

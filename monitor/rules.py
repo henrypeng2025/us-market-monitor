@@ -1,11 +1,19 @@
-"""评分规则 v0.2 的机器可读版本。
+"""评分规则 v0.3 的机器可读版本：程序计分、判定所用的全部数字都在这个文件里。
 
-与设计说明书"评分规则"标签页一一对应。改动锚点、权重或指标时，必须同步改说明书并升级 RULES_VERSION。
-source = "pipeline" 表示本管线计算；"external" 表示由报告运行时上网补取（目前只剩 FINRA 融资余额与 ETF 资金流）。
-2026-12-04 起 AAII、Cboe 认沽/认购比、Shiller CAPE、FactSet（远期市盈率、股权风险溢价、远期 EPS 4 周变化、超预期股价反应）改由管线采集。
+与设计说明书"评分规则"标签页一一对应。改动锚点、权重、阈值或指标时，必须同步改说明书并升级 RULES_VERSION，
+然后运行 python tools/render_rules.py 重新生成 docs/design/评分规则_程序版.md（测试会检查两者一致）。
+
+来源类型：
+  pipeline  管线自动采集并计算
+  manual    月度数字，由周度报告核对后录入 data/manual/，管线读取（目前只有 FINRA 融资余额）
+  external  管线不采集（目前只有 ETF 资金流）；报告拿到数字时用 tools/report_tool.py rescore 重算
+
+v0.3（2026-12-04）：CAPE 上限锚点由 35 延伸到 45；CAPE 与远期市盈率按当日收盘折算；
+SOFR − IORB 硬触发由"连续 3 天高于 10bp"改为"近 10 日中位数高于 10bp，或连续 3 天高于 25bp"；
+市场状态改为逐日推算；依据见 data/logs/analysis_2026-12-04.txt、analysis_2026-12-04b.txt。
 """
 
-RULES_VERSION = "v0.2"
+RULES_VERSION = "v0.3"
 
 # 每个读数：维度（名称、权重）→ 指标列表
 # 指标：id, 名称, 计分锚点 [(数值, 分数), ...], 单位, 来源类型
@@ -58,13 +66,13 @@ READINGS = {
         "name": "顶部脆弱度",
         "dims": {
             "valuation": ("估值", 0.50, [
-                ("v_fwdpe", "标普远期 12 个月市盈率", [(14, 0), (18, 50), (22, 100)], "倍", "pipeline"),
+                ("v_fwdpe", "标普远期 12 个月市盈率（按当日收盘折算）", [(14, 0), (18, 50), (22, 100)], "倍", "pipeline"),
                 ("v_erp", "股权风险溢价", [(4, 0), (2.5, 50), (1, 100)], "%", "pipeline"),
-                ("v_cape", "Shiller CAPE", [(15, 0), (25, 50), (35, 100)], "倍", "pipeline"),
+                ("v_cape", "Shiller CAPE（按当日收盘折算）", [(15, 0), (25, 50), (35, 80), (45, 100)], "倍", "pipeline"),
             ]),
             "sentiment": ("情绪与拥挤", 0.50, [
                 ("s_aaii_spread", "AAII 多空差 4 周均值", [(-20, 0), (6.5, 50), (30, 100)], "百分点", "pipeline"),
-                ("s_margin_yoy", "FINRA 融资余额同比", [(-20, 0), (10, 50), (40, 100)], "%", "external"),
+                ("s_margin_yoy", "FINRA 融资余额同比", [(-20, 0), (10, 50), (40, 100)], "%", "manual"),
                 ("s_pcr10", "Cboe 股票认沽/认购比 10 日均值", [(0.90, 0), (0.65, 50), (0.45, 100)], "比值", "pipeline"),
             ]),
         },
@@ -161,6 +169,55 @@ BOTTOM_CAP_DIMS = ("thrust", "credit_confirm", "repair")
 LEVELS = [(20, "L1"), (40, "L2"), (60, "L3"), (80, "L4"), (101, "L5")]
 LEVEL_NAMES = {"L1": "正常", "L2": "关注", "L3": "警戒", "L4": "高危", "L5": "危机"}
 DOWNGRADE_DAYS = 10
+# 覆盖率低于这个百分比的读数为低置信度，不参与风险等级和市场状态的判定
+MIN_COVERAGE = 70
 
-# 时效（自然日）：日频按 3 个交易日并考虑周末与假日；周频、月频考虑发布滞后
+# 时效（按数据所属日期计算的自然日）：日频约 3 个交易日并考虑周末与假日；周频、月频已计入发布滞后
 MAX_AGE_DAYS = {"daily": 6, "weekly": 16, "monthly": 75}
+
+# 顶部风险 = 脆弱度 × 0.4 + 触发信号 × 0.6
+TOP_WEIGHTS = {"fragility": 0.4, "trigger": 0.6}
+
+# 硬触发：任一条成立，当日等级至少到对应档位
+HARD_TRIGGERS = {
+    "hy_oas": [(8.0, "L4"), (6.0, "L3")],          # 高收益 OAS（%）高于阈值
+    "stlfsi4_quantile": (0.95, "L4"),              # STLFSI4 高于自身 1993 年以来的 95% 分位
+    "sofr_iorb": {"median_window": 10, "median_bp": 10.0,   # 持续压力：近 10 个交易日中位数高于 10bp
+                  "acute_days": 3, "acute_bp": 25.0,        # 急性压力：连续 3 个交易日高于 25bp
+                  "level": "L3"},
+    "vix_term": {"days": 5, "ratio": 1.0, "level": "L3"},    # VIX ÷ VIX3M 连续 5 天大于 1
+    "sahm": (0.5, "L3"),                           # 实时 Sahm 规则达到 0.5
+}
+
+# 市场状态（说明书第 9 节）。"趋势强度"均指中期趋势。
+STATE_RULES = {
+    "bull": {"mid_min": 60, "days": 20, "above200_min": 55},      # 且标普在上升的 200 日线之上
+    "bear": {"mid_max": 35, "days": 20, "above200_max": 40},      # 且标普在下降的 200 日线之下；系统性风险至少 L3 或高收益 OAS 近 3 个月扩大
+    "range": {"low": 35, "high": 60, "days": 30, "flat_slope_pct": 0.5},   # 200 日线近 20 个交易日变化的绝对值小于 0.5%
+    "bull_exit": {"mid_below": 50, "top_min": 70, "mid_drop": 10, "lookback": 20},
+    "bear_exit": {"bottom_min": 60},
+    "range_exit": {"days": 10, "above": 60, "below": 35},
+    "transition_max_days": 60,                                    # 观察期满仍不满足任何进入条件，记为震荡
+}
+
+# 报告判定
+JUDGE = {
+    "sigma_divisor": 15.9,          # 当日预期波幅 σ(%) = 前一交易日 VIX 收盘 ÷ 15.9
+    "move_sigma": 0.3,              # 涨跌 ≥ +0.3σ 为上涨，≤ −0.3σ 为下跌，其间持平
+    "tendency_bull": 55, "tendency_bear": 45,       # 信号一：短期趋势
+    "close_loc_bull": 2 / 3, "close_loc_bear": 1 / 3,   # 信号二：前一交易日收盘位置
+    "top_warning_trigger": 60, "top_fragile": 70,
+    "distribution_drop_pct": 0.2,   # 放量下跌日：标普下跌至少 0.2% 且成交量高于前一交易日
+    "miss_sigma": 1.0, "early_sigma": 0.5, "early_days": 2,   # 周报错误复盘
+    "narrow_price_min": 70, "narrow_breadth_max": 40,          # 窄幅上涨提示
+    "bottom_expand_drawdown": 5,    # 标普回撤达到 5% 才展开底部与下跌性质分析
+    "single_dim_extreme": 70,       # 单维度信号：只有一个维度子分达到 70 而读数未到
+    "max_confidence": "中",          # 锚点回测校准前，置信度最高为中
+}
+
+# 解读区间（下限，标签）
+BANDS = {
+    "trend": [(70, "强上升趋势"), (55, "偏强"), (45, "无明确方向"), (30, "偏弱"), (0, "下降趋势")],
+    "top": [(85, "极高"), (70, "高"), (50, "风险在积累"), (30, "正常"), (0, "低")],
+    "bottom": [(70, "反转确认度高"), (50, "底部形成中"), (30, "超卖但未确认"), (0, "未见底部特征")],
+}

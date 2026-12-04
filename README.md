@@ -1,5 +1,69 @@
 # us-market-monitor
 
-美股战略趋势监控系统的数据管线：每个交易日自动采集公开市场数据，按评分规则计算指标，结果保存在本仓库供定时报告读取。
+美股战略趋势监控系统的数据管线：自动采集公开市场数据，按评分规则算出全部读数、风险等级、市场状态和报告判定，结果保存在本仓库，四份定时报告直接采用。
 
-设计说明书与评分规则见 Claude 文档"美股战略趋势监控系统 · 设计说明书"。
+设计说明书见 Claude 文档「美股战略趋势监控系统 · 设计说明书」：https://claude.ai/artifact/CJKEtRz4X8P3348AhJJSY7
+
+## 每样东西只在一个地方定
+
+| 内容 | 以哪里为准 | 其他地方 |
+| --- | --- | --- |
+| 评分规则的数字（锚点、权重、阈值） | `monitor/rules.py`（程序执行的就是它） | 说明书"评分规则"标签页是给人看的说明，数字必须与之一致；`docs/design/评分规则_程序版.md` 由程序生成，用来逐项核对 |
+| 每天的读数、风险等级、市场状态、报告判定 | `data/latest.json`、`data/history/readings.csv`（管线计算） | 报告和说明书"评分日志"原样抄录，不另算 |
+| 每份报告写什么、怎么交付 | 四个定时任务各自的指令 | `docs/tasks/` 是指令的备份；说明书第 15 节只有分工和时间表 |
+| 设计思路、指标含义、局限 | 说明书主标签页 | `docs/design/` 是备份 |
+
+改规则的顺序：改 `monitor/rules.py` 并升级 `RULES_VERSION` → `python tools/render_rules.py` → 改说明书"评分规则"标签页并写变更记录 → 跑测试 → 备份标签页。
+
+## 运行时间
+
+GitHub 的定时用 UTC，不随夏令时变化，还经常延迟，所以工作流里每个时段排了几个时间点，每次启动先由 `tools/should_run.py` 按实际的美东时间判断要不要运行。
+
+| 时段（美东） | 用途 | 这时多了什么数据 |
+| --- | --- | --- |
+| 周一至周五 08:05–08:45 | 盘前报告（08:59） | 前一交易日的 SOFR |
+| 周一至周五 10:35–11:30 | 睡前报告（11:45） | 前一交易日的 ICE BofA 信用利差 |
+| 周一至周五 17:00–20:00 | 盘后报告（20:15） | 当天收盘价、VIX、成分股宽度、认沽/认购比；不完整时由后面的时间点重跑 |
+| 周六 02:00–04:45 | 周度报告（04:59） | 只在上一次运行不完整时重跑 |
+
+美东 16:30 之前运行时，当天未收盘的日线不参与计算。国债收益率（2 年期、10 年 TIPS）在 FRED 上要到下一个交易日下午才公布，所以收盘后的读数用的是前一交易日的收益率，每个指标都带数据日期。
+
+## 目录
+
+```
+monitor/
+  rules.py        评分规则：指标、锚点、权重、硬触发、市场状态、报告判定的全部数字
+  sources.py      FRED、Cboe 波动率指数、Yahoo 日线
+  external.py     AAII、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight、FINRA 融资余额（人工录入）
+  indicators.py   由原始数据算出每个指标的数值
+  scoring.py      计分、覆盖率、风险等级与硬触发
+  state.py        市场状态（逐日推算）
+  judge.py        报告判定（涨跌、倾向、盘中验证、错误复盘、标签）
+  run.py          主程序
+tools/
+  report_tool.py  报告用：brief / premarket / intraday / logrow / changes / review / rescore
+  should_run.py   定时采集的闸门
+  add_manual.py   录入 FINRA 融资余额（周度报告用）
+  render_rules.py 生成 docs/design/评分规则_程序版.md
+  backup_doc.py、backup_report.py   说明书与报告的备份
+  analyze_thresholds.py  2026-12-04 调整规则时用的取证分析
+data/
+  latest.json             最新交易日的完整结果
+  daily/                  每个交易日一份
+  history/readings.csv    逐日读数历史（live=1 为当时的实时记录，live=0 为事后回填）
+  manual/finra_margin.csv FINRA 融资余额
+  cache/                  Cboe 与 FactSet 的解析缓存
+  logs/                   采集日志与取证分析结果
+docs/design/   说明书备份      docs/tasks/   四个定时任务指令的备份      reports/   报告备份
+```
+
+## 本地运行
+
+```
+pip install -r requirements.txt pytest
+python -m pytest -q
+FRED_API_KEY=... python -m monitor.run
+python tools/report_tool.py brief
+```
+
+FRED 密钥只存在仓库的加密设置 `FRED_API_KEY` 里。仓库只有公开市场数据，没有任何账户或持仓信息。
