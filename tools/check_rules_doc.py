@@ -2,7 +2,8 @@
 
 用法：python tools/check_rules_doc.py [docs/design/评分规则.pdf]
 比较每个读数的指标个数、维度权重、每个指标的全部锚点（数值 → 分数）。条件型指标（成立 100 / 不成立 0 之类）
-在说明书里是文字，只核对它们在程序里是 0/1 或 0/100 的固定结构。不一致时逐条列出，退出码 1。
+在说明书里是文字，只核对它们在程序里是 0/1 或 0/100 的固定结构。另外核对"仓位档位"表的五行
+（适用情形、总敞口上限、融资、价值仓补仓）。不一致时逐条列出，退出码 1。
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from monitor.rules import READINGS, RULES_VERSION  # noqa: E402
+from monitor.rules import POSITION_TIERS, READINGS, RULES_VERSION  # noqa: E402
 
 PAIR = re.compile(r"([+\-]?\d+(?:\.\d+)?)\s*(%|bp|亿美元)?\s*→\s*(\d+(?:\.\d+)?)")
 TEXT_ONLY = {"b_div_breadth", "b_div_vix", "b_div_hy", "b_thrust50", "b_zweig", "b_repair"}   # 说明书里用文字写分数
@@ -43,6 +44,37 @@ def doc_rows(pdf: Path) -> list[list[str]]:
                     if len(cells) == 4 and re.search(r"\(\d+%\)", cells[0]):
                         rows.append(cells)
     return rows
+
+
+def tier_rows(pdf: Path) -> list[list[str]]:
+    """取出仓位档位表的行：五格，第一格是 1–5。"""
+    import logging
+    import pdfplumber
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
+    rows = []
+    with pdfplumber.open(str(pdf)) as doc:
+        for page in doc.pages:
+            for table in page.extract_tables():
+                for r in table:
+                    cells = [c for c in (norm(x) for x in r) if c]
+                    if len(cells) == 5 and cells[0] in "12345" and cells[2].endswith("%"):
+                        rows.append(cells)
+    return rows
+
+
+def squash(s: str) -> str:
+    return re.sub(r"\s+", "", norm(s))
+
+
+def check_tiers(pdf: Path) -> list[str]:
+    rows, problems = tier_rows(pdf), []
+    if len(rows) != len(POSITION_TIERS):
+        return [f"仓位档位表行数不同：说明书 {len(rows)} 行，程序 {len(POSITION_TIERS)} 档"]
+    for cells, t in zip(rows, POSITION_TIERS):
+        want = [str(t["tier"]), t["when"], f"{t['exposure_cap']}%", t["margin"], t["value_add"]]
+        if [squash(c) for c in cells] != [squash(w) for w in want]:
+            problems.append(f"仓位档位第 {t['tier']} 档不同\n    说明书：{cells}\n    程序：  {want}")
+    return problems
 
 
 def main() -> int:
@@ -75,13 +107,15 @@ def main() -> int:
         if got != want:
             problems.append(f"{rname}·{iid} {iname}：锚点不同\n    说明书：{anc}\n    程序：  {anchors}")
         checked += 1
-    print(f"规则 {RULES_VERSION}：核对了 {checked} 个指标（说明书 {len(rows)} 行，程序 {len(expected)} 个）")
+    problems += check_tiers(pdf)
+    print(f"规则 {RULES_VERSION}：核对了 {checked} 个指标（说明书 {len(rows)} 行，程序 {len(expected)} 个）和仓位档位表 "
+          f"{len(POSITION_TIERS)} 档")
     if problems:
         print("不一致：")
         for p in problems:
             print("  - " + p)
         return 1
-    print("全部一致：指标个数、维度权重、每个指标的锚点都相同")
+    print("全部一致：指标个数、维度权重、每个指标的锚点、仓位档位表都相同")
     return 0
 
 
