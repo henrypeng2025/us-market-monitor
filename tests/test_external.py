@@ -67,7 +67,15 @@ def test_shiller_date():
     assert _shiller_date(float("nan")) is None
 
 
-def test_compute_new_indicators():
+def test_parse_factset_ref_close_variants():
+    base = "The forward 12-month P/E ratio for the S&P 500 is 17.1. The bottom-up target price for the S&P 500 is 9,099.54, "
+    assert parse_factset(base + "which is 26.8% above the closing price of 7,175.83. At the sector level")["ref_close"] == 7175.83
+    assert parse_factset(base + "which is 21.0% above the closing price (on Wednesday) of 7498.96. At")["ref_close"] == 7498.96
+    assert parse_factset(base + "which is 21.3% above the (Wednesday) closing price of 7,651.54. At")["ref_close"] == 7651.54
+    assert parse_factset(base + "no price sentence here.")["ref_close"] is None
+
+
+def _fixture(ref_close=7000.0, cape_price=7200.0):
     days = pd.bdate_range("2026-06-01", "2026-12-03")
     spx = pd.Series(np.linspace(6000, 7400, len(days)), index=days)
     px = pd.DataFrame({"Open": spx, "High": spx * 1.01, "Low": spx * 0.99, "Close": spx, "Volume": 1e9})
@@ -75,18 +83,61 @@ def test_compute_new_indicators():
     aaii = pd.DataFrame({"bull": 40.0, "neutral": 20.0, "bear": 40.0}, index=weeks)
     aaii.iloc[-1] = [45.0, 20.0, 35.0]
     pcr = pd.Series(0.65, index=days[-30:])
-    cape = pd.Series([38.0, 39.0], index=pd.to_datetime(["2026-10-01", "2026-11-01"]))
-    fs = pd.DataFrame({"fwd_pe": [17.1], "anchor": ["September 30"], "price_chg": [-6.2], "eps_chg": [4.4],
-                       "beat_reaction": [np.nan], "beat_quarter": [None], "pct_reported": [99.0]},
+    cape = pd.DataFrame({"cape": [38.0, 39.0], "price": [7300.0, cape_price]},
+                        index=pd.to_datetime(["2026-10-01", "2026-11-01"]))
+    fs = pd.DataFrame({"fwd_pe": [17.1], "ref_close": [ref_close], "anchor": ["September 30"], "price_chg": [-6.2],
+                       "eps_chg": [4.4], "beat_reaction": [np.nan], "beat_quarter": [None], "pct_reported": [99.0]},
                       index=pd.to_datetime(["2026-11-27"]))
     dfii = pd.Series([1.9, 2.0], index=pd.to_datetime(["2026-11-26", "2026-12-02"]))
-    data = Data({"DFII10": dfii}, {}, {"^GSPC": px}, {}, aaii=aaii, pcr=pcr, cape=cape, factset=fs)
-    res, extra = compute(data, days[-1])
+    margin = pd.DataFrame({"debit_musd": [1000000.0, 1250000.0, 1300000.0],
+                           "available_from": pd.to_datetime(["2025-11-21", "2026-11-21", "2026-12-21"])},
+                          index=pd.to_datetime(["2025-10-31", "2026-10-31", "2026-11-30"]))
+    return days, dict(fred={"DFII10": dfii}, cboe={}, prices={"^GSPC": px}, constituents={}, aaii=aaii, pcr=pcr,
+                      cape=cape, factset=fs, margin=margin)
+
+
+def test_compute_new_indicators():
+    days, kw = _fixture()
+    res, extra = compute(Data(**kw), days[-1])
     assert abs(res["s_aaii_spread"]["value"] - (0 + 0 + 0 + 10) / 4) < 1e-9
     assert res["b_aaii_bear"]["value"] == 35.0
     assert abs(res["s_pcr10"]["value"] - 0.65) < 1e-9
-    assert res["v_cape"]["value"] == 39.0
-    assert res["v_fwdpe"]["value"] == 17.1
-    assert abs(res["v_erp"]["value"] - (100 / 17.1 - 1.9)) < 1e-3
+    # CAPE 与远期市盈率按当日收盘折算：月度/公布值 × 当日收盘 ÷ 各自对应的价格
+    assert abs(res["v_cape"]["value"] - 39.0 * 7400 / 7200) < 1e-3
+    assert res["v_cape"]["data_date"] == "2026-11-01"
+    pe = 17.1 * 7400 / 7000
+    assert abs(res["v_fwdpe"]["value"] - pe) < 1e-3
+    assert abs(res["v_erp"]["value"] - (100 / pe - 2.0)) < 1e-3      # 实际利率取 asof 之前最新的一期
     assert "e_beat_reaction" not in res      # 财报季外没有这一项，记缺失
     assert "e_eps4w" not in res              # 只有一期，算不出 4 周变化
+    # 融资余额同比：11 月数据 12-21 才可用，12-03 只能用 10 月的
+    assert abs(res["s_margin_yoy"]["value"] - 25.0) < 1e-9 and res["s_margin_yoy"]["data_date"] == "2026-10-31"
+    assert extra["margin"]["month"] == "2026-10"
+
+
+def test_compute_without_reference_prices_falls_back_to_published():
+    days, kw = _fixture(ref_close=np.nan, cape_price=np.nan)
+    res, _ = compute(Data(**kw), days[-1])
+    assert res["v_cape"]["value"] == 39.0 and "未折算" in res["v_cape"]["source"]
+    assert res["v_fwdpe"]["value"] == 17.1 and "未折算" in res["v_fwdpe"]["source"]
+
+
+def test_margin_not_used_before_available_or_without_year_ago():
+    days, kw = _fixture()
+    res, _ = compute(Data(**kw), pd.Timestamp("2026-11-20"))        # 10 月数据 11-21 才可用
+    assert "s_margin_yoy" not in res
+    kw["margin"] = kw["margin"].iloc[1:]                              # 没有上年同月
+    res, _ = compute(Data(**kw), days[-1])
+    assert "s_margin_yoy" not in res
+
+
+def test_load_finra_margin(tmp_path):
+    from monitor.external import load_finra_margin
+    from monitor.sources import FetchLog
+    f = tmp_path / "finra_margin.csv"
+    f.write_text("month,debit_musd,available_from,source,entered_utc\n"
+                 "2025-10,1183654,2025-11-21,x,y\n2026-10,1448360,2026-11-21,x,y\nbad,1,2026-01-01,x,y\n")
+    df = load_finra_margin(FetchLog(), f)
+    assert list(df.index) == [pd.Timestamp("2025-10-31"), pd.Timestamp("2026-10-31")]
+    assert df["debit_musd"].iloc[-1] == 1448360
+    assert load_finra_margin(FetchLog(), tmp_path / "none.csv") is None

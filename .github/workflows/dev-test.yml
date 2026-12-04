@@ -1,0 +1,48 @@
+name: dev-test
+# 开发分支上用真实数据试跑：结果只提交到 dev 分支，不影响 main 和四份报告。
+on:
+  push:
+    branches: [dev]
+permissions:
+  contents: write
+concurrency:
+  group: dev-test
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Tests
+        continue-on-error: true
+        run: python -m pytest -q 2>&1 | tail -15 | tee data/logs/dev_tests.txt
+      - name: Gate samples
+        run: |
+          for t in 2026-12-04T13:05:00Z 2026-12-04T15:40:00Z 2026-12-04T22:15:00Z 2026-12-05T07:30:00Z 2026-07-06T12:05:00Z; do
+            MONITOR_NOW_UTC=$t python3 tools/should_run.py schedule data/latest.json | tr '\n' ' '; echo " <- $t"
+          done | tee data/logs/dev_gate.txt
+      - name: Run
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RUN_EVENT: push
+          RUN_SLOT: push
+        run: |
+          set -o pipefail
+          python -m monitor.run 2>&1 | grep -v "^\[compute\]" | tee data/logs/last_run.txt
+          python tools/report_tool.py brief > data/logs/dev_brief.txt 2>&1 || true
+          python tools/report_tool.py logrow >> data/logs/dev_brief.txt 2>&1 || true
+      - name: Commit to dev
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "dev data: test run $(date -u +%FT%TZ)" || echo "nothing to commit"
+          git push origin HEAD:dev

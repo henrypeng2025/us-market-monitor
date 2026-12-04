@@ -1,4 +1,4 @@
-"""按评分规则 v0.2 计算各指标在某个日期（asof）的数值。
+"""按评分规则计算各指标在某个日期（asof）的数值。
 
 所有计算只用 asof 当天及之前的数据。返回 {指标id: (数值, 数据日期, 来源说明)}，拿不到的指标不出现在结果里。
 """
@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .rules import MAX_AGE_DAYS
+from .rules import HARD_TRIGGERS, JUDGE, MAX_AGE_DAYS
 from .sources import FRED_SERIES
 
 
@@ -16,15 +16,17 @@ class Data:
 
     def __init__(self, fred: dict, cboe: dict, prices: dict, constituents: dict,
                  aaii: pd.DataFrame | None = None, pcr: pd.Series | None = None,
-                 cape: pd.Series | None = None, factset: pd.DataFrame | None = None):
+                 cape: pd.DataFrame | None = None, factset: pd.DataFrame | None = None,
+                 margin: pd.DataFrame | None = None):
         self.fred = {k: v for k, v in fred.items() if v is not None}
         self.cboe = {k: v for k, v in cboe.items() if v is not None}
         self.prices = prices          # {ticker: OHLCV DataFrame}
         self.constituents = constituents
         self.aaii = aaii              # 周度：bull / neutral / bear（%）
         self.pcr = pcr                # 日度：Cboe 股票认沽/认购比
-        self.cape = cape              # 月度：Shiller CAPE
+        self.cape = cape              # 月度：Shiller 的 cape 与当月价格 price（用于按当日收盘折算）
         self.factset = factset        # 周度：FactSet Earnings Insight 解析结果
+        self.margin = margin          # 月度：FINRA 融资余额（人工录入，含 available_from）
         self._breadth = None
         self._eps4w = None
         if factset is not None:
@@ -202,7 +204,15 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         for k in ("t_vix", "b_vix", "s_vix"):
             put(k, vix.iloc[-1], d, "Cboe VIX")
         extra["vix_close"] = round(float(vix.iloc[-1]), 2)
-        extra["sigma_pct"] = round(float(vix.iloc[-1]) / 15.9, 3)
+        extra["vix_date"] = str(d.date())
+        # sigma_pct：下一个交易日的预期波幅（用 asof 当天的 VIX 收盘）
+        extra["sigma_pct"] = round(float(vix.iloc[-1]) / JUDGE["sigma_divisor"], 3)
+    if vix is not None and spx is not None:
+        # sigma_session_pct：asof 这个交易日自己的预期波幅（用它前一个交易日的 VIX 收盘）
+        prior = vix[vix.index < spx.index[-1]]
+        if len(prior) and (spx.index[-1] - prior.index[-1]).days <= MAX_AGE_DAYS["daily"]:
+            extra["sigma_session_pct"] = round(float(prior.iloc[-1]) / JUDGE["sigma_divisor"], 3)
+            extra["sigma_session_vix_date"] = str(prior.index[-1].date())
     if vix is not None and vix3m is not None:
         ratio = (vix / vix3m).dropna()
         if len(ratio) and _fresh(ratio, asof, "daily"):
@@ -210,6 +220,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
             for k in ("t_vix_term", "b_vix_term", "s_vix_term"):
                 put(k, ratio.iloc[-1], d, "Cboe VIX/VIX3M")
             extra["vix_term_ratio"] = round(float(ratio.iloc[-1]), 4)
+            extra["vix_term_date"] = str(d.date())
             # 连续大于 1 的天数（硬触发用）
             streak = 0
             for v in ratio.iloc[::-1]:
@@ -234,6 +245,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         now = float(hy.iloc[-1])
         put("s_hy", now, d, "FRED BAMLH0A0HYM2")
         extra["hy_oas"] = round(now, 3)
+        extra["hy_oas_date"] = str(d.date())
         v1m = _value_before(hy, d - pd.Timedelta(days=30))
         v3m = _value_before(hy, d - pd.Timedelta(days=91))
         if v1m is not None:
@@ -279,6 +291,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         full = data.fred["STLFSI4"]
         hist = full[full.index <= asof]
         extra["stlfsi4"] = round(float(stl.iloc[-1]), 4)
+        extra["stlfsi4_date"] = str(d.date())
         extra["stlfsi4_p95"] = round(float(hist.quantile(0.95)), 4)
     nfci = fred("NFCI")
     if nfci is not None:
@@ -289,6 +302,13 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         if len(spread):
             put("s_sofr_iorb", spread.iloc[-1], spread.index[-1], "FRED SOFR、IORB")
             extra["sofr_iorb_bp_last3"] = [round(float(x), 1) for x in spread.iloc[-3:]]
+            extra["sofr_iorb_date"] = str(spread.index[-1].date())
+            win = HARD_TRIGGERS["sofr_iorb"]["median_window"]
+            last = spread.iloc[-win:]
+            # 中位数只在这 10 个读数确实是最近两周多的数据时才算
+            if len(last) == win and (last.index[-1] - last.index[0]).days <= 2 * win:
+                extra["sofr_iorb_bp_last10"] = [round(float(x), 1) for x in last]
+                extra["sofr_iorb_median10"] = round(float(last.median()), 2)
     walcl, tga, rrp = fred("WALCL"), fred("WTREGEN"), _upto(data.fred.get("RRPONTSYD"), asof)
     if walcl is not None and tga is not None and rrp is not None:
         idx = walcl.index
@@ -307,6 +327,7 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
     if sahm is not None:
         put("s_sahm", sahm.iloc[-1], sahm.index[-1], "FRED SAHMREALTIME")
         extra["sahm"] = round(float(sahm.iloc[-1]), 3)
+        extra["sahm_date"] = str(sahm.index[-1].date())
     icsa = fred("ICSA")
     if icsa is not None and len(icsa) > 56:
         ma4 = icsa.rolling(4).mean().dropna()
@@ -368,10 +389,21 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
                 and (pc.index[-1] - pc.index[-10]).days <= 20:
             put("s_pcr10", pc.iloc[-10:].mean(), pc.index[-1], "Cboe 每日期权统计（股票认沽/认购比，10 日均值）")
             extra["pcr_equity_last"] = round(float(pc.iloc[-1]), 2)
+    spx_now = None if spx is None or (asof - spx.index[-1]).days > MAX_AGE_DAYS["daily"] else float(spx.iloc[-1])
     if data.cape is not None:
         cp = data.cape[data.cape.index <= asof]
         if len(cp) and (asof - cp.index[-1]).days <= MAX_AGE_DAYS["monthly"]:
-            put("v_cape", cp.iloc[-1], cp.index[-1], "Shiller ie_data.xls（月度）")
+            row, d = cp.iloc[-1], cp.index[-1]
+            monthly, ref = float(row["cape"]), row.get("price")
+            if spx_now is not None and pd.notna(ref) and ref > 0:
+                # CAPE = 价格 ÷ 10 年平均实际盈利；月内盈利分母基本不变，所以按 当日收盘 ÷ 该月表内价格 折算
+                scaled = monthly * spx_now / float(ref)
+                put("v_cape", scaled, d, f"Shiller ie_data.xls（{d:%Y-%m} 月度值 {monthly:.2f}，表内价格 {float(ref):.2f}，按当日收盘折算）")
+                extra["cape"] = {"month": f"{d:%Y-%m}", "monthly": round(monthly, 2), "price_ref": round(float(ref), 2),
+                                 "scaled": round(scaled, 2)}
+            else:
+                put("v_cape", monthly, d, "Shiller ie_data.xls（月度值，未折算）")
+                extra["cape"] = {"month": f"{d:%Y-%m}", "monthly": round(monthly, 2), "price_ref": None, "scaled": None}
     if data.factset is not None:
         fs = data.factset[data.factset.index <= asof]
         if len(fs) and (asof - fs.index[-1]).days <= MAX_AGE_DAYS["weekly"]:
@@ -379,12 +411,22 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
             d = fs.index[-1]
             src = f"FactSet Earnings Insight {d.date()}"
             if pd.notna(last["fwd_pe"]):
-                put("v_fwdpe", last["fwd_pe"], d, src)
+                published = float(last["fwd_pe"])
+                ref = last.get("ref_close")
+                if spx_now is not None and pd.notna(ref) and ref > 0:
+                    # 周报的市盈率对应它引用的那个收盘价；远期 EPS = 该收盘价 ÷ 市盈率，再用当日收盘重算市盈率
+                    pe = published * spx_now / float(ref)
+                    pe_src = f"{src}（公布值 {published:.1f}，对应收盘 {float(ref):.2f}，按当日收盘折算）"
+                else:
+                    pe = published
+                    pe_src = f"{src}（公布值，未折算）"
+                put("v_fwdpe", pe, d, pe_src)
                 real = fred("DFII10")
-                rv = None if real is None else _value_before(real, d)
-                if rv is not None:
-                    put("v_erp", 100 / last["fwd_pe"] - rv, d, f"{src}；FRED DFII10")
-                extra["factset"] = {"date": str(d.date()), "fwd_pe": float(last["fwd_pe"]),
+                if real is not None:
+                    put("v_erp", 100 / pe - float(real.iloc[-1]), min(d, real.index[-1]),
+                        f"{pe_src}；FRED DFII10 {real.index[-1].date()}")
+                extra["factset"] = {"date": str(d.date()), "fwd_pe": published,
+                                    "ref_close": None if pd.isna(ref) else float(ref), "fwd_pe_scaled": round(pe, 2),
                                     "eps_chg_since": last["anchor"], "eps_chg": last["eps_chg"],
                                     "beat_quarter": last["beat_quarter"], "pct_reported": last["pct_reported"]}
             if pd.notna(last["beat_reaction"]):
@@ -393,6 +435,17 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
             e4 = data._eps4w[data._eps4w.index <= asof]
             if len(e4) and (asof - e4.index[-1]).days <= MAX_AGE_DAYS["weekly"]:
                 put("e_eps4w", e4.iloc[-1], e4.index[-1], "FactSet Earnings Insight（由每周'自上季末以来远期 EPS 变化'推算）")
+    if data.margin is not None and len(data.margin):
+        # FINRA 在次月第三周公布；只用 available_from 不晚于 asof 的月份，回填时也不提前使用
+        m = data.margin[data.margin["available_from"] <= asof]
+        if len(m):
+            d = m.index[-1]                      # 月末日期
+            prev = d - pd.DateOffset(years=1) + pd.offsets.MonthEnd(0)
+            if prev in data.margin.index and (asof - d).days <= MAX_AGE_DAYS["monthly"]:
+                now_v, old_v = float(m["debit_musd"].iloc[-1]), float(data.margin.loc[prev, "debit_musd"])
+                put("s_margin_yoy", (now_v / old_v - 1) * 100, d,
+                    f"FINRA 融资统计（{d:%Y-%m} 借方余额 {now_v:,.0f} 百万美元，上年同月 {old_v:,.0f}；人工录入）")
+                extra["margin"] = {"month": f"{d:%Y-%m}", "debit_musd": now_v, "year_ago_musd": old_v}
 
     # ---------- 报告用关键价位 ----------
     levels = {}
@@ -417,8 +470,10 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
             "sma50": round(float(df["Close"].iloc[-50:].mean()), 2),
             "sma200": round(float(df["Close"].iloc[-200:].mean()), 2),
             "high_52w": round(float(df["Close"].iloc[-252:].max()), 2),
+            "prev_close": round(float(df["Close"].iloc[-2]), 2),
         }
         if t == "^GSPC" and levels[t]["volume_vs_prev"] is not None:
-            levels[t]["distribution_day"] = bool(levels[t]["change_pct"] <= -0.2 and levels[t]["volume_vs_prev"] > 1)
+            levels[t]["distribution_day"] = bool(levels[t]["change_pct"] <= -JUDGE["distribution_drop_pct"]
+                                                   and levels[t]["volume_vs_prev"] > 1)
     extra["key_levels"] = levels
     return res, extra

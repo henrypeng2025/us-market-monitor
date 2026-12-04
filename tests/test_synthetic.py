@@ -53,8 +53,214 @@ def test_level_state():
              "triggers": [{"rule": "x", "min_level": "L3"}] if i < 3 else []} for i in range(16)]
     out = run_level_state(rows)
     assert out[2]["level_rule"] == "L3"
-    assert out[11]["level_rule"] == "L3" and out[11]["downgrade_days"] == 9
-    assert out[12]["level_rule"] == "L2"
+    assert out[11]["level_rule"] == "L3" and out[11]["downgrade_days"] == 9 and out[11]["downgrade_floor"] == "L2"
+    assert out[12]["level_rule"] == "L2" and out[12]["downgrade_days"] == 0
+
+
+def test_level_state_seed_continues_count():
+    """窗口从降级计数中途开始：带上前一天的状态，结果应与不切窗口时一致。"""
+    full = [{"date": i, "systemic_score": 25, "systemic_coverage": 90,
+             "triggers": [{"rule": "x", "min_level": "L3"}] if i < 3 else []} for i in range(16)]
+    ref = run_level_state([dict(r) for r in full])
+    cut = 8
+    seed = {k: ref[cut - 1][k] for k in ("level_rule", "downgrade_days", "downgrade_floor")}
+    tail = run_level_state([dict(r) for r in full[cut:]], seed)
+    assert [r["level_rule"] for r in tail] == [r["level_rule"] for r in ref[cut:]]
+    assert [r["downgrade_days"] for r in tail] == [r["downgrade_days"] for r in ref[cut:]]
+    # 不带种子就是冷启动：第一天直接取当日等级
+    assert run_level_state([dict(r) for r in full[cut:]])[0]["level_rule"] == "L2"
+
+
+def test_level_state_low_coverage_freezes():
+    rows = [{"date": 0, "systemic_score": 45, "systemic_coverage": 90, "triggers": []},
+            {"date": 1, "systemic_score": 10, "systemic_coverage": 50, "triggers": []}]
+    out = run_level_state(rows)
+    assert out[1]["level_rule"] == "L3" and out[1]["downgrade_days"] == 0
+
+
+def test_hard_trigger_sofr_rule():
+    from monitor.scoring import hard_trigger_checks, hard_triggers
+    # 月末两三天的跳升（13、12、9bp）：旧规则差一点触发，新规则看 10 日中位数，不触发
+    assert not hard_triggers({"sofr_iorb_bp_last3": [13, 12, 11], "sofr_iorb_median10": 3.0})
+    # 持续压力：10 日中位数高于 10bp
+    t = hard_triggers({"sofr_iorb_bp_last3": [11, 12, 11], "sofr_iorb_median10": 11.0})
+    assert t and t[0]["min_level"] == "L3" and "中位数" in t[0]["rule"]
+    # 急性压力：连续 3 天高于 25bp（2019 年 9 月那种）
+    t = hard_triggers({"sofr_iorb_bp_last3": [33, 315, 45], "sofr_iorb_median10": 8.0})
+    assert t and "连续 3 天" in t[0]["rule"]
+    assert not hard_triggers({"sofr_iorb_bp_last3": [60, 75, 20], "sofr_iorb_median10": 5.0})
+    # 其余几条
+    ids = {c["id"]: c for c in hard_trigger_checks({"hy_oas": 8.5, "stlfsi4": 2.0, "stlfsi4_p95": 1.5,
+                                                    "vix_term_above1_streak": 5, "sahm": 0.5})}
+    assert ids["hy_oas"]["min_level"] == "L4" and ids["stlfsi4"]["min_level"] == "L4"
+    assert ids["vix_term"]["triggered"] and ids["sahm"]["triggered"] and not ids["sofr_iorb"]["triggered"]
+    assert all(not c["triggered"] for c in hard_trigger_checks({}))
+
+
+def _day(i, mid, close=110.0, sma=100.0, slope=1.0, a200=60.0, **kw):
+    d = {"date": f"d{i:03d}", "mid": mid, "mid_cov": 100, "top": 40.0, "top_cov": 90, "bottom": 10.0, "bottom_cov": 100,
+         "level_rule": "L1", "close": close, "sma200": sma, "slope": slope, "above200": a200, "hy3m_chg": -10.0}
+    d.update(kw)
+    return d
+
+
+def test_market_state_machine():
+    from monitor.state import run_market_state
+    days = [_day(i, 70) for i in range(25)]                 # 牛市条件第 20 天满足
+    days += [_day(25, 49)]                                   # 跌破 50 → 趋势转换
+    days += [_day(26 + i, 55) for i in range(60)]            # 60 个交易日都不满足任何进入条件
+    days += [_day(86, 55)]                                   # 观察期满 → 震荡
+    out = run_market_state(days)
+    assert [d["market_state"] for d in out[:19]] == ["未定"] * 19
+    assert out[19]["market_state"] == "牛市" and out[19]["state_event"].startswith("满足牛市")
+    assert out[24]["market_state"] == "牛市" and out[24]["state_days"] == 6
+    assert out[25]["market_state"] == "趋势转换" and "跌破 50" in out[25]["state_event"] and out[25]["state_prev"] == "牛市"
+    assert out[84]["market_state"] == "趋势转换" and out[84]["state_days"] == 60
+    assert out[85]["market_state"] == "震荡" and "观察满" in out[85]["state_event"]
+    assert out[86]["market_state"] == "震荡" and out[86]["state_days"] == 2
+
+
+def test_market_state_other_paths():
+    from monitor.state import run_market_state
+    # 牛市 → 顶部风险高且中期趋势 4 周掉 10 分以上 → 趋势转换（中期趋势仍在 50 以上）
+    days = [_day(i, 80) for i in range(25)] + [_day(25, 68, top=72.0)]
+    out = run_market_state(days)
+    assert out[25]["market_state"] == "趋势转换" and "顶部风险" in out[25]["state_event"]
+    # 顶部风险覆盖率不足时不触发
+    days = [_day(i, 80) for i in range(25)] + [_day(25, 68, top=72.0, top_cov=50)]
+    assert run_market_state(days)[25]["market_state"] == "牛市"
+    # 熊市：全部条件满足才进入；底部形成达到 60 → 趋势转换
+    bear = dict(close=90.0, sma=100.0, slope=-1.0, a200=30.0, level_rule="L3")
+    days = [_day(i, 30, **bear) for i in range(20)] + [_day(20, 30, bottom=65.0, **bear)]
+    out = run_market_state(days)
+    assert out[19]["market_state"] == "熊市" and out[20]["market_state"] == "趋势转换"
+    # 熊市缺一条（风险等级 L2 且信用利差在收窄）不进入
+    weak = dict(bear, level_rule="L2")
+    assert run_market_state([_day(i, 30, **weak) for i in range(25)])[-1]["market_state"] == "未定"
+    # 震荡：30 天在 35–60 且 200 日线走平；进入满 10 天后连续 10 天高于 60 才触发转换
+    days = [_day(i, 50, slope=0.2) for i in range(30)] + [_day(30 + i, 65, slope=0.2) for i in range(12)]
+    out = run_market_state(days)
+    assert out[29]["market_state"] == "震荡"
+    assert out[38]["market_state"] == "震荡" and out[39]["market_state"] == "趋势转换"
+    # 200 日线不平就不算震荡
+    assert run_market_state([_day(i, 50, slope=1.0) for i in range(40)])[-1]["market_state"] == "未定"
+    # 覆盖率不足或缺数据的日子：状态不变，也不计入天数
+    days = [_day(i, 70) for i in range(20)] + [_day(20, 10, mid_cov=50), _day(21, None), _day(22, 70)]
+    out = run_market_state(days)
+    assert [d["market_state"] for d in out[20:]] == ["牛市"] * 3 and out[22]["state_days"] == 2
+
+
+def test_market_state_seed_matches_uncut_run():
+    from monitor.state import run_market_state
+    days = [_day(i, 70) for i in range(25)] + [_day(25, 49)] + [_day(26 + i, 62) for i in range(30)]
+    ref = run_market_state([dict(d) for d in days])
+    cut = 30
+    seed = {"state": ref[cut - 1]["market_state"], "since": ref[cut - 1]["state_since"], "days": ref[cut - 1]["state_days"],
+            "prev": ref[cut - 1]["state_prev"], "mids": [d["mid"] for d in days[:cut]]}
+    tail = run_market_state([dict(d) for d in days[cut:]], seed)
+    assert [d["market_state"] for d in tail] == [d["market_state"] for d in ref[cut:]]
+    assert [d["state_days"] for d in tail] == [d["state_days"] for d in ref[cut:]]
+    assert ref[-1]["market_state"] == "牛市"                 # 62 连续 20 天后重新满足牛市条件
+
+
+def test_judge_rules():
+    from monitor import judge
+    assert judge.move_verdict(0.3, 1.0) == "上涨" and judge.move_verdict(-0.3, 1.0) == "下跌"
+    assert judge.move_verdict(0.29, 1.0) == "持平" and judge.move_verdict(0.5, None) is None
+    assert judge.fmt_move(-0.8, 1.161) == "下跌 −0.80%（0.7σ）"
+    assert judge.signal_short_trend(55) == "偏多" and judge.signal_short_trend(45) == "偏空"
+    assert judge.signal_short_trend(50) == "中性"
+    assert judge.signal_close_location(0.7) == "偏多" and judge.signal_close_location(0.2) == "偏空"
+    t = judge.tendency(["偏多", "偏多", "偏多"], coverage=85)
+    assert t["tendency"] == "偏多" and t["confidence"] == "中"       # 三个同向本应为高，校准前封顶为中
+    assert judge.tendency(["偏多", "偏空", "偏多"])["confidence"] == "中"
+    t = judge.tendency(["偏多", "偏空", "中性"])
+    assert t["tendency"] == "中性" and t["confidence"] == "低"
+    assert judge.tendency(["偏多", "偏多", "中性"], coverage=60)["confidence"] == "低"
+    assert judge.intraday_check("偏空", -0.5, 1.0, True)["result"] == "符合"
+    assert judge.intraday_check("偏空", -0.5, 1.0, False)["result"] == "部分符合"
+    assert judge.intraday_check("偏空", 0.5, 1.0, True)["result"] == "不符"
+    assert judge.intraday_check("中性", 0.1, 1.0, None)["result"] == "符合"
+    assert judge.review_day("偏多", 0.5, 1.0, None)["result"] == "正确"
+    assert judge.review_day("偏多", -0.5, 1.0, 0.6)["result"] == "过早"
+    assert judge.review_day("偏多", -0.5, 1.0, 0.4)["result"] == "误报"
+    assert judge.review_day("偏空", 0.5, 1.0, -0.6)["result"] == "过早"
+    assert judge.review_day("中性", 1.2, 1.0, None)["result"] == "漏报"
+    assert judge.review_day("中性", 0.6, 1.0, None)["result"] == "未兑现"
+    assert judge.review_day("偏多", 0.1, 1.0, None)["result"] == "未兑现"
+    assert judge.top_label(80, 61) == "顶部预警" and judge.top_label(75, 40) == "高脆弱、未触发"
+    assert judge.top_label(50, 40) == ""
+    assert judge.band("trend", 70) == "强上升趋势" and judge.band("trend", 29.9) == "下降趋势"
+    assert judge.band("top", 50) == "风险在积累" and judge.band("bottom", 10) == "未见底部特征"
+
+
+def test_gate_time_slots():
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    sys_path_tools()
+    import should_run as g
+    et = ZoneInfo("America/New_York")
+
+    def at(s):
+        return dt.datetime.fromisoformat(s).replace(tzinfo=et)
+
+    done = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": True}}
+    assert g.decide("push", at("2026-12-04 03:00"), None)["run"] is True
+    assert g.decide("schedule", at("2026-12-04 08:10"), done) == {"run": True, "slot": "premarket", "reason": "本时段第一次运行"}
+    assert g.decide("schedule", at("2026-12-04 07:05"), done)["run"] is False        # 不在任何时段
+    assert g.decide("schedule", at("2026-12-04 08:50"), done)["run"] is False        # 离盘前报告太近
+    assert g.decide("schedule", at("2026-12-04 10:45"), done)["slot"] == "midday"
+    assert g.decide("schedule", at("2026-12-04 16:15"), done)["run"] is False        # 收盘数据还没稳定
+    assert g.decide("schedule", at("2026-12-04 18:45"), done)["run"] is False        # 今天傍晚已有完整结果
+    half = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": False}}
+    assert g.decide("schedule", at("2026-12-04 18:45"), half)["run"] is True         # 不完整就重跑
+    assert g.decide("schedule", at("2026-12-07 17:20"), done)["run"] is True         # 换了一天
+    assert g.decide("schedule", at("2026-12-05 02:30"), done)["run"] is False        # 周六：上次完整，不重跑
+    assert g.decide("schedule", at("2026-12-05 02:30"), half)["slot"] == "weekend"
+    assert g.decide("schedule", at("2026-12-05 12:00"), half)["run"] is False
+    # 工作流里排的每个 UTC 时间点，冬令时和夏令时各落在哪个时段
+    utc = dt.timezone.utc
+    crons = ["12:05", "12:20", "13:05", "13:20", "14:40", "14:58", "15:40", "15:58", "21:15", "22:15", "23:45"]
+    for day, expect in (("2026-12-07", {"13:05": "premarket", "13:20": "premarket", "15:40": "midday", "15:58": "midday",
+                                         "22:15": "evening", "23:45": "evening"}),
+                        ("2026-07-06", {"12:05": "premarket", "12:20": "premarket", "14:40": "midday", "14:58": "midday",
+                                         "21:15": "evening", "22:15": "evening", "23:45": "evening"})):
+        got = {c: g.slot_of(dt.datetime.fromisoformat(f"{day}T{c}:00").replace(tzinfo=utc).astimezone(et)) for c in crons}
+        assert {k: v for k, v in got.items() if v} == expect, (day, got)
+    # 冬令时傍晚的第三个时间点是次日 00:30 UTC
+    assert g.slot_of(dt.datetime(2026, 12, 8, 0, 30, tzinfo=utc).astimezone(et)) == "evening"
+    assert g.slot_of(dt.datetime(2026, 7, 7, 0, 30, tzinfo=utc).astimezone(et)) is None
+
+
+def sys_path_tools():
+    import sys
+    from pathlib import Path
+    p = str(Path(__file__).resolve().parents[1] / "tools")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+
+def test_trim_unclosed_and_cutoff():
+    import datetime as dt
+    idx = pd.to_datetime(["2026-12-02", "2026-12-03", "2026-12-04"])
+    frames = {"A": pd.DataFrame({"Close": [1.0, 2.0, 3.0]}, index=idx)}
+    utc = dt.timezone.utc
+    # 美东 11:00（盘中）：今天这根不算
+    cut = run.session_cutoff(dt.datetime(2026, 12, 4, 16, 0, tzinfo=utc))
+    assert cut == dt.date(2026, 12, 3)
+    assert run.trim_unclosed(frames, cut) == 1 and len(frames["A"]) == 2
+    # 美东 16:29 仍不算，16:30 起算
+    assert run.session_cutoff(dt.datetime(2026, 12, 4, 21, 29, tzinfo=utc)) == dt.date(2026, 12, 3)
+    assert run.session_cutoff(dt.datetime(2026, 12, 4, 21, 30, tzinfo=utc)) == dt.date(2026, 12, 4)
+    # 夏令时：美东 16:30 = 20:30 UTC
+    assert run.session_cutoff(dt.datetime(2026, 7, 6, 20, 30, tzinfo=utc)) == dt.date(2026, 7, 6)
+
+
+def test_rules_rendering_in_sync():
+    sys_path_tools()
+    import render_rules
+    assert render_rules.OUT.exists(), "先运行 python tools/render_rules.py"
+    assert render_rules.OUT.read_text(encoding="utf-8") == render_rules.render()
 
 
 def test_full_run(tmp_path, monkeypatch):
@@ -62,6 +268,8 @@ def test_full_run(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "collect", lambda: (data, sources.FetchLog()))
     monkeypatch.setattr(run, "DATA", tmp_path)
     monkeypatch.setenv("BACKFILL_DAYS", "60")
+    monkeypatch.setenv("RUN_EVENT", "schedule")
+    monkeypatch.setenv("RUN_SLOT", "evening")
     run.BACKFILL_DAYS = 60
     assert run.main() == 0
     out = json.loads((tmp_path / "latest.json").read_text())
@@ -69,15 +277,70 @@ def test_full_run(tmp_path, monkeypatch):
     for k in ("short_trend", "mid_trend", "top_trigger", "bottom", "systemic"):
         assert r[k]["score"] is not None, k
         assert 0 <= r[k]["score"] <= 100
-    assert r["top_fragility"]["score"] is None          # 全部外部指标
+    assert r["top_fragility"]["score"] is None          # 合成数据里没有估值与情绪指标
     assert r["short_trend"]["missing_external"] == ["fl_etf20"]
     assert r["systemic"]["coverage"] == 100.0
     assert out["systemic_level"]["rule_level"] in ("L1", "L2", "L3", "L4", "L5")
     assert out["key_levels"]["^GSPC"]["close_location"] is not None
-    hist = (tmp_path / "history" / "readings.csv").read_text().splitlines()
-    assert len(hist) == 61
-    # 二次运行：live 行保留
+    # 新增的输出
+    assert out["market_state"]["state"] in ("牛市", "熊市", "震荡", "趋势转换", "未定")
+    assert out["provisional_state"]["state"] == out["market_state"]["state"]
+    assert len(out["hard_trigger_checks"]) == 5
+    j = out["judgement"]
+    assert j["session"]["result"] in ("上涨", "下跌", "持平") and j["session"]["log_text"]
+    assert j["next_session"]["signal_1_short_trend"]["verdict"] in ("偏多", "偏空", "中性")
+    assert out["run"]["slot"] == "evening" and out["run"]["complete"] is False      # 合成数据没有认沽/认购比
+    assert out["indicators"]["s_margin_yoy"]["status"] == "manual"
+    assert out["indicators"]["fl_etf20"]["status"] == "external"
+    hist = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
+    assert len(hist) == 60 and hist["live"].tolist()[-1] == 1 and hist["live"].sum() == 1
+    for c in ("market_state", "state_days", "spx_o2c_pct", "sigma_session_pct", "rules_version", "downgrade_floor"):
+        assert c in hist.columns
+    first = hist.copy()
+
+    # 第二次运行（推送测试）：同一天的实时标记保留
+    monkeypatch.setenv("RUN_EVENT", "push")
     assert run.main() == 0
-    print(json.dumps({k: (v["score"], v["coverage"]) for k, v in r.items()}, ensure_ascii=False))
-    print(out["systemic_level"])
-    print(out["provisional_state"])
+    hist2 = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
+    assert hist2["live"].tolist()[-1] == 1 and len(hist2) == 60
+
+    # 窗口缩短后再跑：窗口之前的行原样保留，窗口内用前一行留下的状态接着算，结果与完整重算一致
+    monkeypatch.setenv("BACKFILL_DAYS", "20")
+    run.BACKFILL_DAYS = 20
+    assert run.main() == 0
+    hist3 = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
+    assert len(hist3) == 60
+    for c in ("level_rule", "downgrade_days", "market_state", "state_days"):
+        assert hist3[c].fillna("").astype(str).tolist() == first[c].fillna("").astype(str).tolist(), c
+
+
+def test_report_tool_commands(tmp_path, monkeypatch):
+    """报告用工具的每个子命令都能在管线结果上跑通。"""
+    import subprocess
+    import sys
+    from pathlib import Path
+    data = synth()
+    monkeypatch.setattr(run, "collect", lambda: (data, sources.FetchLog()))
+    monkeypatch.setattr(run, "DATA", tmp_path)
+    monkeypatch.setenv("RUN_EVENT", "schedule")
+    run.BACKFILL_DAYS = 40
+    assert run.main() == 0
+    tool = str(Path(__file__).resolve().parents[1] / "tools" / "report_tool.py")
+    env = dict(__import__("os").environ, MONITOR_DATA_DIR=str(tmp_path))
+
+    def call(*args):
+        r = subprocess.run([sys.executable, tool, *args], capture_output=True, text=True, env=env)
+        assert r.returncode == 0, r.stderr[-800:]
+        return r.stdout
+
+    out = call("brief")
+    for word in ("== 读数 ==", "硬触发逐条检查", "== 市场状态 ==", "信号一", "== 关键价位 =="):
+        assert word in out
+    assert "倾向：" in call("premarket", "--signal3", "中性")
+    assert "写入日志：" in call("intraday", "--tendency", "偏空", "--open", "7400", "--now", "7370", "--base-case", "yes")
+    row = call("logrow")
+    assert "维度子分：短期 " in row and "收盘结果" in row
+    assert "准确率" in call("review", "--tendency", "2026-12-01=偏多", "--tendency", "2026-12-02=中性")
+    res = call("rescore", "--set", "fl_etf20=0.35@2026-12-03")
+    assert "资金流 58.8（1/1）" in res and "覆盖率 100%" in res
+    assert "未采用" in call("rescore", "--set", "fl_etf20=0.35@2026-11-01")     # 过期的数字不计分
