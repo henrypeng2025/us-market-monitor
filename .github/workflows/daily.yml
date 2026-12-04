@@ -74,6 +74,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "event=${{ github.event_name }} slot=${{ steps.gate.outputs.slot }} run_id=${{ github.run_id }} outcome=${{ steps.run.outcome }} utc=$(date -u +%FT%TZ)" > data/logs/last_run_meta.txt
+          # 仓库是公开的：结果里查出财产、持仓、账户、密钥或身份信息就不提交（tools/privacy_check.py）
+          python3 tools/privacy_check.py data || { echo "隐私检查未通过，本次结果不提交"; exit 1; }
           git add data
           git commit -m "data: ${{ github.event_name }} ${{ steps.gate.outputs.slot }} run $(date -u +%F)" || echo "nothing to commit"
           git pull --rebase origin main || true

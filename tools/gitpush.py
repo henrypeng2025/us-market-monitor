@@ -3,6 +3,7 @@
 定时报告的会话里，仓库是任务启动时克隆好的，当前分支不一定是 main（可能是 claude/ 开头的工作分支），
 也不一定设了上游分支和提交身份。所以这里不依赖当前分支：提交后一律推送到 origin 的 main，
 被拒绝时先把 origin/main 变基进来再推。
+仓库是公开的：提交之前先对要提交的文件做隐私检查（tools/privacy_check.py），查出问题就不提交、不推送。
 """
 from __future__ import annotations
 
@@ -20,10 +21,22 @@ def staged_changes(root: Path) -> bool:
     return git(root, "diff", "--cached", "--quiet").returncode != 0
 
 
+def privacy_problems(root: Path) -> list[str]:
+    """暂存区里将要提交的文件做隐私检查（tools/privacy_check.py）。仓库是公开的，查出问题就不提交。"""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import privacy_check
+    names = git(root, "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").stdout.split("\0")
+    return privacy_check.scan([root / n for n in names if n])
+
+
 def commit_and_push(root: Path, msg: str, tries: int = 4) -> tuple[bool, str]:
     """提交已暂存的改动并推送到 main。返回（是否成功，说明）。没有暂存改动时返回 (True, "nothing")。"""
     if not staged_changes(root):
         return True, "nothing"
+    problems = privacy_problems(root)
+    if problems:
+        return False, "隐私检查未通过，没有提交也没有推送：" + "；".join(problems[:5])
     if not git(root, "config", "user.name").stdout.strip():
         git(root, "config", "user.name", "Claude")
     if not git(root, "config", "user.email").stdout.strip():
