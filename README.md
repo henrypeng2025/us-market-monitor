@@ -50,7 +50,7 @@ tools/
   render_rules.py 生成 docs/design/评分规则_程序版.md
   check_rules_doc.py 核对说明书"评分规则"页（备份的 PDF）与 rules.py 是否逐项一致
   gen_task_prompts.py 生成四个定时任务的指令文本（docs/tasks/）
-  backup_doc.py、backup_report.py   说明书与报告的备份
+  backup_doc.py、backup_report.py   说明书与报告的备份（要推送，只在有写入权限的对话里用）
   analyze_thresholds.py  2026-12-04 调整规则时用的取证分析
   analyze_flows.py       SPY 资金流指标的历史分布（定锚点的依据；dev 分支试跑时会运行）
 data/
@@ -60,7 +60,7 @@ data/
   manual/finra_margin.csv FINRA 融资余额
   cache/                  Cboe 与 FactSet 的解析缓存
   logs/                   采集日志与取证分析结果
-docs/design/   说明书备份      docs/tasks/   四个定时任务指令的备份      reports/   报告备份
+docs/design/   说明书备份      docs/tasks/   四个定时任务指令的备份      reports/   报告备份（定时任务对仓库只读，目前不写入）
 ```
 
 ## 改程序的做法
@@ -77,3 +77,9 @@ python tools/report_tool.py brief
 ```
 
 FRED 密钥只存在仓库的加密设置 `FRED_API_KEY` 里。仓库只有公开市场数据，没有任何账户或持仓信息。
+
+## 仓库是公开的
+
+2026-12-05 起本仓库公开：定时报告任务每次运行都是新的云端会话，没有 GitHub 凭据，只能读公开仓库
+（经过见 `docs/tasks/README.md`）。仓库里只有公开市场数据、评分程序、说明书备份和报告指令，没有账户和持仓。
+FRED 密钥只存在仓库的 Actions 密钥里；自动流程只由定时和仓库所有者的推送触发。
