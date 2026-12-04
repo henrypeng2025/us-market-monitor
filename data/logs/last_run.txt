@@ -1,0 +1,29 @@
+[fred_hy_oas] ERROR ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)"))
+[fred_stlfsi4] ERROR ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)"))
+[cboe_vix] HTTP 200 bytes=475573
+   head: ['DATE,OPEN,HIGH,LOW,CLOSE', '01/02/1990,17.240000,17.240000,17.240000,17.240000']
+   tail: ['12/02/2026,19.860000,19.930000,18.190000,18.380000', '12/03/2026,18.610000,21.870000,18.060000,18.460000']
+[cboe_vix3m] HTTP 200 bytes=220804
+   head: ['DATE,OPEN,HIGH,LOW,CLOSE', '09/18/2009,25.910000,26.660000,25.910000,26.540000']
+   tail: ['12/02/2026,21.030000,21.200000,20.170000,20.250000', '12/03/2026,21.110000,21.240000,20.160000,20.310000']
+[cboe_vvix] HTTP 200 bytes=109822
+   head: ['DATE,VVIX', '03/06/2006,71.730000']
+   tail: ['12/02/2026,86.950000', '12/03/2026,88.180000']
+[cboe_skew] HTTP 200 bytes=204236
+   head: ['DATE,SKEW', '01/02/1990,126.090000']
+   tail: ['12/02/2026,152.800000', '12/03/2026,155.070000']
+[sp500_list_github] HTTP 200 bytes=53591
+   head: ['Symbol,Security,GICS Sector,GICS Sub-Industry,Headquarters Location,Date added,CIK,Founded', 'MMM,3M,Industrials,Industrial Conglomerates,"Saint Paul, Minnesota",1957-03-04,66740,1902']
+   tail: ['ZBH,Zimmer Biomet,Health Care,Health Care Equipment,"Warsaw, Indiana",2001-08-07,1136869,1927', 'ZTS,Zoetis,Health Care,Pharmaceuticals,"Parsippany, New Jersey",2013-06-21,1555280,1952']
+[sp500_list_wiki] HTTP 200 bytes=572463
+   head: ['<!DOCTYPE html>', '<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">']
+   tail: ['</body>', '</html>']
+[stooq_spx] HTTP 200 bytes=796
+   head: ['<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"></head><body><noscript>This site requires JavaScript to verify your browser. Please enable JavaScript and reload.</noscript><script nonce="VKg2Gf4sbR3LHIlfv85FLQ">', '(async()=>{const c="AAAAAGsSetoERTpK36e4YuiKeju8uqMMOZd-eEguIHijQrZrf3Fs8P_Zjqo",d=4,t="0".repeat(d),e=new TextEncoder;let n=0;while(1){const h=await crypto.subtle.digest("SHA-256",e.encode(c+n)),x=Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("");if(x.startsWith(t))break;n++}const r=await fetch("/__verify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"c="+encodeURIComponent(c)+"&n="+n,credentials:"same-origin"});if(r.ok)location.reload()})();']
+   tail: ['(async()=>{const c="AAAAAGsSetoERTpK36e4YuiKeju8uqMMOZd-eEguIHijQrZrf3Fs8P_Zjqo",d=4,t="0".repeat(d),e=new TextEncoder;let n=0;while(1){const h=await crypto.subtle.digest("SHA-256",e.encode(c+n)),x=Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("");if(x.startsWith(t))break;n++}const r=await fetch("/__verify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"c="+encodeURIComponent(c)+"&n="+n,credentials:"same-origin"});if(r.ok)location.reload()})();', '</script></body></html>']
+[yfinance] shape (10, 30)
+   ^GSPC: rows=10 last=2026-12-03 close=7405.97998046875 vol=5473540000
+   ^NDX: rows=10 last=2026-12-03 close=27610.990234375 vol=11283510000
+   RSP: rows=10 last=2026-12-03 close=219.94000244140625 vol=9365400
+   ^MOVE: rows=10 last=2026-12-03 close=92.72000122070312 vol=0
+   BRK-B: rows=10 last=2026-12-03 close=574.4600219726562 vol=3562900
