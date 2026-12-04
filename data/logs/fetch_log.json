@@ -15,25 +15,25 @@
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED SOFR",
@@ -45,13 +45,13 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "Cboe SKEW",
@@ -136,12 +136,6 @@
   "ok": true,
   "detail": "503/503 成功",
   "last_date": "2026-12-04"
- },
- {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-03 之后的 523 根未收盘日线",
-  "last_date": "2026-12-03"
  },
  {
   "source": "AAII 情绪调查",
@@ -177,6 +171,6 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  }
 ]
