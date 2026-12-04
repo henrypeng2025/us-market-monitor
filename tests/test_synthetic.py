@@ -204,32 +204,54 @@ def test_gate_time_slots():
     def at(s):
         return dt.datetime.fromisoformat(s).replace(tzinfo=et)
 
-    done = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": True}}
+    done = {"run": {"slot": "evening", "started_et": "2026-12-03 17:16", "complete": True}}
+    half = {"run": {"slot": "evening", "started_et": "2026-12-03 17:16", "complete": False}}
     assert g.decide("push", at("2026-12-04 03:00"), None)["run"] is True
-    assert g.decide("schedule", at("2026-12-04 08:10"), done) == {"run": True, "slot": "premarket", "reason": "本时段第一次运行"}
-    assert g.decide("schedule", at("2026-12-04 07:05"), done)["run"] is False        # 不在任何时段
-    assert g.decide("schedule", at("2026-12-04 08:50"), done)["run"] is False        # 离盘前报告太近
-    assert g.decide("schedule", at("2026-12-04 10:45"), done)["slot"] == "midday"
-    assert g.decide("schedule", at("2026-12-04 16:15"), done)["run"] is False        # 收盘数据还没稳定
-    assert g.decide("schedule", at("2026-12-04 18:45"), done)["run"] is False        # 今天傍晚已有完整结果
-    half = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": False}}
-    assert g.decide("schedule", at("2026-12-04 18:45"), half)["run"] is True         # 不完整就重跑
-    assert g.decide("schedule", at("2026-12-07 17:20"), done)["run"] is True         # 换了一天
-    assert g.decide("schedule", at("2026-12-05 02:30"), done)["run"] is False        # 周六：上次完整，不重跑
-    assert g.decide("schedule", at("2026-12-05 02:30"), half)["slot"] == "weekend"
-    assert g.decide("schedule", at("2026-12-05 12:00"), half)["run"] is False
-    # 工作流里排的每个 UTC 时间点，冬令时和夏令时各落在哪个时段
+    # 早上：只在前一晚不完整时补跑
+    assert g.decide("schedule", at("2026-12-04 07:30"), done)["run"] is False
+    assert g.decide("schedule", at("2026-12-04 07:30"), half) == {"run": True, "slot": "recheck", "reason": "上一次运行不完整，盘前报告前补跑"}
+    assert g.decide("schedule", at("2026-12-04 08:50"), half)["run"] is False        # 离盘前报告太近
+    assert g.decide("schedule", at("2026-12-04 09:40"), done)["run"] is False        # 不在任何时段
+    # 上午：每天一次
+    assert g.decide("schedule", at("2026-12-04 10:45"), done) == {"run": True, "slot": "midday", "reason": "本时段第一次运行"}
+    mid = {"run": {"slot": "midday", "started_et": "2026-12-04 10:46", "complete": True}}
+    assert g.decide("schedule", at("2026-12-04 11:05"), mid)["run"] is False
+    assert g.decide("schedule", at("2026-12-04 11:31"), done)["run"] is False        # 来不及在睡前报告之前跑完
+    # 傍晚：跑到完整为止
+    assert g.decide("schedule", at("2026-12-04 16:15"), mid)["run"] is False         # 收盘数据还没稳定
+    assert g.decide("schedule", at("2026-12-04 17:15"), mid)["slot"] == "evening"
+    eve = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": True}}
+    eve_half = {"run": {"slot": "evening", "started_et": "2026-12-04 17:16", "complete": False}}
+    assert g.decide("schedule", at("2026-12-04 18:45"), eve)["run"] is False
+    assert g.decide("schedule", at("2026-12-04 18:45"), eve_half)["run"] is True
+    assert g.decide("schedule", at("2026-12-07 17:20"), eve)["run"] is True          # 换了一天
+    assert g.decide("schedule", at("2026-12-04 20:05"), eve_half)["run"] is False    # 盘后报告已经开始
+    # 周六：只在不完整时补跑
+    assert g.decide("schedule", at("2026-12-05 02:30"), eve)["run"] is False
+    assert g.decide("schedule", at("2026-12-05 02:30"), eve_half)["slot"] == "weekend"
+    assert g.decide("schedule", at("2026-12-05 12:00"), eve_half)["run"] is False
+    # 工作流里排的时间点（UTC），加上 0 / 30 / 60 分钟的延迟，冬令时和夏令时都至少有一个落进各时段
     utc = dt.timezone.utc
-    crons = ["12:05", "12:20", "13:05", "13:20", "14:40", "14:58", "15:40", "15:58", "21:15", "22:15", "23:45"]
-    for day, expect in (("2026-12-07", {"13:05": "premarket", "13:20": "premarket", "15:40": "midday", "15:58": "midday",
-                                         "22:15": "evening", "23:45": "evening"}),
-                        ("2026-07-06", {"12:05": "premarket", "12:20": "premarket", "14:40": "midday", "14:58": "midday",
-                                         "21:15": "evening", "22:15": "evening", "23:45": "evening"})):
-        got = {c: g.slot_of(dt.datetime.fromisoformat(f"{day}T{c}:00").replace(tzinfo=utc).astimezone(et)) for c in crons}
-        assert {k: v for k, v in got.items() if v} == expect, (day, got)
-    # 冬令时傍晚的第三个时间点是次日 00:30 UTC
+    midday = ["13:35", "13:55", "14:15", "14:35", "14:55", "15:15", "15:35", "15:55", "16:15"]
+    evening = ["21:15", "22:15", "23:15", "23:45"]
+    morning = ["11:35", "12:35"]
+    for day in ("2026-12-07", "2026-07-06"):
+        for delay in (0, 30, 60):
+            def hits(points, slot):
+                out = 0
+                for c in points:
+                    t = dt.datetime.fromisoformat(f"{day}T{c}:00").replace(tzinfo=utc) + dt.timedelta(minutes=delay)
+                    out += g.slot_of(t.astimezone(et)) == slot
+                return out
+            assert hits(midday, "midday") >= 1, (day, delay)
+            assert hits(evening, "evening") >= 2, (day, delay)
+            assert hits(morning, "recheck") >= 1, (day, delay)
+    # 冬令时傍晚还有一个次日 00:30 UTC 的时间点
     assert g.slot_of(dt.datetime(2026, 12, 8, 0, 30, tzinfo=utc).astimezone(et)) == "evening"
     assert g.slot_of(dt.datetime(2026, 7, 7, 0, 30, tzinfo=utc).astimezone(et)) is None
+    # 周六：06:45 和 07:30 UTC
+    assert g.slot_of(dt.datetime(2026, 12, 5, 7, 30, tzinfo=utc).astimezone(et)) == "weekend"
+    assert g.slot_of(dt.datetime(2026, 7, 11, 6, 45, tzinfo=utc).astimezone(et)) == "weekend"
 
 
 def sys_path_tools():

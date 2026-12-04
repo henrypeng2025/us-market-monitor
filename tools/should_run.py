@@ -4,10 +4,14 @@ GitHub 的定时用 UTC，不随夏令时变化，而且经常延迟几十分钟
 每次启动先在这里按"实际的美东时间"判断落在哪个时段、这个时段是不是已经有完整结果。
 
 时段（美东）：
-  premarket  周一至周五 08:05–08:45   供盘前报告（08:59）；这时前一交易日的 SOFR 已公布
-  midday     周一至周五 10:35–11:30   供睡前报告（11:45）；这时前一交易日的 ICE BofA 信用利差已公布
-  evening    周一至周五 17:00–20:00   供盘后报告（20:15）；收盘数据，未完整就由后面的时间点重跑
-  weekend    周六       02:00–04:45   供周度报告（04:59）；只在上一次运行不完整时重跑
+  recheck    周一至周五 06:00–08:45   只在上一次运行不完整时补跑，让盘前报告（08:59）拿到完整的前一交易日结果
+  midday     周一至周五 10:35–11:30   每天一次，供睡前报告（11:45）；这时前一交易日的 SOFR（约 08:00 公布）
+                                      和 ICE BofA 信用利差（约 10:30 公布）都已公布，前一交易日的记录到此定格
+  evening    周一至周五 17:00–20:00   供盘后报告（20:15）；收盘数据，不完整就由后面的时间点重跑
+  weekend    周六       02:00–04:45   只在上一次运行不完整时补跑，供周度报告（04:59）
+
+盘前报告用的是前一晚收盘后的结果：前一交易日的 SOFR 和信用利差在盘前报告之前还没公布（或刚公布），
+专门为它们在 08:05–08:45 之间再跑一次，遇上 GitHub 延迟很容易落空，所以不单设这个时段。
 
 用法：python tools/should_run.py <事件名> [data/latest.json]
 输出（写入 $GITHUB_OUTPUT，同时打印）：run=true|false、slot=<时段>、reason=<原因>
@@ -23,8 +27,9 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 T = dt.time
-WEEKDAY_SLOTS = [("premarket", T(8, 5), T(8, 45)), ("midday", T(10, 35), T(11, 30)), ("evening", T(17, 0), T(20, 0))]
+WEEKDAY_SLOTS = [("recheck", T(6, 0), T(8, 45)), ("midday", T(10, 35), T(11, 30)), ("evening", T(17, 0), T(20, 0))]
 SATURDAY_SLOTS = [("weekend", T(2, 0), T(4, 45))]
+RETRY_ONLY = {"recheck": "盘前报告", "weekend": "周度报告"}      # 这些时段只在上一次运行不完整时才跑
 
 
 def slot_of(now_et: dt.datetime) -> str | None:
@@ -44,10 +49,10 @@ def decide(event: str, now_et: dt.datetime, latest: dict | None) -> dict:
         return {"run": False, "slot": "", "reason": f"美东 {now_et:%a %H:%M} 不在任何采集时段"}
     prev = (latest or {}).get("run") or {}
     prev_complete = bool(prev.get("complete"))
-    if slot == "weekend":
+    if slot in RETRY_ONLY:
         if prev_complete:
-            return {"run": False, "slot": slot, "reason": "上一次运行完整，周末不重跑"}
-        return {"run": True, "slot": slot, "reason": "上一次运行不完整，周度报告前重跑"}
+            return {"run": False, "slot": slot, "reason": "上一次运行完整，不需要补跑"}
+        return {"run": True, "slot": slot, "reason": f"上一次运行不完整，{RETRY_ONLY[slot]}前补跑"}
     same_slot_today = prev.get("slot") == slot and str(prev.get("started_et", ""))[:10] == f"{now_et:%Y-%m-%d}"
     if same_slot_today and prev_complete:
         return {"run": False, "slot": slot, "reason": f"今天的 {slot} 时段已有完整结果"}

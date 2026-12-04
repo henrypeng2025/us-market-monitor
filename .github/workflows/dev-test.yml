@@ -24,7 +24,7 @@ jobs:
         run: python -m pytest -q 2>&1 | tail -15 | tee data/logs/dev_tests.txt
       - name: Gate samples
         run: |
-          for t in 2026-12-04T13:05:00Z 2026-12-04T15:40:00Z 2026-12-04T22:15:00Z 2026-12-05T07:30:00Z 2026-07-06T12:05:00Z; do
+          for t in 2026-12-04T12:35:00Z 2026-12-04T15:55:00Z 2026-12-04T22:15:00Z 2026-12-05T07:30:00Z 2026-07-06T14:35:00Z; do
             MONITOR_NOW_UTC=$t python3 tools/should_run.py schedule data/latest.json | tr '\n' ' '; echo " <- $t"
           done | tee data/logs/dev_gate.txt
       - name: Run
