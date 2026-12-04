@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p data/logs
           set -o pipefail
-          python -m monitor.probe 2>&1 | tee data/logs/last_run.log
+          python -m monitor.probe 2>&1 | tee data/logs/last_run.txt
 
       - name: Commit results and log
         if: always()
