@@ -1,0 +1,140 @@
+[
+ {
+  "source": "FRED BAMLH0A0HYM2",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED BAMLC0A0CM",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED BAA10Y",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED DFII10",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED DGS2",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED T10Y3M",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED SOFR",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED IORB",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED RRPONTSYD",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED DTWEXBGS",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED STLFSI4",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED NFCI",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED WALCL",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED WTREGEN",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED ICSA",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "FRED SAHMREALTIME",
+  "ok": false,
+  "detail": "缺少 FRED_API_KEY，未采集",
+  "last_date": null
+ },
+ {
+  "source": "Cboe VIX",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe VIX3M",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe VVIX",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe SKEW",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Yahoo 指数与 ETF",
+  "ok": true,
+  "detail": "21/21 成功",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "标普 500 成分股名单",
+  "ok": true,
+  "detail": "503 只",
+  "last_date": null
+ },
+ {
+  "source": "Yahoo 标普 500 成分股",
+  "ok": true,
+  "detail": "503/503 成功",
+  "last_date": "2026-12-03"
+ }
+]
