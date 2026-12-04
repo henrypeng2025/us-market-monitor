@@ -344,3 +344,22 @@ def test_report_tool_commands(tmp_path, monkeypatch):
     res = call("rescore", "--set", "fl_etf20=0.35@2026-12-03")
     assert "资金流 58.8（1/1）" in res and "覆盖率 100%" in res
     assert "未采用" in call("rescore", "--set", "fl_etf20=0.35@2026-11-01")     # 过期的数字不计分
+    assert "没有更早的交易日文件" in call("changes")
+    # 造一个前一交易日的文件：把两个维度子分改掉，应分别出现在两个榜里
+    prev = json.loads((tmp_path / "latest.json").read_text())
+    prev["asof"] = "2026-12-02"
+    prev["readings"]["systemic"]["dims"]["credit"]["score"] -= 5        # 今天信用子分更高 → 向风险方向
+    prev["readings"]["mid_trend"]["dims"]["price"]["score"] -= 7        # 今天价格子分更高 → 向改善方向
+    (tmp_path / "daily" / "2026-12-02.json").write_text(json.dumps(prev, ensure_ascii=False))
+    ch = call("changes")
+    risk, better = ch.split("向改善方向变化最大的维度")[0], ch.split("向改善方向变化最大的维度")[1]
+    assert "系统性风险·信用" in risk and "+5.0" in risk
+    assert "中期趋势·价格" in better and "+7.0" in better
+
+
+def test_json_safe():
+    import numpy as np
+    out = run.json_safe({"a": float("nan"), "b": [np.float64(1.5), np.int64(2), float("inf")], "c": pd.Timestamp("2026-12-03"),
+                         "d": {"e": None, "f": "x"}})
+    assert out == {"a": None, "b": [1.5, 2, None], "c": "2026-12-03 00:00:00", "d": {"e": None, "f": "x"}}
+    json.dumps(out, allow_nan=False)

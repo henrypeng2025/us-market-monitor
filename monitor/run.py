@@ -115,6 +115,21 @@ def _clean(v):
     return None if v is None or (isinstance(v, float) and pd.isna(v)) else v
 
 
+def json_safe(o):
+    """写 JSON 前把 NaN、无穷大换成 null，把 numpy / pandas 的标量换成普通类型（严格的 JSON 解析器不认 NaN）。"""
+    if isinstance(o, dict):
+        return {str(k): json_safe(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [json_safe(v) for v in o]
+    if isinstance(o, (pd.Timestamp, dt.date, dt.datetime)):
+        return str(o)
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        o = o.item()
+    if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
+        return None
+    return o
+
+
 def load_seeds(old: pd.DataFrame | None, first_date: str) -> tuple[dict | None, dict | None]:
     """窗口前一个交易日留下的状态：等级（含降级计数）和市场状态（含此前的中期趋势读数）。"""
     if old is None or old.empty:
@@ -306,11 +321,11 @@ def main() -> int:
         "fetch_log": log.entries,
     }
     (DATA / "daily").mkdir(parents=True, exist_ok=True)
-    text = json.dumps(out, ensure_ascii=False, indent=1, default=str)
+    text = json.dumps(json_safe(out), ensure_ascii=False, indent=1, default=str, allow_nan=False)
     (DATA / "latest.json").write_text(text)
     (DATA / "daily" / f"{asof.date()}.json").write_text(text)
     (DATA / "logs").mkdir(parents=True, exist_ok=True)
-    (DATA / "logs" / "fetch_log.json").write_text(json.dumps(log.entries, ensure_ascii=False, indent=1))
+    (DATA / "logs" / "fetch_log.json").write_text(json.dumps(json_safe(log.entries), ensure_ascii=False, indent=1))
     ok = sum(1 for e in log.entries if e["ok"])
     print(f"[done] asof {asof.date()}；采集 {ok}/{len(log.entries)} 成功；{'完整' if not issues else '不完整：' + '；'.join(issues)}；"
           f"规则等级 {last['level_rule']}；市场状态 {market_state['state']}；"

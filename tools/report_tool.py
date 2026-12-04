@@ -15,6 +15,10 @@
   python tools/report_tool.py logrow
       评分日志一行所需的各栏（数字全部来自管线，原样抄入）。
 
+  python tools/report_tool.py changes
+      边际变化榜：最新交易日与上一个交易日相比，各读数、维度子分、指标得分的变化，
+      分"向风险方向"和"向改善方向"各列前 5 个维度。
+
   python tools/report_tool.py review --tendency 2026-12-01=偏多 --tendency 2026-12-02=中性 ...
       周报错误复盘：逐日结果（正确 / 误报 / 漏报 / 过早 / 未兑现）与准确率。
 
@@ -220,6 +224,68 @@ def cmd_logrow(a):
     print(f"\n盘前判断记录的“收盘结果”栏（{s['date']}）：{s.get('log_text') or '无法判定'}")
 
 
+# 分数升高代表风险增加的读数；趋势类相反；底部形成不分方向，单列
+RISK_UP = {"top_fragility", "top_trigger", "systemic"}
+RISK_DOWN = {"short_trend", "mid_trend"}
+
+
+def cmd_changes(a):
+    L = load()
+    asof = L["asof"]
+    days = sorted(p.stem for p in (DATA / "daily").glob("*.json") if p.stem < asof)
+    if not days:
+        print("data/daily/ 里没有更早的交易日文件，无法比较；改用 data/history/readings.csv 里前一交易日的读数")
+        return
+    P = json.loads((DATA / "daily" / f"{days[-1]}.json").read_text(encoding="utf-8"))
+    print(f"比较 {asof}（规则 {L['rules_version']}）与 {P['asof']}（规则 {P.get('rules_version')}）")
+    if L["rules_version"] != P.get("rules_version"):
+        print("注意：两天的规则版本不同，下面的变化里含规则改动的影响，报告里要写明")
+    print("\n读数变化：")
+    for k, r in L["readings"].items():
+        o = (P.get("readings") or {}).get(k) or {}
+        d = None if r["score"] is None or o.get("score") is None else r["score"] - o["score"]
+        print(f"  {r['name']} {n(r['score'])}（前一日 {n(o.get('score'))}，{'—' if d is None else f'{d:+.1f}'}）")
+    t, o = L["top_risk"]["score"], (P.get("top_risk") or {}).get("score")
+    print(f"  顶部风险 {n(t)}（前一日 {n(o)}，{'—' if t is None or o is None else f'{t - o:+.1f}'}）")
+    moves, bottom = [], []
+    for k, r in L["readings"].items():
+        for dk, d in r["dims"].items():
+            od = (((P.get("readings") or {}).get(k) or {}).get("dims") or {}).get(dk) or {}
+            if d["score"] is None or od.get("score") is None:
+                continue
+            diff = round(d["score"] - od["score"], 1)
+            item = (f"{r['name']}·{d['name']}", d["score"], od["score"], diff)
+            if k in RISK_UP:
+                moves.append((diff, item))
+            elif k in RISK_DOWN:
+                moves.append((-diff, item))
+            else:
+                bottom.append(item)
+    worse = sorted([m for m in moves if m[0] > 0], key=lambda m: -m[0])[:5]
+    better = sorted([m for m in moves if m[0] < 0], key=lambda m: m[0])[:5]
+    for title, rows in (("向风险方向变化最大的维度", worse), ("向改善方向变化最大的维度", better)):
+        print(f"\n{title}（趋势类下降、顶部与系统性风险类上升算向风险方向）：")
+        for _s, (name, now, old, diff) in rows:
+            print(f"  {name} {now}（前一日 {old}，{diff:+.1f}）")
+        if not rows:
+            print("  无")
+    print("\n底部形成各维度（不分方向）：")
+    for name, now, old, diff in bottom:
+        print(f"  {name} {now}（前一日 {old}，{diff:+.1f}）")
+    ind = []
+    for i, v in L["indicators"].items():
+        o = (P.get("indicators") or {}).get(i) or {}
+        if v["score"] is None or o.get("score") is None or v["score"] == o["score"]:
+            continue
+        ind.append((abs(v["score"] - o["score"]), f"{v['reading']}·{v['name']}：数值 {o.get('value')} → {v['value']}，"
+                                                  f"得分 {o['score']} → {v['score']}（{v['score'] - o['score']:+.1f}）"))
+    print("\n得分变化最大的指标：")
+    for _d, line in sorted(ind, key=lambda x: -x[0])[:8]:
+        print("  " + line)
+    if not ind:
+        print("  无")
+
+
 def read_history() -> list[dict]:
     if not HISTORY.exists():
         sys.exit("找不到 data/history/readings.csv")
@@ -336,6 +402,7 @@ def main():
     p.add_argument("--base-case", choices=["yes", "no", "unknown"], default="unknown")
     p.set_defaults(fn=cmd_intraday)
     sub.add_parser("logrow").set_defaults(fn=cmd_logrow)
+    sub.add_parser("changes").set_defaults(fn=cmd_changes)
     p = sub.add_parser("review")
     p.add_argument("--tendency", action="append", required=True, metavar="YYYY-MM-DD=倾向")
     p.set_defaults(fn=cmd_review)

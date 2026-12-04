@@ -1,16 +1,22 @@
 """计分：锚点线性插值 → 维度平均 → 读数加权 → 覆盖率；系统性风险等级与硬触发。"""
 from __future__ import annotations
 
-import numpy as np
-
 from .rules import (BOTTOM_CAP_DIMS, DOWNGRADE_DAYS, HARD_TRIGGERS, LEVELS, MIN_COVERAGE, READINGS)
+
+# 这个模块只用标准库：报告用的 tools/report_tool.py 也会导入它，不能依赖 numpy / pandas。
 
 
 def interp(value: float, anchors: list[tuple[float, float]]) -> float:
+    """锚点之间线性插值，超出两端按端点分数封顶。"""
     pts = sorted(anchors, key=lambda p: p[0])
-    xs = [p[0] for p in pts]
-    ys = [p[1] for p in pts]
-    return float(np.interp(value, xs, ys))
+    if value <= pts[0][0]:
+        return float(pts[0][1])
+    if value >= pts[-1][0]:
+        return float(pts[-1][1])
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= value <= x1:
+            return float(y0 + (y1 - y0) * (value - x0) / (x1 - x0))
+    return float(pts[-1][1])
 
 
 def score_entry(entry: dict, anchors) -> float | None:
@@ -42,7 +48,7 @@ def compute_reading(key: str, ind: dict) -> dict:
                 continue
             valid_w += w
             scores.append(s)
-        dscore = float(np.mean(scores)) if scores else None
+        dscore = sum(scores) / len(scores) if scores else None
         dims_out[dkey] = {"name": dname, "weight": round(dweight, 4), "score": None if dscore is None else round(dscore, 1),
                           "valid": len(scores), "total": len(items)}
         if dscore is not None:
