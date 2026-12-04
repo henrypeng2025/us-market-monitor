@@ -15,7 +15,7 @@ def background(read):
 def pipeline(expect):
     return f"""【数据管线】
 读数、风险等级、市场状态和各项判定都由数据管线算好，放在 GitHub 私有仓库 henrypeng2025/us-market-monitor。管线每个交易日采集两次：美东 10:35 后（补上前一交易日的 SOFR 和信用利差）和 17:00 后（收盘数据）；早上只在前一晚的结果不完整时补跑。数据来自 FRED、Cboe、Yahoo、AAII、Shiller、FactSet，以及人工录入的 FINRA 融资余额，按评分规则计算。报告直接采用管线结果，不要自己按规则重算任何分数或判定。
-1. 开始时调用 add_repo（owner 填 henrypeng2025，repo 填 us-market-monitor，access 填 push，因为报告和说明书的备份要推送），按工具返回的说明克隆仓库。
+1. 开始时调用 add_repo（owner 填 henrypeng2025，repo 填 us-market-monitor，access 填 push，因为报告和说明书的备份要推送），按工具返回的说明克隆仓库。工具列表里找不到 add_repo 时，先用工具搜索加载它（完整名称 mcp__claude-code-remote__add_repo）。用 push 被拒绝或报错时，改用 access 填 read 再调用一次：能读到仓库就照常使用管线数据，只是这次不能备份，另发一条 SendUserMessage 注明"本次报告未备份"及 add_repo 返回的原因。
 2. 在仓库根目录运行 python tools/report_tool.py brief。它打印：数据日期（asof）和这次采集是否完整、各读数与维度子分及覆盖率、顶部标签、风险等级与降级进度、硬触发逐条检查、市场状态及进入条件、当日对账、下一个交易日的 σ 和前两个倾向信号、关键价位、没有数值的指标、失败的数据源。单个指标的数值、数据日期、来源、得分在 data/latest.json 的 indicators 里；逐日历史在 data/history/readings.csv。
 3. {expect}
 4. 连不上仓库、读不到文件或工具报错时：报告里注明"数据管线不可用"，改为上网检索，按"评分规则"标签页的文字规则判定，由此得出的读数和判定一律标"临时估计"。不要修改仓库里的任何脚本和数据文件。"""
@@ -210,4 +210,13 @@ for name, text in FILES.items():
 指令里不写评分规则的数字：分数和判定由数据管线算好，报告用 `python tools/report_tool.py` 读取。
 
 最近一次修改：2026-12-04（规则 v0.3：改为直接采用管线的判定结果，去掉指令里重复的规则数字）。
+
+## 已安装到定时任务的版本
+
+| 任务 | 状态（2026-12-04 美东 09:45） |
+| --- | --- |
+| 美股睡前趋势预判 | 与本目录文件一致 |
+| 美股盘前趋势预判、美股每日完整趋势报告、美股周度战略趋势报告 | 比本目录文件少【数据管线】第 1 条末尾的两句（找不到 add_repo 时先用工具搜索；push 被拒时改用 read）。原因：2026-12-04 的盘前报告没有连上仓库，这两句是针对性的补充，先在睡前报告上验证，确认有效后再装到其余三个任务 |
+
+指令文本由 `tools/gen_task_prompts.py` 生成（共用段落只写一处）。
 """, encoding="utf-8")
