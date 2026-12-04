@@ -1,0 +1,105 @@
+==================== 1. SOFR − IORB（2021-07-29 前用 IOER）
+样本 2018-04-03 → 2026-12-02 共 2164 个交易日
+逐年：中位数 / 90% 分位 / 最大 / 高于 10bp 的天数
+  2018:   -1.0    5.0    60.0     5 天 / 187
+  2019:    4.0   13.1   315.0    34 天 / 250
+  2020:   -1.0    0.0    44.0     3 天 / 251
+  2021:  -10.0   -5.9     1.0     0 天 / 250
+  2022:  -11.0  -10.0    -8.0     0 天 / 249
+  2023:   -9.0   -8.0     0.0     0 天 / 249
+  2024:   -8.0   -4.0    15.0     2 天 / 250
+  2025:   -5.0    8.0    32.0    17 天 / 249
+  2026:   -1.0    4.0    13.0     2 天 / 229
+高于 10bp 的天数：月末月初 21 天（共 210 天），其余 42 天（共 1954 天）
+-- A 现行：连续 3 天 > 10bp: 触发 16 天，7 次事件
+     2019-01-03 → 2019-01-03（跨 1 个交易日，期间最高 30bp，中位 30bp）
+     2019-05-02 → 2019-05-02（跨 1 个交易日，期间最高 15bp，中位 15bp）
+     2019-07-05 → 2019-07-18（跨 10 个交易日，期间最高 24bp，中位 11bp）
+     2019-09-18 → 2019-09-19（跨 2 个交易日，期间最高 45bp，中位 30bp）
+     2019-10-17 → 2019-10-17（跨 1 个交易日，期间最高 15bp，中位 15bp）
+     2025-10-29 → 2025-11-03（跨 4 个交易日，期间最高 32bp，中位 18bp）
+     2025-11-28 → 2025-12-02（跨 3 个交易日，期间最高 22bp，中位 22bp）
+-- B 连续 5 天 > 10bp: 触发 3 天，2 次事件
+     2025-10-31 → 2025-11-03（跨 2 个交易日，期间最高 32bp，中位 28bp）
+     2025-12-02 → 2025-12-02（跨 1 个交易日，期间最高 11bp，中位 11bp）
+-- C 连续 3 天 > 15bp: 触发 3 天，3 次事件
+     2019-01-03 → 2019-01-03（跨 1 个交易日，期间最高 30bp，中位 30bp）
+     2019-07-05 → 2019-07-05（跨 1 个交易日，期间最高 24bp，中位 24bp）
+     2019-09-18 → 2019-09-18（跨 1 个交易日，期间最高 45bp，中位 45bp）
+-- D 近 5 日中位数 > 10bp: 触发 40 天，8 次事件
+     2019-01-03 → 2019-01-07（跨 3 个交易日，期间最高 30bp，中位 5bp）
+     2019-05-02 → 2019-05-06（跨 3 个交易日，期间最高 15bp，中位 8bp）
+     2019-07-03 → 2019-07-22（跨 13 个交易日，期间最高 24bp，中位 11bp）
+     2019-09-18 → 2019-09-30（跨 9 个交易日，期间最高 55bp，中位 15bp）
+     2019-10-17 → 2019-10-21（跨 3 个交易日，期间最高 15bp，中位 8bp）
+     2025-10-29 → 2025-11-05（跨 6 个交易日，期间最高 32bp，中位 13bp）
+     2025-11-28 → 2025-12-04（跨 5 个交易日，期间最高 22bp，中位 11bp）
+     2025-12-31 → 2026-01-02（跨 2 个交易日，期间最高 22bp，中位 16bp）
+-- E 近 10 日中位数 > 10bp: 触发 24 天，3 次事件
+     2019-07-08 → 2019-07-22（跨 11 个交易日，期间最高 13bp，中位 11bp）
+     2019-09-24 → 2019-10-01（跨 6 个交易日，期间最高 55bp，中位 12bp）
+     2025-10-31 → 2025-11-10（跨 7 个交易日，期间最高 32bp，中位 5bp）
+-- F 近 5 日中位数 > 15bp: 触发 11 天，4 次事件
+     2019-01-03 → 2019-01-07（跨 3 个交易日，期间最高 30bp，中位 5bp）
+     2019-07-05 → 2019-07-09（跨 3 个交易日，期间最高 24bp，中位 13bp）
+     2019-09-18 → 2019-09-30（跨 9 个交易日，期间最高 55bp，中位 15bp）
+     2025-11-03 → 2025-11-03（跨 1 个交易日，期间最高 23bp，中位 23bp）
+-- G 近 20 日中有 10 天以上 > 10bp: 触发 7 天，1 次事件
+     2019-07-18 → 2019-07-26（跨 7 个交易日，期间最高 11bp，中位 6bp）
+最近 30 个交易日： ['10-20:-2', '10-21:-2', '10-22:0', '10-23:2', '10-26:3', '10-27:5', '10-28:4', '10-29:4', '10-30:5', '11-02:5', '11-03:7', '11-04:4', '11-05:2', '11-06:-1', '11-09:-2', '11-10:-1', '11-12:0', '11-13:0', '11-16:3', '11-17:2', '11-18:0', '11-19:1', '11-20:2', '11-23:2', '11-24:4', '11-25:5', '11-27:8', '11-30:13', '12-01:12', '12-02:9']
+2019-09 前后： ['09-10:4', '09-11:5', '09-12:10', '09-13:10', '09-16:33', '09-17:315', '09-18:45', '09-19:15', '09-20:6', '09-23:5', '09-24:16', '09-25:21', '09-26:5', '09-27:2', '09-30:55']
+==================== 2. Shiller CAPE
+1990 年以来 443 个月：10%/25%/50%/75%/90%/95% 分位 = [19.7, 21.9, 26.4, 31.4, 37.6, 40.3] 最大 44.2 出现在 1999-12-01
+近 3 年：高于 35 的月份 26/36，区间 31.5–41.1
+近 5 年：高于 35 的月份 29/60，区间 27.1–41.1
+近 10 年：高于 35 的月份 39/120，区间 24.8–41.1
+最近 14 个月： ['2025-10:39.2', '2025-11:39.2', '2025-12:39.6', '2026-01:39.7', '2026-02:39.1', '2026-03:37.1', '2026-04:38.2', '2026-05:40.2', '2026-06:40.3', '2026-07:40.3', '2026-08:41.1', '2026-09:40.3', '2026-10:40.1', '2026-11:39.4']
+表尾 6 行（日期、价格 P、CAPE）：
+           0                            1          12
+1874  2026.07                  7481.339091  40.260924
+1875  2026.08                  7711.323333  41.087054
+1876  2026.09                  7669.414286  40.268315
+1877   2026.1                  7726.692727  40.117401
+1878  2026.11                      7619.38  39.374477
+1879      NaN  Nov price is Nov 12th close        NaN
+==================== 3. FRED 各序列最近一次更新时间（美国中部时间）
+  BAMLH0A0HYM2   最新数据 2026-12-02  更新于 2026-12-03 09:28:54-06  频率 D
+  BAMLC0A0CM     最新数据 2026-12-02  更新于 2026-12-03 09:28:38-06  频率 D
+  BAA10Y         最新数据 2026-12-02  更新于 2026-12-03 16:02:33-06  频率 D
+  DFII10         最新数据 2026-12-02  更新于 2026-12-03 15:16:41-06  频率 D
+  DGS2           最新数据 2026-12-02  更新于 2026-12-03 15:16:37-06  频率 D
+  T10Y3M         最新数据 2026-12-03  更新于 2026-12-03 16:02:29-06  频率 D
+  SOFR           最新数据 2026-12-02  更新于 2026-12-03 07:02:39-06  频率 D
+  IORB           最新数据 2026-12-04  更新于 2026-12-03 15:31:28-06  频率 D
+  RRPONTSYD      最新数据 2026-12-03  更新于 2026-12-03 13:03:35-06  频率 D
+  DTWEXBGS       最新数据 2026-11-27  更新于 2026-11-30 15:17:02-06  频率 D
+  STLFSI4        最新数据 2026-11-27  更新于 2026-12-02 14:22:34-06  频率 W
+  NFCI           最新数据 2026-11-27  更新于 2026-12-02 07:36:30-06  频率 W
+  WALCL          最新数据 2026-12-02  更新于 2026-12-03 15:32:44-06  频率 W
+  WTREGEN        最新数据 2026-12-02  更新于 2026-12-03 15:32:17-06  频率 W
+  ICSA           最新数据 2026-11-28  更新于 2026-12-03 09:07:29-06  频率 W
+  SAHMREALTIME   最新数据 2026-10-01  更新于 2026-11-06 09:47:24-06  频率 M
+本次分析运行时间（UTC）： 2026-12-04 12:17:27.280532+00:00
+==================== 4. FactSet 报告里的收盘价句子
+-- 112026: 3 处
+    …in Price Over Next 12 Months The bottom-up target price for the S&P 500 is 9,099.54, which is 26.8% above the closing price of 7,175.83. At the sector level, the Information Technolog…
+    …ce increases, as these sectors have the largest upside differences between the bottom-up target price and the closing price. On the other hand, the Consumer Staples (+6.7%) sector is …
+    … price increase, as this sector has the smallest upside difference between the bottom-up target price and the closing price. Copyright © 2026 FactSet Research Systems Inc. All rights …
+-- 111326: 3 处
+    …in Price Over Next 12 Months The bottom-up target price for the S&P 500 is 9,275.09, which is 22.2% above the closing price of 7,592.40. At the sector level, the Information Technolog…
+    …ce increases, as these sectors have the largest upside differences between the bottom-up target price and the closing price. On the other hand, the Consumer Staples (+4.6%), Health Ca…
+    … increases, as these sectors have the smallest upside differences between the bottom- up target price and the closing price. Copyright © 2026 FactSet Research Systems Inc. All rights …
+-- 103026: 3 处
+    …in Price Over Next 12 Months The bottom-up target price for the S&P 500 is 9,327.80, which is 20.8% above the closing price of 7,720.39. At the sector level, the Communication Service…
+    …ce increases, as these sectors have the largest upside differences between the bottom-up target price and the closing price. On the other hand, the Health Care (+5.3%), Energy (+6.0%)…
+    …e increases, as these sectors have the smallest upside differences between the bottom-up target price and the closing price. Copyright © 2026 FactSet Research Systems Inc. All rights …
+-- 072426: 6 处
+    …cting (year-over-year) earnings growth of 27.3%. The forward 12-month P/E ratio is 20.1 (based on Wednesday’s closing price and EPS), which is above the 5-year average (19.9) and abov…
+    …Above the 10-Year Average (19.0) The forward 12-month P/E ratio for the S&P 500 is 20.1 (based on Wednesday’s closing price and EPS). This P/E ratio is above the 5-year average of 19.…
+    … have the lowest forward 12- month P/E ratios. The trailing 12-month P/E ratio is 27.5, (based on Wednesday’s closing price and EPS) which is above the 5-year average of 24.4 and abov…
+    … in Price Over Next 12 Months The bottom-up target price for the S&P 500 is 9071.60, which is 21.0% above the closing price (on Wednesday) of 7498.96. At the sector level, the Communi…
+-- 100226: 6 处
+    …cting (year-over-year) earnings growth of 32.4%. The forward 12-month P/E ratio is 19.0 (based on Wednesday’s closing price and forward EPS), which is below the 5-year average (19.8) …
+    …Below the 10-Year Average (19.1) The forward 12-month P/E ratio for the S&P 500 is 19.0 (based on Wednesday’s closing price and forward EPS). This P/E ratio is below the 5-year averag…
+    …rs have the lowest forward 12-month P/E ratios. The trailing 12-month P/E ratio is 25.7 (based on Wednesday’s closing price and trailing EPS), which is above the 5-year average of 24.…
+    … the S&P 500 is 9,280.66 (based on Wednesday’s estimated target prices), which is 21.3% above the (Wednesday) closing price of 7,651.54. At the sector level, the Consumer Discretionar…
