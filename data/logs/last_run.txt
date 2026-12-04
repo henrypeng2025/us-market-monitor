@@ -1,24 +1,27 @@
-[fetch] FRED BAMLH0A0HYM2: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED BAMLC0A0CM: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED BAA10Y: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED DFII10: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED DGS2: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED T10Y3M: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED SOFR: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED IORB: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED RRPONTSYD: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED DTWEXBGS: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED STLFSI4: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED NFCI: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED WALCL: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED WTREGEN: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED ICSA: FAIL  缺少 FRED_API_KEY，未采集
-[fetch] FRED SAHMREALTIME: FAIL  缺少 FRED_API_KEY，未采集
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-02 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-02 api
+[fetch] FRED BAA10Y: OK 2026-12-02 api
+[fetch] FRED DFII10: OK 2026-12-02 api
+[fetch] FRED DGS2: OK 2026-12-02 api
+[fetch] FRED T10Y3M: OK 2026-12-03 api
+[fetch] FRED SOFR: OK 2026-12-02 api
+[fetch] FRED IORB: OK 2026-12-04 api
+[fetch] FRED RRPONTSYD: OK 2026-12-03 api
+[fetch] FRED DTWEXBGS: OK 2026-11-27 api
+[fetch] FRED STLFSI4: OK 2026-11-27 api
+[fetch] FRED NFCI: OK 2026-11-27 api
+[fetch] FRED WALCL: OK 2026-12-02 api
+[fetch] FRED WTREGEN: OK 2026-12-02 api
+[fetch] FRED ICSA: OK 2026-11-28 api
+[fetch] FRED SAHMREALTIME: OK 2026-10-01 api
 [fetch] Cboe VIX: OK 2026-12-03 
 [fetch] Cboe VIX3M: OK 2026-12-03 
 [fetch] Cboe VVIX: OK 2026-12-03 
 [fetch] Cboe SKEW: OK 2026-12-03 
-[fetch] Yahoo 指数与 ETF: OK 2026-12-03 21/21 成功
+
+1 Failed download:
+['QQQ']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF: OK 2026-12-03 20/21 成功，缺 ['QQQ']
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-03 503/503 成功
-[done] asof 2026-12-03；采集 7/23 成功；规则等级 None；短期 62.8 中期 57.7 系统 31.3
+[done] asof 2026-12-03；采集 23/23 成功；规则等级 L3；短期 62.8 中期 53.5 系统 24.2

@@ -1,99 +1,99 @@
 [
  {
   "source": "FRED BAMLH0A0HYM2",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED BAMLC0A0CM",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED BAA10Y",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED DFII10",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED DGS2",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED T10Y3M",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED SOFR",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED IORB",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED RRPONTSYD",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED DTWEXBGS",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
  },
  {
   "source": "FRED STLFSI4",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
  },
  {
   "source": "FRED NFCI",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
  },
  {
   "source": "FRED WALCL",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED WTREGEN",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
  },
  {
   "source": "FRED ICSA",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-28"
  },
  {
   "source": "FRED SAHMREALTIME",
-  "ok": false,
-  "detail": "缺少 FRED_API_KEY，未采集",
-  "last_date": null
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-10-01"
  },
  {
   "source": "Cboe VIX",
@@ -122,7 +122,7 @@
  {
   "source": "Yahoo 指数与 ETF",
   "ok": true,
-  "detail": "21/21 成功",
+  "detail": "20/21 成功，缺 ['QQQ']",
   "last_date": "2026-12-03"
  },
  {
