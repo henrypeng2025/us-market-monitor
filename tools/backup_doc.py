@@ -77,11 +77,11 @@ def pdf_to_text(pdf_bytes: bytes) -> str:
     return _nfkc(out)
 
 
-LOG_TABLES = {"市场状态": "评分日志", "倾向": "盘前判断记录"}
+LOG_TABLES = {"市场状态": "评分日志", "倾向": "盘前判断记录", "问题": "运行备注"}
 
 
 def log_pdf_to_markdown(pdf_bytes: bytes) -> str:
-    """评分日志标签页：只抽两张表，按表头识别是哪张表，跨页续表接在后面。"""
+    """评分日志标签页：只抽 LOG_TABLES 里的几张表，按表头识别是哪张表，跨页续表接在后面。"""
     try:
         import pdfplumber  # noqa: F401
     except ImportError:
