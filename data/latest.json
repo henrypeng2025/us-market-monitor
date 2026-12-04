@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-04T17:47:08Z",
+ "generated_utc": "2026-12-04T18:21:18Z",
  "asof": "2026-12-03",
  "run": {
-  "event": "push",
-  "slot": "push",
-  "started_utc": "2026-12-04T17:45:52Z",
-  "finished_utc": "2026-12-04T17:47:08Z",
-  "started_et": "2026-12-04 12:45",
+  "event": "schedule",
+  "slot": "midday",
+  "started_utc": "2026-12-04T18:20:11Z",
+  "finished_utc": "2026-12-04T18:21:18Z",
+  "started_et": "2026-12-04 13:20",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -614,10 +614,10 @@
   },
   "pcr_equity_last": 0.47,
   "cape": {
-   "month": "2026-11",
-   "monthly": 39.37,
-   "price_ref": 7619.38,
-   "scaled": 38.27
+   "month": "2026-12",
+   "monthly": 38.33,
+   "price_ref": 7405.98,
+   "scaled": 38.33
   },
   "factset": {
    "date": "2026-11-20",
@@ -1536,11 +1536,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 38.2717,
+   "value": 38.3314,
    "fixed_score": null,
-   "data_date": "2026-11-01",
-   "source": "Shiller ie_data.xls（2026-11 月度值 39.37，表内价格 7619.38，按当日收盘折算）",
-   "score": 86.5,
+   "data_date": "2026-12-01",
+   "source": "Shiller ie_data.xls（2026-12 月度值 38.33，表内价格 7405.98，按当日收盘折算）",
+   "score": 86.7,
    "status": "ok"
   },
   "s_aaii_spread": {
@@ -2822,7 +2822,7 @@
    "spx_o2c_pct": 0.55,
    "sigma_session_pct": 1.1,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-13",
@@ -2859,14 +2859,14 @@
    "spx_o2c_pct": -0.724,
    "sigma_session_pct": 1.176,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-16",
    "live": 0,
    "short_trend": 47.8,
    "mid_trend": 57.9,
-   "top_fragility": 46.1,
+   "top_fragility": 46.2,
    "top_trigger": 39.7,
    "top_risk": 42.3,
    "bottom": 13.9,
@@ -2896,7 +2896,7 @@
    "spx_o2c_pct": -1.296,
    "sigma_session_pct": 1.214,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-17",
@@ -2933,16 +2933,16 @@
    "spx_o2c_pct": -0.951,
    "sigma_session_pct": 1.441,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-18",
    "live": 0,
    "short_trend": 36.4,
    "mid_trend": 51.0,
-   "top_fragility": 42.9,
+   "top_fragility": 43.0,
    "top_trigger": 41.6,
-   "top_risk": 42.1,
+   "top_risk": 42.2,
    "bottom": 13.6,
    "systemic": 25.4,
    "level_raw": "L2",
@@ -2970,14 +2970,14 @@
    "spx_o2c_pct": -0.436,
    "sigma_session_pct": 1.601,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-19",
    "live": 0,
    "short_trend": 25.6,
    "mid_trend": 44.5,
-   "top_fragility": 42.6,
+   "top_fragility": 42.7,
    "top_trigger": 41.2,
    "top_risk": 41.8,
    "bottom": 14.1,
@@ -3007,14 +3007,14 @@
    "spx_o2c_pct": -2.888,
    "sigma_session_pct": 1.545,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-20",
    "live": 0,
    "short_trend": 18.1,
    "mid_trend": 34.6,
-   "top_fragility": 37.3,
+   "top_fragility": 37.4,
    "top_trigger": 36.9,
    "top_risk": 37.1,
    "bottom": 20.8,
@@ -3044,14 +3044,14 @@
    "spx_o2c_pct": -3.356,
    "sigma_session_pct": 1.789,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-23",
    "live": 0,
    "short_trend": 35.8,
    "mid_trend": 43.6,
-   "top_fragility": 48.0,
+   "top_fragility": 48.1,
    "top_trigger": 39.8,
    "top_risk": 43.1,
    "bottom": 17.3,
@@ -3081,14 +3081,14 @@
    "spx_o2c_pct": 0.135,
    "sigma_session_pct": 2.257,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-24",
    "live": 0,
    "short_trend": 40.0,
    "mid_trend": 43.2,
-   "top_fragility": 48.3,
+   "top_fragility": 48.4,
    "top_trigger": 38.6,
    "top_risk": 42.5,
    "bottom": 16.3,
@@ -3118,7 +3118,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-25",
@@ -3155,16 +3155,16 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-27",
    "live": 0,
    "short_trend": 51.9,
    "mid_trend": 47.8,
-   "top_fragility": 49.3,
+   "top_fragility": 49.4,
    "top_trigger": 37.7,
-   "top_risk": 42.3,
+   "top_risk": 42.4,
    "bottom": 16.5,
    "systemic": 28.2,
    "level_raw": "L2",
@@ -3192,14 +3192,14 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-11-30",
    "live": 0,
    "short_trend": 57.0,
    "mid_trend": 47.8,
-   "top_fragility": 50.0,
+   "top_fragility": 50.1,
    "top_trigger": 39.1,
    "top_risk": 43.5,
    "bottom": 15.9,
@@ -3229,7 +3229,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.497,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-12-01",
@@ -3266,7 +3266,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.381,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-12-02",
@@ -3303,11 +3303,11 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.211,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   },
   {
    "date": "2026-12-03",
-   "live": 0,
+   "live": 1,
    "short_trend": 61.2,
    "mid_trend": 53.5,
    "top_fragility": 55.6,
@@ -3340,7 +3340,7 @@
    "spx_o2c_pct": 0.669,
    "sigma_session_pct": 1.156,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-04T17:45:52Z"
+   "run_utc": "2026-12-04T18:20:11Z"
   }
  ],
  "fetch_log": [
@@ -3503,13 +3503,13 @@
   {
    "source": "Shiller CAPE",
    "ok": true,
-   "detail": "1750 个月；最新 39.37，表内价格 7619.38",
-   "last_date": "2026-11-01"
+   "detail": "1751 个月；最新 38.33，表内价格 7405.98",
+   "last_date": "2026-12-01"
   },
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 32 期，本次新增 1；最新远期市盈率 17.5（对应收盘 7405.98）",
+   "detail": "缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）",
    "last_date": "2026-12-04"
   },
   {
