@@ -1,6 +1,6 @@
 {
  "rules_version": "v0.2",
- "generated_utc": "2026-12-04T11:18:42Z",
+ "generated_utc": "2026-12-04T11:30:46Z",
  "asof": "2026-12-03",
  "note": "所有读数为数据管线按评分规则计算；status=external 的指标（FINRA 融资余额、ETF 资金流）需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
  "readings": {
@@ -2592,7 +2592,7 @@
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 31 期，本次新增 0；最新远期市盈率 17.1",
+   "detail": "缓存 31 期，本次新增 31；最新远期市盈率 17.1",
    "last_date": "2026-11-20"
   }
  ]
