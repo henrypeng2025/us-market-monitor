@@ -136,5 +136,29 @@
   "ok": true,
   "detail": "503/503 成功",
   "last_date": "2026-12-03"
+ },
+ {
+  "source": "AAII 情绪调查",
+  "ok": true,
+  "detail": "2052 周",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe 认沽/认购比",
+  "ok": true,
+  "detail": "缓存 174 天，本次新增 174，错误 0",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Shiller CAPE",
+  "ok": false,
+  "detail": "ValueError(\"invalid literal for int() with base 10: 'nan'\")",
+  "last_date": null
+ },
+ {
+  "source": "FactSet Earnings Insight",
+  "ok": true,
+  "detail": "缓存 31 期，本次新增 31；最新远期市盈率 17.1；错误 1 次",
+  "last_date": "2026-11-20"
  }
 ]
