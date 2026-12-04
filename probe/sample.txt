@@ -1,0 +1,14 @@
+blobby/xls refs: ['//img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406', '//img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/5da0722d-b541-4461-b21c-47e457ea1fb8/Fig3-1%20(1).xls?ver=1794837439406', '//img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/gpub/778bc2f9cabca5f1/script.js', 'ie_data.xls']
+https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/ie_data.xls 200 application/vnd.ms-excel 1623552
+           0                             1          12
+1850  2024.07                   5538.004545  35.443553
+1851  2024.08                   5478.214545  35.005058
+1852  2024.09                       5520.07  35.228814
+1853      NaN  Sept price is Sept 4th close        NaN
+https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/ie_data.xls?ver=1 200 application/vnd.ms-excel 1623552
+           0                             1          12
+1850  2024.07                   5538.004545  35.443553
+1851  2024.08                   5478.214545  35.005058
+1852  2024.09                       5520.07  35.228814
+1853      NaN  Sept price is Sept 4th close        NaN
+https://shillerdata.com/ie_data.xls 404 text/html;charset=utf-8 100135
