@@ -11,7 +11,7 @@
 2. 生成文字版（方便在 GitHub 上看每次改了什么）：
    main  → 设计说明书.md（用 html 导出经 pandoc 转换；没有 html 时从 PDF 抽成 设计说明书.txt）
    rules → 评分规则.txt（pdftotext -layout，保留版面）
-   log   → 评分日志.md（从 PDF 抽出两张表，转成 Markdown 表格）
+   log   → 评分日志.md（从 PDF 抽出三张表，转成 Markdown 表格）
 3. 写入 PDF 原件：main、rules 只在文字版有变化或还没有 PDF 时写入；log 只在加 --keep-pdf 时写入
    （评分日志每天改三次，PDF 每周由周报保存一次，避免仓库膨胀）。
 4. 更新 docs/design/README.md 里该标签页的"最近备份"行，提交并推送（--no-push 时只写文件）。
