@@ -39,7 +39,7 @@
   "source": "FRED SOFR",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-03"
  },
  {
   "source": "FRED IORB",
@@ -93,7 +93,7 @@
   "source": "FRED SAHMREALTIME",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-10-01"
+  "last_date": "2026-11-01"
  },
  {
   "source": "Cboe VIX",
