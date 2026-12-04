@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import io
+import math
 import re
 import time
 from pathlib import Path
@@ -68,6 +69,8 @@ def _shiller_date(v) -> pd.Timestamp | None:
     try:
         f = float(v)
     except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f) or not 1800 < f < 2200:
         return None
     s = f"{f:.2f}"
     year, month = int(s[:4]), int(s[5:7])
@@ -148,28 +151,38 @@ def fetch_cboe_pcr(log: FetchLog, start: dt.date) -> pd.Series | None:
 
 # ---------------------------------------------------------------- FactSet Earnings Insight
 _NUM = r"(\d+(?:\.\d+)?)"
+FACTSET_PARSER_VERSION = 2   # 解析规则改动时加 1，缓存里旧版本解析的期数会重新下载解析
 
 
 def parse_factset(text: str) -> dict:
     """从 Earnings Insight 正文里取关键数字；取不到的项为 None。"""
     t = re.sub(r"\s+", " ", text)
+    t = re.sub(r"(\d)- (month|year|week|day)", r"\1-\2", t)   # PDF 换行把 "12-month" 断成 "12- month"
+    t = t.replace("−", "-")
     out = {"fwd_pe": None, "anchor": None, "price_chg": None, "eps_chg": None,
            "beat_reaction": None, "beat_quarter": None, "pct_reported": None}
     m = re.search(r"forward 12-month P/E ratio for the S&P 500 is\s*" + _NUM, t)
     if m and 8 < float(m.group(1)) < 40:
         out["fwd_pe"] = float(m.group(1))
-    m = re.search(r"Since (?:the end of the \w+ quarter )?\(?([A-Z][a-z]+ \d{1,2})\)?, the price of the index has "
-                  r"(increased|decreased) by " + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate has "
-                  r"(increased|decreased) by " + _NUM + "%", t)
+    # 估值一节的标准句；同一期里可能还有"年初以来"之类的句子，取最后一处（估值一节在正文靠后）
+    ms = list(re.finditer(r"Since (?:the end of the \w+ quarter )?\(?([A-Z][a-z]+ \d{1,2})\)?, the price of the index has "
+                          r"(increased|decreased) by " + _NUM + r"%[^.]{0,60}?forward 12-month EPS estimate has "
+                          r"(increased|decreased) by " + _NUM + "%", t))
+    m = ms[-1] if ms else None
     if m:
         sp = 1 if m.group(2) == "increased" else -1
         se = 1 if m.group(4) == "increased" else -1
         out.update(anchor=m.group(1), price_chg=sp * float(m.group(3)), eps_chg=se * float(m.group(5)))
     m = re.search(r"positive earnings surprises for (Q\d \d{4}) have seen an average price (increase|decrease) of "
-                  r"[+\-−]?" + _NUM + "%", t)
+                  r"[+\-]?" + _NUM + "%", t)
     if m:
         sign = 1 if m.group(2) == "increase" else -1
         out.update(beat_quarter=m.group(1), beat_reaction=sign * float(m.group(3)))
+    else:   # 另一种写法："have seen an average change in price of -0.2%"
+        m = re.search(r"positive earnings surprises for (Q\d \d{4}) have seen an average change in price of "
+                      r"([+\-]?\d+(?:\.\d+)?)%", t)
+        if m:
+            out.update(beat_quarter=m.group(1), beat_reaction=float(m.group(2)))
     m = re.search(r"with " + _NUM + r"% of S&P 500 companies reporting actual results", t)
     if m:
         out["pct_reported"] = float(m.group(1))
@@ -187,9 +200,13 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
     logging.getLogger("pdfminer").setLevel(logging.ERROR)
     CACHE.mkdir(parents=True, exist_ok=True)
     cpath, mpath = CACHE / "factset.csv", CACHE / "factset_missing.txt"
-    cols = ["pdf_date", "fwd_pe", "anchor", "price_chg", "eps_chg", "beat_reaction", "beat_quarter", "pct_reported"]
+    cols = ["pdf_date", "fwd_pe", "anchor", "price_chg", "eps_chg", "beat_reaction", "beat_quarter", "pct_reported",
+            "parser_version"]
     cache = pd.read_csv(cpath, dtype={"pdf_date": str}) if cpath.exists() else pd.DataFrame(columns=cols)
-    have, misses = set(cache["pdf_date"]), _read_misses(mpath)
+    if "parser_version" not in cache.columns:
+        cache["parser_version"] = 1
+    stale = pd.to_numeric(cache["parser_version"], errors="coerce").fillna(1) < FACTSET_PARSER_VERSION
+    have, misses = set(cache.loc[~stale, "pdf_date"]), _read_misses(mpath)
     today = _today_et()
     new_rows, new_miss, errors = [], [], []
     with requests.Session() as sess:
@@ -204,6 +221,7 @@ def fetch_factset(log: FetchLog, start: dt.date) -> pd.DataFrame | None:
                     buf = io.BytesIO(r.content)
                     rec = parse_factset(extract_text(buf, maxpages=16))
                     rec["pdf_date"] = ds
+                    rec["parser_version"] = FACTSET_PARSER_VERSION
                     new_rows.append(rec)
                 elif r.status_code in (403, 404) and (today - d.date()).days > 6:
                     new_miss.append(ds)

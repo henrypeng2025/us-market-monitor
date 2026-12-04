@@ -23,6 +23,18 @@ def test_parse_factset():
     assert r["pct_reported"] == 93
 
 
+def test_parse_factset_variants():
+    txt = ("The forward 12- month P/E ratio for the S&P 500 is 19.0. Topic: Since December 31, the price of the index "
+           "has increased by 7.4%, while the forward 12-month EPS estimate has increased by 33.6%. Valuation: Since the "
+           "end of the third quarter (September 30), the price of the index has increased by 1.2% while the forward "
+           "12- month EPS estimate has increased by 1.5%. Companies that have reported positive earnings surprises for "
+           "Q3 2026 have seen an average change in price of -0.2% two days before the earnings release.")
+    r = parse_factset(txt)
+    assert r["fwd_pe"] == 19.0
+    assert r["anchor"] == "September 30" and r["eps_chg"] == 1.5     # 取估值一节（最后一处）
+    assert r["beat_reaction"] == -0.2 and r["beat_quarter"] == "Q3 2026"
+
+
 def test_parse_factset_missing_parts():
     r = parse_factset("Nothing useful here. The forward 12-month P/E ratio for the S&P 500 is 99.0.")
     assert r["fwd_pe"] is None and r["eps_chg"] is None and r["beat_reaction"] is None
@@ -45,6 +57,7 @@ def test_shiller_date():
     assert _shiller_date(2026.1) == pd.Timestamp("2026-10-01")
     assert _shiller_date(2026.01) == pd.Timestamp("2026-01-01")
     assert _shiller_date("Date") is None
+    assert _shiller_date(float("nan")) is None
 
 
 def test_compute_new_indicators():
