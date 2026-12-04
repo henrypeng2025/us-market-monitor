@@ -64,8 +64,12 @@ def indicator_table(ind: dict) -> dict:
     return table
 
 
-def provisional_state(hist: pd.DataFrame, extra: dict, ind: dict, level_rule: str | None) -> dict:
-    """按说明书第 9 节、用中期趋势给出临时市场状态；顶部风险转换条件需报告补全估值后判断。"""
+def provisional_state(hist: pd.DataFrame, extra: dict, ind: dict, level_rule: str | None,
+                      top: float | None = None, top_cov: float | None = None) -> dict:
+    """按说明书第 9 节、用中期趋势给出临时市场状态。
+
+    牛市的转换信号之一是"顶部风险不低于 70 且中期趋势 4 周下降超过 10 分"；顶部风险总分现在由管线算出
+    （融资余额缺失时脆弱度覆盖率约 83%），覆盖率低于 70% 时不据此改变状态。"""
     mt = hist["mid_trend"].dropna()
     spx = extra.get("key_levels", {}).get("^GSPC", {})
     slope = (ind.get("mt_spx200_slope20") or {}).get("value")
@@ -78,6 +82,10 @@ def provisional_state(hist: pd.DataFrame, extra: dict, ind: dict, level_rule: st
     if (last20 >= 60).all() and above_ma and slope > 0 and a200 > 55:
         state = "牛市"
         reasons.append("中期趋势连续 20 日 ≥ 60，标普在上升的 200 日线上方，200 日线上方占比 > 55%")
+        drop4w = mt.iloc[-1] - mt.iloc[-20]
+        if top is not None and (top_cov or 0) >= 70 and top >= 70 and drop4w < -10:
+            state = "趋势转换"
+            reasons.append(f"顶部风险 {top:.1f} ≥ 70 且中期趋势 4 周下降 {-drop4w:.1f} 分，触发牛市的转换信号")
     elif (last20 <= 35).all() and not above_ma and slope < 0 and a200 < 40 and (
             (level_rule and int(level_rule[1]) >= 3) or ((ind.get("cr_hy3m_chg") or {}).get("value") or 0) > 0):
         state = "熊市"
@@ -90,7 +98,7 @@ def provisional_state(hist: pd.DataFrame, extra: dict, ind: dict, level_rule: st
         reasons.append(f"不满足牛、熊、震荡的全部进入条件（中期趋势近 20 日区间 {last20.min():.0f}–{last20.max():.0f}，"
                        f"200 日线 20 日变化 {slope:.2f}%，200 日线上方占比 {a200:.0f}%）")
     return {"state": state, "reasons": reasons,
-            "note": "临时判定：顶部风险的转换条件需要报告补全估值等外部指标后再确认"}
+            "note": "临时判定：已计入顶部风险的转换条件；融资余额由报告补取后，报告按说明书第 9 节复核"}
 
 
 def main() -> int:
@@ -155,7 +163,8 @@ def main() -> int:
     asof = last["date"]
     ind, extra, readings, top, trg = daily[asof]
     hist_for_state = merged.copy()
-    state = provisional_state(hist_for_state, extra, ind, last["level_rule"])
+    top_cov = min(readings["top_fragility"]["coverage"] or 0, readings["top_trigger"]["coverage"] or 0)
+    state = provisional_state(hist_for_state, extra, ind, last["level_rule"], top=top, top_cov=top_cov)
     last_trigger_dates = {}
     for r in rows:
         for t in r["triggers"]:
