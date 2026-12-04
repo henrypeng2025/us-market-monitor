@@ -1,6 +1,6 @@
 {
  "rules_version": "v0.2",
- "generated_utc": "2026-12-04T11:51:17Z",
+ "generated_utc": "2026-12-04T12:18:27Z",
  "asof": "2026-12-03",
  "note": "所有读数为数据管线按评分规则计算；status=external 的指标（FINRA 融资余额、ETF 资金流）需报告运行时上网补取后重新合成。回填历史（live=0）用的是当前已修订数据，非时点数据。",
  "readings": {
@@ -2408,7 +2408,7 @@
   },
   {
    "date": "2026-12-03",
-   "live": 1,
+   "live": 0,
    "short_trend": 62.8,
    "mid_trend": 53.5,
    "top_fragility": 50.5,
