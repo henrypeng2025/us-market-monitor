@@ -84,6 +84,10 @@ def part_sofr():
         "E 近 10 日中位数 > 10bp": sp.rolling(10).median() > 10,
         "F 近 5 日中位数 > 15bp": sp.rolling(5).median() > 15,
         "G 近 20 日中有 10 天以上 > 10bp": above10.rolling(20).sum() >= 10,
+        "J 连续 3 天 > 25bp": consec(sp > 25, 3),
+        "K 连续 2 天 > 25bp": consec(sp > 25, 2),
+        "H = E 或 J（10 日中位数 > 10bp，或连续 3 天 > 25bp）": (sp.rolling(10).median() > 10) | consec(sp > 25, 3),
+        "I = E 或 K（10 日中位数 > 10bp，或连续 2 天 > 25bp）": (sp.rolling(10).median() > 10) | consec(sp > 25, 2),
     }
     for name, flag in variants.items():
         flag = flag.fillna(False)
@@ -93,6 +97,10 @@ def part_sofr():
             seg = sp[a:b]
             p(f"     {a} → {b}（跨 {n} 个交易日，期间最高 {seg.max():.0f}bp，中位 {seg.median():.0f}bp）")
     p("最近 30 个交易日：", [f"{d.strftime('%m-%d')}:{v:.0f}" for d, v in sp.iloc[-30:].items()])
+    for a, b in (("2018-12-24", "2019-01-10"), ("2019-06-26", "2019-07-24"), ("2020-03-09", "2020-03-25"),
+                 ("2025-10-24", "2025-11-12"), ("2025-11-24", "2025-12-08"), ("2025-12-26", "2026-01-08")):
+        p(f"{a} → {b}：", [f"{d.strftime('%m-%d')}:{v:.0f}" for d, v in sp[a:b].items()])
+    p("10 日中位数的逐年最大值：", {int(y): float(g.max()) for y, g in sp.rolling(10).median().groupby(sp.index.year)})
     p("2019-09 前后：", [f"{d.strftime('%m-%d')}:{v:.0f}" for d, v in sp["2019-09-10":"2019-09-30"].items()])
 
 
@@ -146,12 +154,13 @@ def part_factset():
 
 
 if __name__ == "__main__":
-    for fn in (part_sofr, part_cape, part_fred_times, part_factset):
+    second = os.environ.get("ANALYSIS_PART", "b")
+    for fn in ((part_sofr, part_fred_times) if second == "b" else (part_sofr, part_cape, part_fred_times, part_factset)):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
             p(f"[{fn.__name__} 失败] {e!r}")
-    out = Path(__file__).resolve().parents[1] / "data" / "logs" / "analysis_2026-12-04.txt"
+    out = Path(__file__).resolve().parents[1] / "data" / "logs" / ("analysis_2026-12-04b.txt" if second == "b" else "analysis_2026-12-04.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(OUT) + "\n", encoding="utf-8")
     print("\n".join(OUT)[:3000])
