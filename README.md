@@ -11,6 +11,7 @@
 | 评分规则的数字（锚点、权重、阈值） | `monitor/rules.py`（程序执行的就是它） | 说明书"评分规则"标签页是给人看的说明，数字必须与之一致；`docs/design/评分规则_程序版.md` 由程序生成，用来逐项核对 |
 | 每天的读数、风险等级、市场状态、报告判定 | `data/latest.json`、`data/history/readings.csv`（管线计算） | 报告和说明书"评分日志"原样抄录，不另算 |
 | 每份报告写什么、怎么交付 | 四个定时任务各自的指令 | `docs/tasks/` 是指令的备份；说明书第 15 节只有分工和时间表 |
+| 仓位档位表（用户自己定的仓位纪律） | `monitor/rules.py` 的 `POSITION_TIERS`，由 `monitor/position.py` 查表 | 说明书"评分规则"页"仓位档位"一节；报告照 `brief` 的输出转述 |
 | 设计思路、指标含义、局限 | 说明书主标签页 | `docs/design/` 是备份 |
 
 改规则的顺序：改 `monitor/rules.py` 并升级 `RULES_VERSION` → `python tools/render_rules.py` → 改说明书"评分规则"标签页并写变更记录 → 跑测试 → 备份标签页。
@@ -34,11 +35,13 @@ GitHub 的定时用 UTC，不随夏令时变化，还经常延迟，所以工作
 monitor/
   rules.py        评分规则：指标、锚点、权重、硬触发、市场状态、报告判定的全部数字
   sources.py      FRED、Cboe 波动率指数、Yahoo 日线
-  external.py     AAII、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight、FINRA 融资余额（人工录入）
+  external.py     AAII、Cboe 认沽/认购比、Shiller CAPE、FactSet Earnings Insight、FINRA 融资余额（人工录入）、
+                  道富 SPDR 基金的净值历史文件（每日份额，用来算 ETF 资金流）
   indicators.py   由原始数据算出每个指标的数值
   scoring.py      计分、覆盖率、风险等级与硬触发
   state.py        市场状态（逐日推算）
   judge.py        报告判定（涨跌、倾向、盘中验证、错误复盘、标签）
+  position.py     仓位档位：按风险等级和市场状态查用户确认的档位表（不读持仓）
   run.py          主程序
 tools/
   report_tool.py  报告用：brief / premarket / intraday / logrow / changes / review / rescore
@@ -49,6 +52,7 @@ tools/
   gen_task_prompts.py 生成四个定时任务的指令文本（docs/tasks/）
   backup_doc.py、backup_report.py   说明书与报告的备份
   analyze_thresholds.py  2026-12-04 调整规则时用的取证分析
+  analyze_flows.py       SPY 资金流指标的历史分布（定锚点的依据；dev 分支试跑时会运行）
 data/
   latest.json             最新交易日的完整结果
   daily/                  每个交易日一份
