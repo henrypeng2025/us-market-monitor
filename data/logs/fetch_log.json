@@ -99,7 +99,7 @@
   "source": "Cboe VIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "Cboe VIX3M",
@@ -117,7 +117,7 @@
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "Yahoo 指数与 ETF",
