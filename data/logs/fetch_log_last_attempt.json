@@ -1,0 +1,176 @@
+[
+ {
+  "source": "FRED BAMLH0A0HYM2",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED BAMLC0A0CM",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED BAA10Y",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED DFII10",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED DGS2",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED T10Y3M",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "FRED SOFR",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "FRED IORB",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-07"
+ },
+ {
+  "source": "FRED RRPONTSYD",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "FRED DTWEXBGS",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
+ },
+ {
+  "source": "FRED STLFSI4",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
+ },
+ {
+  "source": "FRED NFCI",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-27"
+ },
+ {
+  "source": "FRED WALCL",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
+ },
+ {
+  "source": "FRED WTREGEN",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-12-02"
+ },
+ {
+  "source": "FRED ICSA",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-28"
+ },
+ {
+  "source": "FRED SAHMREALTIME",
+  "ok": true,
+  "detail": "api",
+  "last_date": "2026-11-01"
+ },
+ {
+  "source": "Cboe VIX",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe VIX3M",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "Cboe VVIX",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "Cboe SKEW",
+  "ok": true,
+  "detail": "",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Yahoo 指数与 ETF",
+  "ok": true,
+  "detail": "21/21 成功",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "标普 500 成分股名单",
+  "ok": true,
+  "detail": "503 只",
+  "last_date": null
+ },
+ {
+  "source": "Yahoo 标普 500 成分股",
+  "ok": true,
+  "detail": "503/503 成功",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "AAII 情绪调查",
+  "ok": true,
+  "detail": "2052 周",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Cboe 认沽/认购比",
+  "ok": true,
+  "detail": "缓存 174 天，本次新增 0，错误 0",
+  "last_date": "2026-12-03"
+ },
+ {
+  "source": "Shiller CAPE",
+  "ok": true,
+  "detail": "1751 个月；最新 38.33，表内价格 7405.98",
+  "last_date": "2026-12-01"
+ },
+ {
+  "source": "FactSet Earnings Insight",
+  "ok": true,
+  "detail": "缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "FINRA 融资余额（人工录入）",
+  "ok": true,
+  "detail": "13 个月；最新 2026-10 借方余额 1,448,360 百万美元",
+  "last_date": "2026-10-31"
+ },
+ {
+  "source": "道富 ETF 净值与份额",
+  "ok": true,
+  "detail": "17/17 只",
+  "last_date": "2026-12-04"
+ }
+]
