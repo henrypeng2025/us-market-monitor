@@ -171,6 +171,50 @@ def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict
     return issues, warnings
 
 
+def scored_indicators(table: dict) -> set:
+    return {k for k, v in (table or {}).items() if v.get("score") is not None}
+
+
+def keep_previous_if_worse(started, log, asof, ind) -> bool:
+    """同一数据日（asof）、同一规则版本下，这次比上一次少了任何一个有分数的指标，就保留上一次的结果。
+
+    2026-12-04 美东 20:22 的一次重跑，成分股宽度没取到（Yahoo 返回不全），把 19:51 那次完整得多的结果
+    覆盖掉了，短期趋势覆盖率从 100% 掉到 65%，和盘后报告已经写进日志的读数对不上。现在这种情况只把这次尝试
+    记在 latest.json 的 run.last_attempt 里（should_run.py 据此控制重跑间隔），读数、历史表和逐日文件都不动。
+    设环境变量 FORCE_WRITE=1 可以强制写入。
+    """
+    import os as _os
+    if _os.environ.get("FORCE_WRITE") == "1":
+        return False
+    path = DATA / "latest.json"
+    if not path.exists():
+        return False
+    try:
+        prev = json.loads(path.read_text())
+    except ValueError:
+        return False
+    if prev.get("asof") != str(asof.date()) or prev.get("rules_version") != RULES_VERSION:
+        return False
+    lost = sorted(scored_indicators(prev.get("indicators")) - scored_indicators(indicator_table(ind)))
+    if not lost:
+        return False
+    names = [(prev["indicators"][k].get("name") or k) for k in lost]
+    prev.setdefault("run", {})["last_attempt"] = {
+        "event": _os.environ.get("RUN_EVENT", "") or "manual", "slot": _os.environ.get("RUN_SLOT", "").strip(),
+        "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "started_et": started.astimezone(ET).strftime("%Y-%m-%d %H:%M"),
+        "kept_previous": True,
+        "reason": f"这次少了 {len(lost)} 个指标（{'、'.join(names[:6])}{'等' if len(names) > 6 else ''}），保留上一次的结果",
+        "failed_sources": [e["source"] for e in log.entries if not e["ok"]],
+    }
+    path.write_text(json.dumps(json_safe(prev), ensure_ascii=False, indent=1, default=str, allow_nan=False))
+    (DATA / "logs").mkdir(parents=True, exist_ok=True)
+    (DATA / "logs" / "fetch_log_last_attempt.json").write_text(
+        json.dumps(json_safe(log.entries), ensure_ascii=False, indent=1))
+    print(f"[kept] asof {asof.date()}：{prev['run']['last_attempt']['reason']}", flush=True)
+    return True
+
+
 def main() -> int:
     started = now_utc()
     data, log = collect()
@@ -199,6 +243,11 @@ def main() -> int:
               f"触发 {readings['top_trigger']['score']} 底部 {readings['bottom']['score']} "
               f"系统 {readings['systemic']['score']}", flush=True)
     rows = run_level_state(rows, level_seed)
+
+    # ---- 同一数据日的结果不倒退 ----
+    kept = keep_previous_if_worse(started, log, dates[-1], daily[dates[-1]][0])
+    if kept:
+        return 0
 
     # ---- 市场状态：逐日推算 ----
     state_days = []

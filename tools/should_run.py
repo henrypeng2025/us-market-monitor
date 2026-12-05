@@ -70,6 +70,10 @@ def decide(event: str, now_et: dt.datetime, latest: dict | None) -> dict:
     if slot is None:
         return {"run": False, "slot": "", "reason": f"美东 {now_et:%a %H:%M} 不在任何采集时段"}
     prev = (latest or {}).get("run") or {}
+    att = prev.get("last_attempt") or {}
+    if att.get("started_et", "") > prev.get("started_et", ""):
+        # 上一次尝试的结果比已有结果差，被丢弃了（run.py keep_previous_if_worse）：按那次尝试算时段和间隔
+        prev = {**prev, "slot": att.get("slot"), "started_et": att.get("started_et"), "complete": False}
     prev_complete = bool(prev.get("complete"))
     same_slot_today = prev.get("slot") == slot and str(prev.get("started_et", ""))[:10] == f"{now_et:%Y-%m-%d}"
     gap = minutes_since(prev.get("started_et"), now_et) if same_slot_today else None

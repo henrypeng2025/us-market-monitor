@@ -481,3 +481,49 @@ def test_etf_flows_in_full_run(tmp_path, monkeypatch):
     assert r.returncode == 0, r.stderr[-800:]
     assert "计分指标：SPY 近 20 日净流入" in r.stdout and "国债与现金（BIL、SPTL" in r.stdout
     assert "fl_etf20" not in r.stdout.split("== 没有数值的指标 ==")[1]
+
+
+def test_worse_rerun_keeps_previous_result(tmp_path, monkeypatch):
+    """同一数据日的重跑少了指标（例如成分股宽度没取到），保留上一次的结果，只记下这次尝试。"""
+    import copy
+    import os as _os
+    data = synth()
+    holder = {"data": data}
+    monkeypatch.setattr(run, "collect", lambda: (holder["data"], sources.FetchLog()))
+    monkeypatch.setattr(run, "DATA", tmp_path)
+    monkeypatch.setenv("RUN_EVENT", "schedule")
+    monkeypatch.setenv("RUN_SLOT", "evening")
+    run.BACKFILL_DAYS = 60
+    assert run.main() == 0
+    first = json.loads((tmp_path / "latest.json").read_text())
+    hist1 = (tmp_path / "history" / "readings.csv").read_text()
+    assert first["breadth"] is not None
+
+    worse = copy.copy(data)
+    worse.constituents = {}
+    worse._breadth = None
+    holder["data"] = worse
+    assert run.main() == 0
+    second = json.loads((tmp_path / "latest.json").read_text())
+    att = second["run"].pop("last_attempt")
+    assert att["kept_previous"] is True and "成分股" in att["reason"]
+    assert second == first                                           # 读数原样保留
+    assert (tmp_path / "history" / "readings.csv").read_text() == hist1
+
+    # 控制重跑间隔：按这次尝试计时
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    sys_path_tools()
+    import should_run as g
+    et = ZoneInfo("America/New_York")
+    latest = dict(first, run=dict(first["run"], slot="workflow_dispatch", started_et="2026-12-04 19:51", complete=False,
+                                  last_attempt={"slot": "evening", "started_et": "2026-12-04 20:22", "kept_previous": True}))
+    at = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=et)
+    assert g.decide("schedule", at("2026-12-04 20:40"), latest)["run"] is False     # 18 分钟前刚试过
+    assert g.decide("schedule", at("2026-12-04 21:05"), latest)["run"] is True
+
+    # 强制写入
+    monkeypatch.setenv("FORCE_WRITE", "1")
+    assert run.main() == 0
+    assert json.loads((tmp_path / "latest.json").read_text())["breadth"] is None
+    _os.environ.pop("FORCE_WRITE", None)
