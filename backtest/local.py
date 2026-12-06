@@ -25,6 +25,8 @@ from . import run as brun
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "回测结果"
+TRIAL_OUT = ROOT / "回测结果_试用"
+TRIAL_WARMUP = 210    # 试用版只有近 2 年：前 210 个交易日留给 200 日线、52 周高低点起算
 NG_CACHE = bdata.CACHE / "norgate.pkl"
 NG_MAX_AGE_DAYS = 7
 CRITICAL = 3          # 数据检查的前 3 项（成分股相关）不通过就不跑
@@ -55,10 +57,14 @@ def load_or_read_norgate(ng, refresh: bool) -> dict:
     return saved
 
 
+def _mark(c: dict) -> str:
+    return "通过" if c["ok"] else ("跳过" if c["ok"] is None else "不通过")
+
+
 def check_report(items: list[dict], candidates: dict) -> str:
     L = ["# Norgate 数据检查\n",
          "只列通过与否和数量，不含任何 Norgate 数值，可以发给 Claude。\n"]
-    L += [f"- {'通过' if c['ok'] else '不通过'}：{c['item']}（{c['detail']}）" for c in items]
+    L += [f"- {_mark(c)}：{c['item']}（{c['detail']}）" for c in items]
     L.append("\n## 附加数据按名称找到的候选代码\n")
     for key, hits in candidates.items():
         names = "；".join(f"{h[0]} {h[1]}（{h[2]}）" for h in hits) or "没有"
@@ -107,32 +113,45 @@ def main(argv=None) -> int:
 
     say("\n[2/4] 从 Norgate 读取标普 500 历史成分股（含已退市的，约两千只）。第一次大约 20–60 分钟。")
     ngd = load_or_read_norgate(ng, a.refresh)
-    items = norgate.checks(ngd["breadth"], ngd["stats"], ngd["extras"], ngd["found"])
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "数据检查.md").write_text(check_report(items, ngd["candidates"]), encoding="utf-8")
+    days = ngd["breadth"].index
+    trial = norgate.is_trial(days)
+    out_dir, start = OUT, a.start
+    if trial:
+        out_dir = TRIAL_OUT
+        start = str(days[min(TRIAL_WARMUP, len(days) - 1)].date())
+        say(f"      这是 Norgate 试用版（历史从 {days[0].date()} 开始，只有近 2 年）：只用来测通程序，结果不作结论。")
+    items = norgate.checks(ngd["breadth"], ngd["stats"], ngd["extras"], ngd["found"],
+                           start=str(days[0].date()) if trial else "1990-06-01", trial=trial)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "数据检查.md").write_text(check_report(items, ngd["candidates"]), encoding="utf-8")
     for c in items:
-        say(f"      {'通过' if c['ok'] else '不通过'}：{c['item']}")
+        say(f"      {_mark(c)}：{c['item']}")
     if not all(c["ok"] for c in items[:CRITICAL]):
-        say("\n成分股数据检查没通过，先不跑回测。请把“回测结果”文件夹里的“数据检查.md”发给 Claude。")
+        say(f"\n成分股数据检查没通过，先不跑回测。请把“{out_dir.name}”文件夹里的“数据检查.md”发给 Claude。")
         return 3
 
     say("\n[3/4] 逐日计算 1990 年至今的四个评分、风险等级和市场状态（约九千个交易日，大约 30–90 分钟）。")
     merged = norgate.merge_into_raw(raw, ngd["breadth"], ngd["extras"], ngd["found"], ngd["stats"])
-    df, first_seen = brun.daily_results(merged, "norgate", a.start, show_values=False,
+    df, first_seen = brun.daily_results(merged, "norgate", start, show_values=False,
                                         extra_key=ngd.get("created"))
 
     say("\n[4/4] 汇总统计、写报告。")
-    res = json_safe(brun.build_results(merged, log, "norgate", df, first_seen, private=True))
-    (OUT / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "报告.md").write_text(report.render(res), encoding="utf-8")
-    if not privacy_ok(OUT):
+    res = brun.build_results(merged, log, "norgate", df, first_seen, private=True)
+    if trial:
+        res["trial"] = True
+        res["variant_title"] += "（试用版，只有近 2 年）"
+        res["variant_note"] = "试用版数据只有近 2 年，这份结果只用来测通程序，不作任何结论。" + res["variant_note"]
+    res = json_safe(res)
+    (out_dir / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out_dir / "报告.md").write_text(report.render(res), encoding="utf-8")
+    if not privacy_ok(out_dir):
         say("结果文件夹没通过隐私检查（上面列出了位置），先别发出去，告诉 Claude。")
         return 4
     say(f"\n完成，用时 {(time.time() - t0) / 60:.0f} 分钟。")
-    say(f"结果在：{OUT.name} 文件夹（报告.md、summary.json、数据检查.md）。把这三个文件发给 Claude 就行。")
+    say(f"结果在：{out_dir.name} 文件夹（报告.md、summary.json、数据检查.md）。把这三个文件发给 Claude 就行。")
     if not a.no_open and os.name == "nt":
         try:
-            os.startfile(OUT)  # type: ignore[attr-defined]
+            os.startfile(out_dir)  # type: ignore[attr-defined]
         except Exception:  # noqa: BLE001
             pass
     return 0

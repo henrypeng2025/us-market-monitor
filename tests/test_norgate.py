@@ -59,8 +59,15 @@ class FakeNG(types.ModuleType):
             {"symbol": "%HYBBOAS", "securityname": "ICE BofA BB US High Yield Index Option-Adjusted Spread"},
             {"symbol": "%IGOAS", "securityname": "ICE BofA US Corporate Index Option-Adjusted Spread"},
             {"symbol": "%PCREQ", "securityname": "CBOE Equity Put/Call Ratio"}],
-            "US Indices": [{"symbol": "$MOVE", "securityname": "ICE BofAML MOVE Index"}]}
+            "US Indices": [{"symbol": "$MOVE", "securityname": "ICE BofAML MOVE Index"},
+                           {"symbol": "#SPXA200R", "securityname": "S&P 500 % of Stocks Above 200 Day Moving Average"},
+                           {"symbol": "#SPXNH", "securityname": "S&P 500 52 Week New Highs"}],
+            "World Indices": [{"symbol": "$VIX3M", "securityname": "Cboe S&P 500 3-Month Volatility Index"},
+                              {"symbol": "$VIX", "securityname": "Cboe Volatility Index"}]}
         return rows.get(name, [])
+
+    def databases(self):
+        return ["US Equities", "US Equities Delisted", "US Indices", "World Indices", "Economic"]
 
 
 def fake_world(n_members=500):
@@ -81,8 +88,15 @@ def fake_world(n_members=500):
         members[f"S{i:03d}"] = pd.Series(m, index=days)
     early = pd.bdate_range("2020-01-01", days[-1])
     extras = {"%HYOAS": pd.Series(350.0, index=early), "%IGOAS": pd.Series(95.0, index=early),
-              "%PCREQ": pd.Series(0.6, index=early), "$MOVE": pd.Series(90.0, index=early)}
-    return d, FakeNG(days, stocks, members, extras)
+              "%PCREQ": pd.Series(0.6, index=early), "$MOVE": pd.Series(90.0, index=early),
+              "$VIX3M": pd.Series(21.0, index=early)}
+    ng = FakeNG(days, stocks, members, extras)
+    # Norgate 自己算的 200 日线上方占比：按同样的股票算一遍（0–1 表示），核对应该完全一致
+    acc = norgate.BreadthAccumulator(days)
+    for t in stocks:
+        acc.add(stocks[t], members[t])
+    ng.extras["#SPXA200R"] = acc.frame()["above200"].dropna() / 100
+    return d, ng
 
 
 def test_accumulator_matches_pipeline_breadth():
@@ -116,8 +130,9 @@ def test_find_extras_and_merge_units():
     assert fx["found"]["hy_oas"][0] == "%HYOAS"                       # BB 子指数被排除
     assert fx["found"]["ig_oas"][0] == "%IGOAS" and fx["found"]["move"][0] == "$MOVE"
     assert fx["found"]["pcr_equity"][0] == "%PCREQ"
+    assert fx["found"]["vix3m"][0] == "$VIX3M" and fx["found"]["breadth200"][0] == "#SPXA200R"
     extras = norgate.fetch_extras(ng, fx["found"])
-    raw = {"fred": dict(d.fred), "prices": dict(d.prices), "pcr": None}
+    raw = {"fred": dict(d.fred), "prices": dict(d.prices), "pcr": None, "cboe": dict(d.cboe)}
     out = norgate.merge_into_raw(raw, pd.DataFrame(), extras, fx["found"], {})
     hy = out["fred"]["BAMLH0A0HYM2"]
     base_start = d.fred["BAMLH0A0HYM2"].index[0]
@@ -126,6 +141,8 @@ def test_find_extras_and_merge_units():
     assert out["norgate_extras"]["hy_oas"]["filled"] > 0
     assert out["prices"]["^MOVE"]["Close"].index[0] < d.prices["^MOVE"].index[0]
     assert out["pcr"].iloc[0] == 0.6
+    assert out["cboe"]["VIX3M"].index[0] < d.cboe["VIX3M"].index[0]
+    assert raw["cboe"]["VIX3M"] is d.cboe["VIX3M"]
     assert raw["fred"]["BAMLH0A0HYM2"] is d.fred["BAMLH0A0HYM2"]                    # 不改动免费数据本身
 
 
@@ -137,13 +154,52 @@ def test_fetch_breadth_counts_and_checks(monkeypatch):
     assert (b["n"] == 500).all()
     monkeypatch.setattr(norgate, "MIN_USED", 500)
     fx = norgate.find_extras(ng)
-    items = norgate.checks(b, stats, norgate.fetch_extras(ng, fx["found"]), fx["found"], start="2023-11-01")
-    assert all(c["ok"] for c in items[:3])
-    assert not items[3]["ok"]                     # 假数据的高收益利差从 2020 年开始，不满足"1997 年以前"
+    ex = norgate.fetch_extras(ng, fx["found"])
+    items = {c["item"]: c for c in norgate.checks(b, stats, ex, fx["found"], start="2023-11-01")}
+    assert all(c["ok"] for c in list(items.values())[:3])
+    assert items["附加数据：MOVE"]["ok"] is False                     # 假数据从 2020 年开始，不满足"1995 年以前"
+    core = items["和 Norgate 自己算的 200 日线上方占比核对"]
+    assert core["ok"] is True and "相关系数 1.000" in core["detail"]
+    trial = {c["item"]: c for c in norgate.checks(b, stats, ex, fx["found"], start="2023-11-01", trial=True)}
+    assert trial["附加数据：MOVE"]["ok"] is True                      # 试用版只看有没有，不看起点
+    # 利差找不到时只是说明，不算不通过
+    fx["found"]["hy_oas"] = None
+    ex.pop("hy_oas")
+    items = {c["item"]: c for c in norgate.checks(b, stats, ex, fx["found"])}
+    assert items["附加数据：高收益 OAS"]["ok"] is None
+
+
+def _local_env(monkeypatch, tmp_path, ng, d):
+    monkeypatch.setitem(sys.modules, "norgatedata", ng)
+    monkeypatch.setattr(bdata, "CACHE", tmp_path / ".cache")
+    monkeypatch.setattr(local, "NG_CACHE", tmp_path / ".cache" / "norgate.pkl")
+    monkeypatch.setattr(local, "OUT", tmp_path / "回测结果")
+    monkeypatch.setattr(local, "TRIAL_OUT", tmp_path / "回测结果_试用")
+    fred = dict(d.fred)
+    fred["DTB3"] = pd.Series(4.0, index=d.prices["^GSPC"].index)
+    raw = {"fred": fred, "fred_info": {}, "cboe": d.cboe, "prices": d.prices, "aaii": None, "pcr": None, "cape": None,
+           "margin": None, "etf": {}, "_created": "test"}
+    log = sources.FetchLog()
+    log.add("测试", True, "", "2026-12-03")
+    monkeypatch.setattr(bdata, "collect", lambda **kw: (raw, log))
+
+
+def test_local_trial_mode(monkeypatch, tmp_path, capsys):
+    """试用版（只有近 2 年）：自动识别，门槛放宽，结果写到"回测结果_试用"并注明只用来测通。"""
+    d, ng = fake_world(500)
+    _local_env(monkeypatch, tmp_path, ng, d)
+    assert local.main(["--no-open"]) == 0
+    assert "试用版" in capsys.readouterr().out
+    res = json.loads((tmp_path / "回测结果_试用" / "summary.json").read_text(encoding="utf-8"))
+    assert res["trial"] is True and res["private"] is True
+    assert res["date_range"][0] > "2024-08-01"                   # 前 210 个交易日留作起算
+    assert "只用来测通" in (tmp_path / "回测结果_试用" / "报告.md").read_text(encoding="utf-8")
+    assert not (tmp_path / "回测结果").exists()
 
 
 def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     d, ng = fake_world(500)
+    monkeypatch.setattr(norgate, "TRIAL_IF_AFTER", "2099-01-01")      # 当作完整版
     monkeypatch.setitem(sys.modules, "norgatedata", ng)
     monkeypatch.setattr(norgate, "MIN_USED", 500)
     monkeypatch.setattr(bdata, "CACHE", tmp_path / ".cache")

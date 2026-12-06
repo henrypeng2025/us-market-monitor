@@ -11,8 +11,10 @@ Norgate 的许可：数据只能留在用户电脑上，AI 不能以任何方式
   1. 标普 500 历史成分股宽度：对"S&P 500 Current & Past"名单里的每只股票（含已退市的），取全部历史收盘价
      （含分红调整，和管线用的 Yahoo 复权价一致）和逐日的"是否为标普 500 成分股"，按管线同样的口径算
      20/50/200 日线上方占比、52 周新高新低、涨跌家数。每只股票的均线用它的完整历史计算，只在它是成分股的日子计数。
-  2. 附加数据的长历史：ICE BofA 高收益 OAS、投资级 OAS、Cboe 股票认沽/认购比、MOVE。代码在 Norgate 里按名称查找，
-     找到哪个用哪个；找不到的照实记为缺失。
+  2. 附加数据的长历史：Cboe 股票认沽/认购比、MOVE、VIX3M（免费数据的起点之前的部分）。代码在 Norgate 里按名称查找，
+     找到哪个用哪个；找不到的照实记为缺失。也按名称找总的高收益、投资级 OAS（Norgate 的数据目录里只列了
+     "CCC 级及以下"的高收益 OAS，口径不同，不拿来顶替；找不到就照旧缺失）。
+     另外找 Norgate 自己算的"标普 500 成分股在 200 日线上方的占比"，只用来核对我们算的宽度，不进回测。
   3. 交易日历：标普 500 指数（$SPX）的交易日。
 """
 from __future__ import annotations
@@ -26,8 +28,10 @@ MIN_USED = 1000               # 1990 年以来进出过标普 500 的股票约�
 N_RANGE = (480, 510)          # 每天的成分股数量
 WATCHLIST = "S&P 500 Current & Past"
 INDEX_NAME = "S&P 500"
-START = "1988-06-01"          # 1990 年起算 200 日线、52 周高低点需要的前置历史
-EXTRA_DATABASES = ("Economic", "US Indices")
+START = "1988-06-01"          # 想要的起点（Platinum 只有 1990 年起的历史，取到多少算多少）
+TRIAL_IF_AFTER = "2005-01-01"  # $SPX 的历史晚于这一天开始，说明是试用版（只有近 2 年）
+EXTRA_DATABASES = ("Economic", "US Indices", "World Indices")
+SKIP_DB_WORDS = ("equities", "futures", "forex", "commodit", "delisted")
 # 附加数据按名称查找：每项给出"名称里必须同时出现的词"（不分大小写）和排除词
 RATING_WORDS = [" bbb", " bb", " ccc", " aaa", " aa ", " a ", " b ", "single-b", "1-3", "3-5", "5-7", "7-10",
                 "10-15", "15+", "euro", "emerging", "asia", "global", "effective yield", "total return", "sterling"]
@@ -36,6 +40,8 @@ EXTRA_SPECS = {
     "ig_oas": {"all": ["corporate", "option-adjusted"], "none": RATING_WORDS + ["high yield"]},
     "pcr_equity": {"all": ["equity", "put", "call"], "none": ["index", "total", "vix", "s&p", "etp"]},
     "move": {"all": ["move"], "none": ["remove", "movement"]},
+    "vix3m": {"all": ["s&p 500", "3-month", "volatility"], "none": ["futures", "etf", "etn"]},
+    "breadth200": {"all": ["s&p 500", "200"], "none": ["new high", "new low", "equal weight"], "any": ["above", "%"]},
 }
 
 
@@ -172,7 +178,12 @@ def find_extras(ng) -> dict:
     """按名称在 Norgate 的数据库里找附加数据的代码。返回 {项目: (代码, 名称) 或 None}，以及所有候选（只含代码和名称）。"""
     found, candidates = {}, {}
     rows = []
-    for db in EXTRA_DATABASES:
+    dbs = list(EXTRA_DATABASES)
+    try:
+        dbs += [d for d in (ng.databases() or []) if d not in dbs and not any(w in str(d).lower() for w in SKIP_DB_WORDS)]
+    except Exception:  # noqa: BLE001
+        pass
+    for db in dbs:
         try:
             rows += [(db, r["symbol"], r["securityname"]) for r in (ng.database(db) or [])]
         except Exception:  # noqa: BLE001
@@ -181,7 +192,8 @@ def find_extras(ng) -> dict:
         hits = []
         for db, sym, name in rows:
             low = f" {str(name).lower()} "
-            if all(w in low for w in spec["all"]) and not any(w in low for w in spec["none"]):
+            if (all(w in low for w in spec["all"]) and not any(w in low for w in spec["none"])
+                    and (not spec.get("any") or any(w in low for w in spec["any"]))):
                 hits.append((sym, name, db))
         hits.sort(key=lambda h: len(str(h[1])))          # 名称最短的通常是总指数（不是分评级、分期限的子指数）
         candidates[key] = hits[:10]
@@ -200,12 +212,28 @@ def fetch_extras(ng, found: dict) -> dict[str, pd.Series]:
     return out
 
 
-def checks(breadth: pd.DataFrame, stats: dict, extras: dict, found: dict, start: str = "1990-01-02") -> list[dict]:
-    """数据检查：只报告通过与否和数量，不含任何数值。"""
+def is_trial(days: pd.DatetimeIndex) -> bool:
+    return len(days) > 0 and days[0] > pd.Timestamp(TRIAL_IF_AFTER)
+
+
+def _compare_breadth(ours: pd.Series, theirs: pd.Series) -> dict | None:
+    both = ours.dropna().index.intersection(theirs.dropna().index)
+    if len(both) < 60:
+        return None
+    a, b = ours.reindex(both), theirs.reindex(both)
+    if b.abs().max() <= 1.5:                       # Norgate 若用 0–1 表示，换成百分比
+        b = b * 100
+    return {"days": int(len(both)), "corr": float(a.corr(b)), "mad": float((a - b).abs().median())}
+
+
+def checks(breadth: pd.DataFrame, stats: dict, extras: dict, found: dict, start: str = "1990-01-02",
+           trial: bool = False) -> list[dict]:
+    """数据检查：只报告通过与否、数量和一致程度，不含任何逐日数值。前 3 项不通过就不跑回测。"""
     b = breadth[breadth.index >= pd.Timestamp(start)]
     n = b["n"]
     out = []
-    out.append({"item": "名单里的股票有价格和成分股记录", "ok": stats["used"] >= MIN_USED,
+    min_used = 400 if trial else MIN_USED
+    out.append({"item": "名单里的股票有价格和成分股记录", "ok": stats["used"] >= min_used,
                 "detail": f"名单 {stats['symbols']} 只，用上 {stats['used']} 只；无价格 {stats['no_price']}，"
                           f"无成分股记录 {stats['no_membership']}，回测期内从未入选 {stats['never_member_in_window']}，出错 {stats['errors']}"})
     lo, hi = N_RANGE
@@ -213,21 +241,31 @@ def checks(breadth: pd.DataFrame, stats: dict, extras: dict, found: dict, start:
     out.append({"item": f"每天的成分股数量在 {lo}–{hi} 只之间", "ok": len(n) > 0 and bad <= max(5, len(n) // 200),
                 "detail": f"{len(n)} 个交易日里有 {bad} 天不在这个范围；最少 {int(n.min()) if len(n) else 0} 只，最多 {int(n.max()) if len(n) else 0} 只"})
     zero = int((n == 0).sum())
-    out.append({"item": "没有整天缺成分股数据的交易日", "ok": zero == 0, "detail": f"{zero} 天为 0 只"})
-    for key, label, need_from in (("hy_oas", "高收益 OAS", "1997-12-31"), ("ig_oas", "投资级 OAS", "1997-12-31"),
-                                  ("pcr_equity", "股票认沽/认购比", "1996-12-31"), ("move", "MOVE", "2003-12-31")):
-        s = extras.get(key)
-        hit = found.get(key)
+    out.append({"item": "没有整天缺成分股数据的交易日", "ok": len(n) > 0 and zero == 0, "detail": f"{zero} 天为 0 只"})
+    cmp = _compare_breadth(breadth["above200"], extras["breadth200"]) if extras.get("breadth200") is not None else None
+    if cmp is None:
+        out.append({"item": "和 Norgate 自己算的 200 日线上方占比核对", "ok": None,
+                    "detail": "没找到 Norgate 的这项指标，或重叠天数不够，跳过"})
+    else:
+        out.append({"item": "和 Norgate 自己算的 200 日线上方占比核对", "ok": cmp["corr"] >= 0.95 and cmp["mad"] <= 5,
+                    "detail": f"代码 {found['breadth200'][0]}，重叠 {cmp['days']} 天，相关系数 {cmp['corr']:.3f}，"
+                              f"相差中位数 {cmp['mad']:.1f} 个百分点"})
+    for key, need_from, expected_missing in (("pcr_equity", "1996-12-31", False), ("move", "1995-12-31", False),
+                                             ("vix3m", "2008-06-30", False), ("hy_oas", "1997-12-31", True),
+                                             ("ig_oas", "1997-12-31", True)):
+        s, hit, label = extras.get(key), found.get(key), LABELS[key]
         if s is None:
-            out.append({"item": f"附加数据：{label}", "ok": False,
-                        "detail": "没找到" if not hit else f"找到代码 {hit[0]}，但没取到数据"})
+            out.append({"item": f"附加数据：{label}", "ok": None if expected_missing else False,
+                        "detail": ("没找到（Norgate 预计没有这项，照旧缺失，不影响运行）" if expected_missing else "没找到")
+                        if not hit else f"找到代码 {hit[0]}，但没取到数据"})
         else:
-            out.append({"item": f"附加数据：{label}", "ok": s.index[0] <= pd.Timestamp(need_from),
+            out.append({"item": f"附加数据：{label}", "ok": True if trial else s.index[0] <= pd.Timestamp(need_from),
                         "detail": f"代码 {hit[0]}（{hit[1]}），{len(s)} 天，起始 {s.index[0].date()}，最新 {s.index[-1].date()}"})
     return out
 
 
-LABELS = {"hy_oas": "高收益 OAS", "ig_oas": "投资级 OAS", "pcr_equity": "股票认沽/认购比", "move": "MOVE"}
+LABELS = {"hy_oas": "高收益 OAS", "ig_oas": "投资级 OAS", "pcr_equity": "股票认沽/认购比", "move": "MOVE",
+          "vix3m": "VIX3M", "breadth200": "标普 500 成分股 200 日线上方占比（只用来核对）"}
 
 
 def _fill(base: pd.Series | None, extra: pd.Series) -> tuple[pd.Series, int]:
@@ -257,7 +295,8 @@ def merge_into_raw(raw: dict, breadth: pd.DataFrame, extras: dict, found: dict, 
     out["prices"] = dict(raw["prices"])
     out["breadth"] = breadth
     info = {}
-    for key in ("hy_oas", "ig_oas", "pcr_equity", "move"):
+    out["cboe"] = dict(raw["cboe"])
+    for key in ("hy_oas", "ig_oas", "pcr_equity", "move", "vix3m"):
         hit, s = found.get(key), extras.get(key)
         row = {"label": LABELS[key], "symbol": hit[0] if hit else None, "name": hit[1] if hit else None,
                "first": None, "last": None, "filled": 0}
@@ -271,6 +310,8 @@ def merge_into_raw(raw: dict, breadth: pd.DataFrame, extras: dict, found: dict, 
             elif key == "pcr_equity":
                 s = s[(s > 0.1) & (s < 3)]
                 out["pcr"], row["filled"] = _fill(raw.get("pcr"), s)
+            elif key == "vix3m":
+                out["cboe"]["VIX3M"], row["filled"] = _fill(raw["cboe"].get("VIX3M"), s)
             else:
                 base = raw["prices"].get("^MOVE")
                 merged, row["filled"] = _fill(None if base is None else base["Close"], s)

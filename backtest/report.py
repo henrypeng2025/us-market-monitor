@@ -255,6 +255,7 @@ def _rest(res) -> list[str]:
         L.append(_table(["项目", "Norgate 代码", "名称", "起始", "最新", "补上的天数"],
                         [[v.get("label"), v.get("symbol") or "没找到", v.get("name"), v.get("first"), v.get("last"),
                           v.get("filled")] for v in ng.values()]))
+        L.append("\n高收益和投资级利差：Norgate 的数据目录里只有\"CCC 级及以下\"的高收益利差，口径不同，不拿来顶替，2023 年以前照旧缺失。")
         b = res.get("norgate_breadth") or {}
         L.append(f"\n成分股宽度：名单“{b.get('watchlist')}”{b.get('symbols')} 只股票，用上 {b.get('used')} 只。"
                  + ("FRED 数据用公开下载（没有首次公布值，NFCI、首次申领、实时 Sahm 用的是修订后的数值）。"
@@ -263,7 +264,7 @@ def _rest(res) -> list[str]:
                 f"{ice.get('vintage_rows')} 个更早的数据点。" if ice.get("vintage_rows") else
                 f"ICE BofA 利差在 FRED 上只保留近 3 年（从 {ice.get('first_date')} 起）。" if ng is not None else
                 f"ICE BofA 利差在 FRED 上只保留近 3 年（从 {ice.get('first_date')} 起），存档版本也一样，所以更早的高收益和"
-                "投资级利差全部缺失；Norgate 的附加数据有 1997 年起的高收益利差，买了之后补上。")
+                "投资级利差全部缺失；Norgate 也没有这两项（它只有\"CCC 级及以下\"的高收益利差，口径不同，不拿来顶替）。")
     L.append("\n其余数据：收盘价、Cboe 指数（VIX、VIX3M、SKEW）、Cboe 认沽/认购比当天可用；AAII 调查当天公布；"
              "道富 ETF 份额次一个工作日；Shiller CAPE 所属月份 1 日后 36 天。" + ice_text + "\n")
     L.append("数据采集记录：\n")
