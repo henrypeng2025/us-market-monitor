@@ -4,3 +4,8 @@ __pycache__/
 .env
 *.log
 backtest/.cache/
+
+# 回测本机运行（Norgate 版）：密钥、虚拟环境、结果、打包产物都不进仓库
+fred_key.txt
+回测结果/
+dist/

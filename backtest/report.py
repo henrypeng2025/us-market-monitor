@@ -81,7 +81,10 @@ def render(res: dict) -> str:
     L.append(f"# 美股监控系统回测结果（{res['variant_title']}）\n")
     L.append(f"生成于 {res['generated_utc']}；规则版本 {res['rules_version']}；回测区间 {res['date_range'][0]} 至 "
              f"{res['date_range'][1]}，共 {res['days']} 个交易日。\n")
-    L.append("> 这是第三期第 1 步的结果：只用免费数据。" + res["variant_note"] + "\n")
+    if res.get("variant") == "norgate":
+        L.append("> 这是第三期第 3 步的结果：免费数据 + Norgate。" + res["variant_note"] + "\n")
+    else:
+        L.append("> 这是第三期第 1 步的结果：只用免费数据。" + res["variant_note"] + "\n")
     L.append("## 一、结论\n")
     L += [f"- {v}" for v in verdicts(res)]
     L.append("\n**这份结果能信几分**\n")
@@ -181,13 +184,27 @@ def render(res: dict) -> str:
                           _f(v["avg_exposure_pct"]), v["changes_per_year"]] for k, v in p["strategies"].items()]))
         L.append("")
 
-    L.append("## 九、关键日期抽查\n")
+    if res.get("private"):
+        L.append("## 九、关键日期抽查\n")
+        L.append("Norgate 版不列逐日读数（许可规定：由 Norgate 数据算出的逐日指标不能离开你的电脑），只看上面的汇总统计。\n")
+    else:
+        L += _snapshots(res)
+    L.append("\n市场状态各自占的天数：" + "；".join(f"{k} {v}" for k, v in res["state_share"].items()) +
+             "。仓位档位各自占的天数：" + "；".join(f"第 {k} 档 {v}" for k, v in res["tier_share"].items()) + "。\n")
+    L += _rest(res)
+    return "\n".join(L) + "\n"
+
+
+def _snapshots(res) -> list[str]:
+    L = ["## 九、关键日期抽查\n"]
     L.append(_table(["日期", "短期", "中期", "顶部风险", "底部", "系统性", "等级", "市场状态", "档位"],
                     [[d, v.get("short_trend"), v.get("mid_trend"), v.get("top_risk"), v.get("bottom"), v.get("systemic"),
                       v.get("level_rule"), v.get("market_state"), v.get("tier")] for d, v in res["snapshots"].items()]))
-    L.append("\n市场状态各自占的天数：" + "；".join(f"{k} {v}" for k, v in res["state_share"].items()) +
-             "。仓位档位各自占的天数：" + "；".join(f"第 {k} 档 {v}" for k, v in res["tier_share"].items()) + "。\n")
+    return L
 
+
+def _rest(res) -> list[str]:
+    L = []
     sd = res.get("state_diag") or {}
     L.append("## 十、市场状态诊断\n")
     L.append("每种状态最长连续了多少个交易日：\n")
@@ -204,7 +221,8 @@ def render(res: dict) -> str:
                       "、".join(f"{k} {v}" for k, v in y["states"].items()),
                       "、".join(f"{k} {v}" for k, v in y["tiers"].items()), _f(y["avg_exposure_pct"])]
                      for y in res["yearly"]]))
-    L.append("\n**几次大跌期间的月末读数**\n")
+    if res["crisis_months"]:
+        L.append("\n**几次大跌期间的月末读数**\n")
     for name, rows in res["crisis_months"].items():
         L.append(f"{name}\n")
         L.append(_table(["月末", "短期", "中期", "顶部", "触发", "底部", "系统性", "系统覆盖率", "等级", "状态", "档位"],
@@ -214,7 +232,8 @@ def render(res: dict) -> str:
 
     L.append("## 十二、还没有检验的部分\n")
     L.append("- 下跌性质分类：管线还没有把它量化（由报告按说明书第 9 节判断），没法回测。")
-    L.append("- 成分股宽度：要等 Norgate 的无幸存者偏差数据。" + res["variant_gap"])
+    if res.get("variant") != "norgate":
+        L.append("- 成分股宽度：要等 Norgate 的无幸存者偏差数据。" + res["variant_gap"])
     L.append("- FactSet 远期市盈率、盈利修正、超预期反应：免费历史只有几十周，回测期内基本缺失。")
     L.append("- FINRA 融资余额：管线只录入了最近 13 个月，回测期内基本缺失。")
     L.append("- 日元汇率和 CFTC 资管机构持仓两项候选：放在下一步，和现有规则比较时一起做。\n")
@@ -230,8 +249,19 @@ def render(res: dict) -> str:
                      "失败：" + info["error"][:60] if info.get("error") else "正常"])
     L.append(_table(["FRED 序列", "可用时间", "首次公布值", "数据起点", "下载"], rows))
     ice = res["fred_info"].get("BAMLH0A0HYM2", {})
+    ng = res.get("norgate_extras")
+    if ng is not None:
+        L.append("\nNorgate 附加数据（免费数据有的日子用免费数据，和管线一致；更早的历史用 Norgate 补）：\n")
+        L.append(_table(["项目", "Norgate 代码", "名称", "起始", "最新", "补上的天数"],
+                        [[v.get("label"), v.get("symbol") or "没找到", v.get("name"), v.get("first"), v.get("last"),
+                          v.get("filled")] for v in ng.values()]))
+        b = res.get("norgate_breadth") or {}
+        L.append(f"\n成分股宽度：名单“{b.get('watchlist')}”{b.get('symbols')} 只股票，用上 {b.get('used')} 只。"
+                 + ("FRED 数据用公开下载（没有首次公布值，NFCI、首次申领、实时 Sahm 用的是修订后的数值）。"
+                    if any((i or {}).get("mode") == "csv" for i in res["fred_info"].values()) else "") + "\n")
     ice_text = ("ICE BofA 利差在 FRED 上只保留近 3 年，用 2026-03-02 的存档版本补了 "
                 f"{ice.get('vintage_rows')} 个更早的数据点。" if ice.get("vintage_rows") else
+                f"ICE BofA 利差在 FRED 上只保留近 3 年（从 {ice.get('first_date')} 起）。" if ng is not None else
                 f"ICE BofA 利差在 FRED 上只保留近 3 年（从 {ice.get('first_date')} 起），存档版本也一样，所以更早的高收益和"
                 "投资级利差全部缺失；Norgate 的附加数据有 1997 年起的高收益利差，买了之后补上。")
     L.append("\n其余数据：收盘价、Cboe 指数（VIX、VIX3M、SKEW）、Cboe 认沽/认购比当天可用；AAII 调查当天公布；"
@@ -239,4 +269,4 @@ def render(res: dict) -> str:
     L.append("数据采集记录：\n")
     L.append(_table(["来源", "结果", "最新日期"], [[e["source"], "成功" if e["ok"] else "失败", e.get("last_date")]
                                               for e in res["data_log"]]))
-    return "\n".join(L) + "\n"
+    return L

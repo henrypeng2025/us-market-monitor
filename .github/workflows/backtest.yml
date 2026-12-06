@@ -1,5 +1,5 @@
 name: backtest
-# 第三期回测（只用免费数据）。只在 backtest 分支上运行，不碰每日管线：
+# 第三期回测（只用免费数据；Norgate 版只在用户自己的电脑上跑，见 backtest/README.md）。只在 backtest 分支上运行，不碰每日管线：
 # 不改 monitor/，不写 data/，结果只提交 backtest/results/ 的汇总统计。
 # 原始数据和逐日结果只放在 Actions 缓存里（不公开），每周刷新一次。
 on:
@@ -8,6 +8,7 @@ on:
     paths:
       - "backtest/**"
       - "tests/test_backtest.py"
+      - "tests/test_norgate.py"
       - ".github/workflows/backtest.yml"
   workflow_dispatch:
     inputs:
@@ -45,7 +46,7 @@ jobs:
           restore-keys: |
             backtest-data-${{ steps.key.outputs.week }}-
       - name: Tests
-        run: python -m pytest -q tests/test_backtest.py
+        run: python -m pytest -q tests/test_backtest.py tests/test_norgate.py
       - name: Run backtest
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

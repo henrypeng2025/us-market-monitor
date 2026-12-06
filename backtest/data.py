@@ -103,8 +103,20 @@ def availability_series(values: pd.Series, lag: tuple[str, int], first: pd.DataF
 
 
 # ------------------------------------------------------------------ FRED / ALFRED
-def _fred_api(params: dict) -> list[dict]:
+KEY_FILE = Path(__file__).resolve().parent.parent / "fred_key.txt"   # 只在用户电脑上用：可选，不进仓库
+
+
+def fred_key() -> str:
+    """FRED 密钥：GitHub 上来自仓库密钥；用户电脑上可以放在 fred_key.txt（不放也能跑）。从不打印。"""
     key = os.environ.get("FRED_API_KEY", "").strip()
+    if not key and KEY_FILE.exists():
+        words = KEY_FILE.read_text(encoding="utf-8-sig", errors="ignore").split()
+        key = words[0] if words else ""
+    return key
+
+
+def _fred_api(params: dict) -> list[dict]:
+    key = fred_key()
     if not key:
         raise RuntimeError("缺少 FRED_API_KEY")
     q = "&".join(f"{k}={v}" for k, v in params.items())
@@ -127,9 +139,28 @@ def _obs_series(obs: list[dict]) -> pd.Series:
     return pd.to_numeric(s.replace(".", pd.NA), errors="coerce").dropna().sort_index()
 
 
+def _fred_csv(sid: str) -> pd.Series:
+    """没有 FRED 密钥时的公开 CSV 下载（只有最新数值，没有首次公布值）。GitHub Actions 上访问不了。"""
+    r = sources._get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=1985-01-01", timeout=90)
+    df = pd.read_csv(io.StringIO(r.text))
+    s = pd.Series(df.iloc[:, 1].values, index=pd.to_datetime(df.iloc[:, 0]))
+    return pd.to_numeric(s.replace(".", pd.NA), errors="coerce").dropna().sort_index()
+
+
 def fetch_fred_history(sid: str, log: sources.FetchLog) -> tuple[pd.Series | None, dict]:
     spec = FRED_TIMING[sid]
     info = {"series": sid}
+    if not fred_key():
+        try:
+            latest = _fred_csv(sid)
+            s, st = availability_series(latest, spec["lag"])
+            info.update(st, first_date=str(latest.index[0].date()), mode="csv")
+            log.add(f"FRED {sid}", True, json.dumps(info, ensure_ascii=False), str(latest.index[-1].date()))
+            return s, info
+        except Exception as e:  # noqa: BLE001
+            log.add(f"FRED {sid}", False, repr(e))
+            info["error"] = repr(e)[:200]
+            return None, info
     try:
         latest = _obs_series(_fred_api({"series_id": sid, "observation_start": "1985-01-01"}))
         if sid in ICE_SERIES:
@@ -222,10 +253,10 @@ def fetch_shiller_history(log: sources.FetchLog) -> pd.DataFrame | None:
 
 
 # ------------------------------------------------------------------ 汇总
-def collect(refresh: bool = False) -> tuple[dict, sources.FetchLog]:
-    """下载全部历史（有缓存就用缓存）。返回原始数据字典和采集日志。"""
+def collect(refresh: bool = False, pcr: bool = True, cache_name: str = "raw.pkl") -> tuple[dict, sources.FetchLog]:
+    """下载全部历史（有缓存就用缓存）。返回原始数据字典和采集日志。pcr=False 时不抓认沽/认购比（由 Norgate 提供）。"""
     CACHE.mkdir(parents=True, exist_ok=True)
-    pkl = CACHE / "raw.pkl"
+    pkl = CACHE / cache_name
     if pkl.exists() and not refresh:
         with pkl.open("rb") as f:
             raw = pickle.load(f)
@@ -245,11 +276,11 @@ def collect(refresh: bool = False) -> tuple[dict, sources.FetchLog]:
     prices = sources.fetch_yahoo(YAHOO_TICKERS, log, period="max", label="Yahoo 指数与 ETF（全部历史）")
     raw["prices"] = {t: df[df.index >= "1984-01-01"] for t, df in prices.items()}
     raw["aaii"] = external.fetch_aaii(log)
-    raw["pcr"] = fetch_pcr_history(log)
+    raw["pcr"] = fetch_pcr_history(log) if pcr else None
     raw["cape"] = fetch_shiller_history(log)
     raw["margin"] = external.load_finra_margin(log)
     raw["etf"] = fetch_etf_history(log)
-    raw["_created"] = pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    raw["_created"] = pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC")
     with pkl.open("wb") as f:
         pickle.dump({**raw, "_log": log.entries}, f)
     return raw, log

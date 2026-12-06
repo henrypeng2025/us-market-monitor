@@ -21,7 +21,8 @@ from monitor.run import top_risk_of
 from monitor.scoring import compute_reading, hard_triggers, run_level_state
 from monitor.sources import SECTOR_SPDRS
 
-VARIANTS = ("none", "sector_proxy")
+VARIANTS = ("none", "sector_proxy")          # 在 GitHub 上用免费数据跑的两种口径
+LOCAL_VARIANTS = ("norgate",)                # 只在用户电脑上跑：宽度用 Norgate 历史成分股
 READING_KEYS = list(READINGS)
 EXPOSURE = {t["tier"]: t["exposure_cap"] for t in POSITION_TIERS}
 
@@ -43,10 +44,27 @@ class SectorProxyData(Data):
         return b
 
 
+class PrecomputedBreadthData(Data):
+    """宽度直接用事先按历史成分股算好的逐日序列（Norgate），列与管线 Data.breadth() 相同。"""
+
+    def __init__(self, *args, breadth: pd.DataFrame | None = None, **kw):
+        super().__init__(*args, **kw)
+        self._breadth = breadth
+
+    def breadth(self):
+        return self._breadth
+
+
 def build_data(raw: dict, variant: str) -> Data:
-    if variant not in VARIANTS:
+    if variant not in VARIANTS + LOCAL_VARIANTS:
         raise ValueError(variant)
     prices = raw["prices"]
+    if variant == "norgate":
+        if raw.get("breadth") is None:
+            raise ValueError("Norgate 口径需要 raw['breadth']")
+        return PrecomputedBreadthData(raw["fred"], {k: v for k, v in raw["cboe"].items() if v is not None}, prices, {},
+                                      aaii=raw.get("aaii"), pcr=raw.get("pcr"), cape=raw.get("cape"), factset=None,
+                                      margin=raw.get("margin"), etf=raw.get("etf") or {}, breadth=raw["breadth"])
     if variant == "sector_proxy":
         cls, constituents = SectorProxyData, {t: prices[t] for t in SECTOR_SPDRS if t in prices}
     else:
@@ -56,7 +74,8 @@ def build_data(raw: dict, variant: str) -> Data:
                margin=raw.get("margin"), etf=raw.get("etf") or {})
 
 
-def run_engine(data: Data, start: str = "1990-01-02", end: str | None = None, progress: int = 500) -> tuple[pd.DataFrame, dict]:
+def run_engine(data: Data, start: str = "1990-01-02", end: str | None = None, progress: int = 500,
+               show_values: bool = True) -> tuple[pd.DataFrame, dict]:
     """返回 (逐日结果, 每个指标第一次有分数的日期)。逐日结果只在内存和本地缓存里，不提交到仓库。"""
     spx = data.close("^GSPC")
     dates = spx.index[spx.index >= pd.Timestamp(start)]
@@ -85,7 +104,9 @@ def run_engine(data: Data, start: str = "1990-01-02", end: str | None = None, pr
             "hy3m_chg": (ind.get("cr_hy3m_chg") or {}).get("value"),
             "vix": extra.get("vix_close"),
         }
-        if progress and (i + 1) % progress == 0:
+        if progress and (i + 1) % progress == 0 and not show_values:
+            print(f"[engine] {i + 1}/{len(dates)}（{time.time() - t0:.0f} 秒）", flush=True)
+        elif progress and (i + 1) % progress == 0:
             r = readings
             print(f"[engine] {i + 1}/{len(dates)} {asof.date()} 短期 {r['short_trend']['score']} 中期 {r['mid_trend']['score']} "
                   f"顶部 {top} 底部 {r['bottom']['score']} 系统 {r['systemic']['score']}（{time.time() - t0:.0f} 秒）", flush=True)

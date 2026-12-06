@@ -21,11 +21,14 @@ from . import engine, evaluate, report
 OUT = Path(__file__).resolve().parent / "results"
 SNAP_DATES = ["2000-03-24", "2002-10-09", "2007-10-09", "2008-10-10", "2009-03-09", "2011-10-03", "2015-08-25",
               "2018-12-24", "2020-02-19", "2020-03-23", "2022-01-03", "2022-10-12", "2025-04-08"]
-TITLES = {"none": "不含成分股宽度", "sector_proxy": "宽度用行业 ETF 代理"}
+TITLES = {"none": "不含成分股宽度", "sector_proxy": "宽度用行业 ETF 代理", "norgate": "Norgate 历史成分股"}
 NOTES = {"none": "成分股宽度指标记为缺失（免费数据只有当前成分股，算历史有幸存者偏差）。",
-         "sector_proxy": "成分股宽度改用 9–11 只行业 SPDR 代算，1999 年以前没有，属于粗略代理。"}
+         "sector_proxy": "成分股宽度改用 9–11 只行业 SPDR 代算，1999 年以前没有，属于粗略代理。",
+         "norgate": "成分股宽度按 Norgate 的历史成分股（含已退市股票）逐日计算，高收益利差、认沽/认购比、MOVE 用 Norgate 的长历史补齐；"
+                    "在用户电脑上运行，本报告只含汇总统计，不含任何逐日数据。"}
 GAPS = {"none": "本版把这些指标记为缺失，短期、中期趋势和底部形成的覆盖率因此偏低。",
-        "sector_proxy": "本版用行业 ETF 粗略代替，只有 9–11 个样本。"}
+        "sector_proxy": "本版用行业 ETF 粗略代替，只有 9–11 个样本。",
+        "norgate": "本版已用 Norgate 历史成分股。"}
 
 
 def snapshot(df: pd.DataFrame) -> dict:
@@ -53,10 +56,10 @@ def code_hash() -> str:
     return h.hexdigest()[:16]
 
 
-def daily_results(raw: dict, variant: str, start: str):
+def daily_results(raw: dict, variant: str, start: str, show_values: bool = True, extra_key=None):
     import pickle
     cache = bdata.CACHE / f"daily_{variant}.pkl"
-    key = {"hash": code_hash(), "raw_created": raw.get("_created"), "start": start}
+    key = {"hash": code_hash(), "raw_created": raw.get("_created"), "start": start, "extra": extra_key}
     if cache.exists():
         with cache.open("rb") as f:
             saved = pickle.load(f)
@@ -64,7 +67,7 @@ def daily_results(raw: dict, variant: str, start: str):
             print(f"[engine] {variant}：代码和数据都没变，使用缓存的逐日结果", flush=True)
             return saved["df"], saved["first_seen"]
     d = engine.build_data(raw, variant)
-    df, first_seen = engine.run_engine(d, start=start)
+    df, first_seen = engine.run_engine(d, start=start, show_values=show_values)
     with cache.open("wb") as f:
         pickle.dump({"key": key, "df": df, "first_seen": first_seen}, f)
     return df, first_seen
@@ -72,6 +75,11 @@ def daily_results(raw: dict, variant: str, start: str):
 
 def run_variant(raw: dict, log, variant: str, start: str) -> dict:
     df, first_seen = daily_results(raw, variant, start)
+    return build_results(raw, log, variant, df, first_seen)
+
+
+def build_results(raw: dict, log, variant: str, df: pd.DataFrame, first_seen: dict, private: bool = False) -> dict:
+    """private=True（Norgate 数据）：不放任何逐日读数（关键日期抽查、大跌期间的月末读数），只留汇总统计。"""
     spx = raw["prices"]["^GSPC"]["Close"]
     spy = raw["prices"]["SPY"]["Close"]
     vix = raw["cboe"]["VIX"]
@@ -79,7 +87,7 @@ def run_variant(raw: dict, log, variant: str, start: str) -> dict:
     from monitor.rules import READINGS
     all_ids = [i[0] for spec in READINGS.values() for _d, (_n, _w, items) in spec["dims"].items() for i in items]
     res = {
-        "generated_utc": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "generated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"),
         "rules_version": RULES_VERSION, "variant": variant, "variant_title": TITLES[variant],
         "variant_note": NOTES[variant], "variant_gap": GAPS[variant],
         "date_range": [str(df.index[0].date()), str(df.index[-1].date())], "days": int(len(df)),
@@ -92,15 +100,21 @@ def run_variant(raw: dict, log, variant: str, start: str) -> dict:
         "bottom": evaluate.eval_bottom(df, spx, vix),
         "systemic": evaluate.eval_systemic(df, spx),
         "strategy": evaluate.simulate(df, spy, spx, vix, dtb3),
-        "snapshots": snapshot(df),
+        "private": private,
+        "snapshots": {} if private else snapshot(df),
         "yearly": evaluate.yearly_profile(df),
         "state_diag": evaluate.state_diagnostics(df),
-        "crisis_months": evaluate.crisis_months(df),
+        "crisis_months": {} if private else evaluate.crisis_months(df),
         "state_share": {k: int(v) for k, v in df["market_state"].fillna("无").value_counts().items()},
         "tier_share": {str(int(k)): int(v) for k, v in df["tier"].dropna().value_counts().sort_index().items()},
         "fred_info": raw.get("fred_info", {}),
         "data_log": [{"source": e["source"], "ok": e["ok"], "last_date": e.get("last_date")} for e in log.entries],
     }
+    if raw.get("norgate_extras") is not None:
+        res["norgate_extras"] = raw["norgate_extras"]
+        res["norgate_breadth"] = raw.get("norgate_breadth")
+    if private:
+        return res
     for y in res["yearly"]:
         print(f"[year] {y['year']} 覆盖率 短{y['cov_short_trend']:.0f} 中{y['cov_mid_trend']:.0f} 脆{y['cov_top_fragility']:.0f} "
               f"触{y['cov_top_trigger']:.0f} 底{y['cov_bottom']:.0f} 系{y['cov_systemic']:.0f}｜等级 {y['levels']}｜状态 {y['states']}"
