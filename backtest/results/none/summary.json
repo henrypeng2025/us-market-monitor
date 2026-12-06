@@ -1,0 +1,4093 @@
+{
+ "generated_utc": "2026-12-06 11:01 UTC",
+ "rules_version": "v0.4",
+ "variant": "none",
+ "variant_title": "不含成分股宽度",
+ "variant_note": "成分股宽度指标记为缺失（免费数据只有当前成分股，算历史有幸存者偏差）。",
+ "variant_gap": "本版把这些指标记为缺失，短期、中期趋势和底部形成的覆盖率因此偏低。",
+ "date_range": [
+  "1990-01-02",
+  "2026-12-04"
+ ],
+ "days": 9300,
+ "coverage": {
+  "short_trend": {
+   "first_ok_date": null,
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 26.7,
+     "share_ok_pct": 0.0
+    },
+    "2000s": {
+     "mean_cov_pct": 48.4,
+     "share_ok_pct": 0.0
+    },
+    "2010s": {
+     "mean_cov_pct": 65.0,
+     "share_ok_pct": 0.0
+    },
+    "2020s": {
+     "mean_cov_pct": 65.0,
+     "share_ok_pct": 0.0
+    }
+   }
+  },
+  "mid_trend": {
+   "first_ok_date": "2019-04-04",
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 32.0,
+     "share_ok_pct": 0.0
+    },
+    "2000s": {
+     "mean_cov_pct": 40.4,
+     "share_ok_pct": 0.0
+    },
+    "2010s": {
+     "mean_cov_pct": 56.1,
+     "share_ok_pct": 7.5
+    },
+    "2020s": {
+     "mean_cov_pct": 76.0,
+     "share_ok_pct": 100.0
+    }
+   }
+  },
+  "top_fragility": {
+   "first_ok_date": null,
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 33.3,
+     "share_ok_pct": 0.0
+    },
+    "2000s": {
+     "mean_cov_pct": 38.5,
+     "share_ok_pct": 0.0
+    },
+    "2010s": {
+     "mean_cov_pct": 50.0,
+     "share_ok_pct": 0.0
+    },
+    "2020s": {
+     "mean_cov_pct": 50.1,
+     "share_ok_pct": 0.0
+    }
+   }
+  },
+  "top_trigger": {
+   "first_ok_date": null,
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 19.4,
+     "share_ok_pct": 0.0
+    },
+    "2000s": {
+     "mean_cov_pct": 38.7,
+     "share_ok_pct": 0.0
+    },
+    "2010s": {
+     "mean_cov_pct": 54.2,
+     "share_ok_pct": 0.0
+    },
+    "2020s": {
+     "mean_cov_pct": 59.5,
+     "share_ok_pct": 0.0
+    }
+   }
+  },
+  "bottom": {
+   "first_ok_date": "1990-01-02",
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 67.4,
+     "share_ok_pct": 81.1
+    },
+    "2000s": {
+     "mean_cov_pct": 56.1,
+     "share_ok_pct": 46.5
+    },
+    "2010s": {
+     "mean_cov_pct": 73.1,
+     "share_ok_pct": 73.4
+    },
+    "2020s": {
+     "mean_cov_pct": 72.2,
+     "share_ok_pct": 62.3
+    }
+   }
+  },
+  "systemic": {
+   "first_ok_date": "2009-09-18",
+   "by_decade": {
+    "1990s": {
+     "mean_cov_pct": 40.4,
+     "share_ok_pct": 0.0
+    },
+    "2000s": {
+     "mean_cov_pct": 54.6,
+     "share_ok_pct": 2.9
+    },
+    "2010s": {
+     "mean_cov_pct": 77.1,
+     "share_ok_pct": 100.0
+    },
+    "2020s": {
+     "mean_cov_pct": 88.3,
+     "share_ok_pct": 100.0
+    }
+   }
+  }
+ },
+ "indicator_first_dates": {
+  "st_spx_20": "1990-01-02",
+  "st_spx20_slope5": "1990-01-02",
+  "mt_spx_200": "1990-01-02",
+  "mt_spx50_200": "1990-01-02",
+  "mt_spx200_slope20": "1990-01-02",
+  "b_drawdown": "1990-01-02",
+  "st_ndx_20": "1990-01-02",
+  "mt_ndx_200": "1990-01-02",
+  "t_vix": "1990-01-02",
+  "b_vix": "1990-01-02",
+  "s_vix": "1990-01-02",
+  "t_skew": "1990-01-02",
+  "s_baa": "1990-01-02",
+  "e_dgs2_3m": "1990-01-02",
+  "s_t10y3m": "1990-01-02",
+  "s_nfci": "1990-01-02",
+  "s_sahm": "1990-01-02",
+  "s_claims": "1990-01-02",
+  "b_div_breadth": "1990-01-02",
+  "b_div_vix": "1990-01-02",
+  "b_div_hy": "1990-01-02",
+  "b_thrust50": "1990-01-02",
+  "b_zweig": "1990-01-02",
+  "b_repair": "1990-01-02",
+  "s_aaii_spread": "1990-01-02",
+  "b_aaii_bear": "1990-01-02",
+  "v_cape": "1990-01-02",
+  "s_stlfsi": "1994-01-06",
+  "b_stl_from_peak": "1994-01-27",
+  "rr_xly_xlp20": "1999-01-22",
+  "rr_iwm_spy20": "2000-06-26",
+  "s_move": "2002-11-12",
+  "t_real3m": "2003-04-04",
+  "s_netliq13w": "2003-05-16",
+  "st_rsp_20": "2003-05-29",
+  "d_rsp_spy63": "2003-07-31",
+  "mt_rsp_200": "2004-02-13",
+  "s_dxy1m": "2006-02-08",
+  "fl_etf20": "2006-06-29",
+  "s_kre_spy63": "2006-09-21",
+  "s_pcr10": "2006-11-14",
+  "rr_hyg_ief20": "2007-05-09",
+  "cr_hyg_ief63": "2007-07-11",
+  "t_vix_term": "2009-09-18",
+  "b_vix_term": "2009-09-18",
+  "s_vix_term": "2009-09-18",
+  "br_sectors200": "2019-04-04",
+  "s_sofr_iorb": "2021-07-29",
+  "s_hy": "2023-12-06",
+  "s_ig": "2023-12-06",
+  "s_hy1m": "2024-01-05",
+  "t_hy_from6mmin": "2024-01-05",
+  "b_hy_from_peak": "2024-01-05",
+  "cr_hy3m_chg": "2024-03-06",
+  "s_margin_yoy": "2026-11-23"
+ },
+ "indicators_never": [
+  "b_above50",
+  "br_above20",
+  "br_above200",
+  "br_above50",
+  "br_nhnl",
+  "d_breadth_div",
+  "e_beat_reaction",
+  "e_eps4w",
+  "v_erp",
+  "v_fwdpe"
+ ],
+ "trend_short": {
+  "key": "short_trend",
+  "horizon_days": 21,
+  "periods": [
+   {
+    "period": "全部",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2008 年以前",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2008–2016",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2017 年以后",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   }
+  ]
+ },
+ "trend_mid": {
+  "key": "mid_trend",
+  "horizon_days": 63,
+  "periods": [
+   {
+    "period": "全部",
+    "days": 1866,
+    "independent_samples": 29,
+    "spearman_score": -0.138,
+    "spearman_200dma": -0.144,
+    "spearman_score_vs_vol": -0.306,
+    "strong_minus_weak_pct": -3.99,
+    "above_minus_below_200dma_pct": -1.72,
+    "bands": [
+     {
+      "band": "强上升趋势",
+      "days": 1188,
+      "fwd_mean_pct": 2.58,
+      "fwd_median_pct": 4.12,
+      "up_share_pct": 74.83,
+      "fwd_vol_pct": 15.93
+     },
+     {
+      "band": "偏强",
+      "days": 301,
+      "fwd_mean_pct": 4.76,
+      "fwd_median_pct": 6.12,
+      "up_share_pct": 81.06,
+      "fwd_vol_pct": 15.27
+     },
+     {
+      "band": "无明确方向",
+      "days": 127,
+      "fwd_mean_pct": 3.63,
+      "fwd_median_pct": 5.46,
+      "up_share_pct": 69.29,
+      "fwd_vol_pct": 19.15
+     },
+     {
+      "band": "偏弱",
+      "days": 109,
+      "fwd_mean_pct": 4.22,
+      "fwd_median_pct": 5.37,
+      "up_share_pct": 70.64,
+      "fwd_vol_pct": 23.7
+     },
+     {
+      "band": "下降趋势",
+      "days": 141,
+      "fwd_mean_pct": 9.16,
+      "fwd_median_pct": 12.18,
+      "up_share_pct": 72.34,
+      "fwd_vol_pct": 24.88
+     }
+    ],
+    "baseline_200dma": {
+     "above_days": 1510,
+     "above_fwd_mean_pct": 3.27,
+     "below_days": 356,
+     "below_fwd_mean_pct": 4.99,
+     "above_up_share_pct": 77.48,
+     "below_up_share_pct": 64.61
+    }
+   },
+   {
+    "period": "2008 年以前",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2008–2016",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2017 年以后",
+    "days": 1866,
+    "independent_samples": 29,
+    "spearman_score": -0.138,
+    "spearman_200dma": -0.144,
+    "spearman_score_vs_vol": -0.306,
+    "strong_minus_weak_pct": -3.99,
+    "above_minus_below_200dma_pct": -1.72,
+    "bands": [
+     {
+      "band": "强上升趋势",
+      "days": 1188,
+      "fwd_mean_pct": 2.58,
+      "fwd_median_pct": 4.12,
+      "up_share_pct": 74.83,
+      "fwd_vol_pct": 15.93
+     },
+     {
+      "band": "偏强",
+      "days": 301,
+      "fwd_mean_pct": 4.76,
+      "fwd_median_pct": 6.12,
+      "up_share_pct": 81.06,
+      "fwd_vol_pct": 15.27
+     },
+     {
+      "band": "无明确方向",
+      "days": 127,
+      "fwd_mean_pct": 3.63,
+      "fwd_median_pct": 5.46,
+      "up_share_pct": 69.29,
+      "fwd_vol_pct": 19.15
+     },
+     {
+      "band": "偏弱",
+      "days": 109,
+      "fwd_mean_pct": 4.22,
+      "fwd_median_pct": 5.37,
+      "up_share_pct": 70.64,
+      "fwd_vol_pct": 23.7
+     },
+     {
+      "band": "下降趋势",
+      "days": 141,
+      "fwd_mean_pct": 9.16,
+      "fwd_median_pct": 12.18,
+      "up_share_pct": 72.34,
+      "fwd_vol_pct": 24.88
+     }
+    ],
+    "baseline_200dma": {
+     "above_days": 1510,
+     "above_fwd_mean_pct": 3.27,
+     "below_days": 356,
+     "below_fwd_mean_pct": 4.99,
+     "above_up_share_pct": 77.48,
+     "below_up_share_pct": 64.61
+    }
+   }
+  ]
+ },
+ "top": {
+  "periods": [
+   {
+    "period": "全部",
+    "base": {
+     "days": 9174,
+     "p_dd10_3m_pct": 19.63,
+     "p_dd10_6m_pct": 33.18
+    },
+    "signals": {
+     "顶部风险 ≥ 70（覆盖率不足）": {
+      "days": 241,
+      "p_dd10_3m_pct": 31.12,
+      "p_dd10_6m_pct": 64.32,
+      "clusters": 19,
+      "lift_6m": 1.94,
+      "lift_3m": 1.59
+     },
+     "顶部风险 ≥ 60（覆盖率不足）": {
+      "days": 1586,
+      "p_dd10_3m_pct": 22.32,
+      "p_dd10_6m_pct": 42.94,
+      "clusters": 45,
+      "lift_6m": 1.29,
+      "lift_3m": 1.14
+     },
+     "触发信号 ≥ 70": {
+      "days": 0
+     },
+     "触发信号 ≥ 60": {
+      "days": 0
+     },
+     "脆弱度 ≥ 70（覆盖率不足）": {
+      "days": 2106,
+      "p_dd10_3m_pct": 22.74,
+      "p_dd10_6m_pct": 46.01,
+      "clusters": 26,
+      "lift_6m": 1.39,
+      "lift_3m": 1.16
+     },
+     "朴素：标普跌破 200 日线": {
+      "days": 2265,
+      "p_dd10_3m_pct": 41.55,
+      "p_dd10_6m_pct": 54.04,
+      "clusters": 39,
+      "lift_6m": 1.63,
+      "lift_3m": 2.12
+     },
+     "朴素：VIX 高于 25": {
+      "days": 1597,
+      "p_dd10_3m_pct": 31.75,
+      "p_dd10_6m_pct": 45.52,
+      "clusters": 51,
+      "lift_6m": 1.37,
+      "lift_3m": 1.62
+     }
+    },
+    "episodes": [
+     {
+      "peak": "1990-07-16",
+      "trough": "1990-10-11",
+      "depth_pct": -19.92,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1997-10-07",
+      "trough": "1997-10-27",
+      "depth_pct": -10.8,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1998-07-17",
+      "trough": "1998-08-31",
+      "depth_pct": -19.34,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1999-07-16",
+      "trough": "1999-10-15",
+      "depth_pct": -12.08,
+      "top_warned": true,
+      "top_lead_days": 94,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2000-03-24",
+      "trough": "2002-10-09",
+      "depth_pct": -49.15,
+      "top_warned": true,
+      "top_lead_days": 68,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2007-10-09",
+      "trough": "2009-03-09",
+      "depth_pct": -56.78,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2015-05-21",
+      "trough": "2016-02-11",
+      "depth_pct": -14.16,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2018-01-26",
+      "trough": "2018-02-08",
+      "depth_pct": -10.16,
+      "top_warned": true,
+      "top_lead_days": 15,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2018-09-20",
+      "trough": "2018-12-24",
+      "depth_pct": -19.78,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2020-02-19",
+      "trough": "2020-03-23",
+      "depth_pct": -33.92,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2022-01-03",
+      "trough": "2022-10-12",
+      "depth_pct": -25.43,
+      "top_warned": true,
+      "top_lead_days": 87,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2025-02-19",
+      "trough": "2025-04-08",
+      "depth_pct": -18.9,
+      "top_warned": true,
+      "top_lead_days": 49,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2026-10-06",
+      "trough": "2026-11-20",
+      "depth_pct": -11.62,
+      "top_warned": true,
+      "top_lead_days": 105,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     }
+    ],
+    "warned_share_pct": {
+     "top": 46.15,
+     "trigger": 0.0
+    },
+    "signal_clusters": {
+     "top": 19,
+     "trigger": 0
+    },
+    "false_alarm_clusters": {
+     "top": 10,
+     "trigger": 0
+    }
+   },
+   {
+    "period": "2008 年以前",
+    "base": {
+     "days": 4538,
+     "p_dd10_3m_pct": 18.51,
+     "p_dd10_6m_pct": 30.98
+    },
+    "signals": {
+     "顶部风险 ≥ 70（覆盖率不足）": {
+      "days": 94,
+      "p_dd10_3m_pct": 30.85,
+      "p_dd10_6m_pct": 51.06,
+      "clusters": 9,
+      "lift_6m": 1.65,
+      "lift_3m": 1.67
+     },
+     "顶部风险 ≥ 60（覆盖率不足）": {
+      "days": 637,
+      "p_dd10_3m_pct": 16.17,
+      "p_dd10_6m_pct": 39.56,
+      "clusters": 21,
+      "lift_6m": 1.28,
+      "lift_3m": 0.87
+     },
+     "触发信号 ≥ 70": {
+      "days": 0
+     },
+     "触发信号 ≥ 60": {
+      "days": 0
+     },
+     "脆弱度 ≥ 70（覆盖率不足）": {
+      "days": 1377,
+      "p_dd10_3m_pct": 26.07,
+      "p_dd10_6m_pct": 50.4,
+      "clusters": 15,
+      "lift_6m": 1.63,
+      "lift_3m": 1.41
+     },
+     "朴素：标普跌破 200 日线": {
+      "days": 1175,
+      "p_dd10_3m_pct": 40.6,
+      "p_dd10_6m_pct": 56.43,
+      "clusters": 22,
+      "lift_6m": 1.82,
+      "lift_3m": 2.19
+     },
+     "朴素：VIX 高于 25": {
+      "days": 745,
+      "p_dd10_3m_pct": 35.44,
+      "p_dd10_6m_pct": 55.03,
+      "clusters": 20,
+      "lift_6m": 1.78,
+      "lift_3m": 1.91
+     }
+    },
+    "episodes": [
+     {
+      "peak": "1990-07-16",
+      "trough": "1990-10-11",
+      "depth_pct": -19.92,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1997-10-07",
+      "trough": "1997-10-27",
+      "depth_pct": -10.8,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1998-07-17",
+      "trough": "1998-08-31",
+      "depth_pct": -19.34,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "1999-07-16",
+      "trough": "1999-10-15",
+      "depth_pct": -12.08,
+      "top_warned": true,
+      "top_lead_days": 94,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2000-03-24",
+      "trough": "2002-10-09",
+      "depth_pct": -49.15,
+      "top_warned": true,
+      "top_lead_days": 68,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2007-10-09",
+      "trough": "2009-03-09",
+      "depth_pct": -56.78,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     }
+    ],
+    "warned_share_pct": {
+     "top": 33.33,
+     "trigger": 0.0
+    },
+    "signal_clusters": {
+     "top": 9,
+     "trigger": 0
+    },
+    "false_alarm_clusters": {
+     "top": 6,
+     "trigger": 0
+    }
+   },
+   {
+    "period": "2008–2016",
+    "base": {
+     "days": 2267,
+     "p_dd10_3m_pct": 21.26,
+     "p_dd10_6m_pct": 33.44
+    },
+    "signals": {
+     "顶部风险 ≥ 70（覆盖率不足）": {
+      "days": 0
+     },
+     "顶部风险 ≥ 60（覆盖率不足）": {
+      "days": 97,
+      "p_dd10_3m_pct": 14.43,
+      "p_dd10_6m_pct": 16.49,
+      "clusters": 8,
+      "lift_6m": 0.49,
+      "lift_3m": 0.68
+     },
+     "触发信号 ≥ 70": {
+      "days": 0
+     },
+     "触发信号 ≥ 60": {
+      "days": 0
+     },
+     "脆弱度 ≥ 70（覆盖率不足）": {
+      "days": 5,
+      "p_dd10_3m_pct": 0.0,
+      "p_dd10_6m_pct": 0.0,
+      "clusters": 1,
+      "lift_6m": 0.0,
+      "lift_3m": 0.0
+     },
+     "朴素：标普跌破 200 日线": {
+      "days": 656,
+      "p_dd10_3m_pct": 41.31,
+      "p_dd10_6m_pct": 54.57,
+      "clusters": 9,
+      "lift_6m": 1.63,
+      "lift_3m": 1.94
+     },
+     "朴素：VIX 高于 25": {
+      "days": 489,
+      "p_dd10_3m_pct": 28.02,
+      "p_dd10_6m_pct": 40.7,
+      "clusters": 12,
+      "lift_6m": 1.22,
+      "lift_3m": 1.32
+     }
+    },
+    "episodes": [
+     {
+      "peak": "2015-05-21",
+      "trough": "2016-02-11",
+      "depth_pct": -14.16,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     }
+    ],
+    "warned_share_pct": {
+     "top": 0.0,
+     "trigger": 0.0
+    },
+    "signal_clusters": {
+     "top": 0,
+     "trigger": 0
+    },
+    "false_alarm_clusters": {
+     "top": 0,
+     "trigger": 0
+    }
+   },
+   {
+    "period": "2017 年以后",
+    "base": {
+     "days": 2369,
+     "p_dd10_3m_pct": 20.22,
+     "p_dd10_6m_pct": 37.15
+    },
+    "signals": {
+     "顶部风险 ≥ 70（覆盖率不足）": {
+      "days": 147,
+      "p_dd10_3m_pct": 31.29,
+      "p_dd10_6m_pct": 72.79,
+      "clusters": 10,
+      "lift_6m": 1.96,
+      "lift_3m": 1.55
+     },
+     "顶部风险 ≥ 60（覆盖率不足）": {
+      "days": 852,
+      "p_dd10_3m_pct": 27.82,
+      "p_dd10_6m_pct": 48.47,
+      "clusters": 17,
+      "lift_6m": 1.3,
+      "lift_3m": 1.38
+     },
+     "触发信号 ≥ 70": {
+      "days": 0
+     },
+     "触发信号 ≥ 60": {
+      "days": 0
+     },
+     "脆弱度 ≥ 70（覆盖率不足）": {
+      "days": 724,
+      "p_dd10_3m_pct": 16.57,
+      "p_dd10_6m_pct": 37.98,
+      "clusters": 10,
+      "lift_6m": 1.02,
+      "lift_3m": 0.82
+     },
+     "朴素：标普跌破 200 日线": {
+      "days": 434,
+      "p_dd10_3m_pct": 44.47,
+      "p_dd10_6m_pct": 46.77,
+      "clusters": 9,
+      "lift_6m": 1.26,
+      "lift_3m": 2.2
+     },
+     "朴素：VIX 高于 25": {
+      "days": 363,
+      "p_dd10_3m_pct": 29.2,
+      "p_dd10_6m_pct": 32.51,
+      "clusters": 19,
+      "lift_6m": 0.88,
+      "lift_3m": 1.44
+     }
+    },
+    "episodes": [
+     {
+      "peak": "2018-01-26",
+      "trough": "2018-02-08",
+      "depth_pct": -10.16,
+      "top_warned": true,
+      "top_lead_days": 15,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2018-09-20",
+      "trough": "2018-12-24",
+      "depth_pct": -19.78,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2020-02-19",
+      "trough": "2020-03-23",
+      "depth_pct": -33.92,
+      "top_warned": false,
+      "top_lead_days": null,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2022-01-03",
+      "trough": "2022-10-12",
+      "depth_pct": -25.43,
+      "top_warned": true,
+      "top_lead_days": 87,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2025-02-19",
+      "trough": "2025-04-08",
+      "depth_pct": -18.9,
+      "top_warned": true,
+      "top_lead_days": 49,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     },
+     {
+      "peak": "2026-10-06",
+      "trough": "2026-11-20",
+      "depth_pct": -11.62,
+      "top_warned": true,
+      "top_lead_days": 105,
+      "trigger_warned": false,
+      "trigger_lead_days": null
+     }
+    ],
+    "warned_share_pct": {
+     "top": 66.67,
+     "trigger": 0.0
+    },
+    "signal_clusters": {
+     "top": 10,
+     "trigger": 0
+    },
+    "false_alarm_clusters": {
+     "top": 4,
+     "trigger": 0
+    }
+   }
+  ],
+  "top_cov_ok_share_pct": 0.0,
+  "fragility_cov_max": 66.7
+ },
+ "bottom": {
+  "periods": [
+   {
+    "period": "全部",
+    "days": 6099,
+    "signals": {
+     "底部形成 ≥ 60": {
+      "days": 0
+     },
+     "底部形成 ≥ 50": {
+      "days": 0
+     },
+     "对照：回撤 10% 以上的所有日子": {
+      "days": 0
+     },
+     "朴素：VIX 高于 30": {
+      "days": 38,
+      "clusters": 12,
+      "fwd63_mean_pct": 5.42,
+      "fwd63_win_pct": 65.79,
+      "fwd126_mean_pct": 10.14,
+      "fwd126_win_pct": 78.95,
+      "fwd252_mean_pct": 14.71,
+      "fwd252_win_pct": 77.78,
+      "p_new_low_3m_pct": 44.74
+     },
+     "朴素：回撤 20% 以上": {
+      "days": 0
+     }
+    }
+   },
+   {
+    "period": "2008 年以前",
+    "days": 3215,
+    "signals": {
+     "底部形成 ≥ 60": {
+      "days": 0
+     },
+     "底部形成 ≥ 50": {
+      "days": 0
+     },
+     "对照：回撤 10% 以上的所有日子": {
+      "days": 0
+     },
+     "朴素：VIX 高于 30": {
+      "days": 12,
+      "clusters": 4,
+      "fwd63_mean_pct": 4.12,
+      "fwd63_win_pct": 75.0,
+      "fwd126_mean_pct": 5.44,
+      "fwd126_win_pct": 75.0,
+      "fwd252_mean_pct": 8.07,
+      "fwd252_win_pct": 75.0,
+      "p_new_low_3m_pct": 41.67
+     },
+     "朴素：回撤 20% 以上": {
+      "days": 0
+     }
+    }
+   },
+   {
+    "period": "2008–2016",
+    "days": 1298,
+    "signals": {
+     "底部形成 ≥ 60": {
+      "days": 0
+     },
+     "底部形成 ≥ 50": {
+      "days": 0
+     },
+     "对照：回撤 10% 以上的所有日子": {
+      "days": 0
+     },
+     "朴素：VIX 高于 30": {
+      "days": 6,
+      "clusters": 1,
+      "fwd63_mean_pct": -2.28,
+      "fwd63_win_pct": 16.67,
+      "fwd126_mean_pct": 6.83,
+      "fwd126_win_pct": 100.0,
+      "fwd252_mean_pct": 18.75,
+      "fwd252_win_pct": 100.0,
+      "p_new_low_3m_pct": 100.0
+     },
+     "朴素：回撤 20% 以上": {
+      "days": 0
+     }
+    }
+   },
+   {
+    "period": "2017 年以后",
+    "days": 1586,
+    "signals": {
+     "底部形成 ≥ 60": {
+      "days": 0
+     },
+     "底部形成 ≥ 50": {
+      "days": 0
+     },
+     "对照：回撤 10% 以上的所有日子": {
+      "days": 0
+     },
+     "朴素：VIX 高于 30": {
+      "days": 20,
+      "clusters": 7,
+      "fwd63_mean_pct": 8.52,
+      "fwd63_win_pct": 75.0,
+      "fwd126_mean_pct": 13.96,
+      "fwd126_win_pct": 75.0,
+      "fwd252_mean_pct": 17.8,
+      "fwd252_win_pct": 72.22,
+      "p_new_low_3m_pct": 30.0
+     },
+     "朴素：回撤 20% 以上": {
+      "days": 0
+     }
+    }
+   }
+  ]
+ },
+ "systemic": {
+  "periods": [
+   {
+    "period": "全部",
+    "days": 4267,
+    "levels": [
+     {
+      "level": "L1",
+      "days": 843,
+      "dd3m_mean_pct": -6.92,
+      "dd3m_median_pct": -4.5,
+      "dd3m_worst10_pct": -12.2,
+      "p_dd10_3m_pct": 21.71,
+      "vol3m_pct": 14.17
+     },
+     {
+      "level": "L2",
+      "days": 2452,
+      "dd3m_mean_pct": -6.91,
+      "dd3m_median_pct": -5.6,
+      "dd3m_worst10_pct": -14.44,
+      "p_dd10_3m_pct": 18.15,
+      "vol3m_pct": 14.85
+     },
+     {
+      "level": "L3",
+      "days": 905,
+      "dd3m_mean_pct": -6.73,
+      "dd3m_median_pct": -5.62,
+      "dd3m_worst10_pct": -12.27,
+      "p_dd10_3m_pct": 11.27,
+      "vol3m_pct": 17.01
+     },
+     {
+      "level": "L4",
+      "days": 67,
+      "dd3m_mean_pct": -6.18,
+      "dd3m_median_pct": -7.12,
+      "dd3m_worst10_pct": -7.12,
+      "p_dd10_3m_pct": 0.0,
+      "vol3m_pct": 22.51
+     },
+     {
+      "level": "L5",
+      "days": 0
+     }
+    ],
+    "monotonic": false,
+    "spearman_level_vs_dd": 0.065
+   },
+   {
+    "period": "2008 年以前",
+    "days": 0,
+    "note": "有效天数不足 250，不检验"
+   },
+   {
+    "period": "2008–2016",
+    "days": 1835,
+    "levels": [
+     {
+      "level": "L1",
+      "days": 156,
+      "dd3m_mean_pct": -4.59,
+      "dd3m_median_pct": -3.95,
+      "dd3m_worst10_pct": -6.79,
+      "p_dd10_3m_pct": 1.92,
+      "vol3m_pct": 10.53
+     },
+     {
+      "level": "L2",
+      "days": 1247,
+      "dd3m_mean_pct": -6.1,
+      "dd3m_median_pct": -4.95,
+      "dd3m_worst10_pct": -11.99,
+      "p_dd10_3m_pct": 14.03,
+      "vol3m_pct": 13.6
+     },
+     {
+      "level": "L3",
+      "days": 432,
+      "dd3m_mean_pct": -7.58,
+      "dd3m_median_pct": -8.13,
+      "dd3m_worst10_pct": -12.72,
+      "p_dd10_3m_pct": 14.58,
+      "vol3m_pct": 18.17
+     },
+     {
+      "level": "L4",
+      "days": 0
+     },
+     {
+      "level": "L5",
+      "days": 0
+     }
+    ],
+    "monotonic": true,
+    "spearman_level_vs_dd": 0.249
+   },
+   {
+    "period": "2017 年以后",
+    "days": 2432,
+    "levels": [
+     {
+      "level": "L1",
+      "days": 687,
+      "dd3m_mean_pct": -7.44,
+      "dd3m_median_pct": -5.11,
+      "dd3m_worst10_pct": -13.05,
+      "p_dd10_3m_pct": 26.2,
+      "vol3m_pct": 14.99
+     },
+     {
+      "level": "L2",
+      "days": 1205,
+      "dd3m_mean_pct": -7.75,
+      "dd3m_median_pct": -6.12,
+      "dd3m_worst10_pct": -16.45,
+      "p_dd10_3m_pct": 22.41,
+      "vol3m_pct": 16.14
+     },
+     {
+      "level": "L3",
+      "days": 473,
+      "dd3m_mean_pct": -5.95,
+      "dd3m_median_pct": -4.23,
+      "dd3m_worst10_pct": -9.6,
+      "p_dd10_3m_pct": 8.25,
+      "vol3m_pct": 15.96
+     },
+     {
+      "level": "L4",
+      "days": 67,
+      "dd3m_mean_pct": -6.18,
+      "dd3m_median_pct": -7.12,
+      "dd3m_worst10_pct": -7.12,
+      "p_dd10_3m_pct": 0.0,
+      "vol3m_pct": 22.51
+     },
+     {
+      "level": "L5",
+      "days": 0
+     }
+    ],
+    "monotonic": false,
+    "spearman_level_vs_dd": -0.022
+   }
+  ]
+ },
+ "strategy": {
+  "note": "收盘定仓位、次日生效；SPY 含分红；现金收益按 3 个月国库券；超过 100% 的部分按国库券 + 1.5% 计借款成本；仓位每变动 100% 计 0.05% 交易成本。没有仓位档位的日子（数据不足）按满仓计。",
+  "start": "1993-02-01",
+  "no_tier_days": 4190,
+  "periods": [
+   {
+    "period": "全部",
+    "from": "1993-02-01",
+    "to": "2026-12-04",
+    "strategies": {
+     "仓位档位表": {
+      "cagr_pct": 9.62,
+      "vol_pct": 17.76,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.47,
+      "calmar": 0.17,
+      "avg_exposure_pct": 97.54,
+      "changes_per_year": 1.3
+     },
+     "买入持有": {
+      "cagr_pct": 10.61,
+      "vol_pct": 18.55,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.5,
+      "calmar": 0.19,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0
+     },
+     "200 日线规则": {
+      "cagr_pct": 8.18,
+      "vol_pct": 11.88,
+      "max_dd_pct": -22.15,
+      "sharpe": 0.51,
+      "calmar": 0.37,
+      "avg_exposure_pct": 75.74,
+      "changes_per_year": 6.8
+     },
+     "VIX 阈值规则（≤25 满仓）": {
+      "cagr_pct": 6.15,
+      "vol_pct": 12.25,
+      "max_dd_pct": -47.73,
+      "sharpe": 0.34,
+      "calmar": 0.13,
+      "avg_exposure_pct": 82.23,
+      "changes_per_year": 9.8
+     }
+    }
+   },
+   {
+    "period": "2008 年以前",
+    "from": "1993-02-01",
+    "to": "2007-12-31",
+    "strategies": {
+     "仓位档位表": {
+      "cagr_pct": 10.31,
+      "vol_pct": 16.91,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.44,
+      "calmar": 0.22,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0
+     },
+     "买入持有": {
+      "cagr_pct": 10.31,
+      "vol_pct": 16.91,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.44,
+      "calmar": 0.22,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0
+     },
+     "200 日线规则": {
+      "cagr_pct": 8.08,
+      "vol_pct": 12.36,
+      "max_dd_pct": -22.15,
+      "sharpe": 0.38,
+      "calmar": 0.36,
+      "avg_exposure_pct": 74.27,
+      "changes_per_year": 8.0
+     },
+     "VIX 阈值规则（≤25 满仓）": {
+      "cagr_pct": 5.42,
+      "vol_pct": 12.49,
+      "max_dd_pct": -47.73,
+      "sharpe": 0.18,
+      "calmar": 0.11,
+      "avg_exposure_pct": 82.6,
+      "changes_per_year": 9.3
+     }
+    }
+   },
+   {
+    "period": "2008–2016",
+    "from": "2008-01-01",
+    "to": "2016-12-31",
+    "strategies": {
+     "仓位档位表": {
+      "cagr_pct": 6.11,
+      "vol_pct": 20.48,
+      "max_dd_pct": -51.87,
+      "sharpe": 0.38,
+      "calmar": 0.12,
+      "avg_exposure_pct": 96.19,
+      "changes_per_year": 2.0
+     },
+     "买入持有": {
+      "cagr_pct": 7.07,
+      "vol_pct": 21.32,
+      "max_dd_pct": -51.87,
+      "sharpe": 0.41,
+      "calmar": 0.14,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0
+     },
+     "200 日线规则": {
+      "cagr_pct": 6.6,
+      "vol_pct": 10.87,
+      "max_dd_pct": -16.25,
+      "sharpe": 0.62,
+      "calmar": 0.41,
+      "avg_exposure_pct": 71.06,
+      "changes_per_year": 5.7
+     },
+     "VIX 阈值规则（≤25 满仓）": {
+      "cagr_pct": 3.76,
+      "vol_pct": 12.01,
+      "max_dd_pct": -29.42,
+      "sharpe": 0.35,
+      "calmar": 0.13,
+      "avg_exposure_pct": 78.43,
+      "changes_per_year": 10.0
+     }
+    }
+   },
+   {
+    "period": "2017 年以后",
+    "from": "2017-01-01",
+    "to": "2026-12-04",
+    "strategies": {
+     "仓位档位表": {
+      "cagr_pct": 11.85,
+      "vol_pct": 16.3,
+      "max_dd_pct": -28.65,
+      "sharpe": 0.62,
+      "calmar": 0.41,
+      "avg_exposure_pct": 95.06,
+      "changes_per_year": 2.6
+     },
+     "买入持有": {
+      "cagr_pct": 14.41,
+      "vol_pct": 18.22,
+      "max_dd_pct": -33.72,
+      "sharpe": 0.69,
+      "calmar": 0.43,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0
+     },
+     "200 日线规则": {
+      "cagr_pct": 9.78,
+      "vol_pct": 12.0,
+      "max_dd_pct": -19.35,
+      "sharpe": 0.63,
+      "calmar": 0.51,
+      "avg_exposure_pct": 82.2,
+      "changes_per_year": 6.0
+     },
+     "VIX 阈值规则（≤25 满仓）": {
+      "cagr_pct": 9.5,
+      "vol_pct": 12.11,
+      "max_dd_pct": -22.24,
+      "sharpe": 0.6,
+      "calmar": 0.43,
+      "avg_exposure_pct": 85.13,
+      "changes_per_year": 10.3
+     }
+    }
+   }
+  ]
+ },
+ "snapshots": {
+  "2000-03-24": {
+   "short_trend": 100.0,
+   "mid_trend": 86.6,
+   "top_risk": 65.9,
+   "bottom": 17.6,
+   "systemic": 27.8,
+   "level_rule": null,
+   "market_state": "未定",
+   "tier": null
+  },
+  "2002-10-09": {
+   "short_trend": 2.9,
+   "mid_trend": 0.0,
+   "top_risk": 8.5,
+   "bottom": 42.3,
+   "systemic": 65.2,
+   "level_rule": null,
+   "market_state": "未定",
+   "tier": null
+  },
+  "2007-10-09": {
+   "short_trend": 90.0,
+   "mid_trend": 68.7,
+   "top_risk": 44.2,
+   "bottom": 23.8,
+   "systemic": 22.0,
+   "level_rule": null,
+   "market_state": "未定",
+   "tier": null
+  },
+  "2008-10-10": {
+   "short_trend": 29.3,
+   "mid_trend": 0.0,
+   "top_risk": 20.8,
+   "bottom": 45.5,
+   "systemic": 72.4,
+   "level_rule": null,
+   "market_state": "未定",
+   "tier": null
+  },
+  "2009-03-09": {
+   "short_trend": 0.0,
+   "mid_trend": 19.0,
+   "top_risk": 21.3,
+   "bottom": 81.8,
+   "systemic": 91.6,
+   "level_rule": null,
+   "market_state": "未定",
+   "tier": null
+  },
+  "2011-10-03": {
+   "short_trend": 7.4,
+   "mid_trend": 5.3,
+   "top_risk": 31.6,
+   "bottom": 43.9,
+   "systemic": 56.8,
+   "level_rule": "L3",
+   "market_state": "未定",
+   "tier": 3.0
+  },
+  "2015-08-25": {
+   "short_trend": 12.5,
+   "mid_trend": 14.4,
+   "top_risk": 41.1,
+   "bottom": 33.4,
+   "systemic": 39.3,
+   "level_rule": "L2",
+   "market_state": "未定",
+   "tier": 2.0
+  },
+  "2018-12-24": {
+   "short_trend": 15.2,
+   "mid_trend": 7.7,
+   "top_risk": 37.7,
+   "bottom": 38.7,
+   "systemic": 40.4,
+   "level_rule": "L3",
+   "market_state": "未定",
+   "tier": 3.0
+  },
+  "2020-02-19": {
+   "short_trend": 62.9,
+   "mid_trend": 81.2,
+   "top_risk": 58.1,
+   "bottom": 18.8,
+   "systemic": 22.8,
+   "level_rule": "L2",
+   "market_state": "未定",
+   "tier": 2.0
+  },
+  "2020-03-23": {
+   "short_trend": 3.1,
+   "mid_trend": 9.1,
+   "top_risk": 35.2,
+   "bottom": 39.7,
+   "systemic": 72.2,
+   "level_rule": "L4",
+   "market_state": "未定",
+   "tier": 4.0
+  },
+  "2022-01-03": {
+   "short_trend": 78.3,
+   "mid_trend": 86.6,
+   "top_risk": 72.3,
+   "bottom": 18.6,
+   "systemic": 17.2,
+   "level_rule": "L1",
+   "market_state": "未定",
+   "tier": 2.0
+  },
+  "2022-10-12": {
+   "short_trend": 24.0,
+   "mid_trend": 30.1,
+   "top_risk": 47.7,
+   "bottom": 39.4,
+   "systemic": 36.5,
+   "level_rule": "L2",
+   "market_state": "未定",
+   "tier": 2.0
+  },
+  "2025-04-08": {
+   "short_trend": 6.3,
+   "mid_trend": 9.3,
+   "top_risk": 28.2,
+   "bottom": 52.2,
+   "systemic": 42.5,
+   "level_rule": "L3",
+   "market_state": "未定",
+   "tier": 3.0
+  }
+ },
+ "yearly": [
+  {
+   "year": 1990,
+   "days": 253,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 42.0,
+   "cov_systemic": 38.0,
+   "levels": {
+    "无": 253
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "无": 253
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1991,
+   "days": 253,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 56.0,
+   "cov_systemic": 38.0,
+   "levels": {
+    "无": 253
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "无": 253
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1992,
+   "days": 254,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 70.0,
+   "cov_systemic": 38.0,
+   "levels": {
+    "无": 254
+   },
+   "states": {
+    "未定": 254
+   },
+   "tiers": {
+    "无": 254
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1993,
+   "days": 253,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 70.0,
+   "cov_systemic": 38.0,
+   "levels": {
+    "无": 253
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "无": 253
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1994,
+   "days": 252,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 79.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1995,
+   "days": 252,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 80.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1996,
+   "days": 254,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 80.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 254
+   },
+   "states": {
+    "未定": 254
+   },
+   "tiers": {
+    "无": 254
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1997,
+   "days": 253,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 72.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 253
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "无": 253
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1998,
+   "days": 252,
+   "cov_short_trend": 26.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 60.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 1999,
+   "days": 252,
+   "cov_short_trend": 31.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 65.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2000,
+   "days": 252,
+   "cov_short_trend": 34.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 52.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2001,
+   "days": 248,
+   "cov_short_trend": 36.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 35.0,
+   "cov_systemic": 42.0,
+   "levels": {
+    "无": 248
+   },
+   "states": {
+    "未定": 248
+   },
+   "tiers": {
+    "无": 248
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2002,
+   "days": 252,
+   "cov_short_trend": 36.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 19.0,
+   "cov_bottom": 35.0,
+   "cov_systemic": 43.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2003,
+   "days": 252,
+   "cov_short_trend": 41.0,
+   "cov_mid_trend": 32.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 36.0,
+   "cov_bottom": 51.0,
+   "cov_systemic": 49.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2004,
+   "days": 252,
+   "cov_short_trend": 45.0,
+   "cov_mid_trend": 39.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 49.0,
+   "cov_bottom": 80.0,
+   "cov_systemic": 50.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2005,
+   "days": 252,
+   "cov_short_trend": 45.0,
+   "cov_mid_trend": 40.0,
+   "cov_top_fragility": 33.0,
+   "cov_top_trigger": 49.0,
+   "cov_bottom": 80.0,
+   "cov_systemic": 50.0,
+   "levels": {
+    "无": 252
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2006,
+   "days": 251,
+   "cov_short_trend": 53.0,
+   "cov_mid_trend": 40.0,
+   "cov_top_fragility": 35.0,
+   "cov_top_trigger": 49.0,
+   "cov_bottom": 80.0,
+   "cov_systemic": 58.0,
+   "levels": {
+    "无": 251
+   },
+   "states": {
+    "未定": 251
+   },
+   "tiers": {
+    "无": 251
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2007,
+   "days": 251,
+   "cov_short_trend": 63.0,
+   "cov_mid_trend": 47.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 49.0,
+   "cov_bottom": 76.0,
+   "cov_systemic": 70.0,
+   "levels": {
+    "无": 251
+   },
+   "states": {
+    "未定": 251
+   },
+   "tiers": {
+    "无": 251
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2008,
+   "days": 253,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 49.0,
+   "cov_bottom": 35.0,
+   "cov_systemic": 70.0,
+   "levels": {
+    "无": 253
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "无": 253
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2009,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 50.0,
+   "cov_bottom": 37.0,
+   "cov_systemic": 72.0,
+   "levels": {
+    "无": 179,
+    "L3": 73
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "无": 179,
+    "3": 73
+   },
+   "avg_exposure_pct": 94.0
+  },
+  {
+   "year": 2010,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 60.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L3": 167,
+    "L2": 85
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "3": 167,
+    "2": 85
+   },
+   "avg_exposure_pct": 87.0
+  },
+  {
+   "year": 2011,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 66.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 161,
+    "L3": 91
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 161,
+    "3": 91
+   },
+   "avg_exposure_pct": 93.0
+  },
+  {
+   "year": 2012,
+   "days": 250,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 75.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 231,
+    "L3": 19
+   },
+   "states": {
+    "未定": 250
+   },
+   "tiers": {
+    "2": 231,
+    "3": 19
+   },
+   "avg_exposure_pct": 98.0
+  },
+  {
+   "year": 2013,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 85.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 220,
+    "L1": 32
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 252
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2014,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 85.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 148,
+    "L1": 92,
+    "L3": 12
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 240,
+    "3": 12
+   },
+   "avg_exposure_pct": 99.0
+  },
+  {
+   "year": 2015,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 69.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 211,
+    "L1": 27,
+    "L3": 14
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 238,
+    "3": 14
+   },
+   "avg_exposure_pct": 99.0
+  },
+  {
+   "year": 2016,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 70.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 191,
+    "L3": 56,
+    "L1": 5
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 196,
+    "3": 56
+   },
+   "avg_exposure_pct": 96.0
+  },
+  {
+   "year": 2017,
+   "days": 251,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 85.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L1": 196,
+    "L2": 55
+   },
+   "states": {
+    "未定": 251
+   },
+   "tiers": {
+    "2": 251
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2018,
+   "days": 251,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 55.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 63.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L1": 122,
+    "L2": 88,
+    "L3": 41
+   },
+   "states": {
+    "未定": 251
+   },
+   "tiers": {
+    "2": 210,
+    "3": 41
+   },
+   "avg_exposure_pct": 97.0
+  },
+  {
+   "year": 2019,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 66.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 71.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L2": 202,
+    "L1": 39,
+    "L3": 11
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 241,
+    "3": 11
+   },
+   "avg_exposure_pct": 99.0
+  },
+  {
+   "year": 2020,
+   "days": 253,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 70.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 59.0,
+   "cov_systemic": 77.0,
+   "levels": {
+    "L3": 161,
+    "L4": 53,
+    "L2": 23,
+    "L1": 16
+   },
+   "states": {
+    "未定": 253
+   },
+   "tiers": {
+    "3": 161,
+    "4": 53,
+    "2": 39
+   },
+   "avg_exposure_pct": 79.0
+  },
+  {
+   "year": 2021,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 70.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 85.0,
+   "cov_systemic": 79.0,
+   "levels": {
+    "L1": 107,
+    "L3": 95,
+    "L2": 50
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 157,
+    "3": 95
+   },
+   "avg_exposure_pct": 92.0
+  },
+  {
+   "year": 2022,
+   "days": 251,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 70.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 46.0,
+   "cov_systemic": 81.0,
+   "levels": {
+    "L2": 237,
+    "L1": 14
+   },
+   "states": {
+    "未定": 251
+   },
+   "tiers": {
+    "2": 251
+   },
+   "avg_exposure_pct": 100.0
+  },
+  {
+   "year": 2023,
+   "days": 250,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 70.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 54.0,
+   "cov_bottom": 54.0,
+   "cov_systemic": 82.0,
+   "levels": {
+    "L2": 195,
+    "L3": 38,
+    "L4": 14,
+    "L1": 3
+   },
+   "states": {
+    "未定": 250
+   },
+   "tiers": {
+    "2": 198,
+    "3": 38,
+    "4": 14
+   },
+   "avg_exposure_pct": 95.0
+  },
+  {
+   "year": 2024,
+   "days": 252,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 82.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 67.0,
+   "cov_bottom": 91.0,
+   "cov_systemic": 100.0,
+   "levels": {
+    "L2": 161,
+    "L3": 73,
+    "L1": 18
+   },
+   "states": {
+    "未定": 252
+   },
+   "tiers": {
+    "2": 179,
+    "3": 73
+   },
+   "avg_exposure_pct": 94.0
+  },
+  {
+   "year": 2025,
+   "days": 250,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 85.0,
+   "cov_top_fragility": 50.0,
+   "cov_top_trigger": 67.0,
+   "cov_bottom": 78.0,
+   "cov_systemic": 100.0,
+   "levels": {
+    "L2": 149,
+    "L3": 54,
+    "L1": 47
+   },
+   "states": {
+    "未定": 250
+   },
+   "tiers": {
+    "2": 196,
+    "3": 54
+   },
+   "avg_exposure_pct": 96.0
+  },
+  {
+   "year": 2026,
+   "days": 233,
+   "cov_short_trend": 65.0,
+   "cov_mid_trend": 85.0,
+   "cov_top_fragility": 51.0,
+   "cov_top_trigger": 67.0,
+   "cov_bottom": 93.0,
+   "cov_systemic": 100.0,
+   "levels": {
+    "L1": 139,
+    "L2": 85,
+    "L3": 9
+   },
+   "states": {
+    "未定": 233
+   },
+   "tiers": {
+    "2": 224,
+    "3": 9
+   },
+   "avg_exposure_pct": 99.0
+  }
+ ],
+ "crisis_months": {
+  "2000–2002 科网泡沫": [
+   {
+    "date": "2000-01-31",
+    "spx_dd_pct": null,
+    "short": 14.3,
+    "mid": 83.7,
+    "top": 75.3,
+    "trigger": 60.1,
+    "bottom": 13.3,
+    "systemic": 20.0,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-02-29",
+    "spx_dd_pct": null,
+    "short": 66.2,
+    "mid": 74.8,
+    "top": 61.2,
+    "trigger": 49.0,
+    "bottom": 7.7,
+    "systemic": 25.7,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-03-31",
+    "spx_dd_pct": null,
+    "short": 82.8,
+    "mid": 87.0,
+    "top": 64.4,
+    "trigger": 44.2,
+    "bottom": 27.1,
+    "systemic": 29.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-04-28",
+    "spx_dd_pct": null,
+    "short": 25.6,
+    "mid": 82.0,
+    "top": 60.3,
+    "trigger": 34.8,
+    "bottom": 29.6,
+    "systemic": 33.6,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-05-31",
+    "spx_dd_pct": null,
+    "short": 23.4,
+    "mid": 66.1,
+    "top": 50.1,
+    "trigger": 39.9,
+    "bottom": 21.6,
+    "systemic": 35.3,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-06-30",
+    "spx_dd_pct": null,
+    "short": 48.1,
+    "mid": 76.1,
+    "top": 48.5,
+    "trigger": 27.1,
+    "bottom": 33.6,
+    "systemic": 33.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-07-31",
+    "spx_dd_pct": null,
+    "short": 34.9,
+    "mid": 63.7,
+    "top": 45.9,
+    "trigger": 11.9,
+    "bottom": 25.4,
+    "systemic": 30.8,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-08-31",
+    "spx_dd_pct": null,
+    "short": 80.4,
+    "mid": 80.0,
+    "top": 46.9,
+    "trigger": 12.1,
+    "bottom": 20.9,
+    "systemic": 32.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-09-29",
+    "spx_dd_pct": null,
+    "short": 19.9,
+    "mid": 48.4,
+    "top": 49.9,
+    "trigger": 18.8,
+    "bottom": 7.1,
+    "systemic": 34.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-10-31",
+    "spx_dd_pct": null,
+    "short": 44.6,
+    "mid": 33.7,
+    "top": 42.8,
+    "trigger": 11.7,
+    "bottom": 16.2,
+    "systemic": 38.5,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-11-30",
+    "spx_dd_pct": null,
+    "short": 5.8,
+    "mid": 17.0,
+    "top": 36.9,
+    "trigger": 0.0,
+    "bottom": 23.9,
+    "systemic": 48.0,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2000-12-29",
+    "spx_dd_pct": null,
+    "short": 46.1,
+    "mid": 13.2,
+    "top": 26.8,
+    "trigger": 0.0,
+    "bottom": 18.0,
+    "systemic": 51.1,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-01-31",
+    "spx_dd_pct": null,
+    "short": 79.6,
+    "mid": 13.8,
+    "top": 31.5,
+    "trigger": 3.3,
+    "bottom": 42.6,
+    "systemic": 38.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-02-28",
+    "spx_dd_pct": null,
+    "short": 11.0,
+    "mid": 7.2,
+    "top": 30.1,
+    "trigger": 0.0,
+    "bottom": 47.1,
+    "systemic": 47.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-03-30",
+    "spx_dd_pct": null,
+    "short": 28.8,
+    "mid": 1.2,
+    "top": 20.2,
+    "trigger": 0.0,
+    "bottom": 23.1,
+    "systemic": 52.1,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-04-30",
+    "spx_dd_pct": null,
+    "short": 88.6,
+    "mid": 3.2,
+    "top": 24.3,
+    "trigger": 0.0,
+    "bottom": 46.4,
+    "systemic": 43.8,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-05-31",
+    "spx_dd_pct": null,
+    "short": 39.2,
+    "mid": 9.2,
+    "top": 52.4,
+    "trigger": 28.4,
+    "bottom": 56.6,
+    "systemic": 39.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-06-29",
+    "spx_dd_pct": null,
+    "short": 61.3,
+    "mid": 8.4,
+    "top": 45.6,
+    "trigger": 33.6,
+    "bottom": 36.3,
+    "systemic": 38.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-07-31",
+    "spx_dd_pct": null,
+    "short": 50.6,
+    "mid": 11.3,
+    "top": 30.0,
+    "trigger": 7.4,
+    "bottom": 33.7,
+    "systemic": 41.1,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-08-31",
+    "spx_dd_pct": null,
+    "short": 15.7,
+    "mid": 3.1,
+    "top": 22.4,
+    "trigger": 0.1,
+    "bottom": 23.3,
+    "systemic": 46.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-09-28",
+    "spx_dd_pct": null,
+    "short": 3.5,
+    "mid": 0.0,
+    "top": 19.4,
+    "trigger": 0.0,
+    "bottom": 25.2,
+    "systemic": 63.1,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-10-31",
+    "spx_dd_pct": null,
+    "short": 61.0,
+    "mid": 0.4,
+    "top": 31.7,
+    "trigger": 0.0,
+    "bottom": 57.8,
+    "systemic": 58.8,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-11-30",
+    "spx_dd_pct": null,
+    "short": 79.4,
+    "mid": 17.5,
+    "top": 30.5,
+    "trigger": 1.5,
+    "bottom": 72.1,
+    "systemic": 49.6,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2001-12-31",
+    "spx_dd_pct": null,
+    "short": 58.3,
+    "mid": 30.1,
+    "top": 59.7,
+    "trigger": 44.1,
+    "bottom": 66.8,
+    "systemic": 46.1,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-01-31",
+    "spx_dd_pct": null,
+    "short": 40.6,
+    "mid": 35.8,
+    "top": 62.2,
+    "trigger": 59.3,
+    "bottom": 37.7,
+    "systemic": 41.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-02-28",
+    "spx_dd_pct": null,
+    "short": 33.1,
+    "mid": 19.8,
+    "top": 47.4,
+    "trigger": 32.0,
+    "bottom": 23.1,
+    "systemic": 40.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-03-28",
+    "spx_dd_pct": null,
+    "short": 53.8,
+    "mid": 34.3,
+    "top": 65.8,
+    "trigger": 54.4,
+    "bottom": 37.8,
+    "systemic": 33.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-04-30",
+    "spx_dd_pct": null,
+    "short": 32.4,
+    "mid": 25.0,
+    "top": 45.8,
+    "trigger": 36.2,
+    "bottom": 30.3,
+    "systemic": 38.4,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-05-31",
+    "spx_dd_pct": null,
+    "short": 30.6,
+    "mid": 22.0,
+    "top": 40.6,
+    "trigger": 40.0,
+    "bottom": 26.1,
+    "systemic": 36.8,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-06-28",
+    "spx_dd_pct": null,
+    "short": 29.7,
+    "mid": 6.4,
+    "top": 17.7,
+    "trigger": 0.0,
+    "bottom": 28.8,
+    "systemic": 42.6,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-07-31",
+    "spx_dd_pct": null,
+    "short": 25.4,
+    "mid": 4.4,
+    "top": 9.1,
+    "trigger": 0.0,
+    "bottom": 34.8,
+    "systemic": 50.0,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-08-30",
+    "spx_dd_pct": null,
+    "short": 55.3,
+    "mid": 2.2,
+    "top": 18.2,
+    "trigger": 0.0,
+    "bottom": 46.9,
+    "systemic": 51.9,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-09-30",
+    "spx_dd_pct": null,
+    "short": 16.4,
+    "mid": 0.0,
+    "top": 9.0,
+    "trigger": 0.0,
+    "bottom": 46.6,
+    "systemic": 61.5,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-10-31",
+    "spx_dd_pct": null,
+    "short": 86.0,
+    "mid": 0.0,
+    "top": 16.5,
+    "trigger": 0.6,
+    "bottom": 54.8,
+    "systemic": 58.2,
+    "cov_systemic": 42.1,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-11-29",
+    "spx_dd_pct": null,
+    "short": 89.8,
+    "mid": 18.5,
+    "top": 40.1,
+    "trigger": 24.0,
+    "bottom": 69.3,
+    "systemic": 50.1,
+    "cov_systemic": 46.2,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2002-12-31",
+    "spx_dd_pct": null,
+    "short": 13.9,
+    "mid": 4.0,
+    "top": 36.6,
+    "trigger": 23.4,
+    "bottom": 49.3,
+    "systemic": 51.4,
+    "cov_systemic": 46.2,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   }
+  ],
+  "2007–2009 金融危机": [
+   {
+    "date": "2007-06-29",
+    "spx_dd_pct": null,
+    "short": 33.8,
+    "mid": 86.8,
+    "top": 58.5,
+    "trigger": 63.1,
+    "bottom": 2.6,
+    "systemic": 18.9,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-07-31",
+    "spx_dd_pct": null,
+    "short": 20.4,
+    "mid": 41.1,
+    "top": 52.5,
+    "trigger": 53.4,
+    "bottom": 9.3,
+    "systemic": 27.4,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-08-31",
+    "spx_dd_pct": null,
+    "short": 77.0,
+    "mid": 36.8,
+    "top": 39.8,
+    "trigger": 34.8,
+    "bottom": 8.9,
+    "systemic": 32.7,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-09-28",
+    "spx_dd_pct": null,
+    "short": 77.6,
+    "mid": 59.0,
+    "top": 42.1,
+    "trigger": 33.9,
+    "bottom": 21.6,
+    "systemic": 26.1,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-10-31",
+    "spx_dd_pct": null,
+    "short": 40.6,
+    "mid": 83.4,
+    "top": 41.4,
+    "trigger": 31.0,
+    "bottom": 29.2,
+    "systemic": 27.5,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-11-30",
+    "spx_dd_pct": null,
+    "short": 51.9,
+    "mid": 42.1,
+    "top": 30.3,
+    "trigger": 25.5,
+    "bottom": 20.9,
+    "systemic": 42.0,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2007-12-31",
+    "spx_dd_pct": null,
+    "short": 57.1,
+    "mid": 28.5,
+    "top": 33.2,
+    "trigger": 24.2,
+    "bottom": 28.6,
+    "systemic": 46.2,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-01-31",
+    "spx_dd_pct": null,
+    "short": 32.6,
+    "mid": 10.3,
+    "top": 21.0,
+    "trigger": 14.2,
+    "bottom": 40.8,
+    "systemic": 42.2,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-02-29",
+    "spx_dd_pct": null,
+    "short": 22.1,
+    "mid": 3.6,
+    "top": 22.2,
+    "trigger": 16.1,
+    "bottom": 51.5,
+    "systemic": 50.4,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-03-31",
+    "spx_dd_pct": null,
+    "short": 58.3,
+    "mid": 3.0,
+    "top": 16.7,
+    "trigger": 13.1,
+    "bottom": 22.1,
+    "systemic": 50.6,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-04-30",
+    "spx_dd_pct": null,
+    "short": 54.2,
+    "mid": 45.0,
+    "top": 45.3,
+    "trigger": 46.9,
+    "bottom": 48.2,
+    "systemic": 50.8,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-05-30",
+    "spx_dd_pct": null,
+    "short": 45.8,
+    "mid": 67.4,
+    "top": 54.2,
+    "trigger": 57.6,
+    "bottom": 70.5,
+    "systemic": 47.7,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-06-30",
+    "spx_dd_pct": null,
+    "short": 24.8,
+    "mid": 34.2,
+    "top": 47.9,
+    "trigger": 62.3,
+    "bottom": 58.8,
+    "systemic": 59.3,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-07-31",
+    "spx_dd_pct": null,
+    "short": 67.4,
+    "mid": 5.7,
+    "top": 41.4,
+    "trigger": 52.8,
+    "bottom": 44.6,
+    "systemic": 53.9,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-08-29",
+    "spx_dd_pct": null,
+    "short": 58.6,
+    "mid": 12.2,
+    "top": 33.9,
+    "trigger": 35.0,
+    "bottom": 36.3,
+    "systemic": 52.2,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-09-30",
+    "spx_dd_pct": null,
+    "short": 28.0,
+    "mid": 0.4,
+    "top": 30.2,
+    "trigger": 37.0,
+    "bottom": 37.9,
+    "systemic": 69.0,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-10-31",
+    "spx_dd_pct": null,
+    "short": 53.4,
+    "mid": 0.0,
+    "top": 41.4,
+    "trigger": 58.9,
+    "bottom": 72.0,
+    "systemic": 73.3,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-11-28",
+    "spx_dd_pct": null,
+    "short": 46.2,
+    "mid": 0.0,
+    "top": 37.9,
+    "trigger": 58.3,
+    "bottom": 74.2,
+    "systemic": 71.9,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2008-12-31",
+    "spx_dd_pct": null,
+    "short": 88.3,
+    "mid": 0.0,
+    "top": 31.9,
+    "trigger": 40.1,
+    "bottom": 73.7,
+    "systemic": 68.9,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-01-30",
+    "spx_dd_pct": null,
+    "short": 20.4,
+    "mid": 31.4,
+    "top": 12.9,
+    "trigger": 14.5,
+    "bottom": 75.4,
+    "systemic": 86.7,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-02-27",
+    "spx_dd_pct": null,
+    "short": 6.3,
+    "mid": 42.9,
+    "top": 13.4,
+    "trigger": 18.4,
+    "bottom": 79.4,
+    "systemic": 88.1,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-03-31",
+    "spx_dd_pct": null,
+    "short": 72.2,
+    "mid": 0.0,
+    "top": 13.8,
+    "trigger": 14.1,
+    "bottom": 72.9,
+    "systemic": 81.2,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-04-30",
+    "spx_dd_pct": null,
+    "short": 74.7,
+    "mid": 52.8,
+    "top": 20.2,
+    "trigger": 20.3,
+    "bottom": 89.5,
+    "systemic": 71.8,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-05-29",
+    "spx_dd_pct": null,
+    "short": 65.3,
+    "mid": 67.1,
+    "top": 21.9,
+    "trigger": 19.3,
+    "bottom": 87.3,
+    "systemic": 70.5,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   },
+   {
+    "date": "2009-06-30",
+    "spx_dd_pct": null,
+    "short": 51.3,
+    "mid": 80.6,
+    "top": 29.2,
+    "trigger": 36.8,
+    "bottom": 85.5,
+    "systemic": 71.6,
+    "cov_systemic": 69.6,
+    "level": null,
+    "state": "未定",
+    "tier": null
+   }
+  ],
+  "2011 欧债": [
+   {
+    "date": "2011-05-31",
+    "spx_dd_pct": null,
+    "short": 34.1,
+    "mid": 67.1,
+    "top": 32.5,
+    "trigger": 27.3,
+    "bottom": 10.9,
+    "systemic": 26.3,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2011-06-30",
+    "spx_dd_pct": null,
+    "short": 77.9,
+    "mid": 56.2,
+    "top": 33.1,
+    "trigger": 29.5,
+    "bottom": 1.0,
+    "systemic": 27.2,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2011-07-29",
+    "spx_dd_pct": null,
+    "short": 38.1,
+    "mid": 37.6,
+    "top": 39.4,
+    "trigger": 34.5,
+    "bottom": 15.2,
+    "systemic": 35.0,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2011-08-31",
+    "spx_dd_pct": null,
+    "short": 66.3,
+    "mid": 18.4,
+    "top": 29.5,
+    "trigger": 31.4,
+    "bottom": 46.6,
+    "systemic": 44.9,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2011-09-30",
+    "spx_dd_pct": null,
+    "short": 6.1,
+    "mid": 6.8,
+    "top": 33.2,
+    "trigger": 40.6,
+    "bottom": 42.3,
+    "systemic": 56.1,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2011-10-31",
+    "spx_dd_pct": null,
+    "short": 84.5,
+    "mid": 28.9,
+    "top": 37.7,
+    "trigger": 36.8,
+    "bottom": 56.3,
+    "systemic": 40.3,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2011-11-30",
+    "spx_dd_pct": null,
+    "short": 36.4,
+    "mid": 35.4,
+    "top": 41.9,
+    "trigger": 44.5,
+    "bottom": 27.0,
+    "systemic": 39.2,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2011-12-30",
+    "spx_dd_pct": null,
+    "short": 71.4,
+    "mid": 66.8,
+    "top": 37.6,
+    "trigger": 36.8,
+    "bottom": 48.4,
+    "systemic": 29.9,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   }
+  ],
+  "2015–2016": [
+   {
+    "date": "2015-06-30",
+    "spx_dd_pct": null,
+    "short": 41.5,
+    "mid": 65.2,
+    "top": 51.4,
+    "trigger": 54.2,
+    "bottom": 4.3,
+    "systemic": 27.3,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2015-07-31",
+    "spx_dd_pct": null,
+    "short": 59.2,
+    "mid": 48.7,
+    "top": 59.9,
+    "trigger": 68.1,
+    "bottom": 13.7,
+    "systemic": 21.8,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2015-08-31",
+    "spx_dd_pct": null,
+    "short": 26.2,
+    "mid": 22.6,
+    "top": 46.2,
+    "trigger": 52.6,
+    "bottom": 21.6,
+    "systemic": 35.5,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2015-09-30",
+    "spx_dd_pct": null,
+    "short": 42.7,
+    "mid": 13.2,
+    "top": 44.6,
+    "trigger": 48.1,
+    "bottom": 31.7,
+    "systemic": 36.0,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2015-10-30",
+    "spx_dd_pct": null,
+    "short": 76.4,
+    "mid": 40.3,
+    "top": 56.4,
+    "trigger": 58.0,
+    "bottom": 33.6,
+    "systemic": 26.0,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2015-11-30",
+    "spx_dd_pct": null,
+    "short": 48.2,
+    "mid": 39.3,
+    "top": 55.8,
+    "trigger": 59.2,
+    "bottom": 39.4,
+    "systemic": 26.4,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2015-12-31",
+    "spx_dd_pct": null,
+    "short": 49.9,
+    "mid": 53.2,
+    "top": 54.4,
+    "trigger": 61.6,
+    "bottom": 8.3,
+    "systemic": 35.9,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2016-01-29",
+    "spx_dd_pct": null,
+    "short": 32.3,
+    "mid": 15.0,
+    "top": 42.9,
+    "trigger": 48.7,
+    "bottom": 10.1,
+    "systemic": 43.6,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2016-02-29",
+    "spx_dd_pct": null,
+    "short": 56.8,
+    "mid": 12.7,
+    "top": 36.5,
+    "trigger": 35.9,
+    "bottom": 29.9,
+    "systemic": 42.3,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2016-03-31",
+    "spx_dd_pct": null,
+    "short": 70.3,
+    "mid": 39.5,
+    "top": 31.9,
+    "trigger": 20.5,
+    "bottom": 49.1,
+    "systemic": 29.2,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   }
+  ],
+  "2018 年四季度": [
+   {
+    "date": "2018-09-28",
+    "spx_dd_pct": null,
+    "short": 54.8,
+    "mid": 84.4,
+    "top": 68.8,
+    "trigger": 71.2,
+    "bottom": 23.0,
+    "systemic": 16.8,
+    "cov_systemic": 77.1,
+    "level": "L1",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2018-10-31",
+    "spx_dd_pct": null,
+    "short": 19.8,
+    "mid": 47.9,
+    "top": 53.6,
+    "trigger": 54.0,
+    "bottom": 10.1,
+    "systemic": 29.5,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2018-11-30",
+    "spx_dd_pct": null,
+    "short": 57.3,
+    "mid": 41.8,
+    "top": 52.1,
+    "trigger": 52.6,
+    "bottom": 10.2,
+    "systemic": 28.8,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2018-12-31",
+    "spx_dd_pct": null,
+    "short": 32.1,
+    "mid": 7.3,
+    "top": 37.4,
+    "trigger": 37.2,
+    "bottom": 28.5,
+    "systemic": 36.6,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2019-01-31",
+    "spx_dd_pct": null,
+    "short": 72.7,
+    "mid": 34.8,
+    "top": 37.3,
+    "trigger": 23.8,
+    "bottom": 40.8,
+    "systemic": 25.7,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2019-02-28",
+    "spx_dd_pct": null,
+    "short": 68.7,
+    "mid": 53.6,
+    "top": 45.1,
+    "trigger": 30.7,
+    "bottom": 52.9,
+    "systemic": 24.9,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   }
+  ],
+  "2020 疫情": [
+   {
+    "date": "2020-01-31",
+    "spx_dd_pct": null,
+    "short": 35.7,
+    "mid": 75.6,
+    "top": 53.3,
+    "trigger": 46.5,
+    "bottom": 23.4,
+    "systemic": 26.6,
+    "cov_systemic": 77.1,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2020-02-28",
+    "spx_dd_pct": null,
+    "short": 8.5,
+    "mid": 27.8,
+    "top": 40.4,
+    "trigger": 32.3,
+    "bottom": 48.1,
+    "systemic": 42.0,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2020-03-31",
+    "spx_dd_pct": null,
+    "short": 37.9,
+    "mid": 8.1,
+    "top": 35.9,
+    "trigger": 36.9,
+    "bottom": 40.9,
+    "systemic": 74.7,
+    "cov_systemic": 77.1,
+    "level": "L4",
+    "state": "未定",
+    "tier": 4
+   },
+   {
+    "date": "2020-04-30",
+    "spx_dd_pct": null,
+    "short": 81.4,
+    "mid": 19.2,
+    "top": 40.7,
+    "trigger": 36.6,
+    "bottom": 73.4,
+    "systemic": 55.8,
+    "cov_systemic": 77.1,
+    "level": "L4",
+    "state": "未定",
+    "tier": 4
+   },
+   {
+    "date": "2020-05-29",
+    "spx_dd_pct": null,
+    "short": 75.3,
+    "mid": 32.7,
+    "top": 46.3,
+    "trigger": 43.4,
+    "bottom": 70.8,
+    "systemic": 51.9,
+    "cov_systemic": 77.1,
+    "level": "L4",
+    "state": "未定",
+    "tier": 4
+   },
+   {
+    "date": "2020-06-30",
+    "spx_dd_pct": null,
+    "short": 49.4,
+    "mid": 68.3,
+    "top": 38.3,
+    "trigger": 28.7,
+    "bottom": 75.4,
+    "systemic": 42.9,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2020-07-31",
+    "spx_dd_pct": null,
+    "short": 67.2,
+    "mid": 84.1,
+    "top": 43.9,
+    "trigger": 36.4,
+    "bottom": 67.1,
+    "systemic": 44.7,
+    "cov_systemic": 77.1,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   }
+  ],
+  "2022 加息": [
+   {
+    "date": "2021-11-30",
+    "spx_dd_pct": null,
+    "short": 31.8,
+    "mid": 72.3,
+    "top": 70.7,
+    "trigger": 62.7,
+    "bottom": 20.1,
+    "systemic": 15.2,
+    "cov_systemic": 81.2,
+    "level": "L1",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2021-12-31",
+    "spx_dd_pct": null,
+    "short": 71.8,
+    "mid": 82.8,
+    "top": 68.3,
+    "trigger": 64.3,
+    "bottom": 18.7,
+    "systemic": 17.1,
+    "cov_systemic": 81.2,
+    "level": "L1",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-01-31",
+    "spx_dd_pct": null,
+    "short": 18.7,
+    "mid": 63.7,
+    "top": 57.7,
+    "trigger": 58.2,
+    "bottom": 14.1,
+    "systemic": 21.5,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-02-28",
+    "spx_dd_pct": null,
+    "short": 35.3,
+    "mid": 50.2,
+    "top": 51.5,
+    "trigger": 49.0,
+    "bottom": 27.4,
+    "systemic": 29.3,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-03-31",
+    "spx_dd_pct": null,
+    "short": 81.6,
+    "mid": 65.1,
+    "top": 62.7,
+    "trigger": 58.7,
+    "bottom": 41.3,
+    "systemic": 18.7,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-04-29",
+    "spx_dd_pct": null,
+    "short": 11.5,
+    "mid": 42.4,
+    "top": 48.0,
+    "trigger": 48.4,
+    "bottom": 54.9,
+    "systemic": 33.3,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-05-31",
+    "spx_dd_pct": null,
+    "short": 60.2,
+    "mid": 47.7,
+    "top": 50.6,
+    "trigger": 53.6,
+    "bottom": 32.7,
+    "systemic": 33.0,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-06-30",
+    "spx_dd_pct": null,
+    "short": 20.4,
+    "mid": 6.8,
+    "top": 50.1,
+    "trigger": 55.3,
+    "bottom": 33.8,
+    "systemic": 36.7,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-07-29",
+    "spx_dd_pct": null,
+    "short": 81.4,
+    "mid": 25.4,
+    "top": 51.9,
+    "trigger": 55.6,
+    "bottom": 49.7,
+    "systemic": 31.7,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-08-31",
+    "spx_dd_pct": null,
+    "short": 25.8,
+    "mid": 14.4,
+    "top": 57.2,
+    "trigger": 63.6,
+    "bottom": 50.2,
+    "systemic": 32.1,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-09-30",
+    "spx_dd_pct": null,
+    "short": 26.3,
+    "mid": 28.4,
+    "top": 53.7,
+    "trigger": 67.3,
+    "bottom": 53.5,
+    "systemic": 36.7,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-10-31",
+    "spx_dd_pct": null,
+    "short": 85.9,
+    "mid": 42.5,
+    "top": 50.5,
+    "trigger": 56.1,
+    "bottom": 46.0,
+    "systemic": 32.2,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-11-30",
+    "spx_dd_pct": null,
+    "short": 67.6,
+    "mid": 62.6,
+    "top": 48.9,
+    "trigger": 56.9,
+    "bottom": 55.2,
+    "systemic": 28.7,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2022-12-30",
+    "spx_dd_pct": null,
+    "short": 27.8,
+    "mid": 54.6,
+    "top": 30.5,
+    "trigger": 31.3,
+    "bottom": 36.1,
+    "systemic": 32.8,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2023-01-31",
+    "spx_dd_pct": null,
+    "short": 79.0,
+    "mid": 59.8,
+    "top": 26.9,
+    "trigger": 14.4,
+    "bottom": 52.3,
+    "systemic": 26.2,
+    "cov_systemic": 81.2,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   }
+  ],
+  "2025 年四月": [
+   {
+    "date": "2025-02-28",
+    "spx_dd_pct": null,
+    "short": 33.4,
+    "mid": 70.6,
+    "top": 55.0,
+    "trigger": 52.8,
+    "bottom": 13.7,
+    "systemic": 29.3,
+    "cov_systemic": 100.0,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2025-03-31",
+    "spx_dd_pct": null,
+    "short": 25.4,
+    "mid": 42.3,
+    "top": 32.7,
+    "trigger": 18.3,
+    "bottom": 29.6,
+    "systemic": 27.8,
+    "cov_systemic": 100.0,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2025-04-30",
+    "spx_dd_pct": null,
+    "short": 63.2,
+    "mid": 26.0,
+    "top": 36.9,
+    "trigger": 24.9,
+    "bottom": 46.6,
+    "systemic": 32.1,
+    "cov_systemic": 100.0,
+    "level": "L3",
+    "state": "未定",
+    "tier": 3
+   },
+   {
+    "date": "2025-05-30",
+    "spx_dd_pct": null,
+    "short": 67.5,
+    "mid": 53.8,
+    "top": 57.1,
+    "trigger": 52.5,
+    "bottom": 56.5,
+    "systemic": 21.6,
+    "cov_systemic": 100.0,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   },
+   {
+    "date": "2025-06-30",
+    "spx_dd_pct": null,
+    "short": 73.8,
+    "mid": 73.5,
+    "top": 64.4,
+    "trigger": 63.1,
+    "bottom": 55.9,
+    "systemic": 23.8,
+    "cov_systemic": 100.0,
+    "level": "L2",
+    "state": "未定",
+    "tier": 2
+   }
+  ]
+ },
+ "state_share": {
+  "未定": 9300
+ },
+ "tier_share": {
+  "2": 3349,
+  "3": 914,
+  "4": 67
+ },
+ "fred_info": {
+  "BAMLH0A0HYM2": {
+   "series": "BAMLH0A0HYM2",
+   "vintage_rows": 0,
+   "first_release": 0,
+   "fixed_lag": 786,
+   "first_date": "2023-12-05"
+  },
+  "BAMLC0A0CM": {
+   "series": "BAMLC0A0CM",
+   "vintage_rows": 0,
+   "first_release": 0,
+   "fixed_lag": 785,
+   "first_date": "2023-12-05"
+  },
+  "BAA10Y": {
+   "series": "BAA10Y",
+   "first_release": 0,
+   "fixed_lag": 10230,
+   "first_date": "1986-01-02"
+  },
+  "DFII10": {
+   "series": "DFII10",
+   "first_release": 0,
+   "fixed_lag": 5984,
+   "first_date": "2003-01-02"
+  },
+  "DGS2": {
+   "series": "DGS2",
+   "first_release": 0,
+   "fixed_lag": 10484,
+   "first_date": "1985-01-02"
+  },
+  "T10Y3M": {
+   "series": "T10Y3M",
+   "first_release": 0,
+   "fixed_lag": 10485,
+   "first_date": "1985-01-02"
+  },
+  "SOFR": {
+   "series": "SOFR",
+   "first_release": 0,
+   "fixed_lag": 2165,
+   "first_date": "2018-04-03"
+  },
+  "IORB": {
+   "series": "IORB",
+   "first_release": 0,
+   "fixed_lag": 1958,
+   "first_date": "2021-07-29"
+  },
+  "RRPONTSYD": {
+   "series": "RRPONTSYD",
+   "first_release": 0,
+   "fixed_lag": 3381,
+   "first_date": "2003-02-07"
+  },
+  "DTWEXBGS": {
+   "series": "DTWEXBGS",
+   "first_release": 0,
+   "fixed_lag": 5240,
+   "first_date": "2006-01-02"
+  },
+  "WALCL": {
+   "series": "WALCL",
+   "first_release": 0,
+   "fixed_lag": 1251,
+   "first_date": "2002-12-18"
+  },
+  "WTREGEN": {
+   "series": "WTREGEN",
+   "first_release": 0,
+   "fixed_lag": 1251,
+   "first_date": "2002-12-18"
+  },
+  "STLFSI4": {
+   "series": "STLFSI4",
+   "first_release": 212,
+   "fixed_lag": 1506,
+   "first_date": "1993-12-31"
+  },
+  "NFCI": {
+   "series": "NFCI",
+   "first_release": 809,
+   "fixed_lag": 1378,
+   "first_date": "1985-01-04"
+  },
+  "ICSA": {
+   "series": "ICSA",
+   "first_release": 908,
+   "fixed_lag": 1279,
+   "first_date": "1985-01-05"
+  },
+  "SAHMREALTIME": {
+   "series": "SAHMREALTIME",
+   "first_release": 85,
+   "fixed_lag": 417,
+   "first_date": "1985-01-01"
+  },
+  "DTB3": {
+   "series": "DTB3",
+   "first_release": 0,
+   "fixed_lag": 10484,
+   "first_date": "1985-01-02"
+  }
+ },
+ "data_log": [
+  {
+   "source": "FRED BAMLH0A0HYM2",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED BAMLC0A0CM",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED BAA10Y",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED DFII10",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED DGS2",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED T10Y3M",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "FRED SOFR",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "FRED IORB",
+   "ok": true,
+   "last_date": "2026-12-07"
+  },
+  {
+   "source": "FRED RRPONTSYD",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "FRED DTWEXBGS",
+   "ok": true,
+   "last_date": "2026-11-27"
+  },
+  {
+   "source": "FRED WALCL",
+   "ok": true,
+   "last_date": "2026-12-02"
+  },
+  {
+   "source": "FRED WTREGEN",
+   "ok": true,
+   "last_date": "2026-12-02"
+  },
+  {
+   "source": "FRED STLFSI4",
+   "ok": true,
+   "last_date": "2026-11-27"
+  },
+  {
+   "source": "FRED NFCI",
+   "ok": true,
+   "last_date": "2026-11-27"
+  },
+  {
+   "source": "FRED ICSA",
+   "ok": true,
+   "last_date": "2026-11-28"
+  },
+  {
+   "source": "FRED SAHMREALTIME",
+   "ok": true,
+   "last_date": "2026-11-01"
+  },
+  {
+   "source": "FRED DTB3",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "Cboe VIX",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "Cboe VIX3M",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "Cboe SKEW",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "Yahoo 指数与 ETF（全部历史）",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "AAII 情绪调查",
+   "ok": true,
+   "last_date": "2026-12-03"
+  },
+  {
+   "source": "Cboe 认沽/认购比存档",
+   "ok": true,
+   "last_date": "2019-10-04"
+  },
+  {
+   "source": "Cboe 认沽/认购比",
+   "ok": true,
+   "last_date": "2026-12-04"
+  },
+  {
+   "source": "Shiller CAPE",
+   "ok": true,
+   "last_date": "2026-12-01"
+  },
+  {
+   "source": "FINRA 融资余额（人工录入）",
+   "ok": true,
+   "last_date": "2026-10-31"
+  },
+  {
+   "source": "道富 ETF 净值与份额（全部历史）",
+   "ok": true,
+   "last_date": "2026-12-07"
+  }
+ ]
+}
