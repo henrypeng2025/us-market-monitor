@@ -259,3 +259,14 @@ def test_package_runs_from_zip(tmp_path):
                        env=env, capture_output=True, text=True, timeout=120)
     assert r.returncode == 2, r.stderr[-500:]
     assert "Norgate Data Updater 没有打开" in r.stdout
+
+
+def test_local_trial_without_fred(monkeypatch, tmp_path):
+    """FRED 全部下载失败（没有密钥、网站拦截）时也能跑完，只是那些指标缺失。"""
+    d, ng = fake_world(500)
+    _local_env(monkeypatch, tmp_path, ng, d)
+    raw, log = bdata.collect()
+    raw["fred"] = {}
+    monkeypatch.setattr(bdata, "collect", lambda **kw: (raw, log))
+    assert local.main(["--no-open"]) == 0
+    assert (tmp_path / "回测结果_试用" / "summary.json").exists()

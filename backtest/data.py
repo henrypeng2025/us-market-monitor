@@ -141,7 +141,7 @@ def _obs_series(obs: list[dict]) -> pd.Series:
 
 def _fred_csv(sid: str) -> pd.Series:
     """没有 FRED 密钥时的公开 CSV 下载（只有最新数值，没有首次公布值）。GitHub Actions 上访问不了。"""
-    r = sources._get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=1985-01-01", timeout=90)
+    r = sources._get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=1985-01-01", timeout=30, retries=2)
     df = pd.read_csv(io.StringIO(r.text))
     s = pd.Series(df.iloc[:, 1].values, index=pd.to_datetime(df.iloc[:, 0]))
     return pd.to_numeric(s.replace(".", pd.NA), errors="coerce").dropna().sort_index()
@@ -266,12 +266,23 @@ def collect(refresh: bool = False, pcr: bool = True, cache_name: str = "raw.pkl"
         return raw, log
     log = sources.FetchLog()
     raw: dict = {"fred": {}, "fred_info": {}}
+    csv_fail = 0
     for sid in FRED_TIMING:
+        if not fred_key() and csv_fail >= 2:
+            # 没有密钥、公开下载连续失败两次：FRED 网站在拦程序下载，后面的也会失败，直接跳过，免得每项等好几分钟
+            raw["fred_info"][sid] = {"series": sid, "error": "FRED 网站拦截公开下载，已跳过（放 fred_key.txt 后重跑）"}
+            log.add(f"FRED {sid}", False, "跳过：公开下载被拦截")
+            continue
         s, info = fetch_fred_history(sid, log)
         raw["fred_info"][sid] = info
         if s is not None:
             raw["fred"][sid] = s
+            csv_fail = 0
+        elif info.get("mode") is None and not fred_key():
+            csv_fail += 1
         time.sleep(0.6)
+    if not fred_key() and csv_fail >= 2:
+        print("[data] FRED 网站拦截了公开下载，FRED 的数据这次缺失。放 fred_key.txt 后重跑就有了。", flush=True)
     raw["cboe"] = {n: sources.fetch_cboe(n, log) for n in CBOE}
     prices = sources.fetch_yahoo(YAHOO_TICKERS, log, period="max", label="Yahoo 指数与 ETF（全部历史）")
     raw["prices"] = {t: df[df.index >= "1984-01-01"] for t, df in prices.items()}

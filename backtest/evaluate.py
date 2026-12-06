@@ -308,7 +308,10 @@ def eval_systemic(df, spx):
 def simulate(df, spy, spx, vix, dtb3):
     """按仓位档位表的总敞口上限持有 SPY（含分红），和三个朴素基准比较。收盘定仓位，次日生效。"""
     r = spy.pct_change().reindex(df.index)
-    rf = (dtb3.reindex(df.index, method="ffill") / 100 / 252).fillna(0)
+    if dtb3 is None or dtb3.empty:            # 没有国库券利率（如 FRED 下载失败）：现金收益按 0 计
+        rf = pd.Series(0.0, index=df.index)
+    else:
+        rf = (dtb3.reindex(df.index, method="ffill") / 100 / 252).fillna(0)
     sma200 = spx.rolling(200, min_periods=200).mean().reindex(df.index)
     close = spx.reindex(df.index)
     exp_tier = (df["exposure"] / 100).astype(float)
