@@ -146,7 +146,7 @@
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 175 天，本次新增 1，错误 0",
+  "detail": "缓存 175 天，本次新增 0，错误 0",
   "last_date": "2026-12-04"
  },
  {
@@ -172,5 +172,17 @@
   "ok": true,
   "detail": "17/17 只",
   "last_date": "2026-12-04"
+ },
+ {
+  "source": "观察 美元兑日元（Yahoo JPY=X）",
+  "ok": true,
+  "detail": "160.935",
+  "last_date": "2026-12-04"
+ },
+ {
+  "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
+  "ok": true,
+  "detail": "净多头占未平仓 44.49%",
+  "last_date": "2026-12-01"
  }
 ]
