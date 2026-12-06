@@ -6,8 +6,9 @@
 
 一、只做一次的准备
 ------------------
-1. 安装 Python 3.12（64 位）
-   打开 https://www.python.org/downloads/windows/ ，下载 Python 3.12 的 "Windows installer (64-bit)"。
+1. 安装 Python 3.14（64 位）
+   打开 https://www.python.org/downloads/windows/ ，在 Python 3.14 那一行点 "Windows installer (64-bit)"。
+   （不要选 3.15，有的程序包可能还不支持；也不要选 "Python install manager"。）
    安装时第一页底部勾选 "Add python.exe to PATH"，再点 "Install Now"。
 
 2. 安装并登录 Norgate Data Updater
