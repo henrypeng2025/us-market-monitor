@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-06 11:05 UTC",
+ "generated_utc": "2026-12-06 11:18 UTC",
  "rules_version": "v0.4",
  "variant": "sector_proxy",
  "variant_title": "宽度用行业 ETF 代理",
@@ -648,191 +648,251 @@
   "periods": [
    {
     "period": "全部",
-    "base": {
-     "days": 9174,
-     "p_dd10_3m_pct": 19.63,
-     "p_dd10_6m_pct": 33.18
-    },
     "signals": {
      "顶部风险 ≥ 70（覆盖率不足）": {
       "days": 158,
       "p_dd10_3m_pct": 30.38,
       "p_dd10_6m_pct": 60.13,
       "clusters": 17,
-      "lift_6m": 1.81,
-      "lift_3m": 1.55
+      "valid_days": 9174,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 19.63,
+      "base_6m_pct": 33.18,
+      "lift_3m": 1.55,
+      "lift_6m": 1.81
      },
      "顶部风险 ≥ 60（覆盖率不足）": {
       "days": 1257,
       "p_dd10_3m_pct": 21.96,
       "p_dd10_6m_pct": 39.14,
       "clusters": 45,
-      "lift_6m": 1.18,
-      "lift_3m": 1.12
+      "valid_days": 9174,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 19.63,
+      "base_6m_pct": 33.18,
+      "lift_3m": 1.12,
+      "lift_6m": 1.18
      },
      "触发信号 ≥ 70": {
       "days": 121,
       "p_dd10_3m_pct": 33.88,
       "p_dd10_6m_pct": 60.33,
       "clusters": 7,
-      "lift_6m": 1.82,
-      "lift_3m": 1.73
+      "valid_days": 4204,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 17.13,
+      "base_6m_pct": 32.04,
+      "lift_3m": 1.98,
+      "lift_6m": 1.88
      },
      "触发信号 ≥ 60": {
       "days": 520,
       "p_dd10_3m_pct": 39.04,
       "p_dd10_6m_pct": 51.35,
       "clusters": 25,
-      "lift_6m": 1.55,
-      "lift_3m": 1.99
+      "valid_days": 4204,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 17.13,
+      "base_6m_pct": 32.04,
+      "lift_3m": 2.28,
+      "lift_6m": 1.6
      },
      "脆弱度 ≥ 70（覆盖率不足）": {
       "days": 2106,
       "p_dd10_3m_pct": 22.74,
       "p_dd10_6m_pct": 46.01,
       "clusters": 26,
-      "lift_6m": 1.39,
-      "lift_3m": 1.16
+      "valid_days": 9174,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 19.63,
+      "base_6m_pct": 33.18,
+      "lift_3m": 1.16,
+      "lift_6m": 1.39
      },
      "朴素：标普跌破 200 日线": {
       "days": 2265,
       "p_dd10_3m_pct": 41.55,
       "p_dd10_6m_pct": 54.04,
       "clusters": 39,
-      "lift_6m": 1.63,
-      "lift_3m": 2.12
+      "valid_days": 9174,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 19.63,
+      "base_6m_pct": 33.18,
+      "lift_3m": 2.12,
+      "lift_6m": 1.63
      },
      "朴素：VIX 高于 25": {
       "days": 1597,
       "p_dd10_3m_pct": 31.75,
       "p_dd10_6m_pct": 45.52,
       "clusters": 51,
-      "lift_6m": 1.37,
-      "lift_3m": 1.62
+      "valid_days": 9174,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 19.63,
+      "base_6m_pct": 33.18,
+      "lift_3m": 1.62,
+      "lift_6m": 1.37
+     },
+     "朴素：标普跌破 200 日线（触发信号有数的日子）": {
+      "days": 730,
+      "p_dd10_3m_pct": 30.55,
+      "p_dd10_6m_pct": 36.99,
+      "clusters": 17,
+      "valid_days": 4204,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 17.13,
+      "base_6m_pct": 32.04,
+      "lift_3m": 1.78,
+      "lift_6m": 1.15
+     },
+     "朴素：VIX 高于 25（触发信号有数的日子）": {
+      "days": 568,
+      "p_dd10_3m_pct": 20.25,
+      "p_dd10_6m_pct": 26.41,
+      "clusters": 29,
+      "valid_days": 4204,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 17.13,
+      "base_6m_pct": 32.04,
+      "lift_3m": 1.18,
+      "lift_6m": 0.82
      }
     },
-    "episodes": [
-     {
-      "peak": "1990-07-16",
-      "trough": "1990-10-11",
-      "depth_pct": -19.92,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1997-10-07",
-      "trough": "1997-10-27",
-      "depth_pct": -10.8,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1998-07-17",
-      "trough": "1998-08-31",
-      "depth_pct": -19.34,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1999-07-16",
-      "trough": "1999-10-15",
-      "depth_pct": -12.08,
-      "top_warned": true,
-      "top_lead_days": 94,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2000-03-24",
-      "trough": "2002-10-09",
-      "depth_pct": -49.15,
-      "top_warned": true,
-      "top_lead_days": 68,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2007-10-09",
-      "trough": "2009-03-09",
-      "depth_pct": -56.78,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2015-05-21",
-      "trough": "2016-02-11",
-      "depth_pct": -14.16,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2018-01-26",
-      "trough": "2018-02-08",
-      "depth_pct": -10.16,
-      "top_warned": true,
-      "top_lead_days": 19,
-      "trigger_warned": true,
-      "trigger_lead_days": 11
-     },
-     {
-      "peak": "2018-09-20",
-      "trough": "2018-12-24",
-      "depth_pct": -19.78,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2020-02-19",
-      "trough": "2020-03-23",
-      "depth_pct": -33.92,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2022-01-03",
-      "trough": "2022-10-12",
-      "depth_pct": -25.43,
-      "top_warned": true,
-      "top_lead_days": 41,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2025-02-19",
-      "trough": "2025-04-08",
-      "depth_pct": -18.9,
-      "top_warned": true,
-      "top_lead_days": 46,
-      "trigger_warned": true,
-      "trigger_lead_days": 46
-     },
-     {
-      "peak": "2026-10-06",
-      "trough": "2026-11-20",
-      "depth_pct": -11.62,
-      "top_warned": true,
-      "top_lead_days": 105,
-      "trigger_warned": true,
-      "trigger_lead_days": 103
-     }
-    ],
+    "episodes": {
+     "top": [
+      {
+       "peak": "1990-07-16",
+       "trough": "1990-10-11",
+       "depth_pct": -19.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1997-10-07",
+       "trough": "1997-10-27",
+       "depth_pct": -10.8,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1998-07-17",
+       "trough": "1998-08-31",
+       "depth_pct": -19.34,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1999-07-16",
+       "trough": "1999-10-15",
+       "depth_pct": -12.08,
+       "warned": true,
+       "lead_days": 94
+      },
+      {
+       "peak": "2000-03-24",
+       "trough": "2002-10-09",
+       "depth_pct": -49.15,
+       "warned": true,
+       "lead_days": 68
+      },
+      {
+       "peak": "2007-10-09",
+       "trough": "2009-03-09",
+       "depth_pct": -56.78,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2015-05-21",
+       "trough": "2016-02-11",
+       "depth_pct": -14.16,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2018-01-26",
+       "trough": "2018-02-08",
+       "depth_pct": -10.16,
+       "warned": true,
+       "lead_days": 19
+      },
+      {
+       "peak": "2018-09-20",
+       "trough": "2018-12-24",
+       "depth_pct": -19.78,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2020-02-19",
+       "trough": "2020-03-23",
+       "depth_pct": -33.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2022-01-03",
+       "trough": "2022-10-12",
+       "depth_pct": -25.43,
+       "warned": true,
+       "lead_days": 41
+      },
+      {
+       "peak": "2025-02-19",
+       "trough": "2025-04-08",
+       "depth_pct": -18.9,
+       "warned": true,
+       "lead_days": 46
+      }
+     ],
+     "trigger": [
+      {
+       "peak": "2015-05-21",
+       "trough": "2016-02-11",
+       "depth_pct": -14.16,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2018-01-26",
+       "trough": "2018-02-08",
+       "depth_pct": -10.16,
+       "warned": true,
+       "lead_days": 11
+      },
+      {
+       "peak": "2018-09-20",
+       "trough": "2018-12-24",
+       "depth_pct": -19.78,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2020-02-19",
+       "trough": "2020-03-23",
+       "depth_pct": -33.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2022-01-03",
+       "trough": "2022-10-12",
+       "depth_pct": -25.43,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2025-02-19",
+       "trough": "2025-04-08",
+       "depth_pct": -18.9,
+       "warned": true,
+       "lead_days": 46
+      }
+     ]
+    },
     "warned_share_pct": {
-     "top": 46.15,
-     "trigger": 23.08
+     "top": 41.67,
+     "trigger": 33.33
     },
     "signal_clusters": {
      "top": 17,
@@ -845,204 +905,272 @@
    },
    {
     "period": "2008 年以前",
-    "base": {
-     "days": 4538,
-     "p_dd10_3m_pct": 18.51,
-     "p_dd10_6m_pct": 30.98
-    },
     "signals": {
      "顶部风险 ≥ 70（覆盖率不足）": {
       "days": 53,
       "p_dd10_3m_pct": 15.09,
       "p_dd10_6m_pct": 37.74,
       "clusters": 10,
-      "lift_6m": 1.22,
-      "lift_3m": 0.82
+      "valid_days": 4538,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 18.51,
+      "base_6m_pct": 30.98,
+      "lift_3m": 0.82,
+      "lift_6m": 1.22
      },
      "顶部风险 ≥ 60（覆盖率不足）": {
       "days": 567,
       "p_dd10_3m_pct": 11.64,
       "p_dd10_6m_pct": 28.04,
       "clusters": 23,
-      "lift_6m": 0.91,
-      "lift_3m": 0.63
+      "valid_days": 4538,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 18.51,
+      "base_6m_pct": 30.98,
+      "lift_3m": 0.63,
+      "lift_6m": 0.91
      },
      "触发信号 ≥ 70": {
-      "days": 0
+      "days": 0,
+      "note": "有效天数不足 250"
      },
      "触发信号 ≥ 60": {
-      "days": 0
+      "days": 0,
+      "note": "有效天数不足 250"
      },
      "脆弱度 ≥ 70（覆盖率不足）": {
       "days": 1377,
       "p_dd10_3m_pct": 26.07,
       "p_dd10_6m_pct": 50.4,
       "clusters": 15,
-      "lift_6m": 1.63,
-      "lift_3m": 1.41
+      "valid_days": 4538,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 18.51,
+      "base_6m_pct": 30.98,
+      "lift_3m": 1.41,
+      "lift_6m": 1.63
      },
      "朴素：标普跌破 200 日线": {
       "days": 1175,
       "p_dd10_3m_pct": 40.6,
       "p_dd10_6m_pct": 56.43,
       "clusters": 22,
-      "lift_6m": 1.82,
-      "lift_3m": 2.19
+      "valid_days": 4538,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 18.51,
+      "base_6m_pct": 30.98,
+      "lift_3m": 2.19,
+      "lift_6m": 1.82
      },
      "朴素：VIX 高于 25": {
       "days": 745,
       "p_dd10_3m_pct": 35.44,
       "p_dd10_6m_pct": 55.03,
       "clusters": 20,
-      "lift_6m": 1.78,
-      "lift_3m": 1.91
+      "valid_days": 4538,
+      "valid_from": "1990-01-02",
+      "base_3m_pct": 18.51,
+      "base_6m_pct": 30.98,
+      "lift_3m": 1.91,
+      "lift_6m": 1.78
+     },
+     "朴素：标普跌破 200 日线（触发信号有数的日子）": {
+      "days": 0,
+      "note": "有效天数不足 250"
+     },
+     "朴素：VIX 高于 25（触发信号有数的日子）": {
+      "days": 0,
+      "note": "有效天数不足 250"
      }
     },
-    "episodes": [
-     {
-      "peak": "1990-07-16",
-      "trough": "1990-10-11",
-      "depth_pct": -19.92,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1997-10-07",
-      "trough": "1997-10-27",
-      "depth_pct": -10.8,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1998-07-17",
-      "trough": "1998-08-31",
-      "depth_pct": -19.34,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "1999-07-16",
-      "trough": "1999-10-15",
-      "depth_pct": -12.08,
-      "top_warned": true,
-      "top_lead_days": 94,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2000-03-24",
-      "trough": "2002-10-09",
-      "depth_pct": -49.15,
-      "top_warned": true,
-      "top_lead_days": 68,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2007-10-09",
-      "trough": "2009-03-09",
-      "depth_pct": -56.78,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     }
-    ],
+    "episodes": {
+     "top": [
+      {
+       "peak": "1990-07-16",
+       "trough": "1990-10-11",
+       "depth_pct": -19.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1997-10-07",
+       "trough": "1997-10-27",
+       "depth_pct": -10.8,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1998-07-17",
+       "trough": "1998-08-31",
+       "depth_pct": -19.34,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "1999-07-16",
+       "trough": "1999-10-15",
+       "depth_pct": -12.08,
+       "warned": true,
+       "lead_days": 94
+      },
+      {
+       "peak": "2000-03-24",
+       "trough": "2002-10-09",
+       "depth_pct": -49.15,
+       "warned": true,
+       "lead_days": 68
+      },
+      {
+       "peak": "2007-10-09",
+       "trough": "2009-03-09",
+       "depth_pct": -56.78,
+       "warned": false,
+       "lead_days": null
+      }
+     ]
+    },
     "warned_share_pct": {
-     "top": 33.33,
-     "trigger": 0.0
+     "top": 33.33
     },
     "signal_clusters": {
-     "top": 10,
-     "trigger": 0
+     "top": 10
     },
     "false_alarm_clusters": {
-     "top": 5,
-     "trigger": 0
+     "top": 5
     }
    },
    {
     "period": "2008–2016",
-    "base": {
-     "days": 2267,
-     "p_dd10_3m_pct": 21.26,
-     "p_dd10_6m_pct": 33.44
-    },
     "signals": {
      "顶部风险 ≥ 70（覆盖率不足）": {
       "days": 10,
       "p_dd10_3m_pct": 0.0,
       "p_dd10_6m_pct": 0.0,
       "clusters": 1,
-      "lift_6m": 0.0,
-      "lift_3m": 0.0
+      "valid_days": 2267,
+      "valid_from": "2008-01-02",
+      "base_3m_pct": 21.26,
+      "base_6m_pct": 33.44,
+      "lift_3m": 0.0,
+      "lift_6m": 0.0
      },
      "顶部风险 ≥ 60（覆盖率不足）": {
       "days": 94,
       "p_dd10_3m_pct": 18.09,
       "p_dd10_6m_pct": 21.28,
       "clusters": 7,
-      "lift_6m": 0.64,
-      "lift_3m": 0.85
+      "valid_days": 2267,
+      "valid_from": "2008-01-02",
+      "base_3m_pct": 21.26,
+      "base_6m_pct": 33.44,
+      "lift_3m": 0.85,
+      "lift_6m": 0.64
      },
      "触发信号 ≥ 70": {
       "days": 34,
       "p_dd10_3m_pct": 41.18,
       "p_dd10_6m_pct": 41.18,
       "clusters": 2,
-      "lift_6m": 1.23,
-      "lift_3m": 1.94
+      "valid_days": 1835,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 13.13,
+      "base_6m_pct": 25.45,
+      "lift_3m": 3.14,
+      "lift_6m": 1.62
      },
      "触发信号 ≥ 60": {
       "days": 124,
       "p_dd10_3m_pct": 32.26,
       "p_dd10_6m_pct": 37.1,
       "clusters": 9,
-      "lift_6m": 1.11,
-      "lift_3m": 1.52
+      "valid_days": 1835,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 13.13,
+      "base_6m_pct": 25.45,
+      "lift_3m": 2.46,
+      "lift_6m": 1.46
      },
      "脆弱度 ≥ 70（覆盖率不足）": {
       "days": 5,
       "p_dd10_3m_pct": 0.0,
       "p_dd10_6m_pct": 0.0,
       "clusters": 1,
-      "lift_6m": 0.0,
-      "lift_3m": 0.0
+      "valid_days": 2267,
+      "valid_from": "2008-01-02",
+      "base_3m_pct": 21.26,
+      "base_6m_pct": 33.44,
+      "lift_3m": 0.0,
+      "lift_6m": 0.0
      },
      "朴素：标普跌破 200 日线": {
       "days": 656,
       "p_dd10_3m_pct": 41.31,
       "p_dd10_6m_pct": 54.57,
       "clusters": 9,
-      "lift_6m": 1.63,
-      "lift_3m": 1.94
+      "valid_days": 2267,
+      "valid_from": "2008-01-02",
+      "base_3m_pct": 21.26,
+      "base_6m_pct": 33.44,
+      "lift_3m": 1.94,
+      "lift_6m": 1.63
      },
      "朴素：VIX 高于 25": {
       "days": 489,
       "p_dd10_3m_pct": 28.02,
       "p_dd10_6m_pct": 40.7,
       "clusters": 12,
-      "lift_6m": 1.22,
-      "lift_3m": 1.32
+      "valid_days": 2267,
+      "valid_from": "2008-01-02",
+      "base_3m_pct": 21.26,
+      "base_6m_pct": 33.44,
+      "lift_3m": 1.32,
+      "lift_6m": 1.22
+     },
+     "朴素：标普跌破 200 日线（触发信号有数的日子）": {
+      "days": 296,
+      "p_dd10_3m_pct": 10.14,
+      "p_dd10_6m_pct": 22.64,
+      "clusters": 8,
+      "valid_days": 1835,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 13.13,
+      "base_6m_pct": 25.45,
+      "lift_3m": 0.77,
+      "lift_6m": 0.89
+     },
+     "朴素：VIX 高于 25（触发信号有数的日子）": {
+      "days": 205,
+      "p_dd10_3m_pct": 4.39,
+      "p_dd10_6m_pct": 15.61,
+      "clusters": 10,
+      "valid_days": 1835,
+      "valid_from": "2009-09-18",
+      "base_3m_pct": 13.13,
+      "base_6m_pct": 25.45,
+      "lift_3m": 0.33,
+      "lift_6m": 0.61
      }
     },
-    "episodes": [
-     {
-      "peak": "2015-05-21",
-      "trough": "2016-02-11",
-      "depth_pct": -14.16,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     }
-    ],
+    "episodes": {
+     "top": [
+      {
+       "peak": "2015-05-21",
+       "trough": "2016-02-11",
+       "depth_pct": -14.16,
+       "warned": false,
+       "lead_days": null
+      }
+     ],
+     "trigger": [
+      {
+       "peak": "2015-05-21",
+       "trough": "2016-02-11",
+       "depth_pct": -14.16,
+       "warned": false,
+       "lead_days": null
+      }
+     ]
+    },
     "warned_share_pct": {
      "top": 0.0,
      "trigger": 0.0
@@ -1058,128 +1186,195 @@
    },
    {
     "period": "2017 年以后",
-    "base": {
-     "days": 2369,
-     "p_dd10_3m_pct": 20.22,
-     "p_dd10_6m_pct": 37.15
-    },
     "signals": {
      "顶部风险 ≥ 70（覆盖率不足）": {
       "days": 95,
       "p_dd10_3m_pct": 42.11,
       "p_dd10_6m_pct": 78.95,
       "clusters": 6,
-      "lift_6m": 2.13,
-      "lift_3m": 2.08
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 2.08,
+      "lift_6m": 2.13
      },
      "顶部风险 ≥ 60（覆盖率不足）": {
       "days": 596,
       "p_dd10_3m_pct": 32.38,
       "p_dd10_6m_pct": 52.52,
       "clusters": 16,
-      "lift_6m": 1.41,
-      "lift_3m": 1.6
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 1.6,
+      "lift_6m": 1.41
      },
      "触发信号 ≥ 70": {
       "days": 87,
       "p_dd10_3m_pct": 31.03,
       "p_dd10_6m_pct": 67.82,
       "clusters": 6,
-      "lift_6m": 1.83,
-      "lift_3m": 1.53
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 1.53,
+      "lift_6m": 1.83
      },
      "触发信号 ≥ 60": {
       "days": 396,
       "p_dd10_3m_pct": 41.16,
       "p_dd10_6m_pct": 55.81,
       "clusters": 17,
-      "lift_6m": 1.5,
-      "lift_3m": 2.04
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 2.04,
+      "lift_6m": 1.5
      },
      "脆弱度 ≥ 70（覆盖率不足）": {
       "days": 724,
       "p_dd10_3m_pct": 16.57,
       "p_dd10_6m_pct": 37.98,
       "clusters": 10,
-      "lift_6m": 1.02,
-      "lift_3m": 0.82
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 0.82,
+      "lift_6m": 1.02
      },
      "朴素：标普跌破 200 日线": {
       "days": 434,
       "p_dd10_3m_pct": 44.47,
       "p_dd10_6m_pct": 46.77,
       "clusters": 9,
-      "lift_6m": 1.26,
-      "lift_3m": 2.2
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 2.2,
+      "lift_6m": 1.26
      },
      "朴素：VIX 高于 25": {
       "days": 363,
       "p_dd10_3m_pct": 29.2,
       "p_dd10_6m_pct": 32.51,
       "clusters": 19,
-      "lift_6m": 0.88,
-      "lift_3m": 1.44
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 1.44,
+      "lift_6m": 0.88
+     },
+     "朴素：标普跌破 200 日线（触发信号有数的日子）": {
+      "days": 434,
+      "p_dd10_3m_pct": 44.47,
+      "p_dd10_6m_pct": 46.77,
+      "clusters": 9,
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 2.2,
+      "lift_6m": 1.26
+     },
+     "朴素：VIX 高于 25（触发信号有数的日子）": {
+      "days": 363,
+      "p_dd10_3m_pct": 29.2,
+      "p_dd10_6m_pct": 32.51,
+      "clusters": 19,
+      "valid_days": 2369,
+      "valid_from": "2017-01-03",
+      "base_3m_pct": 20.22,
+      "base_6m_pct": 37.15,
+      "lift_3m": 1.44,
+      "lift_6m": 0.88
      }
     },
-    "episodes": [
-     {
-      "peak": "2018-01-26",
-      "trough": "2018-02-08",
-      "depth_pct": -10.16,
-      "top_warned": true,
-      "top_lead_days": 19,
-      "trigger_warned": true,
-      "trigger_lead_days": 11
-     },
-     {
-      "peak": "2018-09-20",
-      "trough": "2018-12-24",
-      "depth_pct": -19.78,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2020-02-19",
-      "trough": "2020-03-23",
-      "depth_pct": -33.92,
-      "top_warned": false,
-      "top_lead_days": null,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2022-01-03",
-      "trough": "2022-10-12",
-      "depth_pct": -25.43,
-      "top_warned": true,
-      "top_lead_days": 41,
-      "trigger_warned": false,
-      "trigger_lead_days": null
-     },
-     {
-      "peak": "2025-02-19",
-      "trough": "2025-04-08",
-      "depth_pct": -18.9,
-      "top_warned": true,
-      "top_lead_days": 46,
-      "trigger_warned": true,
-      "trigger_lead_days": 46
-     },
-     {
-      "peak": "2026-10-06",
-      "trough": "2026-11-20",
-      "depth_pct": -11.62,
-      "top_warned": true,
-      "top_lead_days": 105,
-      "trigger_warned": true,
-      "trigger_lead_days": 103
-     }
-    ],
+    "episodes": {
+     "top": [
+      {
+       "peak": "2018-01-26",
+       "trough": "2018-02-08",
+       "depth_pct": -10.16,
+       "warned": true,
+       "lead_days": 19
+      },
+      {
+       "peak": "2018-09-20",
+       "trough": "2018-12-24",
+       "depth_pct": -19.78,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2020-02-19",
+       "trough": "2020-03-23",
+       "depth_pct": -33.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2022-01-03",
+       "trough": "2022-10-12",
+       "depth_pct": -25.43,
+       "warned": true,
+       "lead_days": 41
+      },
+      {
+       "peak": "2025-02-19",
+       "trough": "2025-04-08",
+       "depth_pct": -18.9,
+       "warned": true,
+       "lead_days": 46
+      }
+     ],
+     "trigger": [
+      {
+       "peak": "2018-01-26",
+       "trough": "2018-02-08",
+       "depth_pct": -10.16,
+       "warned": true,
+       "lead_days": 11
+      },
+      {
+       "peak": "2018-09-20",
+       "trough": "2018-12-24",
+       "depth_pct": -19.78,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2020-02-19",
+       "trough": "2020-03-23",
+       "depth_pct": -33.92,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2022-01-03",
+       "trough": "2022-10-12",
+       "depth_pct": -25.43,
+       "warned": false,
+       "lead_days": null
+      },
+      {
+       "peak": "2025-02-19",
+       "trough": "2025-04-08",
+       "depth_pct": -18.9,
+       "warned": true,
+       "lead_days": 46
+      }
+     ]
+    },
     "warned_share_pct": {
-     "top": 66.67,
-     "trigger": 50.0
+     "top": 60.0,
+     "trigger": 40.0
     },
     "signal_clusters": {
      "top": 6,
@@ -2718,6 +2913,39 @@
    "avg_exposure_pct": 102.0
   }
  ],
+ "state_diag": {
+  "longest": {
+   "未定": {
+    "days": 4484,
+    "from": "1990-01-02",
+    "to": "2007-10-12"
+   },
+   "牛市": {
+    "days": 456,
+    "from": "2012-12-17",
+    "to": "2014-10-08"
+   },
+   "趋势转换": {
+    "days": 60,
+    "from": "2007-11-21",
+    "to": "2008-02-19"
+   },
+   "震荡": {
+    "days": 35,
+    "from": "2009-04-23",
+    "to": "2009-06-11"
+   },
+   "熊市": {
+    "days": 1699,
+    "from": "2016-02-03",
+    "to": "2022-10-31"
+   }
+  },
+  "bear_near_high_days": 994,
+  "bear_days": 1735,
+  "bull_deep_dd_days": 24,
+  "bull_days": 1881
+ },
  "crisis_months": {
   "2000–2002 科网泡沫": [
    {
