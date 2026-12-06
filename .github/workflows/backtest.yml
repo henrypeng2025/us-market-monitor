@@ -1,0 +1,67 @@
+name: backtest
+# 第三期回测（只用免费数据）。只在 backtest 分支上运行，不碰每日管线：
+# 不改 monitor/，不写 data/，结果只提交 backtest/results/ 的汇总统计。
+# 原始数据和逐日结果只放在 Actions 缓存里（不公开），每周刷新一次。
+on:
+  push:
+    branches: [backtest]
+    paths:
+      - "backtest/**"
+      - "tests/test_backtest.py"
+      - ".github/workflows/backtest.yml"
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "重新下载全部数据（忽略缓存）"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt pytest
+      - name: Cache key
+        id: key
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            backtest/.cache
+            data/cache
+          key: backtest-data-${{ steps.key.outputs.week }}-${{ github.run_id }}
+          restore-keys: |
+            backtest-data-${{ steps.key.outputs.week }}-
+      - name: Tests
+        run: python -m pytest -q tests/test_backtest.py
+      - name: Run backtest
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ "${{ inputs.refresh }}" = "true" ]; then python -m backtest.run --variant all --refresh
+          else python -m backtest.run --variant all; fi
+      - name: Privacy check
+        run: python tools/privacy_check.py backtest/results
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results
+          git commit -m "backtest: results $(date -u +%F)" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3; do
+            git pull -q --rebase origin backtest && git push -q origin HEAD:backtest && exit 0
+            sleep 5
+          done
+          exit 1

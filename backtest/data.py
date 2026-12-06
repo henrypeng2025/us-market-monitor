@@ -1,0 +1,255 @@
+"""回测用的历史数据：免费来源的长历史，每条数据按"公布日期"入账。
+
+做法：把每个序列的索引从"数据所属日期"换成"能用上的日期"（公布日期）。管线的 compute(data, asof) 只取
+索引不晚于 asof 的数据，所以喂进去的永远是当时已经公布的数。三种来源的公布日期：
+
+1. 首次公布值（ALFRED，FRED API 的 output_type=4）：每个数据点第一次公布的数值和公布日期。用于会被修订的
+   序列（NFCI、STLFSI4、首次申领、实时 Sahm）。ALFRED 开始存档之前的老数据没有首次公布记录，改用下面的固定滞后。
+2. 固定滞后：按发布惯例取保守值，例如日度利率和利差次一个工作日才公布。
+3. 当天就有：收盘价、Cboe 指数、AAII（调查当天公布）。
+
+原始数据只存在本地缓存（backtest/.cache/，不进仓库）。所有下载失败都记日志，不用估计值补缺。
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import pickle
+import time
+from pathlib import Path
+
+import pandas as pd
+
+from monitor import external, sources
+from monitor.rules import ETF_FLOWS
+
+CACHE = Path(__file__).resolve().parent / ".cache"
+BDAY = pd.offsets.BDay(1)
+
+# FRED 序列的公布滞后。kind: "bday" 次 n 个工作日；"days" 加 n 个自然日；"month" 数据所属月份 1 日之后 n 个自然日
+# first_release=True 的先取 ALFRED 首次公布值；max_gap 是"首次公布日期距数据日期"的合理上限，超过视为
+# ALFRED 存档之前的数据，改用固定滞后。
+FRED_TIMING = {
+    "BAMLH0A0HYM2": {"lag": ("bday", 1)},
+    "BAMLC0A0CM": {"lag": ("bday", 1)},
+    "BAA10Y": {"lag": ("bday", 1)},
+    "DFII10": {"lag": ("bday", 1)},
+    "DGS2": {"lag": ("bday", 1)},
+    "T10Y3M": {"lag": ("bday", 1)},
+    "SOFR": {"lag": ("bday", 1)},
+    "IORB": {"lag": ("days", 0)},              # 利率事先公布
+    "RRPONTSYD": {"lag": ("days", 0)},         # 当天 13:15 公布
+    "DTWEXBGS": {"lag": ("days", 7)},          # H.10 每周一公布上一周的数据，取最长的 7 天
+    "WALCL": {"lag": ("days", 2)},             # 周三数据，周四收盘后公布，按周五可用
+    "WTREGEN": {"lag": ("days", 2)},
+    "STLFSI4": {"lag": ("days", 6), "first_release": True, "max_gap": 14},   # 周五数据，下周四公布
+    "NFCI": {"lag": ("days", 5), "first_release": True, "max_gap": 14},      # 周五数据，下周三公布，每周整体重估
+    "ICSA": {"lag": ("days", 5), "first_release": True, "max_gap": 14},      # 周六结束的一周，下周四公布
+    "SAHMREALTIME": {"lag": ("month", 40), "first_release": True, "max_gap": 50},  # 失业率次月第一个周五公布
+    "DTB3": {"lag": ("bday", 1)},              # 3 个月国库券，只用于模拟现金收益
+}
+# ICE BofA 系列在 FRED 上从 2026-04 起只保留近 3 年；更早的历史用它被截短之前的存档版本补
+ICE_SERIES = ("BAMLH0A0HYM2", "BAMLC0A0CM")
+ICE_VINTAGE = "2026-03-02"
+
+YAHOO_TICKERS = sorted(set(sources.INDEX_TICKERS + sources.SECTOR_SPDRS))
+CBOE = ("VIX", "VIX3M", "SKEW")
+PCR_ARCHIVE = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/equitypc.csv"
+PCR_LIVE_START = "2019-10-01"
+
+
+def _apply_lag(index: pd.DatetimeIndex, lag: tuple[str, int]) -> pd.DatetimeIndex:
+    kind, n = lag
+    if kind == "bday":
+        return index + pd.offsets.BDay(n)
+    if kind == "days":
+        return index + pd.Timedelta(days=n)
+    if kind == "month":
+        return index.to_period("M").to_timestamp() + pd.Timedelta(days=n)   # 所属月份的 1 日加 n 天
+    raise ValueError(kind)
+
+
+def availability_series(values: pd.Series, lag: tuple[str, int], first: pd.DataFrame | None = None,
+                        max_gap: int | None = None) -> tuple[pd.Series, dict]:
+    """把按数据日期索引的序列换成按"能用上的日期"索引。
+
+    values: 最新数值（数据日期索引）。first: ALFRED 首次公布 DataFrame[value, published]（数据日期索引）。
+    返回 (按可用日期索引的序列, 统计)。同一可用日期有多个数据点时保留数据日期最晚的那个。
+    """
+    stats = {"first_release": 0, "fixed_lag": 0}
+    out_val, out_idx = [], []
+    fallback_idx = _apply_lag(values.index, lag)
+    fb = dict(zip(values.index, fallback_idx))
+    use_first = {}
+    if first is not None and len(first):
+        for d, row in first.iterrows():
+            gap = (row["published"] - d).days
+            if max_gap is None or 0 <= gap <= max_gap:
+                use_first[d] = (row["published"], float(row["value"]))
+    for d, v in values.items():
+        if d in use_first:
+            pub, fv = use_first[d]
+            out_idx.append(pub)
+            out_val.append(fv)
+            stats["first_release"] += 1
+        else:
+            out_idx.append(fb[d])
+            out_val.append(float(v))
+            stats["fixed_lag"] += 1
+    s = pd.Series(out_val, index=pd.DatetimeIndex(out_idx))
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return s, stats
+
+
+# ------------------------------------------------------------------ FRED / ALFRED
+def _fred_api(params: dict) -> list[dict]:
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("缺少 FRED_API_KEY")
+    q = "&".join(f"{k}={v}" for k, v in params.items())
+    url = f"https://api.stlouisfed.org/fred/series/observations?{q}&api_key={key}&file_type=json"
+    for attempt in range(4):
+        r = sources.requests.get(url, timeout=120)
+        if r.status_code == 200:
+            return r.json()["observations"]
+        if r.status_code == 429:
+            time.sleep(20)
+            continue
+        if r.status_code == 400:
+            raise RuntimeError(f"HTTP 400：{r.text[:200]}")
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"FRED API 失败：HTTP {r.status_code}")
+
+
+def _obs_series(obs: list[dict]) -> pd.Series:
+    s = pd.Series({pd.Timestamp(o["date"]): o["value"] for o in obs})
+    return pd.to_numeric(s.replace(".", pd.NA), errors="coerce").dropna().sort_index()
+
+
+def fetch_fred_history(sid: str, log: sources.FetchLog) -> tuple[pd.Series | None, dict]:
+    spec = FRED_TIMING[sid]
+    info = {"series": sid}
+    try:
+        latest = _obs_series(_fred_api({"series_id": sid, "observation_start": "1985-01-01"}))
+        if sid in ICE_SERIES:
+            try:
+                old = _obs_series(_fred_api({"series_id": sid, "observation_start": "1985-01-01",
+                                             "realtime_start": ICE_VINTAGE, "realtime_end": ICE_VINTAGE}))
+                old = old[old.index < latest.index[0]] if len(latest) else old
+                info["vintage_rows"] = int(len(old))
+                latest = pd.concat([old, latest]).sort_index()
+                latest = latest[~latest.index.duplicated(keep="last")]
+            except Exception as e:  # noqa: BLE001
+                info["vintage_error"] = repr(e)[:200]
+        first = None
+        if spec.get("first_release"):
+            try:
+                obs = _fred_api({"series_id": sid, "observation_start": "1985-01-01", "output_type": 4,
+                                 "realtime_start": "1776-07-04", "realtime_end": "9999-12-31"})
+                rows = [(pd.Timestamp(o["date"]), o["value"], pd.Timestamp(o["realtime_start"])) for o in obs]
+                first = pd.DataFrame(rows, columns=["date", "value", "published"]).set_index("date")
+                first["value"] = pd.to_numeric(first["value"].replace(".", pd.NA), errors="coerce")
+                first = first.dropna()
+                first = first[~first.index.duplicated(keep="first")]
+            except Exception as e:  # noqa: BLE001
+                info["first_release_error"] = repr(e)[:200]
+        s, st = availability_series(latest, spec["lag"], first, spec.get("max_gap"))
+        info.update(st)
+        info["first_date"] = str(latest.index[0].date())
+        log.add(f"FRED {sid}", True, json.dumps(info, ensure_ascii=False), str(latest.index[-1].date()))
+        return s, info
+    except Exception as e:  # noqa: BLE001
+        log.add(f"FRED {sid}", False, repr(e))
+        info["error"] = repr(e)[:200]
+        return None, info
+
+
+# ------------------------------------------------------------------ 认沽/认购比：2006–2019 存档 + 之后的每日统计
+def fetch_pcr_history(log: sources.FetchLog) -> pd.Series | None:
+    parts = []
+    try:
+        r = sources._get(PCR_ARCHIVE, timeout=90)
+        lines = r.text.splitlines()
+        start = next(i for i, l in enumerate(lines) if l.upper().startswith("DATE"))
+        df = pd.read_csv(io.StringIO("\n".join(lines[start:])))
+        df.columns = [c.strip().upper() for c in df.columns]
+        col = next(c for c in df.columns if "P/C" in c or "RATIO" in c)
+        a = pd.Series(pd.to_numeric(df[col], errors="coerce").values,
+                      index=pd.to_datetime(df["DATE"], errors="coerce")).dropna()
+        a = a[(a > 0.1) & (a < 3)]
+        a = a[~a.index.isna()].sort_index()
+        parts.append(a)
+        log.add("Cboe 认沽/认购比存档", True, f"{len(a)} 天", str(a.index[-1].date()))
+    except Exception as e:  # noqa: BLE001
+        log.add("Cboe 认沽/认购比存档", False, repr(e))
+    live = external.fetch_cboe_pcr(log, pd.Timestamp(PCR_LIVE_START).date())
+    if live is not None:
+        parts.append(live)
+    if not parts:
+        return None
+    s = pd.concat(parts).sort_index()
+    return s[~s.index.duplicated(keep="last")]
+
+
+# ------------------------------------------------------------------ 道富 ETF 全部历史（不截断）
+def fetch_etf_history(log: sources.FetchLog) -> dict[str, pd.DataFrame]:
+    funds = sorted({t for g in ETF_FLOWS["groups"].values() for t in g} | set(ETF_FLOWS["score_basket"]))
+    out = {}
+    for tk in funds:
+        try:
+            r = sources._get(external.SSGA_NAVHIST.format(tk.lower()), timeout=90, retries=3)
+            df = external.parse_ssga_navhist(r.content)
+            df = df.copy()
+            df.index = df.index + BDAY          # 份额和净值次一个工作日才公布
+            out[tk] = df
+        except Exception as e:  # noqa: BLE001
+            log.add(f"道富 {tk}", False, repr(e)[:200])
+    if out:
+        firsts = {t: str((df.index[0] - BDAY).date()) for t, df in out.items()}
+        log.add("道富 ETF 净值与份额（全部历史）", True, f"{len(out)}/{len(funds)}；起始 {json.dumps(firsts)}",
+                str(max(df.index[-1] for df in out.values()).date()))
+    return out
+
+
+def fetch_shiller_history(log: sources.FetchLog) -> pd.DataFrame | None:
+    df = external.fetch_shiller(log)
+    if df is None:
+        return None
+    df = df.copy()
+    df.index = _apply_lag(df.index, ("month", 36))   # 当月数据次月初才有，取所属月份 1 日之后 36 天
+    return df
+
+
+# ------------------------------------------------------------------ 汇总
+def collect(refresh: bool = False) -> tuple[dict, sources.FetchLog]:
+    """下载全部历史（有缓存就用缓存）。返回原始数据字典和采集日志。"""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    pkl = CACHE / "raw.pkl"
+    if pkl.exists() and not refresh:
+        with pkl.open("rb") as f:
+            raw = pickle.load(f)
+        log = sources.FetchLog()
+        log.entries = raw.pop("_log")
+        print(f"[data] 使用缓存 {pkl}（{raw['_created']}）", flush=True)
+        return raw, log
+    log = sources.FetchLog()
+    raw: dict = {"fred": {}, "fred_info": {}}
+    for sid in FRED_TIMING:
+        s, info = fetch_fred_history(sid, log)
+        raw["fred_info"][sid] = info
+        if s is not None:
+            raw["fred"][sid] = s
+        time.sleep(0.6)
+    raw["cboe"] = {n: sources.fetch_cboe(n, log) for n in CBOE}
+    prices = sources.fetch_yahoo(YAHOO_TICKERS, log, period="max", label="Yahoo 指数与 ETF（全部历史）")
+    raw["prices"] = {t: df[df.index >= "1984-01-01"] for t, df in prices.items()}
+    raw["aaii"] = external.fetch_aaii(log)
+    raw["pcr"] = fetch_pcr_history(log)
+    raw["cape"] = fetch_shiller_history(log)
+    raw["margin"] = external.load_finra_margin(log)
+    raw["etf"] = fetch_etf_history(log)
+    raw["_created"] = pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    with pkl.open("wb") as f:
+        pickle.dump({**raw, "_log": log.entries}, f)
+    return raw, log

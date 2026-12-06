@@ -1,0 +1,103 @@
+"""回测入口：python -m backtest.run [--variant none|sector_proxy|all] [--start 1990-01-02] [--refresh]
+
+输出到 backtest/results/<口径>/：summary.json（汇总统计）和 报告.md（给人看的中文报告）。
+逐日结果只存本地缓存 backtest/.cache/，不进仓库。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from monitor.rules import RULES_VERSION
+from monitor.run import json_safe
+
+from . import data as bdata
+from . import engine, evaluate, report
+
+OUT = Path(__file__).resolve().parent / "results"
+SNAP_DATES = ["2000-03-24", "2002-10-09", "2007-10-09", "2008-10-10", "2009-03-09", "2011-10-03", "2015-08-25",
+              "2018-12-24", "2020-02-19", "2020-03-23", "2022-01-03", "2022-10-12", "2025-04-08"]
+TITLES = {"none": "不含成分股宽度", "sector_proxy": "宽度用行业 ETF 代理"}
+NOTES = {"none": "成分股宽度指标记为缺失（免费数据只有当前成分股，算历史有幸存者偏差）。",
+         "sector_proxy": "成分股宽度改用 9–11 只行业 SPDR 代算，1999 年以前没有，属于粗略代理。"}
+GAPS = {"none": "本版把这些指标记为缺失，短期、中期趋势和底部形成的覆盖率因此偏低。",
+        "sector_proxy": "本版用行业 ETF 粗略代替，只有 9–11 个样本。"}
+
+
+def snapshot(df: pd.DataFrame) -> dict:
+    out = {}
+    for d in SNAP_DATES:
+        ts = pd.Timestamp(d)
+        sub = df[df.index <= ts]
+        if sub.empty:
+            continue
+        row = sub.iloc[-1]
+        out[str(sub.index[-1].date())] = {k: (None if pd.isna(row.get(k)) else row.get(k)) for k in
+                                         ("short_trend", "mid_trend", "top_risk", "bottom", "systemic",
+                                          "level_rule", "market_state", "tier")}
+    return out
+
+
+def run_variant(raw: dict, log, variant: str, start: str) -> dict:
+    d = engine.build_data(raw, variant)
+    df, first_seen = engine.run_engine(d, start=start)
+    cache = bdata.CACHE / f"daily_{variant}.pkl"
+    df.to_pickle(cache)
+    spx = raw["prices"]["^GSPC"]["Close"]
+    spy = raw["prices"]["SPY"]["Close"]
+    vix = raw["cboe"]["VIX"]
+    dtb3 = raw["fred"].get("DTB3", pd.Series(dtype=float))
+    from monitor.rules import READINGS
+    all_ids = [i[0] for spec in READINGS.values() for _d, (_n, _w, items) in spec["dims"].items() for i in items]
+    res = {
+        "generated_utc": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "rules_version": RULES_VERSION, "variant": variant, "variant_title": TITLES[variant],
+        "variant_note": NOTES[variant], "variant_gap": GAPS[variant],
+        "date_range": [str(df.index[0].date()), str(df.index[-1].date())], "days": int(len(df)),
+        "coverage": evaluate.coverage_table(df),
+        "indicator_first_dates": first_seen,
+        "indicators_never": sorted(set(all_ids) - set(first_seen)),
+        "trend_short": evaluate.eval_trend(df, spx, "short_trend", evaluate.H1M),
+        "trend_mid": evaluate.eval_trend(df, spx, "mid_trend", evaluate.H3M),
+        "top": evaluate.eval_top(df, spx, vix),
+        "bottom": evaluate.eval_bottom(df, spx, vix),
+        "systemic": evaluate.eval_systemic(df, spx),
+        "strategy": evaluate.simulate(df, spy, spx, vix, dtb3),
+        "snapshots": snapshot(df),
+        "state_share": {k: int(v) for k, v in df["market_state"].fillna("无").value_counts().items()},
+        "tier_share": {str(int(k)): int(v) for k, v in df["tier"].dropna().value_counts().sort_index().items()},
+        "fred_info": raw.get("fred_info", {}),
+        "data_log": [{"source": e["source"], "ok": e["ok"], "last_date": e.get("last_date")} for e in log.entries],
+    }
+    return res
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--variant", default="all", choices=["all", *engine.VARIANTS])
+    ap.add_argument("--start", default="1990-01-02")
+    ap.add_argument("--refresh", action="store_true", help="忽略缓存，重新下载全部数据")
+    a = ap.parse_args(argv)
+    raw, log = bdata.collect(refresh=a.refresh)
+    if "^GSPC" not in raw.get("prices", {}) or "SPY" not in raw["prices"] or raw["cboe"].get("VIX") is None:
+        print("核心数据（标普、SPY、VIX）缺失，停止", flush=True)
+        return 1
+    variants = engine.VARIANTS if a.variant == "all" else (a.variant,)
+    for v in variants:
+        res = run_variant(raw, log, v, a.start)
+        out = OUT / v
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "summary.json").write_text(json.dumps(json_safe(res), ensure_ascii=False, indent=1))
+        (out / "报告.md").write_text(report.render(json_safe(res)), encoding="utf-8")
+        print(f"[done] {v}：{res['date_range'][0]} 至 {res['date_range'][1]}，{res['days']} 天；结果写入 {out}", flush=True)
+        for line in report.verdicts(json_safe(res)):
+            print("  " + line, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
