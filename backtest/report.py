@@ -175,7 +175,8 @@ def render(res: dict) -> str:
 
     s = res["strategy"]
     L.append("## 八、按仓位档位表持仓的模拟\n")
-    L.append(f"{s['note']} 模拟从 {s['start']} 开始（SPY 上市），其中 {s['no_tier_days']} 天没有仓位档位。"
+    why = "（SPY 上市）" if s["start"] <= "1993-02-01" else "（回测起点）"
+    L.append(f"{s['note']} 模拟从 {s['start']} 开始{why}，其中 {s['no_tier_days']} 天没有仓位档位。"
              "这不是回测你的实际操作：只看总敞口上限，不含选股、七档估值和补仓规则。\n")
     for p in s["periods"]:
         L.append(f"**{p['period']}**（{p['from']} 至 {p['to']}）\n")

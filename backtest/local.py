@@ -41,7 +41,13 @@ def load_or_read_norgate(ng, refresh: bool) -> dict:
         with NG_CACHE.open("rb") as f:
             saved = pickle.load(f)
         age = (time.time() - saved.get("created_ts", 0)) / 86400
-        if age < NG_MAX_AGE_DAYS:
+        try:   # 试用版升级成正式订阅后历史变长：起点不同就重新读，不用旧的
+            same_start = norgate.trading_days(ng)[0] == saved["breadth"].index[0]
+        except Exception:  # noqa: BLE001
+            same_start = True
+        if not same_start:
+            say("      Norgate 的历史长度变了（例如试用版升级成正式订阅），重新读取")
+        elif age < NG_MAX_AGE_DAYS:
             say(f"      {age:.1f} 天前读过，直接用（要重新读就双击 RERUN_WITH_FRESH_DATA.bat）")
             return saved
     days = norgate.trading_days(ng)

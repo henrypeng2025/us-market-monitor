@@ -270,3 +270,14 @@ def test_local_trial_without_fred(monkeypatch, tmp_path):
     monkeypatch.setattr(bdata, "collect", lambda **kw: (raw, log))
     assert local.main(["--no-open"]) == 0
     assert (tmp_path / "回测结果_试用" / "summary.json").exists()
+
+
+def test_rereads_when_history_grows(monkeypatch, tmp_path, capsys):
+    """试用版读过之后升级成正式订阅（历史变长），再运行时自动重新读，不用 7 天内的旧缓存。"""
+    d, ng = fake_world(500)
+    _local_env(monkeypatch, tmp_path, ng, d)
+    assert local.main(["--no-open"]) == 0
+    ng.spx = pd.concat([pd.Series(3000.0, index=pd.bdate_range("2023-06-01", "2023-10-31")), ng.spx])
+    capsys.readouterr()
+    local.main(["--no-open"])                 # 假数据的股票没有补上更早的日子，检查会不通过；这里只看是否重新读取
+    assert "重新读取" in capsys.readouterr().out
