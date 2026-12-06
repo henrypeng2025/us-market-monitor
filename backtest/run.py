@@ -42,11 +42,36 @@ def snapshot(df: pd.DataFrame) -> dict:
     return out
 
 
-def run_variant(raw: dict, log, variant: str, start: str) -> dict:
+def code_hash() -> str:
+    """影响逐日结果的代码（管线计分程序和回测的数据层、引擎）的指纹；没变就直接用缓存的逐日结果。"""
+    import hashlib
+    root = Path(__file__).resolve().parent.parent
+    files = sorted((root / "monitor").glob("*.py")) + [root / "backtest" / "data.py", root / "backtest" / "engine.py"]
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.name.encode() + f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def daily_results(raw: dict, variant: str, start: str):
+    import pickle
+    cache = bdata.CACHE / f"daily_{variant}.pkl"
+    key = {"hash": code_hash(), "raw_created": raw.get("_created"), "start": start}
+    if cache.exists():
+        with cache.open("rb") as f:
+            saved = pickle.load(f)
+        if saved.get("key") == key:
+            print(f"[engine] {variant}：代码和数据都没变，使用缓存的逐日结果", flush=True)
+            return saved["df"], saved["first_seen"]
     d = engine.build_data(raw, variant)
     df, first_seen = engine.run_engine(d, start=start)
-    cache = bdata.CACHE / f"daily_{variant}.pkl"
-    df.to_pickle(cache)
+    with cache.open("wb") as f:
+        pickle.dump({"key": key, "df": df, "first_seen": first_seen}, f)
+    return df, first_seen
+
+
+def run_variant(raw: dict, log, variant: str, start: str) -> dict:
+    df, first_seen = daily_results(raw, variant, start)
     spx = raw["prices"]["^GSPC"]["Close"]
     spy = raw["prices"]["SPY"]["Close"]
     vix = raw["cboe"]["VIX"]
@@ -69,6 +94,7 @@ def run_variant(raw: dict, log, variant: str, start: str) -> dict:
         "strategy": evaluate.simulate(df, spy, spx, vix, dtb3),
         "snapshots": snapshot(df),
         "yearly": evaluate.yearly_profile(df),
+        "state_diag": evaluate.state_diagnostics(df),
         "crisis_months": evaluate.crisis_months(df),
         "state_share": {k: int(v) for k, v in df["market_state"].fillna("无").value_counts().items()},
         "tier_share": {str(int(k)): int(v) for k, v in df["tier"].dropna().value_counts().sort_index().items()},

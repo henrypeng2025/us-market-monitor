@@ -171,64 +171,70 @@ def _event_stats(signal, dd63, dd126):
 
 
 def eval_top(df, spx, vix):
-    """顶部风险：信号出现后 3/6 个月内出现 10% 以上回撤的概率，对比平时。
+    """顶部风险：信号出现后 3/6 个月内出现 10% 以上回撤的概率，对比同一批日子的平时概率。
 
-    脆弱度的免费数据覆盖率最多 50%（缺 FactSet 估值和 FINRA 融资），按 70% 门槛整段都不合格，
-    所以这里各信号按自己的覆盖率判断：触发信号要求覆盖率达标；总分和脆弱度照算，但标明"覆盖率不足"。
+    每个信号只在它自己"有数"的日子里统计：触发信号要求覆盖率达到 70%（2009 年 9 月有 VIX3M 之后才达到）；
+    总分和脆弱度的免费数据覆盖率最多 50%，照算但标明"覆盖率不足"；朴素信号和总分用同一批日子。
     """
     dd63 = fwd_maxdd(spx, H3M).reindex(df.index)
     dd126 = fwd_maxdd(spx, H6M).reindex(df.index)
     out = {"periods": [], "top_cov_ok_share_pct": _pct((df["top_cov"] >= MIN_COVERAGE).mean()),
            "fragility_cov_max": float(df["cov_top_fragility"].max()) if df["cov_top_fragility"].notna().any() else None}
     trig_ok = df["cov_top_trigger"] >= MIN_COVERAGE
+    has_top = df["top_risk"].notna()
+    specs = [  # 名称, 信号, 有效日, 是否计回撤段
+        ("顶部风险 ≥ 70（覆盖率不足）", df["top_risk"] >= 70, has_top, "top"),
+        ("顶部风险 ≥ 60（覆盖率不足）", df["top_risk"] >= 60, has_top, None),
+        ("触发信号 ≥ 70", df["top_trigger"] >= 70, trig_ok, "trigger"),
+        ("触发信号 ≥ 60", df["top_trigger"] >= 60, trig_ok, None),
+        ("脆弱度 ≥ 70（覆盖率不足）", df["top_fragility"] >= 70, df["top_fragility"].notna(), None),
+        ("朴素：标普跌破 200 日线", df["spx_close"] < df["spx_sma200"], has_top, None),
+        (f"朴素：VIX 高于 {VIX_RULE}", vix.reindex(df.index) > VIX_RULE, has_top, None),
+        ("朴素：标普跌破 200 日线（触发信号有数的日子）", df["spx_close"] < df["spx_sma200"], trig_ok, None),
+        (f"朴素：VIX 高于 {VIX_RULE}（触发信号有数的日子）", vix.reindex(df.index) > VIX_RULE, trig_ok, None),
+    ]
+    pos = {d: i for i, d in enumerate(df.index)}
+    eps_all = drawdown_episodes(spx.dropna())
     for name, a, b in PERIODS:
         p = lambda x: _period(x, a, b)  # noqa: E731
-        valid = p(df["top_risk"].notna() & dd126.notna())
-        if valid.sum() < 250:
-            out["periods"].append({"period": name, "days": int(valid.sum()), "note": "有效天数不足 250，不检验"})
+        if p(has_top & dd126.notna()).sum() < 250:
+            out["periods"].append({"period": name, "note": "有效天数不足 250，不检验"})
             continue
-        d63, d126 = p(dd63)[valid], p(dd126)[valid]
-        base = {"days": int(valid.sum()), "p_dd10_3m_pct": _pct((d63 <= DD_EVENT).mean()),
-                "p_dd10_6m_pct": _pct((d126 <= DD_EVENT).mean())}
-        top70 = (p(df["top_risk"]) >= 70)[valid]
-        trig70 = ((p(df["top_trigger"]) >= 70) & p(trig_ok))[valid]
-        sigs = {
-            "顶部风险 ≥ 70（覆盖率不足）": top70,
-            "顶部风险 ≥ 60（覆盖率不足）": (p(df["top_risk"]) >= 60)[valid],
-            "触发信号 ≥ 70": trig70,
-            "触发信号 ≥ 60": ((p(df["top_trigger"]) >= 60) & p(trig_ok))[valid],
-            "脆弱度 ≥ 70（覆盖率不足）": (p(df["top_fragility"]) >= 70)[valid],
-            "朴素：标普跌破 200 日线": (p(df["spx_close"]) < p(df["spx_sma200"]))[valid],
-            f"朴素：VIX 高于 {VIX_RULE}": (p(vix.reindex(df.index)) > VIX_RULE)[valid],
-        }
-        rows = {}
-        for k, sg in sigs.items():
-            st = _event_stats(sg, d63, d126)
-            if st.get("days") and base["p_dd10_6m_pct"]:
-                st["lift_6m"] = round(st["p_dd10_6m_pct"] / base["p_dd10_6m_pct"], 2)
-                st["lift_3m"] = round(st["p_dd10_3m_pct"] / base["p_dd10_3m_pct"], 2) if base["p_dd10_3m_pct"] else None
-            rows[k] = st
-        # 提前量与漏报：每一段 10% 以上回撤，前高之前 6 个月内有没有出现过顶部风险 ≥ 70 或触发信号 ≥ 70
-        pos = {d: i for i, d in enumerate(df.index)}
-        ep_rows = []
-        for e in drawdown_episodes(spx.dropna()):
-            if not (valid.index[0] <= e["peak"] <= valid.index[-1]) or e["peak"] not in pos:
+        rows, eps_out, warned, clusters_n, false_n = {}, {}, {}, {}, {}
+        for label, sig, ok, tag in specs:
+            valid = p(ok.fillna(False) & dd126.notna())
+            if valid.sum() < 250:
+                rows[label] = {"days": 0, "note": "有效天数不足 250"}
                 continue
-            i = pos[e["peak"]]
-            window = df.index[max(0, i - H6M):i + 1]
-            row = {"peak": str(e["peak"].date()), "trough": str(e["trough"].date()), "depth_pct": _pct(e["depth"])}
-            for tag, sg in (("top", top70), ("trigger", trig70)):
-                hits = [d for d in window if bool(sg.get(d, False))]
-                row[f"{tag}_warned"] = bool(hits)
-                row[f"{tag}_lead_days"] = (i - pos[hits[0]]) if hits else None
-            ep_rows.append(row)
-        cl = {"top": clusters(top70), "trigger": clusters(trig70)}
-        false = {k: sum(1 for c0, _c1 in v if not (d126.get(c0, np.nan) <= DD_EVENT)) for k, v in cl.items()}
-        out["periods"].append({
-            "period": name, "base": base, "signals": rows, "episodes": ep_rows,
-            "warned_share_pct": {k: (_pct(np.mean([r[f"{k}_warned"] for r in ep_rows])) if ep_rows else None)
-                                 for k in ("top", "trigger")},
-            "signal_clusters": {k: len(v) for k, v in cl.items()}, "false_alarm_clusters": false})
+            d63, d126 = p(dd63)[valid], p(dd126)[valid]
+            base3, base6 = (d63 <= DD_EVENT).mean(), (d126 <= DD_EVENT).mean()
+            sg = p(sig.fillna(False))[valid]
+            st = _event_stats(sg, d63, d126)
+            st.update({"valid_days": int(valid.sum()), "valid_from": str(valid[valid].index[0].date()),
+                       "base_3m_pct": _pct(base3), "base_6m_pct": _pct(base6)})
+            if st.get("days"):
+                st["lift_3m"] = round(st["p_dd10_3m_pct"] / (base3 * 100), 2) if base3 else None
+                st["lift_6m"] = round(st["p_dd10_6m_pct"] / (base6 * 100), 2) if base6 else None
+            rows[label] = st
+            if tag:
+                lo, hi = valid[valid].index[0], valid[valid].index[-1]
+                ep_rows = []
+                for e in eps_all:
+                    if not (lo <= e["peak"] <= hi) or e["peak"] not in pos:
+                        continue
+                    i = pos[e["peak"]]
+                    window = df.index[max(0, i - H6M):i + 1]
+                    hits = [d for d in window if bool(sg.get(d, False))]
+                    ep_rows.append({"peak": str(e["peak"].date()), "trough": str(e["trough"].date()),
+                                    "depth_pct": _pct(e["depth"]), "warned": bool(hits),
+                                    "lead_days": (i - pos[hits[0]]) if hits else None})
+                eps_out[tag] = ep_rows
+                warned[tag] = _pct(np.mean([r["warned"] for r in ep_rows])) if ep_rows else None
+                cl = clusters(sg)
+                clusters_n[tag] = len(cl)
+                false_n[tag] = sum(1 for c0, _c1 in cl if not (d126.get(c0, np.nan) <= DD_EVENT))
+        out["periods"].append({"period": name, "signals": rows, "episodes": eps_out, "warned_share_pct": warned,
+                               "signal_clusters": clusters_n, "false_alarm_clusters": false_n})
     return out
 
 
@@ -395,3 +401,29 @@ def crisis_months(df) -> dict:
                       "cov_systemic": r["cov_systemic"], "level": r["level_rule"], "state": r["market_state"],
                       "tier": None if pd.isna(r["tier"]) else int(r["tier"])} for d, r in m.iterrows()]
     return out
+
+
+def state_diagnostics(df) -> dict:
+    st = df["market_state"].fillna("无")
+    dd = 1 - df["spx_close"] / df["spx_close"].rolling(252, min_periods=200).max()
+    spells = []
+    start = prev = None
+    for d, v in st.items():
+        if v != prev:
+            if prev is not None:
+                spells.append((prev, start, last))
+            start, prev = d, v
+        last = d
+    if prev is not None:
+        spells.append((prev, start, last))
+    pos = {d: i for i, d in enumerate(df.index)}
+    longest = {}
+    for v, a, b in spells:
+        n = pos[b] - pos[a] + 1
+        if n > longest.get(v, {}).get("days", 0):
+            longest[v] = {"days": n, "from": str(a.date()), "to": str(b.date())}
+    return {"longest": longest,
+            "bear_near_high_days": int(((st == "熊市") & (dd <= 0.03)).sum()),
+            "bear_days": int((st == "熊市").sum()),
+            "bull_deep_dd_days": int(((st == "牛市") & (dd >= 0.15)).sum()),
+            "bull_days": int((st == "牛市").sum())}

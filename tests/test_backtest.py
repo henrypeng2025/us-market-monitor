@@ -98,6 +98,7 @@ def test_evaluation_and_report_render():
         "systemic": evaluate.eval_systemic(df, spx), "strategy": evaluate.simulate(df, spy, spx, vix, dtb3),
         "snapshots": {}, "state_share": {"震荡": 1}, "tier_share": {"2": 1}, "fred_info": {}, "data_log": [],
         "yearly": evaluate.yearly_profile(df), "crisis_months": evaluate.crisis_months(df),
+        "state_diag": evaluate.state_diagnostics(df),
     }
     s = res["strategy"]["periods"][0]["strategies"]
     assert set(s) == {"仓位档位表", "买入持有", "200 日线规则", "VIX 阈值规则（≤25 满仓）"}

@@ -33,17 +33,20 @@ def verdicts(res) -> list[str]:
     for p in res["top"]["periods"]:
         if "signals" not in p or p["period"] != "全部":
             continue
-        naive = [v.get("lift_6m") for k, v in p["signals"].items() if k.startswith("朴素") and v.get("lift_6m")]
-        best = max(naive) if naive else None
-        for key, tag, label in (("触发信号 ≥ 70", "trigger", "顶部触发信号"), ("顶部风险 ≥ 70（覆盖率不足）", "top", "顶部风险总分")):
+        for key, naive_key, tag, label in (
+                ("触发信号 ≥ 70", "（触发信号有数的日子）", "trigger", "顶部触发信号"),
+                ("顶部风险 ≥ 70（覆盖率不足）", None, "top", "顶部风险总分")):
             s = p["signals"].get(key, {})
+            naive = [v.get("lift_6m") for k, v in p["signals"].items() if k.startswith("朴素") and v.get("lift_6m")
+                     and ((naive_key in k) if naive_key else ("有数的日子" not in k))]
+            best = max(naive) if naive else None
             if not s.get("days"):
                 out.append(f"**{label}（全部）**：没有出现过 ≥70。")
                 continue
-            out.append(f"**{label}（全部）**：≥70 之后 6 个月内出现 10% 回撤的概率 {_f(s.get('p_dd10_6m_pct'))}，"
-                       f"是平时（{_f(p['base']['p_dd10_6m_pct'])}）的 {s.get('lift_6m')} 倍，朴素信号最好的是 {best} 倍；"
-                       f"{p['signal_clusters'][tag]} 段信号里 {p['false_alarm_clusters'][tag]} 段是误报；"
-                       f"{len(p['episodes'])} 次 10% 以上回撤，事前 6 个月内预警了 {_f(p['warned_share_pct'][tag])}。"
+            out.append(f"**{label}（{s['valid_from']} 起）**：≥70 之后 6 个月内出现 10% 回撤的概率 {_f(s.get('p_dd10_6m_pct'))}，"
+                       f"是同期平时（{_f(s['base_6m_pct'])}）的 {s.get('lift_6m')} 倍，同期朴素信号最好的是 {best} 倍；"
+                       f"{p['signal_clusters'].get(tag)} 段信号里 {p['false_alarm_clusters'].get(tag)} 段是误报；"
+                       f"{len(p['episodes'].get(tag, []))} 次 10% 以上回撤，事前 6 个月内预警了 {_f(p['warned_share_pct'].get(tag))}。"
                        + ("脆弱度用免费数据最多只有 50% 覆盖率，总分仅供参考。" if tag == "top" else ""))
     for p in res["bottom"]["periods"]:
         if "signals" not in p or p["period"] != "全部":
@@ -127,17 +130,19 @@ def render(res: dict) -> str:
         if "signals" not in p:
             L.append(f"- {p['period']}：{p.get('note')}")
             continue
-        L.append(f"**{p['period']}**：平时（全部有效日）3 个月内回撤 10% 的概率 {_f(p['base']['p_dd10_3m_pct'])}，"
-                 f"6 个月内 {_f(p['base']['p_dd10_6m_pct'])}。\n")
-        L.append(_table(["信号", "天数", "信号段", "3 个月内回撤 10%", "倍数", "6 个月内回撤 10%", "倍数"],
-                        [[k, v.get("days"), v.get("clusters"), _f(v.get("p_dd10_3m_pct")), v.get("lift_3m"),
-                          _f(v.get("p_dd10_6m_pct")), v.get("lift_6m")] for k, v in p["signals"].items()]))
-        if p["episodes"]:
-            L.append("\n每次 10% 以上回撤，前高之前 6 个月内有没有出现 ≥ 70（括号里是提前的交易日数）：\n")
-            L.append(_table(["前高", "谷底", "深度", "顶部风险总分", "触发信号"],
-                            [[e["peak"], e["trough"], _f(e["depth_pct"]),
-                              f"有（{e['top_lead_days']}）" if e["top_warned"] else "没有",
-                              f"有（{e['trigger_lead_days']}）" if e["trigger_warned"] else "没有"] for e in p["episodes"]]))
+        L.append(f"**{p['period']}**（每个信号只在自己有数的日子里统计，\"平时\"是同一批日子的概率）\n")
+        L.append(_table(["信号", "有数的日子从", "信号天数", "信号段", "3 个月内回撤 10%", "平时", "倍数",
+                         "6 个月内回撤 10%", "平时", "倍数"],
+                        [[k, v.get("valid_from"), v.get("days"), v.get("clusters"), _f(v.get("p_dd10_3m_pct")),
+                          _f(v.get("base_3m_pct")), v.get("lift_3m"), _f(v.get("p_dd10_6m_pct")), _f(v.get("base_6m_pct")),
+                          v.get("lift_6m")] for k, v in p["signals"].items()]))
+        for tag, label in (("trigger", "触发信号 ≥ 70"), ("top", "顶部风险总分 ≥ 70")):
+            eps = p["episodes"].get(tag) or []
+            if eps:
+                L.append(f"\n每次 10% 以上回撤，前高之前 6 个月内有没有出现{label}（括号里是提前的交易日数）：\n")
+                L.append(_table(["前高", "谷底", "深度", "事前预警"],
+                                [[e["peak"], e["trough"], _f(e["depth_pct"]),
+                                  f"有（{e['lead_days']}）" if e["warned"] else "没有"] for e in eps]))
         L.append("")
 
     L.append("## 六、底部形成（之后 3/6/12 个月的收益，以及 3 个月内是否再创新低）\n")
@@ -183,7 +188,15 @@ def render(res: dict) -> str:
     L.append("\n市场状态各自占的天数：" + "；".join(f"{k} {v}" for k, v in res["state_share"].items()) +
              "。仓位档位各自占的天数：" + "；".join(f"第 {k} 档 {v}" for k, v in res["tier_share"].items()) + "。\n")
 
-    L.append("## 十、逐年概况\n")
+    sd = res.get("state_diag") or {}
+    L.append("## 十、市场状态诊断\n")
+    L.append("每种状态最长连续了多少个交易日：\n")
+    L.append(_table(["状态", "最长连续天数", "从", "到"],
+                    [[k, v["days"], v["from"], v["to"]] for k, v in (sd.get("longest") or {}).items()]))
+    L.append(f"\n判为熊市的 {sd.get('bear_days')} 天里，标普离 52 周高点不到 3% 的有 {sd.get('bear_near_high_days')} 天；"
+             f"判为牛市的 {sd.get('bull_days')} 天里，标普已从高点回撤 15% 以上的有 {sd.get('bull_deep_dd_days')} 天。"
+             "这两个数越大，说明状态判断越滞后。\n")
+    L.append("## 十一、逐年概况\n")
     L.append("每年各读数的平均覆盖率，以及风险等级、市场状态、仓位档位各占多少天。\n")
     L.append(_table(["年份", "短期", "中期", "脆弱度", "触发", "底部", "系统性", "等级", "市场状态", "档位", "平均仓位"],
                     [[y["year"], y["cov_short_trend"], y["cov_mid_trend"], y["cov_top_fragility"], y["cov_top_trigger"],
@@ -199,7 +212,7 @@ def render(res: dict) -> str:
                           r["cov_systemic"], r["level"], r["state"], r["tier"]] for r in rows]))
         L.append("")
 
-    L.append("## 十一、还没有检验的部分\n")
+    L.append("## 十二、还没有检验的部分\n")
     L.append("- 下跌性质分类：管线还没有把它量化（由报告按说明书第 9 节判断），没法回测。")
     L.append("- 成分股宽度：要等 Norgate 的无幸存者偏差数据。" + res["variant_gap"])
     L.append("- FactSet 远期市盈率、盈利修正、超预期反应：免费历史只有几十周，回测期内基本缺失。")
