@@ -68,11 +68,17 @@ def run_variant(raw: dict, log, variant: str, start: str) -> dict:
         "systemic": evaluate.eval_systemic(df, spx),
         "strategy": evaluate.simulate(df, spy, spx, vix, dtb3),
         "snapshots": snapshot(df),
+        "yearly": evaluate.yearly_profile(df),
+        "crisis_months": evaluate.crisis_months(df),
         "state_share": {k: int(v) for k, v in df["market_state"].fillna("无").value_counts().items()},
         "tier_share": {str(int(k)): int(v) for k, v in df["tier"].dropna().value_counts().sort_index().items()},
         "fred_info": raw.get("fred_info", {}),
         "data_log": [{"source": e["source"], "ok": e["ok"], "last_date": e.get("last_date")} for e in log.entries],
     }
+    for y in res["yearly"]:
+        print(f"[year] {y['year']} 覆盖率 短{y['cov_short_trend']:.0f} 中{y['cov_mid_trend']:.0f} 脆{y['cov_top_fragility']:.0f} "
+              f"触{y['cov_top_trigger']:.0f} 底{y['cov_bottom']:.0f} 系{y['cov_systemic']:.0f}｜等级 {y['levels']}｜状态 {y['states']}"
+              f"｜档位 {y['tiers']}｜平均仓位 {y['avg_exposure_pct']:.0f}%", flush=True)
     return res
 
 

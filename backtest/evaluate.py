@@ -171,24 +171,33 @@ def _event_stats(signal, dd63, dd126):
 
 
 def eval_top(df, spx, vix):
+    """顶部风险：信号出现后 3/6 个月内出现 10% 以上回撤的概率，对比平时。
+
+    脆弱度的免费数据覆盖率最多 50%（缺 FactSet 估值和 FINRA 融资），按 70% 门槛整段都不合格，
+    所以这里各信号按自己的覆盖率判断：触发信号要求覆盖率达标；总分和脆弱度照算，但标明"覆盖率不足"。
+    """
     dd63 = fwd_maxdd(spx, H3M).reindex(df.index)
     dd126 = fwd_maxdd(spx, H6M).reindex(df.index)
-    cov_ok = df["top_cov"] >= MIN_COVERAGE
-    out = {"periods": []}
+    out = {"periods": [], "top_cov_ok_share_pct": _pct((df["top_cov"] >= MIN_COVERAGE).mean()),
+           "fragility_cov_max": float(df["cov_top_fragility"].max()) if df["cov_top_fragility"].notna().any() else None}
+    trig_ok = df["cov_top_trigger"] >= MIN_COVERAGE
     for name, a, b in PERIODS:
         p = lambda x: _period(x, a, b)  # noqa: E731
-        valid = p(cov_ok & df["top_risk"].notna() & dd126.notna())
+        valid = p(df["top_risk"].notna() & dd126.notna())
         if valid.sum() < 250:
             out["periods"].append({"period": name, "days": int(valid.sum()), "note": "有效天数不足 250，不检验"})
             continue
         d63, d126 = p(dd63)[valid], p(dd126)[valid]
         base = {"days": int(valid.sum()), "p_dd10_3m_pct": _pct((d63 <= DD_EVENT).mean()),
                 "p_dd10_6m_pct": _pct((d126 <= DD_EVENT).mean())}
+        top70 = (p(df["top_risk"]) >= 70)[valid]
+        trig70 = ((p(df["top_trigger"]) >= 70) & p(trig_ok))[valid]
         sigs = {
-            "顶部风险 ≥ 70": p(df["top_risk"])[valid] >= 70,
-            "顶部风险 ≥ 50": p(df["top_risk"])[valid] >= 50,
-            "触发信号 ≥ 70": p(df["top_trigger"])[valid] >= 70,
-            "脆弱度 ≥ 70": p(df["top_fragility"])[valid] >= 70,
+            "顶部风险 ≥ 70（覆盖率不足）": top70,
+            "顶部风险 ≥ 60（覆盖率不足）": (p(df["top_risk"]) >= 60)[valid],
+            "触发信号 ≥ 70": trig70,
+            "触发信号 ≥ 60": ((p(df["top_trigger"]) >= 60) & p(trig_ok))[valid],
+            "脆弱度 ≥ 70（覆盖率不足）": (p(df["top_fragility"]) >= 70)[valid],
             "朴素：标普跌破 200 日线": (p(df["spx_close"]) < p(df["spx_sma200"]))[valid],
             f"朴素：VIX 高于 {VIX_RULE}": (p(vix.reindex(df.index)) > VIX_RULE)[valid],
         }
@@ -199,28 +208,27 @@ def eval_top(df, spx, vix):
                 st["lift_6m"] = round(st["p_dd10_6m_pct"] / base["p_dd10_6m_pct"], 2)
                 st["lift_3m"] = round(st["p_dd10_3m_pct"] / base["p_dd10_3m_pct"], 2) if base["p_dd10_3m_pct"] else None
             rows[k] = st
-        # 提前量与漏报：每一段 10% 以上回撤，前高之前 6 个月内有没有出现"顶部风险 ≥ 70"
-        top70 = (p(df["top_risk"]) >= 70) & p(cov_ok)
-        eps = [e for e in drawdown_episodes(spx.dropna()) if valid.index[0] <= e["peak"] <= valid.index[-1]]
-        ep_rows = []
+        # 提前量与漏报：每一段 10% 以上回撤，前高之前 6 个月内有没有出现过顶部风险 ≥ 70 或触发信号 ≥ 70
         pos = {d: i for i, d in enumerate(df.index)}
-        for e in eps:
-            if e["peak"] not in pos:
+        ep_rows = []
+        for e in drawdown_episodes(spx.dropna()):
+            if not (valid.index[0] <= e["peak"] <= valid.index[-1]) or e["peak"] not in pos:
                 continue
             i = pos[e["peak"]]
             window = df.index[max(0, i - H6M):i + 1]
-            hits = [d for d in window if bool(top70.get(d, False))]
-            lead = (i - pos[hits[0]]) if hits else None
-            ep_rows.append({"peak": str(e["peak"].date()), "trough": str(e["trough"].date()),
-                            "depth_pct": _pct(e["depth"]), "warned": bool(hits), "lead_days": lead})
-        cl = clusters(top70[valid])
-        false = 0
-        for c0, _c1 in cl:
-            if not (d126.get(c0, np.nan) <= DD_EVENT):
-                false += 1
-        out["periods"].append({"period": name, "base": base, "signals": rows, "episodes": ep_rows,
-                               "warned_share_pct": _pct(np.mean([r["warned"] for r in ep_rows])) if ep_rows else None,
-                               "signal_clusters": len(cl), "false_alarm_clusters": false})
+            row = {"peak": str(e["peak"].date()), "trough": str(e["trough"].date()), "depth_pct": _pct(e["depth"])}
+            for tag, sg in (("top", top70), ("trigger", trig70)):
+                hits = [d for d in window if bool(sg.get(d, False))]
+                row[f"{tag}_warned"] = bool(hits)
+                row[f"{tag}_lead_days"] = (i - pos[hits[0]]) if hits else None
+            ep_rows.append(row)
+        cl = {"top": clusters(top70), "trigger": clusters(trig70)}
+        false = {k: sum(1 for c0, _c1 in v if not (d126.get(c0, np.nan) <= DD_EVENT)) for k, v in cl.items()}
+        out["periods"].append({
+            "period": name, "base": base, "signals": rows, "episodes": ep_rows,
+            "warned_share_pct": {k: (_pct(np.mean([r[f"{k}_warned"] for r in ep_rows])) if ep_rows else None)
+                                 for k in ("top", "trigger")},
+            "signal_clusters": {k: len(v) for k, v in cl.items()}, "false_alarm_clusters": false})
     return out
 
 
@@ -352,4 +360,38 @@ def coverage_table(df):
                                  "share_ok_pct": round(float((s[m] >= MIN_COVERAGE).mean() * 100), 1)}
         ok = s[s >= MIN_COVERAGE]
         out[k] = {"first_ok_date": str(ok.index[0].date()) if len(ok) else None, "by_decade": by}
+    return out
+
+
+def yearly_profile(df) -> list[dict]:
+    rows = []
+    for y, g in df.groupby(df.index.year):
+        r = {"year": int(y), "days": int(len(g))}
+        for k in ("short_trend", "mid_trend", "top_fragility", "top_trigger", "bottom", "systemic"):
+            r[f"cov_{k}"] = round(float(g[f"cov_{k}"].mean()), 0)
+        r["levels"] = {str(k): int(v) for k, v in g["level_rule"].fillna("无").value_counts().items()}
+        r["states"] = {str(k): int(v) for k, v in g["market_state"].fillna("无").value_counts().items()}
+        r["tiers"] = {str(int(k)) if pd.notna(k) else "无": int(v) for k, v in g["tier"].value_counts(dropna=False).items()}
+        r["avg_exposure_pct"] = round(float(g["exposure"].astype(float).fillna(100).mean()), 0)
+        rows.append(r)
+    return rows
+
+
+CRISES = [("2000–2002 科网泡沫", "2000-01-01", "2002-12-31"), ("2007–2009 金融危机", "2007-06-01", "2009-06-30"),
+          ("2011 欧债", "2011-05-01", "2011-12-31"), ("2015–2016", "2015-06-01", "2016-03-31"),
+          ("2018 年四季度", "2018-09-01", "2019-02-28"), ("2020 疫情", "2020-01-01", "2020-07-31"),
+          ("2022 加息", "2021-11-01", "2023-01-31"), ("2025 年四月", "2025-02-01", "2025-06-30")]
+
+
+def crisis_months(df) -> dict:
+    out = {}
+    for name, a, b in CRISES:
+        g = df.loc[a:b]
+        if g.empty:
+            continue
+        m = g.groupby(g.index.to_period("M")).tail(1)
+        out[name] = [{"date": str(d.date()), "spx_dd_pct": None, "short": r["short_trend"], "mid": r["mid_trend"],
+                      "top": r["top_risk"], "trigger": r["top_trigger"], "bottom": r["bottom"], "systemic": r["systemic"],
+                      "cov_systemic": r["cov_systemic"], "level": r["level_rule"], "state": r["market_state"],
+                      "tier": None if pd.isna(r["tier"]) else int(r["tier"])} for d, r in m.iterrows()]
     return out

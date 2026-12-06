@@ -31,18 +31,20 @@ def verdicts(res) -> list[str]:
         if parts:
             out.append(f"**{label}**：分数和之后涨跌的相关性，" + "；".join(parts) + "。")
     for p in res["top"]["periods"]:
-        if "signals" not in p:
+        if "signals" not in p or p["period"] != "全部":
             continue
-        s = p["signals"].get("顶部风险 ≥ 70", {})
         naive = [v.get("lift_6m") for k, v in p["signals"].items() if k.startswith("朴素") and v.get("lift_6m")]
-        if s.get("days"):
-            best = max(naive) if naive else None
-            out.append(f"**顶部风险（{p['period']}）**：≥70 之后 6 个月内出现 10% 回撤的概率 {_f(s.get('p_dd10_6m_pct'))}，"
-                       f"是平时（{_f(p['base']['p_dd10_6m_pct'])}）的 {s.get('lift_6m')} 倍；朴素信号最好的是 {best} 倍。"
-                       f"{p['signal_clusters']} 段信号里 {p['false_alarm_clusters']} 段是误报；"
-                       f"{len(p['episodes'])} 次 10% 以上回撤，事前 6 个月内预警了 {_f(p['warned_share_pct'])}。")
-        elif p["period"] == "全部":
-            out.append(f"**顶部风险（{p['period']}）**：有效期内没有出现过 ≥70。")
+        best = max(naive) if naive else None
+        for key, tag, label in (("触发信号 ≥ 70", "trigger", "顶部触发信号"), ("顶部风险 ≥ 70（覆盖率不足）", "top", "顶部风险总分")):
+            s = p["signals"].get(key, {})
+            if not s.get("days"):
+                out.append(f"**{label}（全部）**：没有出现过 ≥70。")
+                continue
+            out.append(f"**{label}（全部）**：≥70 之后 6 个月内出现 10% 回撤的概率 {_f(s.get('p_dd10_6m_pct'))}，"
+                       f"是平时（{_f(p['base']['p_dd10_6m_pct'])}）的 {s.get('lift_6m')} 倍，朴素信号最好的是 {best} 倍；"
+                       f"{p['signal_clusters'][tag]} 段信号里 {p['false_alarm_clusters'][tag]} 段是误报；"
+                       f"{len(p['episodes'])} 次 10% 以上回撤，事前 6 个月内预警了 {_f(p['warned_share_pct'][tag])}。"
+                       + ("脆弱度用免费数据最多只有 50% 覆盖率，总分仅供参考。" if tag == "top" else ""))
     for p in res["bottom"]["periods"]:
         if "signals" not in p or p["period"] != "全部":
             continue
@@ -119,6 +121,8 @@ def render(res: dict) -> str:
             L.append("")
 
     L.append("## 五、顶部风险（之后 3 个月、6 个月内出现 10% 以上回撤）\n")
+    L.append(f"脆弱度的免费数据最高只有 {_f(res['top'].get('fragility_cov_max'))} 覆盖率（缺 FactSet 估值和 FINRA 融资），"
+             "按系统的 70% 门槛一天都不合格。所以这里触发信号按覆盖率达标的日子检验；总分和脆弱度照算，但只能参考。\n")
     for p in res["top"]["periods"]:
         if "signals" not in p:
             L.append(f"- {p['period']}：{p.get('note')}")
@@ -129,10 +133,11 @@ def render(res: dict) -> str:
                         [[k, v.get("days"), v.get("clusters"), _f(v.get("p_dd10_3m_pct")), v.get("lift_3m"),
                           _f(v.get("p_dd10_6m_pct")), v.get("lift_6m")] for k, v in p["signals"].items()]))
         if p["episodes"]:
-            L.append("\n每次 10% 以上回撤，前高之前 6 个月内有没有出现顶部风险 ≥ 70：\n")
-            L.append(_table(["前高", "谷底", "深度", "事前预警", "提前交易日"],
-                            [[e["peak"], e["trough"], _f(e["depth_pct"]), "有" if e["warned"] else "没有", e["lead_days"]]
-                             for e in p["episodes"]]))
+            L.append("\n每次 10% 以上回撤，前高之前 6 个月内有没有出现 ≥ 70（括号里是提前的交易日数）：\n")
+            L.append(_table(["前高", "谷底", "深度", "顶部风险总分", "触发信号"],
+                            [[e["peak"], e["trough"], _f(e["depth_pct"]),
+                              f"有（{e['top_lead_days']}）" if e["top_warned"] else "没有",
+                              f"有（{e['trigger_lead_days']}）" if e["trigger_warned"] else "没有"] for e in p["episodes"]]))
         L.append("")
 
     L.append("## 六、底部形成（之后 3/6/12 个月的收益，以及 3 个月内是否再创新低）\n")
@@ -178,7 +183,23 @@ def render(res: dict) -> str:
     L.append("\n市场状态各自占的天数：" + "；".join(f"{k} {v}" for k, v in res["state_share"].items()) +
              "。仓位档位各自占的天数：" + "；".join(f"第 {k} 档 {v}" for k, v in res["tier_share"].items()) + "。\n")
 
-    L.append("## 十、还没有检验的部分\n")
+    L.append("## 十、逐年概况\n")
+    L.append("每年各读数的平均覆盖率，以及风险等级、市场状态、仓位档位各占多少天。\n")
+    L.append(_table(["年份", "短期", "中期", "脆弱度", "触发", "底部", "系统性", "等级", "市场状态", "档位", "平均仓位"],
+                    [[y["year"], y["cov_short_trend"], y["cov_mid_trend"], y["cov_top_fragility"], y["cov_top_trigger"],
+                      y["cov_bottom"], y["cov_systemic"], "、".join(f"{k} {v}" for k, v in y["levels"].items()),
+                      "、".join(f"{k} {v}" for k, v in y["states"].items()),
+                      "、".join(f"{k} {v}" for k, v in y["tiers"].items()), _f(y["avg_exposure_pct"])]
+                     for y in res["yearly"]]))
+    L.append("\n**几次大跌期间的月末读数**\n")
+    for name, rows in res["crisis_months"].items():
+        L.append(f"{name}\n")
+        L.append(_table(["月末", "短期", "中期", "顶部", "触发", "底部", "系统性", "系统覆盖率", "等级", "状态", "档位"],
+                        [[r["date"], r["short"], r["mid"], r["top"], r["trigger"], r["bottom"], r["systemic"],
+                          r["cov_systemic"], r["level"], r["state"], r["tier"]] for r in rows]))
+        L.append("")
+
+    L.append("## 十一、还没有检验的部分\n")
     L.append("- 下跌性质分类：管线还没有把它量化（由报告按说明书第 9 节判断），没法回测。")
     L.append("- 成分股宽度：要等 Norgate 的无幸存者偏差数据。" + res["variant_gap"])
     L.append("- FactSet 远期市盈率、盈利修正、超预期反应：免费历史只有几十周，回测期内基本缺失。")
@@ -195,9 +216,13 @@ def render(res: dict) -> str:
         rows.append([sid, LAG_TEXT[kind].format(n=n), fr, info.get("first_date"),
                      "失败：" + info["error"][:60] if info.get("error") else "正常"])
     L.append(_table(["FRED 序列", "可用时间", "首次公布值", "数据起点", "下载"], rows))
+    ice = res["fred_info"].get("BAMLH0A0HYM2", {})
+    ice_text = ("ICE BofA 利差在 FRED 上只保留近 3 年，用 2026-03-02 的存档版本补了 "
+                f"{ice.get('vintage_rows')} 个更早的数据点。" if ice.get("vintage_rows") else
+                f"ICE BofA 利差在 FRED 上只保留近 3 年（从 {ice.get('first_date')} 起），存档版本也一样，所以更早的高收益和"
+                "投资级利差全部缺失；Norgate 的附加数据有 1997 年起的高收益利差，买了之后补上。")
     L.append("\n其余数据：收盘价、Cboe 指数（VIX、VIX3M、SKEW）、Cboe 认沽/认购比当天可用；AAII 调查当天公布；"
-             "道富 ETF 份额次一个工作日；Shiller CAPE 所属月份 1 日后 36 天。ICE BofA 利差在 FRED 上只保留近 3 年，"
-             "更早的历史取自 2026-03-02 的存档版本。\n")
+             "道富 ETF 份额次一个工作日；Shiller CAPE 所属月份 1 日后 36 天。" + ice_text + "\n")
     L.append("数据采集记录：\n")
     L.append(_table(["来源", "结果", "最新日期"], [[e["source"], "成功" if e["ok"] else "失败", e.get("last_date")]
                                               for e in res["data_log"]]))
