@@ -31,6 +31,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gitpush import commit_and_push  # noqa: E402
 OUT = ROOT / "docs" / "design"
 TABS = {
     "main": ("设计说明书", "主标签页"),
@@ -39,11 +41,43 @@ TABS = {
 }
 
 
+def _export_object(raw: str) -> dict:
+    """从保存下来的工具结果里找出导出结果本身。
+
+    见过三种样子：直接就是 {"verdict":..,"data":{..}}；包成 [{"type":"text","text":"..."}, ...]，
+    其中可能先有一段提示文字、导出结果在后面的元素里；或者提示文字和导出结果连在同一段文字里。
+    """
+    def from_text(text: str):
+        text = text.strip()
+        for start in ([0] if text.startswith("{") else []) + [i for i in (text.find('{"verdict"'), text.find('{"data"')) if i > 0]:
+            try:
+                obj, _end = json.JSONDecoder().raw_decode(text[start:])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict) and isinstance(obj.get("data"), dict) and "bytes_b64" in obj["data"]:
+                return obj
+        return None
+
+    try:
+        top = json.loads(raw)
+    except json.JSONDecodeError:
+        top = None
+    if isinstance(top, dict) and isinstance(top.get("data"), dict) and "bytes_b64" in top["data"]:
+        return top
+    if isinstance(top, list):
+        for item in top:
+            text = item.get("text") if isinstance(item, dict) else item if isinstance(item, str) else None
+            obj = from_text(text) if isinstance(text, str) else None
+            if obj:
+                return obj
+    obj = from_text(raw)
+    if obj:
+        return obj
+    sys.exit("导出文件里没有找到导出结果（应含 data.bytes_b64）。未写入任何文件。")
+
+
 def load_export(path: str) -> dict:
-    raw = Path(path).read_text(encoding="utf-8")
-    obj = json.loads(raw)
-    if isinstance(obj, list):  # 有的客户端把工具结果包成 [{"type":"text","text": "..."}]
-        obj = json.loads(obj[0]["text"])
+    obj = _export_object(Path(path).read_text(encoding="utf-8"))
     data = obj["data"]
     blob = base64.b64decode(data["bytes_b64"])
     if len(blob) != int(data["bytes"]):
@@ -198,18 +232,14 @@ def main():
     if a.no_push:
         return
     git("add", "docs/design")
-    if not git("diff", "--cached", "--quiet", check=False).returncode:
-        print("[backup] 没有需要提交的变化")
-        return
     msg = f"Back up {label} (rev {rev}){' — ' + a.note if a.note else ''}"
-    git("commit", "-q", "-m", msg)
-    for attempt in range(3):
-        r = git("push", "-q", check=False)
-        if r.returncode == 0:
-            print(f"[backup] 已推送：{msg}")
-            return
-        git("pull", "-q", "--rebase", check=False)
-    sys.exit(f"[backup] 推送失败：{r.stderr.strip()[:300]}")
+    ok, detail = commit_and_push(ROOT, msg)
+    if detail == "nothing":
+        print("[backup] 没有需要提交的变化")
+    elif ok:
+        print(f"[backup] 已推送：{msg}")
+    else:
+        sys.exit(f"[backup] {detail}")
 
 
 if __name__ == "__main__":

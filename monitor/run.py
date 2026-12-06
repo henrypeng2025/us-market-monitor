@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import external, judge, position, sources, state as mstate
+from . import external, judge, observe, position, sources, state as mstate
 from .indicators import Data, compute
 from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
@@ -171,9 +171,55 @@ def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict
     return issues, warnings
 
 
+def scored_indicators(table: dict) -> set:
+    return {k for k, v in (table or {}).items() if v.get("score") is not None}
+
+
+def keep_previous_if_worse(started, log, asof, ind) -> bool:
+    """同一数据日（asof）、同一规则版本下，这次比上一次少了任何一个有分数的指标，就保留上一次的结果。
+
+    2026-12-04 美东 20:22 的一次重跑，成分股宽度没取到（Yahoo 返回不全），把 19:51 那次完整得多的结果
+    覆盖掉了，短期趋势覆盖率从 100% 掉到 65%，和盘后报告已经写进日志的读数对不上。现在这种情况只把这次尝试
+    记在 latest.json 的 run.last_attempt 里（should_run.py 据此控制重跑间隔），读数、历史表和逐日文件都不动。
+    设环境变量 FORCE_WRITE=1 可以强制写入。
+    """
+    import os as _os
+    if _os.environ.get("FORCE_WRITE") == "1":
+        return False
+    path = DATA / "latest.json"
+    if not path.exists():
+        return False
+    try:
+        prev = json.loads(path.read_text())
+    except ValueError:
+        return False
+    if prev.get("asof") != str(asof.date()) or prev.get("rules_version") != RULES_VERSION:
+        return False
+    lost = sorted(scored_indicators(prev.get("indicators")) - scored_indicators(indicator_table(ind)))
+    if not lost:
+        return False
+    names = [(prev["indicators"][k].get("name") or k) for k in lost]
+    prev.setdefault("run", {})["last_attempt"] = {
+        "event": _os.environ.get("RUN_EVENT", "") or "manual", "slot": _os.environ.get("RUN_SLOT", "").strip(),
+        "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "started_et": started.astimezone(ET).strftime("%Y-%m-%d %H:%M"),
+        "kept_previous": True,
+        "reason": f"这次少了 {len(lost)} 个指标（{'、'.join(names[:6])}{'等' if len(names) > 6 else ''}），保留上一次的结果",
+        "failed_sources": [e["source"] for e in log.entries if not e["ok"]],
+    }
+    path.write_text(json.dumps(json_safe(prev), ensure_ascii=False, indent=1, default=str, allow_nan=False))
+    (DATA / "logs").mkdir(parents=True, exist_ok=True)
+    (DATA / "logs" / "fetch_log_last_attempt.json").write_text(
+        json.dumps(json_safe(log.entries), ensure_ascii=False, indent=1))
+    print(f"[kept] asof {asof.date()}：{prev['run']['last_attempt']['reason']}", flush=True)
+    return True
+
+
 def main() -> int:
     started = now_utc()
     data, log = collect()
+    # 观察数据（日元、CFTC）：只记录、不计分，失败只记提示，不影响本次是否完整
+    observations = observe.build(log, session_cutoff(started))
     spx = data.close("^GSPC")
     if spx is None or len(spx) < 260:
         print("标普 500 数据不足，停止", flush=True)
@@ -199,6 +245,11 @@ def main() -> int:
               f"触发 {readings['top_trigger']['score']} 底部 {readings['bottom']['score']} "
               f"系统 {readings['systemic']['score']}", flush=True)
     rows = run_level_state(rows, level_seed)
+
+    # ---- 同一数据日的结果不倒退 ----
+    kept = keep_previous_if_worse(started, log, dates[-1], daily[dates[-1]][0])
+    if kept:
+        return 0
 
     # ---- 市场状态：逐日推算 ----
     state_days = []
@@ -291,7 +342,8 @@ def main() -> int:
                  "status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入。"
                  "ETF 资金流只含道富 SPDR 系列（见 extra.etf_flows），数据日通常比 asof 晚一个交易日更新。"
                  "position 是用户确认的仓位档位表查表结果，不是买卖建议。"
-                 "回填历史（live=0）用的是当前已修订数据，非时点数据。"),
+                 "回填历史（live=0）用的是当前已修订数据，非时点数据。"
+                 "observations 是观察数据（日元、CFTC 资管机构持仓），只记录、不计分。"),
         "readings": readings,
         "top_risk": {"score": top, "fragility": readings["top_fragility"]["score"],
                      "trigger": readings["top_trigger"]["score"], "coverage": top_cov,
@@ -324,6 +376,7 @@ def main() -> int:
         "key_levels": extra.get("key_levels"),
         "breadth": extra.get("breadth"),
         "extra": {k: v for k, v in extra.items() if k not in ("key_levels", "breadth")},
+        "observations": observations,
         "indicators": indicator_table(ind),
         "history_tail": json.loads(merged.tail(15).to_json(orient="records", force_ascii=False)),
         "fetch_log": log.entries,

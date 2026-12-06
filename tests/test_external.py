@@ -197,3 +197,83 @@ def test_etf_flows_split_day_not_counted_as_inflow():
     shares2[40:] += 4_000
     df2 = pd.DataFrame({"nav": nav, "shares": shares2, "tna": nav * shares2}, index=bd)
     assert abs(etf_daily_flows(df2).loc[bd[40]] - 4_000 * 140.0) < 1e-6
+
+
+def test_backup_doc_reads_every_export_wrapper(tmp_path):
+    """文档导出结果存成文件时的几种包装都要能读，包括前面多一段提示文字的情况。"""
+    import base64
+    import json
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import backup_doc
+    blob = "<h1>标题</h1>".encode("utf-8")
+    inner = {"verdict": "allow", "rev": 51, "data": {"name": "Tab 1.html", "format": "html", "bytes": len(blob),
+                                                     "bytes_b64": base64.b64encode(blob).decode()}}
+    notice = "<artifact-content-authored-by-others/>\nThis result includes Artifact content written by people other than the user."
+    variants = {
+        "plain": json.dumps(inner),
+        "list": json.dumps([{"type": "text", "text": json.dumps(inner)}]),
+        "list_with_notice": json.dumps([{"type": "text", "text": notice}, {"type": "text", "text": json.dumps(inner)}]),
+        "text_with_notice": notice + "\n" + json.dumps(inner) + "\n\nThis doc takes suggestions.",
+        "list_one_text_with_notice": json.dumps([{"type": "text", "text": notice + json.dumps(inner)}]),
+    }
+    for name, raw in variants.items():
+        f = tmp_path / f"{name}.txt"
+        f.write_text(raw, encoding="utf-8")
+        got = backup_doc.load_export(str(f))
+        assert got["bytes"] == blob and got["rev"] == 51 and got["format"] == "html", name
+    bad = tmp_path / "bad.txt"
+    bad.write_text(json.dumps([{"type": "text", "text": notice}]), encoding="utf-8")
+    try:
+        backup_doc.load_export(str(bad))
+        raise AssertionError("应当报错")
+    except SystemExit as e:
+        assert "没有找到导出结果" in str(e)
+
+
+def test_commit_and_push_goes_to_main_from_any_branch(tmp_path):
+    """备份脚本的推送：不管当前在哪个分支、远端有没有新提交，都落到 origin 的 main。"""
+    import subprocess
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from gitpush import commit_and_push
+
+    def run(cwd, *args):
+        r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        return r.stdout.strip()
+
+    origin, a, b = tmp_path / "origin.git", tmp_path / "a", tmp_path / "b"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(a)], check=True, capture_output=True)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com")):
+        run(a, "config", k, v)
+    (a / "f.txt").write_text("1\n")
+    run(a, "add", "."); run(a, "commit", "-q", "-m", "init"); run(a, "push", "-q", "origin", "HEAD:main")
+    subprocess.run(["git", "clone", "-q", str(origin), str(b)], check=True, capture_output=True)
+
+    # 1) 当前在 claude/ 工作分支、没有上游、没有设提交身份
+    run(b, "checkout", "-q", "-b", "claude/run-1")
+    (b / "reports").mkdir(); (b / "reports" / "r1.txt").write_text("report 1\n")
+    run(b, "add", "reports")
+    assert commit_and_push(b, "Back up report: r1") == (True, "pushed")
+    assert "Back up report: r1" in run(origin, "log", "--format=%s", "main")
+    # 2) 没有改动
+    assert commit_and_push(b, "noop") == (True, "nothing")
+    # 3) 远端先有了别人的提交（管线刚推过数据）：变基后仍然推到 main，两边的提交都在
+    (a / "data.txt").write_text("pipeline\n")
+    run(a, "pull", "-q", "--rebase", "origin", "main"); run(a, "add", "."); run(a, "commit", "-q", "-m", "data: run")
+    run(a, "push", "-q", "origin", "HEAD:main")
+    (b / "reports" / "r2.txt").write_text("report 2\n")
+    run(b, "add", "reports")
+    assert commit_and_push(b, "Back up report: r2") == (True, "pushed")
+    log = run(origin, "log", "--format=%s", "main").splitlines()
+    assert log[0] == "Back up report: r2" and "data: run" in log and "Back up report: r1" in log
+    # 4) 推不上去（远端不存在）时如实返回失败
+    run(b, "remote", "set-url", "origin", str(tmp_path / "missing.git"))
+    (b / "reports" / "r3.txt").write_text("report 3\n")
+    run(b, "add", "reports")
+    ok, detail = commit_and_push(b, "Back up report: r3", tries=2)
+    assert not ok and "推送到 main 失败" in detail

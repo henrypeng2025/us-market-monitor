@@ -1,12 +1,12 @@
-[fetch] FRED BAMLH0A0HYM2: OK 2026-12-02 api
-[fetch] FRED BAMLC0A0CM: OK 2026-12-02 api
-[fetch] FRED BAA10Y: OK 2026-12-02 api
-[fetch] FRED DFII10: OK 2026-12-02 api
-[fetch] FRED DGS2: OK 2026-12-02 api
-[fetch] FRED T10Y3M: OK 2026-12-03 api
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-03 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-03 api
+[fetch] FRED BAA10Y: OK 2026-12-03 api
+[fetch] FRED DFII10: OK 2026-12-03 api
+[fetch] FRED DGS2: OK 2026-12-03 api
+[fetch] FRED T10Y3M: OK 2026-12-04 api
 [fetch] FRED SOFR: OK 2026-12-03 api
-[fetch] FRED IORB: OK 2026-12-04 api
-[fetch] FRED RRPONTSYD: OK 2026-12-03 api
+[fetch] FRED IORB: OK 2026-12-07 api
+[fetch] FRED RRPONTSYD: OK 2026-12-04 api
 [fetch] FRED DTWEXBGS: OK 2026-11-27 api
 [fetch] FRED STLFSI4: OK 2026-11-27 api
 [fetch] FRED NFCI: OK 2026-11-27 api
@@ -14,20 +14,23 @@
 [fetch] FRED WTREGEN: OK 2026-12-02 api
 [fetch] FRED ICSA: OK 2026-11-28 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
-[fetch] Cboe VIX: OK 2026-12-03 
-[fetch] Cboe VIX3M: OK 2026-12-03 
-[fetch] Cboe VVIX: OK 2026-12-03 
-[fetch] Cboe SKEW: OK 2026-12-03 
+[fetch] Cboe VIX: OK 2026-12-04 
+[fetch] Cboe VIX3M: OK 2026-12-04 
+[fetch] Cboe VVIX: OK 2026-12-04 
+[fetch] Cboe SKEW: OK 2026-12-04 
+
+1 Failed download:
+['KRE']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF 批量缺 1 个，逐个重试: ['KRE']
 [fetch] Yahoo 指数与 ETF: OK 2026-12-04 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-04 503/503 成功
-[fetch] 未收盘日线: OK 2026-12-03 美东 16:30 前运行，已剔除 2026-12-03 之后的 523 根未收盘日线
 /home/runner/work/us-market-monitor/us-market-monitor/monitor/external.py:49: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   dates = pd.to_datetime(raw[0], errors="coerce")
 [fetch] AAII 情绪调查: OK 2026-12-03 2052 周
-[fetch] Cboe 认沽/认购比: OK 2026-12-03 缓存 174 天，本次新增 0，错误 0
-[fetch] Shiller CAPE: OK 2026-11-01 1750 个月；最新 39.37，表内价格 7619.38
-[fetch] FactSet Earnings Insight: OK 2026-11-20 缓存 31 期，本次新增 0；最新远期市盈率 17.1（对应收盘 7175.83）
+[fetch] Cboe 认沽/认购比: OK 2026-12-04 缓存 175 天，本次新增 1，错误 0
+[fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
+[fetch] FactSet Earnings Insight: OK 2026-12-04 缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-10-31 13 个月；最新 2026-10 借方余额 1,448,360 百万美元
-[fetch] 道富 ETF 净值与份额: OK 2026-12-03 17/17 只
-[done] asof 2026-12-03；采集 30/30 成功；完整；规则等级 L3；市场状态 趋势转换；短期 61.2 中期 53.5 系统 23.1
+[fetch] 道富 ETF 净值与份额: OK 2026-12-04 17/17 只
+[done] asof 2026-12-04；采集 29/29 成功；完整；规则等级 L3；市场状态 趋势转换；短期 59.2 中期 50.8 系统 25.3

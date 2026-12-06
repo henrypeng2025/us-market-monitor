@@ -24,6 +24,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gitpush import commit_and_push  # noqa: E402
 REPORTS = ROOT / "reports"
 NAME_RE = re.compile(r"^(?P<d>\d{8}) (?P<name>.+?) 悉尼(?P<t>\d{4})\.pdf$")
 INDEX_HEAD = """# 报告备份
@@ -97,18 +99,14 @@ def main():
     if a.no_push:
         return
     git("add", "reports")
-    if not git("diff", "--cached", "--quiet", check=False).returncode:
-        print("[report] 没有需要提交的变化")
-        return
     msg = f"Back up report: {src.stem}"
-    git("commit", "-q", "-m", msg)
-    for _ in range(3):
-        r = git("push", "-q", check=False)
-        if r.returncode == 0:
-            print(f"[report] 已推送：{msg}")
-            return
-        git("pull", "-q", "--rebase", check=False)
-    sys.exit(f"[report] 推送失败：{r.stderr.strip()[:300]}")
+    ok, detail = commit_and_push(ROOT, msg)
+    if detail == "nothing":
+        print("[report] 没有需要提交的变化")
+    elif ok:
+        print(f"[report] 已推送：{msg}")
+    else:
+        sys.exit(f"[report] {detail}")
 
 
 if __name__ == "__main__":
