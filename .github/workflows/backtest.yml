@@ -63,7 +63,7 @@ jobs:
           git add backtest/results
           git commit -m "backtest: results $(date -u +%F)" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3; do
-            git pull -q --rebase origin backtest && git push -q origin HEAD:backtest && exit 0
+            git pull -q --rebase -X theirs origin backtest && git push -q origin HEAD:backtest && exit 0
             sleep 5
           done
           exit 1
