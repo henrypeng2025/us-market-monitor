@@ -55,3 +55,33 @@ def test_schemes_change_things(world):
     rc.apply(cap, rc.Scheme(level_scale=1.2, state={"bull": {"above200_min": 50}}, bear_exit="B", downgrade_days=5))
     assert ms.LEVELS == LEVELS and mst.R is STATE_RULES and ms.DOWNGRADE_DAYS == 10
     assert mst.exit_signal.__module__ == "monitor.state"
+
+
+def test_reading_frame_matches_pipeline_rounding_exactly():
+    """分数落在 x.x5 边界上时（真实数据里很常见），重新组合必须和管线逐位一致（第 3 次运行自检差了 24 个）。"""
+    import numpy as np
+    import pandas as pd
+
+    from backtest import recombine as rc
+    from monitor import scoring as ms
+    from monitor.rules import READINGS
+
+    rng = np.random.default_rng(1)
+    vals = [0, 25, 50, 100, 12.5, 37.5, 62.5, 75, 87.5, 33.3, 66.7, 40, 60, 20, 80, 0.15, 2.25, 41.45]
+    ids = sorted({it[0] for r in READINGS.values() for _n, _w, items in r["dims"].values() for it in items})
+    S = pd.DataFrame({i: rng.choice(vals + [np.nan] * 3, 800) for i in ids},
+                     index=pd.bdate_range("2000-01-03", periods=800))
+    sch = rc.Scheme("x")
+    orig = ms.score_entry
+    ms.score_entry = lambda e, a: None if e is None or pd.isna(e) else float(e)
+    try:
+        for key in READINGS:
+            fr = rc.reading_frame(S, key, sch)
+            for d in S.index:
+                r = ms.compute_reading(key, {i: S.at[d, i] for i in ids})
+                a = fr.at[d, "score"]
+                assert (r["score"] is None) == pd.isna(a), (key, d)
+                assert r["score"] is None or r["score"] == a, (key, d, r["score"], a)
+                assert r["coverage"] == fr.at[d, "coverage"], (key, d)
+    finally:
+        ms.score_entry = orig

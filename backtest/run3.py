@@ -25,7 +25,7 @@ from . import proxy as bproxy
 from . import recombine as rc
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN3_VERSION = "run3-1"
+RUN3_VERSION = "run3-2"
 
 
 def code_hash() -> str:
@@ -121,8 +121,22 @@ def _proxy_group6(pcap, ctx, pbase, cand) -> list:
         out.append({"question": q, "label": label, "crisis_2000": G._window_tier(df, ctx, "2000-03-01", "2002-12-31"),
                     "crisis_2000_base": G._window_tier(pbase, ctx, "2000-03-01", "2002-12-31"),
                     "tier_1993": G._tier_brief(M.tier(df, ctx, "1993-02-01")),
-                    "tier_1993_base": G._tier_brief(M.tier(pbase, ctx, "1993-02-01"))})
+                    "tier_1993_base": G._tier_brief(M.tier(pbase, ctx, "1993-02-01")),
+                    "state_2000": _window_state(df, "2000-03-24", "2002-12-31"),
+                    "state_2000_base": _window_state(pbase, "2000-03-24", "2002-12-31")})
     return out
+
+
+def _window_state(df, a, b) -> dict:
+    """一段时间里判熊市的天数、占比，以及从起点算第几个交易日第一次判熊市（档位在代理版 2002 年以前没有，只能看状态）。"""
+    st = df["market_state"].fillna("未定")
+    w = st[(st.index >= pd.Timestamp(a)) & (st.index <= pd.Timestamp(b))]
+    if not len(w):
+        return {}
+    bear = w == "熊市"
+    first = int(bear.to_numpy().argmax()) if bear.any() else None
+    return {"days": int(len(w)), "bear_days": int(bear.sum()), "bear_pct": round(float(bear.mean() * 100), 1),
+            "unknown_days": int((w == "未定").sum()), "first_bear_day": first}
 
 
 def _coverage(df) -> dict:

@@ -31,12 +31,35 @@ def _yn(v):
     return "—" if v is None else ("是" if v else "否")
 
 
+def _tier_tie(b: dict) -> bool:
+    ts, bs = (b or {}).get("tier_sharpe"), (b or {}).get("bh_sharpe")
+    return ts is not None and bs is not None and abs(ts - bs) < 0.02
+
+
+def _need(g) -> float:
+    return round(1 - 0.05 / max(1, g.get("n_compared") or 1), 3)
+
+
+def adopted(r: dict, need: float) -> bool:
+    """采用条件：选和验两段都更好，而且按年重抽样里方案更好的比例不低于按比较次数提高后的门槛。"""
+    b = r.get("boot_validate") or {}
+    return bool(r.get("better_both")) and b.get("share_pos") is not None and b["share_pos"] >= need
+
+
+def _v(x):
+    return "—" if x is None else x
+
+
+def _arrow(a, b):
+    return f"{'—' if a is None else a} → {'—' if b is None else b}"
+
+
 def _pc(v):
     return "—" if v is None else f"{v}%"
 
 
 def render(res: dict) -> str:
-    L = [f"# 美股监控系统回测：第 3 次运行（第二到七组 + 代理版）\n",
+    L = [f"# 美股监控系统回测：第二到七组 + 代理版（程序版本 {res.get('version')}）\n",
          f"规则版本 {res.get('rules_version')}；回测区间 {res['date_range'][0]} 至 {res['date_range'][1]}，"
          f"{res['days']} 个交易日；运行用时 {round(res.get('seconds', 0) / 60)} 分钟。\n",
          "> 按设计说明书第 12.1 节进行。所有方案都只在回测里比较，每日管线的规则一条没改；规则改不改，"
@@ -64,30 +87,44 @@ def _summary(res) -> list:
     a = (((res.get("group2") or {}).get("periods") or {}).get("全部")) or {}
     if a:
         b, t, sy, st, tr = a.get("bottom", {}), a.get("trigger", {}), a.get("systemic", {}), a.get("state", {}), a.get("tier", {})
-        L.append(f"- 现行规则（全段）：底部形成 ≥ 60 共 {b.get('clusters')} 段，之后半年上涨 {_pc(b.get('win6_pct'))}"
+        L.append(f"- 现行规则（全段）：底部形成 ≥ 60 共 {_v(b.get('clusters'))} 段，之后半年上涨 {_pc(b.get('win6_pct'))}"
                  f"（对照 {_pc(b.get('ctrl_win6_pct'))}），3 个月内再创新低 {_pc(b.get('newlow_pct'))}（对照 {_pc(b.get('ctrl_newlow_pct'))}）；"
-                 f"触发信号 ≥ 70 的 6 个月倍数 {t.get('lift_6m')}（200 日线 {t.get('naive200_lift_6m')}），事前预警 "
-                 f"{t.get('warned')}/{t.get('episodes')} 次；L4–L5 / L1–L3 之后 3 个月跌 10% 的概率 {_pc(sy.get('p_hi'))} / "
-                 f"{_pc(sy.get('p_lo'))}；熊市 {st.get('bear_days')} 天、最长连续 {st.get('bear_max_run')} 天，其中离高点不到 3% 的占 "
-                 f"{_pc(st.get('bear_near_high_pct'))}；仓位档位 1993 年起夏普 {tr.get('sharpe')}、最大回撤 {_pc(tr.get('max_dd_pct'))}"
-                 f"（买入持有 {tr.get('bh_sharpe')}、{_pc(tr.get('bh_max_dd_pct'))}）。")
+                 f"触发信号 ≥ 70 的 6 个月倍数 {_v(t.get('lift_6m'))}（200 日线 {_v(t.get('naive200_lift_6m'))}），事前预警 "
+                 f"{_v(t.get('warned'))}/{_v(t.get('episodes'))} 次；L4–L5 / L1–L3 之后 3 个月跌 10% 的概率 {_pc(sy.get('p_hi'))} / "
+                 f"{_pc(sy.get('p_lo'))}；熊市 {_v(st.get('bear_days'))} 天、最长连续 {_v(st.get('bear_max_run'))} 天，其中离高点不到 3% 的占 "
+                 f"{_pc(st.get('bear_near_high_pct'))}；仓位档位 1993 年起夏普 {_v(tr.get('sharpe'))}、最大回撤 {_pc(tr.get('max_dd_pct'))}"
+                 f"（买入持有 {_v(tr.get('bh_sharpe'))}、{_pc(tr.get('bh_max_dd_pct'))}）。")
     g6 = (res.get("group6") or {}).get("rows") or []
     good = [r for r in g6 if r.get("better_both")]
     if good:
-        L.append("**选的那段和验的那段都比现行规则好的方案**（是否采用还要看稳健性、随机波动和逐次留出，见第五、六、七节）：\n")
+        L.append("\n**选的那段和验的那段都比现行规则好的方案**（是否采用还要看稳健性、随机波动和逐次留出，见第五、六、七节）：\n")
         for r in good:
             b = r.get("boot_validate") or {}
             extra = f"；验的那段夏普差 {b.get('diff')}（按年重抽样 90% 区间 {b.get('p5')} 至 {b.get('p95')}）" if b else ""
             loo = r.get("loo") or {}
             extra += f"；轮流拿掉一次大跌 {loo.get('n')} 次里有 {loo.get('variant_better')} 次仍更好" if loo.get("n") else ""
+            if not b:
+                extra += "；这一项没有做重抽样检验，达不到第六节的采用条件"
+            elif b.get("share_pos") is not None:
+                need = _need(res.get("group6") or {})
+                extra += (f"；重抽样里方案更好的比例 {b['share_pos']}，" +
+                          ("达到采用门槛" if b["share_pos"] >= need else f"没到采用门槛 {need}"))
+            if r["question"] == "趋势只看价格" and max(r["validate"]["base"], r["validate"]["variant"]) < 0:
+                extra += "；而且两种算法和之后涨跌的相关都是负的，只是负得少一点"
             L.append(f"- {r['question']}：{r['label']}（主要指标 选 {r['select']['base']} → {r['select']['variant']}，"
                      f"验 {r['validate']['base']} → {r['validate']['variant']}{extra}）")
     else:
         L.append("- 第六组没有一个方案在选和验两段都比现行规则好。")
+    need = _need(res.get("group6") or {})
+    ok = [r["label"] for r in g6 if adopted(r, need)]
+    L.append("- 第六组达到采用条件（两段都更好，且按年重抽样里方案更好的比例 ≥ " + str(need) + "）的方案："
+             + ("、".join(ok) if ok else "没有，按规矩保留现行规则") + "。")
     g5 = (res.get("group5") or {}).get("families") or {}
     flipped = [f"{k}（{('、'.join(DIRS.get(x, x) for x in v.get('flipped', [])))}）" for k, v in g5.items() if not v.get("same")]
     L.append("- 第五组稳健性：" + ("门槛挪动 ±10%、±20% 后结论方向都不变。" if not flipped else
                                 "挪动后结论方向会翻转的门槛：" + "；".join(flipped) + "。"))
+    if flipped and _tier_tie((res.get("group5") or {}).get("base") or {}):
+        L.append("  其中只翻了“档位夏普高于买入持有”的，是因为现行规则这两个夏普本来就只差不到 0.02，不说明门槛本身不稳。")
     cons = ((res.get("group2") or {}).get("consistency") or {})
     unstable = [k for k, v in cons.items() if v["verdict"] == "不稳"]
     if unstable:
@@ -146,6 +183,9 @@ def _g2(g) -> list:
     rows = []
     for nm in names:
         s = (P.get(nm) or {}).get("state", {})
+        if s and not s.get("bear_days") and not s.get("bull_days") and s.get("unknown_days"):
+            rows.append([nm, f"全部未定（{s.get('unknown_days')} 天）"] + [None] * 7)
+            continue
         rows.append([nm, s.get("bear_days"), s.get("bear_max_run"), _pc(s.get("bear_near_high_pct")),
                      s.get("bull_days"), s.get("bull_deep_dd_days"), s.get("changes_per_year"),
                      f"{s.get('bear_false_exits')}/{s.get('bear_exits')}" if s.get("bear_exits") is not None else None,
@@ -228,7 +268,8 @@ def _g4(rows, title) -> list:
         return L + [f"出错：{rows['error']}\n"]
     L.append("每次看：前高之前 6 个月的顶部信号和风险等级，前高之后多少个交易日升到 L3、L4、降到第 3、4 档、判为熊市；"
              "底部形成到 60 比谷底早（负）还是晚几天；谷底之后多少天回到第 1、2 档；按档位持有和买入持有的回撤、"
-             "前高起 1 年左右的收益。读数覆盖率不到 70% 的，结论不算数（最后一列）。\n")
+             "前高起 1 年左右的收益。只在这次行情里找（前高前 6 个月到谷底后 6 个月；回到第 1–2 档看谷底后 2 年），"
+             "找不到记“未到”，那时还没有这个读数记“—”。读数覆盖率不到 70% 的，结论不算数（最后一列）。\n")
     out = []
     for r in rows:
         if r.get("note"):
@@ -236,7 +277,8 @@ def _g4(rows, title) -> list:
             continue
         low = [k for k, v in (r.get("cov_at_peak") or {}).items() if v is None or v < 70]
         out.append([r["name"], f"{r['peak']} → {r['trough']}", _pc(r["depth_pct"]),
-                    f"{r['pre_max_trigger']}" + ("（≥70）" if r["pre_trigger70"] else ""), r["pre_max_top"],
+                    ("—" if r["pre_max_trigger"] is None else f"{r['pre_max_trigger']}") + ("（≥70）" if r["pre_trigger70"] else ""),
+                    r["pre_max_top"],
                     r["pre_max_level"], r["days_to_L3"], r["days_to_L4"], r["days_to_tier3"], r["days_to_tier4"],
                     r["days_to_bear"], r["bottom60_vs_trough"], r["tier_le2_after_trough"],
                     f"{_pc(r['dd_tier_pct'])} / {_pc(r['dd_bh_pct'])}", f"{_pc(r['ret_tier_pct'])} / {_pc(r['ret_bh_pct'])}",
@@ -249,7 +291,11 @@ def _g4(rows, title) -> list:
 
 
 def _rn(k):
-    return {"short_trend": "短期", "mid_trend": "中期", "top_trigger": "触发", "bottom": "底部", "systemic": "系统性"}.get(k, k)
+    return {"short_trend": "短期", "mid_trend": "中期", "top_trigger": "触发", "bottom": "底部", "systemic": "系统性",
+            "top_fragility": "脆弱度", "market_state": "市场状态", "tier": "仓位档位"}.get(k, k)
+
+
+DIR_SHORT = {"trigger": "触发信号", "bottom": "底部", "systemic": "系统性", "tier": "档位夏普"}
 
 
 # ------------------------------------------------------------------ 第五组
@@ -259,9 +305,9 @@ def _g5(g) -> list:
         return L + [f"出错：{g['error']}\n"]
     b = g.get("base") or {}
     L.append("门槛各挪 ±10%、±20%，看结论方向在不在。四个方向：" + "；".join(DIRS.values()) + "。"
-             f"现行规则：触发信号倍数 {b.get('trigger_lift6')}，底部半年上涨 {_pc(b.get('bottom_win6'))}（对照 "
+             f"现行规则：触发信号倍数 {_v(b.get('trigger_lift6'))}，底部半年上涨 {_pc(b.get('bottom_win6'))}（对照 "
              f"{_pc(b.get('bottom_ctrl_win6'))}），L4–L5 / L1–L3 {_pc(b.get('sys_p_hi'))} / {_pc(b.get('sys_p_lo'))}，"
-             f"仓位档位夏普 {b.get('tier_sharpe')}（买入持有 {b.get('bh_sharpe')}），熊市离高点 <3% {_pc(b.get('bear_near_high_pct'))}。\n")
+             f"仓位档位夏普 {_v(b.get('tier_sharpe'))}（买入持有 {_v(b.get('bh_sharpe'))}），熊市离高点 <3% {_pc(b.get('bear_near_high_pct'))}。\n")
     rows = []
     for r in g.get("rows") or []:
         x = r["brief"]
@@ -269,16 +315,19 @@ def _g5(g) -> list:
         rows.append([r["family"], r["shift"], x.get("trigger_lift6"), _pc(x.get("bottom_win6")), x.get("bottom_clusters"),
                      f"{_pc(x.get('sys_p_hi'))} / {_pc(x.get('sys_p_lo'))}", x.get("bear_days"),
                      _pc(x.get("bear_near_high_pct")), x.get("changes_per_year"), x.get("tier_sharpe"), _pc(x.get("tier_mdd")),
-                     "、".join(k for k, v in d.items() if v is not None and g["base_dirs"].get(k) is not None
+                     "、".join(DIR_SHORT.get(k, k) for k, v in d.items() if v is not None and g["base_dirs"].get(k) is not None
                               and v != g["base_dirs"][k]) or "不变"])
     L.append(_t(["门槛", "挪动", "触发倍数", "底部半年上涨", "底部信号段", "L4–5 / L1–3", "熊市天数", "熊市离高点<3%",
                  "每年切换", "档位夏普", "档位回撤", "翻转的方向"], rows))
     fam = g.get("families") or {}
     L.append("\n通过标准：挪动 20% 以内方向不变。" + "；".join(f"{k}：{'通过' if v.get('same') else '不通过'}" for k, v in fam.items()) + "。")
+    if _tier_tie(b):
+        L.append(f"\n注意：现行规则的档位夏普 {b.get('tier_sharpe')} 和买入持有 {b.get('bh_sharpe')} 只差不到 0.02，"
+                 "本来就几乎一样，所以“档位夏普”这个方向稍一挪就翻；只因为这一项翻转的，不说明那个门槛本身不稳。")
     eq = g.get("equal_weights") or {}
     if eq:
-        L.append(f"\n维度权重全部改成等权：触发信号倍数 {eq.get('trigger_lift6')}，底部半年上涨 {_pc(eq.get('bottom_win6'))}，"
-                 f"L4–L5 / L1–L3 {_pc(eq.get('sys_p_hi'))} / {_pc(eq.get('sys_p_lo'))}，档位夏普 {eq.get('tier_sharpe')}。")
+        L.append(f"\n维度权重全部改成等权：触发信号倍数 {_v(eq.get('trigger_lift6'))}，底部半年上涨 {_pc(eq.get('bottom_win6'))}，"
+                 f"L4–L5 / L1–L3 {_pc(eq.get('sys_p_hi'))} / {_pc(eq.get('sys_p_lo'))}，档位夏普 {_v(eq.get('tier_sharpe'))}。")
     de = g.get("delays") or {}
     if de:
         L.append("\n信号推迟生效：" + "；".join(f"推迟 {k} 天 夏普 {v.get('sharpe')}、最大回撤 {_pc(v.get('max_dd_pct'))}"
@@ -296,18 +345,24 @@ def _g6(g, cinfo) -> list:
              "2017 年以后验；短期趋势用 2000–2007 年选、2008 年以后验。主要指标：前三个问题看仓位档位的夏普比率，"
              "趋势看分数和之后涨跌的相关，日元看系统性风险等级与回撤的相关，CFTC 看脆弱度的 6 个月倍数。\n")
     rows = []
+    need = _need(g)
     for r in g.get("rows") or []:
         b = r.get("boot_validate") or {}
         loo = r.get("loo") or {}
         vb = r["validate"]["variant_brief"]
-        rows.append([r["question"], r["label"], f"{r['select']['base']} → {r['select']['variant']}",
-                     f"{r['validate']['base']} → {r['validate']['variant']}", f"{r['all']['base']} → {r['all']['variant']}",
+        rows.append([r["question"], r["label"], _arrow(r['select']['base'], r['select']['variant']),
+                     _arrow(r['validate']['base'], r['validate']['variant']), _arrow(r['all']['base'], r['all']['variant']),
                      _yn(r.get("better_both")),
                      f"{b.get('diff')}（{b.get('p5')}–{b.get('p95')}）" if b else "—",
+                     b.get("share_pos") if b else "—",
                      f"{loo.get('variant_better')}/{loo.get('n')}" if loo.get("n") else "—",
+                     "是" if adopted(r, need) else "否",
                      vb.get("bear_days"), _pc(vb.get("bear_near_high_pct")), _pc(vb.get("tier_mdd"))])
-    L.append(_t(["问题", "方案", "选（现行 → 方案）", "验（现行 → 方案）", "全段", "两段都更好", "验的夏普差（90% 区间）",
-                 "逐次留出仍更好", "验：熊市天数", "验：熊市离高点<3%", "验：档位回撤"], rows))
+    L.append(_t(["问题", "方案", "选（现行 → 方案）", "验（现行 → 方案）", "全段", "两段都更好", "验的差（90% 区间）",
+                 "重抽样里方案更好的比例", "逐次留出仍更好", "达到采用条件", "验：熊市天数", "验：熊市离高点<3%",
+                 "验：档位回撤"], rows))
+    ok = [r["label"] for r in g.get("rows") or [] if adopted(r, need)]
+    L.append("\n达到采用条件的方案：" + ("、".join(ok) if ok else "没有。按规矩保留现行规则") + "。")
     for r in g.get("rows") or []:
         if r.get("aug2024"):
             L.append(f"\n日元方案：2024 年 7–9 月风险等级最高 {r['aug2024']}（现行 {r.get('aug2024_base')}）。")
@@ -335,7 +390,7 @@ def _g7(g, res) -> list:
     if rd:
         L.append("\n**随机对照**：把同样多、同样长的信号段随机放到有数的日子里，重复 1000 次。"
                  "“随机不差于真实的比例”越小越好，超过 5% 的不能当依据。\n")
-        L.append(_t(["信号", "真实", "信号段", "随机中位数", "随机 95% 分位", "随机不差于真实的比例"],
+        L.append(_t(["信号", "真实", "信号段", "随机中位数", "随机里最好的 5% 的分界", "随机不差于真实的比例"],
                     [[k, v["value"], v["clusters"], v["random_median"], v["random_p95"], v["share_random_as_good"]]
                      for k, v in rd.items()]))
     n5 = len(((res.get("group5") or {}).get("rows")) or [])
@@ -363,7 +418,7 @@ def _proxy(res) -> list:
     cov = p.get("coverage") or {}
     if cov:
         L.append("\n加代理后各读数覆盖率达标（≥ 70%）的起点：" + "；".join(
-            f"{_rn(k) if k in ('short_trend', 'mid_trend', 'top_trigger', 'bottom', 'systemic') else k} "
+            f"{_rn(k)} "
             f"{(v or {}).get('first_ok') or (v or {}).get('first_known') or (v or {}).get('first') or '—'}"
             for k, v in cov.items()) + "。正式结论仍以不含代理的版本为准，代理版的结论标为可信度低。\n")
     L += _g2(p.get("group2") or {})[1:]
@@ -371,13 +426,18 @@ def _proxy(res) -> list:
     rows = []
     for r in p.get("group6") or []:
         c, cb = r["crisis_2000"], r["crisis_2000_base"]
-        rows.append([r["question"], r["label"], f"{_pc(cb.get('max_dd_pct'))} → {_pc(c.get('max_dd_pct'))}",
+        sv, sb = r.get("state_2000") or {}, r.get("state_2000_base") or {}
+        rows.append([r["question"], r["label"],
+                     f"{sb.get('bear_days', '—')}（{_pc(sb.get('bear_pct'))}） → {sv.get('bear_days', '—')}（{_pc(sv.get('bear_pct'))}）",
+                     _arrow(sb.get("first_bear_day"), sv.get("first_bear_day")),
+                     f"{_pc(cb.get('max_dd_pct'))} → {_pc(c.get('max_dd_pct'))}",
                      f"{_pc(cb.get('ret_pct'))} → {_pc(c.get('ret_pct'))}",
                      f"{r['tier_1993_base'].get('sharpe')} → {r['tier_1993'].get('sharpe')}"])
     if rows:
-        L.append("\n**第六组方案在代理版上**：重点看 2000–2002 年（2000-03 至 2002-12 按档位持有的最大回撤和收益，现行 → 方案）。"
-                 "在正式版胜出、却让这段明显变差的方案，列为存疑。\n")
-        L.append(_t(["问题", "方案", "2000–02 回撤", "2000–02 收益", "1993 年起夏普"], rows))
+        L.append("\n**第六组方案在代理版上**：重点看 2000–2002 年（现行 → 方案）。代理版的仓位档位 2002 年才有（系统性风险覆盖率"
+                 "那时才够），所以这段主要看市场状态：2000-03-24 前高到 2002 年底判熊市的天数和占比，以及前高后第几个交易日"
+                 "第一次判熊市；回撤和收益只反映 2002 年那一段。在正式版胜出、却让这段明显变差的方案，列为存疑。\n")
+        L.append(_t(["问题", "方案", "判熊市天数（占比）", "第一次判熊市", "2000–02 回撤", "2000–02 收益", "1993 年起夏普"], rows))
     L.append("")
     return L
 

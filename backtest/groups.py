@@ -211,16 +211,20 @@ def group4(df, c, label="") -> list:
              "pre_max_level": _lv(lvl.iloc[max(0, ip - H6M):ip + 1].max()),
              "level_at_peak": df["level_rule"].iat[ip], "state_at_peak": df["market_state"].iat[ip],
              "tier_at_peak": _f(df["tier"].iat[ip])}
-        r["days_to_L3"] = _first_after(lvl.iloc[max(0, ip - H6M):], lambda x: x >= 3, ip, pos)
-        r["days_to_L4"] = _first_after(lvl.iloc[max(0, ip - H6M):], lambda x: x >= 4, ip, pos)
+        # 只在这次行情里找：前高前 6 个月到谷底后 6 个月；找不到记"未到"，这段没有数记 None
+        end = it + H6M + 1
+        has_lvl = lambda x: x > 0  # noqa: E731
+        r["days_to_L3"] = _first_after(lvl.iloc[max(0, ip - H6M):end], lambda x: x >= 3, ip, pos, has_lvl)
+        r["days_to_L4"] = _first_after(lvl.iloc[max(0, ip - H6M):end], lambda x: x >= 4, ip, pos, has_lvl)
         tiers = df["tier"].astype(float)
-        r["days_to_tier3"] = _first_after(tiers.iloc[ip:], lambda x: x >= 3, ip, pos)
-        r["days_to_tier4"] = _first_after(tiers.iloc[ip:], lambda x: x >= 4, ip, pos)
-        r["days_to_bear"] = _first_after(df["market_state"].iloc[ip:], lambda x: x == "熊市", ip, pos)
+        r["days_to_tier3"] = _first_after(tiers.iloc[ip:end], lambda x: x >= 3, ip, pos)
+        r["days_to_tier4"] = _first_after(tiers.iloc[ip:end], lambda x: x >= 4, ip, pos)
+        r["days_to_bear"] = _first_after(df["market_state"].iloc[ip:end], lambda x: x == "熊市", ip, pos,
+                                         lambda x: x not in (None, "", "未定"))
         bot = df["bottom"].where(df["cov_bottom"] >= MIN_COVERAGE)
-        r["bottom60_vs_trough"] = _first_after(bot.iloc[ip:it + H6M], lambda x: x >= 60, it, pos)
+        r["bottom60_vs_trough"] = _first_after(bot.iloc[ip:end], lambda x: x >= 60, it, pos)
         r["max_bottom_near_trough"] = _f(bot.iloc[max(ip, it - 21):it + H3M].max())
-        r["tier_le2_after_trough"] = _first_after(tiers.iloc[it:], lambda x: x <= 2, it, pos)
+        r["tier_le2_after_trough"] = _first_after(tiers.iloc[it:it + 2 * H12M + 1], lambda x: x <= 2, it, pos)
         lo, hi = peak, df.index[min(len(df.index) - 1, it + H3M)]
         r["dd_tier_pct"] = M._p(_mdd(ret_t, lo, hi))
         r["dd_bh_pct"] = M._p(_mdd(ret_b, lo, hi))
@@ -239,15 +243,23 @@ def _lv(n):
     return None if n is None or not np.isfinite(n) or n == 0 else f"L{int(n)}"
 
 
-def _first_after(s: pd.Series, cond, ref_i, pos):
+NOT_REACHED = "未到"
+
+
+def _first_after(s: pd.Series, cond, ref_i, pos, valid=None):
+    """第一次满足条件的日子相对 ref_i 的交易日数；窗口里有数但没满足记"未到"，完全没数记 None。"""
+    seen = False
     for d, v in s.items():
+        if v is None or (isinstance(v, float) and np.isnan(v)) or (valid is not None and not valid(v)):
+            continue
+        seen = True
         try:
-            ok = v is not None and not (isinstance(v, float) and np.isnan(v)) and cond(v)
+            ok = cond(v)
         except TypeError:
             ok = False
         if ok:
             return pos[d] - ref_i
-    return None
+    return NOT_REACHED if seen else None
 
 
 def _mdd(ret, lo, hi):
@@ -395,6 +407,9 @@ def group6(cap, c, base_df, candidates=None, n_boot=500, seed=7) -> dict:
             res["boot_validate"] = sharpe_diff_boot(df, base_df, c, v0, v1, n_boot, rng)
             res["loo"] = leave_one_out(df, base_df, c, s0, s1)
             res["crisis_2000"] = _window_tier(df, c, "2000-03-01", "2002-12-31")
+        if q == "趋势只看价格":
+            key, h = ("short_trend", H1M) if "短期" in label else ("mid_trend", H3M)
+            res["boot_validate"] = corr_diff_boot(df, base_df, c, key, h, v0, v1, n_boot, rng)
         if q == "候选数据" and "日元" in label:
             res["aug2024"] = _max_level(df, "2024-07-15", "2024-09-15")
             res["aug2024_base"] = _max_level(base_df, "2024-07-15", "2024-09-15")
@@ -417,6 +432,35 @@ def _window_tier(df, c, a, b):
 def _year_blocks(idx):
     years = pd.Series(idx.year, index=idx)
     return {y: np.where(years.values == y)[0] for y in sorted(set(years.values))}
+
+
+def corr_diff_boot(df, base_df, c, key, h, a, b, n, rng) -> dict:
+    """验证段里，方案减现行规则的“分数和之后涨跌的秩相关”之差，按年整块重抽样 n 次。"""
+    sv = df[key].where(df[f"cov_{key}"] >= MIN_COVERAGE)
+    sb = base_df[key].where(base_df[f"cov_{key}"] >= MIN_COVERAGE)
+    f = c.r[h]
+    x = pd.concat([M._cut(sv, a, b), M._cut(sb, a, b), M._cut(f, a, b)], axis=1).dropna()
+    if len(x) < 252:
+        return {}
+    blocks = _year_blocks(x.index)
+    keys = list(blocks)
+    xv, xb, xf = x.iloc[:, 0].to_numpy(), x.iloc[:, 1].to_numpy(), x.iloc[:, 2].to_numpy()
+
+    def rc_(u, w):
+        ru, rw = pd.Series(u).rank().to_numpy(), pd.Series(w).rank().to_numpy()
+        if ru.std() == 0 or rw.std() == 0:
+            return 0.0
+        return float(np.corrcoef(ru, rw)[0, 1])
+
+    real = rc_(xv, xf) - rc_(xb, xf)
+    diffs = []
+    for _ in range(n):
+        pick = rng.choice(keys, size=len(keys), replace=True)
+        ii = np.concatenate([blocks[k] for k in pick])
+        diffs.append(rc_(xv[ii], xf[ii]) - rc_(xb[ii], xf[ii]))
+    diffs = np.array(diffs)
+    return {"diff": round(float(real), 3), "p5": round(float(np.percentile(diffs, 5)), 3),
+            "p95": round(float(np.percentile(diffs, 95)), 3), "share_pos": round(float((diffs > 0).mean()), 3)}
 
 
 def sharpe_diff_boot(df, base_df, c, a, b, n, rng) -> dict:
@@ -481,6 +525,11 @@ def group7(df, c, n_boot=1000, n_rand=1000, seed=11) -> dict:
         "顶部风险总分 ≥ 70（覆盖率不足）：同上": (top_ok, df["top_risk"] >= 70, c.dd126 <= DD_EVENT, "lift"),
         "底部形成 ≥ 60：之后半年上涨的比例": (bot_ok, df["bottom"] >= 60, c.r[H6M] > 0, "rate"),
         "底部形成 ≥ 60：之后 3 个月再创新低的比例": (bot_ok, df["bottom"] >= 60, c.nl63 > 0.5, "rate"),
+        # 底部信号只会出现在回撤里，所以再做一组只在回撤 10% 以上的日子里随机放的对照（和第二组的对照组口径一致）
+        "底部形成 ≥ 60：之后半年上涨的比例（只和回撤 10% 以上的日子比）":
+            (bot_ok & (c.dd_now >= 0.10), df["bottom"] >= 60, c.r[H6M] > 0, "rate"),
+        "底部形成 ≥ 60：之后 3 个月再创新低的比例（只和回撤 10% 以上的日子比）":
+            (bot_ok & (c.dd_now >= 0.10), df["bottom"] >= 60, c.nl63 > 0.5, "rate"),
     }
     for name, (ok, sig, hit, kind) in specs.items():
         ok = ok.fillna(False)

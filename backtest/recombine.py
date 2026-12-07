@@ -58,21 +58,35 @@ def reading_frame(S: pd.DataFrame, key: str, sch: Scheme, alt: pd.DataFrame | No
             dims = [(d, w, cols + list(extra)) if d == dk else (d, w, cols) for d, w, cols in dims]
     if sch.equal_weights or key in sch.price_only:
         dims = [(d, 1.0 / len(dims), cols) for d, _w, cols in dims]
+    # 算术和 monitor.scoring.compute_reading 完全一样：维度内用 Python 3.12 起 sum() 的补偿求和
+    # （Neumaier），维度间逐项相加，最后用 Python 的 round。否则 x.x5 这种边界上会差 0.1 分
+    # （第 3 次运行自检的 24 个不一致就是这个）。
     idx = S.index
     num = pd.Series(0.0, index=idx)
     den = pd.Series(0.0, index=idx)
-    cov = pd.Series(0.0, index=idx)
-    tot = 0.0
+    valid_w = pd.Series(0.0, index=idx)
+    total_w = 0.0
     out = pd.DataFrame(index=idx)
     for dk, w, cols in dims:
-        sub = pd.DataFrame({c: _col(S, alt, inactive, c, sch) if c in S.columns else _extra(sch, key, dk, c, idx)
-                            for c in cols}, index=idx)
-        ds = sub.mean(axis=1, skipna=True)
-        tot += w
-        cov += w * sub.notna().sum(axis=1) / len(cols)
+        f = np.zeros(len(idx))
+        comp = np.zeros(len(idx))
+        cnt = np.zeros(len(idx))
+        iw = w / len(cols)
+        for c in cols:
+            col = _col(S, alt, inactive, c, sch) if c in S.columns else _extra(sch, key, dk, c, idx)
+            ok_c = col.notna()
+            x = col.where(ok_c, 0.0).to_numpy(dtype=float)
+            t = f + x
+            comp = comp + np.where(np.abs(f) >= np.abs(x), (f - t) + x, (x - t) + f)
+            f = t
+            cnt = cnt + ok_c.to_numpy()
+            total_w += iw
+            valid_w = valid_w + iw * ok_c
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ds = pd.Series(np.where(cnt > 0, (f + comp) / np.where(cnt > 0, cnt, 1), np.nan), index=idx)
         ok = ds.notna()
-        num += (ds * w).where(ok, 0.0)
-        den += w * ok
+        num = num + (ds * w).where(ok, 0.0)
+        den = den + w * ok
         out[f"dim_{dk}"] = ds
         out[f"dimw_{dk}"] = w
     score = (num / den.replace(0, np.nan))
@@ -81,16 +95,21 @@ def reading_frame(S: pd.DataFrame, key: str, sch: Scheme, alt: pd.DataFrame | No
         cap_den = pd.Series(0.0, index=idx)
         for dk, w, _cols in dims:
             if dk in BOTTOM_CAP_DIMS:
-                ds = out[f"dim_{dk}"].round(1)
+                ds = _pyround(out[f"dim_{dk}"])
                 ok = ds.notna()
-                cap_num += (ds * round(w, 4)).where(ok, 0.0)
-                cap_den += round(w, 4) * ok
+                cap_num = cap_num + (ds * round(w, 4)).where(ok, 0.0)
+                cap_den = cap_den + round(w, 4) * ok
         cap_avg = cap_num / cap_den.replace(0, np.nan)
         hit = (cap_avg < 40) & (score > 60)
         score = score.where(~hit, 60.0)
-    out["score"] = score.round(1)
-    out["coverage"] = (cov / tot * 100).round(1) if tot else 0.0
+    out["score"] = _pyround(score)
+    out["coverage"] = _pyround(valid_w / total_w * 100) if total_w else 0.0
     return out
+
+
+def _pyround(x: pd.Series, nd: int = 1) -> pd.Series:
+    """和管线一样用 Python 的 round（numpy 的 round 在 x.x5 上结果可能不同）。"""
+    return x.map(lambda v: v if pd.isna(v) else round(float(v), nd))
 
 
 def _col(S, alt, inactive, c, sch):
