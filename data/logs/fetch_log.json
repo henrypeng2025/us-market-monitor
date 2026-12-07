@@ -33,7 +33,7 @@
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED SOFR",
@@ -105,7 +105,7 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "Cboe VVIX",
@@ -176,7 +176,7 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "160.351",
+  "detail": "160.375",
   "last_date": "2026-12-07"
  },
  {

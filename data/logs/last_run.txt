@@ -3,7 +3,7 @@
 [fetch] FRED BAA10Y: OK 2026-12-03 api
 [fetch] FRED DFII10: OK 2026-12-04 api
 [fetch] FRED DGS2: OK 2026-12-04 api
-[fetch] FRED T10Y3M: OK 2026-12-04 api
+[fetch] FRED T10Y3M: OK 2026-12-07 api
 [fetch] FRED SOFR: OK 2026-12-04 api
 [fetch] FRED IORB: OK 2026-12-08 api
 [fetch] FRED RRPONTSYD: OK 2026-12-07 api
@@ -15,7 +15,7 @@
 [fetch] FRED ICSA: OK 2026-11-28 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
 [fetch] Cboe VIX: OK 2026-12-04 
-[fetch] Cboe VIX3M: OK 2026-12-04 
+[fetch] Cboe VIX3M: OK 2026-12-07 
 [fetch] Cboe VVIX: OK 2026-12-04 
 [fetch] Cboe SKEW: OK 2026-12-04 
 [fetch] Yahoo 指数与 ETF: OK 2026-12-07 21/21 成功
@@ -29,6 +29,6 @@
 [fetch] FactSet Earnings Insight: OK 2026-12-04 缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-10-31 13 个月；最新 2026-10 借方余额 1,448,360 百万美元
 [fetch] 道富 ETF 净值与份额: OK 2026-12-04 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-07 160.351
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-07 160.375
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-01 净多头占未平仓 44.49%
-[done] asof 2026-12-07；采集 31/31 成功；不完整：VIX 只更新到 2026-12-04，不是 2026-12-07；VIX3M 只更新到 2026-12-04，不是 2026-12-07；Cboe 认沽/认购比只更新到 2026-12-04，不是 2026-12-07；规则等级 L3；市场状态 趋势转换；短期 48.9 中期 47.7 系统 26.5
+[done] asof 2026-12-07；采集 31/31 成功；不完整：VIX 只更新到 2026-12-04，不是 2026-12-07；VIX3M 只更新到 2026-12-04，不是 2026-12-07；Cboe 认沽/认购比只更新到 2026-12-04，不是 2026-12-07；规则等级 L3；市场状态 趋势转换；短期 48.9 中期 47.7 系统 26.6
