@@ -1,5 +1,5 @@
 {
- "version": "run3-1",
+ "version": "run3-2",
  "rules_version": "v0.4",
  "date_range": [
   "1990-01-02",
@@ -9,10 +9,10 @@
  "selfcheck": {
   "days": 373,
   "values": 2238,
-  "mismatch": 24,
+  "mismatch": 0,
   "cond_checked": 12703,
   "cond_mismatch": 0,
-  "seconds": 160
+  "seconds": 164
  },
  "first_seen": {
   "st_spx_20": "1990-01-02",
@@ -1925,14 +1925,14 @@
    "level_at_peak": null,
    "state_at_peak": "未定",
    "tier_at_peak": null,
-   "days_to_L3": 4193,
-   "days_to_L4": 4313,
-   "days_to_tier3": 4193,
-   "days_to_tier4": 4313,
-   "days_to_bear": 4420,
-   "bottom60_vs_trough": null,
+   "days_to_L3": null,
+   "days_to_L4": null,
+   "days_to_tier3": null,
+   "days_to_tier4": null,
+   "days_to_bear": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": null,
-   "tier_le2_after_trough": 4020,
+   "tier_le2_after_trough": null,
    "dd_tier_pct": null,
    "dd_bh_pct": null,
    "ret_tier_pct": null,
@@ -1957,14 +1957,14 @@
    "level_at_peak": null,
    "state_at_peak": "未定",
    "tier_at_peak": null,
-   "days_to_L3": 2169,
-   "days_to_L4": 2289,
-   "days_to_tier3": 2169,
-   "days_to_tier4": 2289,
-   "days_to_bear": 2396,
-   "bottom60_vs_trough": null,
+   "days_to_L3": null,
+   "days_to_L4": null,
+   "days_to_tier3": null,
+   "days_to_tier4": null,
+   "days_to_bear": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 34.9,
-   "tier_le2_after_trough": 2027,
+   "tier_le2_after_trough": null,
    "dd_tier_pct": -19.03,
    "dd_bh_pct": -19.03,
    "ret_tier_pct": 12.76,
@@ -1989,14 +1989,14 @@
    "level_at_peak": null,
    "state_at_peak": "未定",
    "tier_at_peak": null,
-   "days_to_L3": 1743,
-   "days_to_L4": 1863,
-   "days_to_tier3": 1743,
-   "days_to_tier4": 1863,
-   "days_to_bear": 1970,
+   "days_to_L3": null,
+   "days_to_L4": null,
+   "days_to_tier3": null,
+   "days_to_tier4": null,
+   "days_to_bear": null,
    "bottom60_vs_trough": 18,
    "max_bottom_near_trough": 63.9,
-   "tier_le2_after_trough": 995,
+   "tier_le2_after_trough": null,
    "dd_tier_pct": -47.52,
    "dd_bh_pct": -47.52,
    "ret_tier_pct": -28.77,
@@ -2054,10 +2054,10 @@
    "state_at_peak": "牛市",
    "tier_at_peak": 3.0,
    "days_to_L3": -126,
-   "days_to_L4": 2492,
+   "days_to_L4": "未到",
    "days_to_tier3": 0,
-   "days_to_tier4": 341,
-   "days_to_bear": 341,
+   "days_to_tier4": "未到",
+   "days_to_bear": "未到",
    "bottom60_vs_trough": 18,
    "max_bottom_near_trough": 65.6,
    "tier_le2_after_trough": 30,
@@ -2086,7 +2086,7 @@
    "state_at_peak": "牛市",
    "tier_at_peak": 2.0,
    "days_to_L3": 65,
-   "days_to_L4": 2235,
+   "days_to_L4": "未到",
    "days_to_tier3": 33,
    "days_to_tier4": 84,
    "days_to_bear": 84,
@@ -2118,13 +2118,13 @@
    "state_at_peak": "牛市",
    "tier_at_peak": 1.0,
    "days_to_L3": 67,
-   "days_to_L4": 1214,
+   "days_to_L4": "未到",
    "days_to_tier3": 45,
    "days_to_tier4": 177,
    "days_to_bear": 177,
-   "bottom60_vs_trough": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 40.4,
-   "tier_le2_after_trough": 1753,
+   "tier_le2_after_trough": "未到",
    "dd_tier_pct": -10.96,
    "dd_bh_pct": -13.02,
    "ret_tier_pct": 4.23,
@@ -2150,13 +2150,13 @@
    "state_at_peak": "熊市",
    "tier_at_peak": 4.0,
    "days_to_L3": -122,
-   "days_to_L4": 374,
+   "days_to_L4": "未到",
    "days_to_tier3": 0,
    "days_to_tier4": 0,
    "days_to_bear": 0,
-   "bottom60_vs_trough": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 51.2,
-   "tier_le2_after_trough": 1031,
+   "tier_le2_after_trough": "未到",
    "dd_tier_pct": -11.77,
    "dd_bh_pct": -19.35,
    "ret_tier_pct": 8.95,
@@ -2186,9 +2186,9 @@
    "days_to_tier3": 0,
    "days_to_tier4": 0,
    "days_to_bear": 0,
-   "bottom60_vs_trough": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 58.8,
-   "tier_le2_after_trough": 719,
+   "tier_le2_after_trough": "未到",
    "dd_tier_pct": -21.28,
    "dd_bh_pct": -33.72,
    "ret_tier_pct": 11.89,
@@ -2204,7 +2204,7 @@
     "mid_trend": 85.0,
     "top_trigger": 70.8,
     "bottom": 90.0,
-    "systemic": 81.3
+    "systemic": 81.2
    },
    "pre_max_trigger": 70.9,
    "pre_max_top": 76.7,
@@ -2246,11 +2246,11 @@
    "state_at_peak": "牛市",
    "tier_at_peak": 2.0,
    "days_to_L3": 13,
-   "days_to_L4": null,
+   "days_to_L4": "未到",
    "days_to_tier3": 13,
-   "days_to_tier4": 199,
-   "days_to_bear": 199,
-   "bottom60_vs_trough": null,
+   "days_to_tier4": "未到",
+   "days_to_bear": "未到",
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 25.7,
    "tier_le2_after_trough": 72,
    "dd_tier_pct": -7.86,
@@ -2278,13 +2278,13 @@
    "state_at_peak": "牛市",
    "tier_at_peak": 2.0,
    "days_to_L3": -126,
-   "days_to_L4": null,
+   "days_to_L4": "未到",
    "days_to_tier3": 12,
    "days_to_tier4": 50,
    "days_to_bear": 50,
-   "bottom60_vs_trough": null,
+   "bottom60_vs_trough": "未到",
    "max_bottom_near_trough": 50.0,
-   "tier_le2_after_trough": null,
+   "tier_le2_after_trough": "未到",
    "dd_tier_pct": -16.24,
    "dd_bh_pct": -18.76,
    "ret_tier_pct": 6.11,
@@ -3715,7 +3715,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "熊市出口",
@@ -3907,7 +3907,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -4099,7 +4099,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -4291,7 +4291,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -4483,7 +4483,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -4675,7 +4675,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -4867,7 +4867,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -5059,7 +5059,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -5251,7 +5251,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "牛熊宽度线",
@@ -5443,7 +5443,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "系统性风险参与定档",
@@ -5635,7 +5635,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "系统性风险参与定档",
@@ -5827,7 +5827,7 @@
      "max_dd_pct": -47.52,
      "ret_pct": -33.74
     },
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "趋势只看价格",
@@ -5983,7 +5983,13 @@
      }
     },
     "better_both": true,
-    "seconds": 0.9
+    "boot_validate": {
+     "diff": 0.023,
+     "p5": -0.005,
+     "p95": 0.056,
+     "share_pos": 0.912
+    },
+    "seconds": 1.5
    },
    {
     "question": "趋势只看价格",
@@ -6139,7 +6145,13 @@
      }
     },
     "better_both": false,
-    "seconds": 0.9
+    "boot_validate": {
+     "diff": -0.003,
+     "p5": -0.088,
+     "p95": 0.053,
+     "share_pos": 0.452
+    },
+    "seconds": 1.2
    },
    {
     "question": "候选数据",
@@ -6297,7 +6309,7 @@
     "better_both": false,
     "aug2024": "L3",
     "aug2024_base": "L3",
-    "seconds": 0.8
+    "seconds": 0.9
    },
    {
     "question": "候选数据",
@@ -6483,6 +6495,18 @@
     "p5": 0.0,
     "p95": 0.429,
     "low_confidence": true
+   },
+   "底部形成 ≥ 60：之后半年上涨的比例（只和回撤 10% 以上的日子比）": {
+    "value": 0.979,
+    "p5": 0.963,
+    "p95": 1.0,
+    "low_confidence": false
+   },
+   "底部形成 ≥ 60：之后 3 个月再创新低的比例（只和回撤 10% 以上的日子比）": {
+    "value": 0.167,
+    "p5": 0.0,
+    "p95": 0.5,
+    "low_confidence": true
    }
   },
   "random": {
@@ -6513,6 +6537,20 @@
     "random_median": 0.296,
     "random_p95": 0.014,
     "share_random_as_good": 0.174
+   },
+   "底部形成 ≥ 60：之后半年上涨的比例（只和回撤 10% 以上的日子比）": {
+    "value": 0.979,
+    "clusters": 8,
+    "random_median": 0.571,
+    "random_p95": 0.937,
+    "share_random_as_good": 0.018
+   },
+   "底部形成 ≥ 60：之后 3 个月再创新低的比例（只和回撤 10% 以上的日子比）": {
+    "value": 0.167,
+    "clusters": 8,
+    "random_median": 0.54,
+    "random_p95": 0.206,
+    "share_random_as_good": 0.031
    }
   }
  },
@@ -7272,7 +7310,7 @@
      "mid_trend": 55.0,
      "top_trigger": 19.4,
      "bottom": 75.0,
-     "systemic": 46.3
+     "systemic": 46.2
     },
     "pre_max_trigger": null,
     "pre_max_top": 43.5,
@@ -7281,14 +7319,14 @@
     "level_at_peak": null,
     "state_at_peak": "未定",
     "tier_at_peak": null,
-    "days_to_L3": 2893,
-    "days_to_L4": 3020,
-    "days_to_tier3": 2893,
-    "days_to_tier4": 3020,
-    "days_to_bear": 3022,
-    "bottom60_vs_trough": null,
+    "days_to_L3": null,
+    "days_to_L4": null,
+    "days_to_tier3": null,
+    "days_to_tier4": null,
+    "days_to_bear": "未到",
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": null,
-    "tier_le2_after_trough": 3177,
+    "tier_le2_after_trough": null,
     "dd_tier_pct": null,
     "dd_bh_pct": null,
     "ret_tier_pct": null,
@@ -7313,14 +7351,14 @@
     "level_at_peak": null,
     "state_at_peak": "牛市",
     "tier_at_peak": null,
-    "days_to_L3": 869,
-    "days_to_L4": 996,
-    "days_to_tier3": 869,
-    "days_to_tier4": 996,
-    "days_to_bear": 998,
-    "bottom60_vs_trough": null,
+    "days_to_L3": null,
+    "days_to_L4": null,
+    "days_to_tier3": null,
+    "days_to_tier4": null,
+    "days_to_bear": "未到",
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 34.9,
-    "tier_le2_after_trough": 1184,
+    "tier_le2_after_trough": null,
     "dd_tier_pct": -19.03,
     "dd_bh_pct": -19.03,
     "ret_tier_pct": 12.76,
@@ -7368,7 +7406,7 @@
      "mid_trend": 70.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 67.7,
     "pre_max_top": 63.3,
@@ -7400,7 +7438,7 @@
      "mid_trend": 70.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 47.4,
     "pre_max_top": 50.9,
@@ -7410,10 +7448,10 @@
     "state_at_peak": "牛市",
     "tier_at_peak": 3.0,
     "days_to_L3": -126,
-    "days_to_L4": 2490,
+    "days_to_L4": "未到",
     "days_to_tier3": 0,
-    "days_to_tier4": 341,
-    "days_to_bear": 341,
+    "days_to_tier4": "未到",
+    "days_to_bear": "未到",
     "bottom60_vs_trough": 18,
     "max_bottom_near_trough": 65.6,
     "tier_le2_after_trough": 30,
@@ -7432,7 +7470,7 @@
      "mid_trend": 70.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 61.0,
     "pre_max_top": 63.0,
@@ -7442,7 +7480,7 @@
     "state_at_peak": "牛市",
     "tier_at_peak": 2.0,
     "days_to_L3": 65,
-    "days_to_L4": 2233,
+    "days_to_L4": "未到",
     "days_to_tier3": 33,
     "days_to_tier4": 84,
     "days_to_bear": 84,
@@ -7464,7 +7502,7 @@
      "mid_trend": 70.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 60.9,
     "pre_max_top": 64.2,
@@ -7474,13 +7512,13 @@
     "state_at_peak": "牛市",
     "tier_at_peak": 1.0,
     "days_to_L3": 67,
-    "days_to_L4": 1212,
+    "days_to_L4": "未到",
     "days_to_tier3": 45,
     "days_to_tier4": 177,
     "days_to_bear": 177,
-    "bottom60_vs_trough": null,
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 40.4,
-    "tier_le2_after_trough": 1753,
+    "tier_le2_after_trough": "未到",
     "dd_tier_pct": -10.96,
     "dd_bh_pct": -13.02,
     "ret_tier_pct": 4.23,
@@ -7496,7 +7534,7 @@
      "mid_trend": 70.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 62.9,
     "pre_max_top": 64.7,
@@ -7506,13 +7544,13 @@
     "state_at_peak": "熊市",
     "tier_at_peak": 4.0,
     "days_to_L3": -122,
-    "days_to_L4": 372,
+    "days_to_L4": "未到",
     "days_to_tier3": 0,
     "days_to_tier4": 0,
     "days_to_bear": 0,
-    "bottom60_vs_trough": null,
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 51.2,
-    "tier_le2_after_trough": 1031,
+    "tier_le2_after_trough": "未到",
     "dd_tier_pct": -11.77,
     "dd_bh_pct": -19.35,
     "ret_tier_pct": 8.95,
@@ -7528,7 +7566,7 @@
      "mid_trend": 85.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 56.4,
     "pre_max_top": 62.7,
@@ -7542,9 +7580,9 @@
     "days_to_tier3": 0,
     "days_to_tier4": 0,
     "days_to_bear": 0,
-    "bottom60_vs_trough": null,
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 58.8,
-    "tier_le2_after_trough": 719,
+    "tier_le2_after_trough": "未到",
     "dd_tier_pct": -21.28,
     "dd_bh_pct": -33.72,
     "ret_tier_pct": 11.89,
@@ -7560,7 +7598,7 @@
      "mid_trend": 85.0,
      "top_trigger": 70.8,
      "bottom": 90.0,
-     "systemic": 81.3
+     "systemic": 81.2
     },
     "pre_max_trigger": 70.9,
     "pre_max_top": 76.7,
@@ -7602,11 +7640,11 @@
     "state_at_peak": "牛市",
     "tier_at_peak": 2.0,
     "days_to_L3": 13,
-    "days_to_L4": null,
+    "days_to_L4": "未到",
     "days_to_tier3": 13,
-    "days_to_tier4": 199,
-    "days_to_bear": 199,
-    "bottom60_vs_trough": null,
+    "days_to_tier4": "未到",
+    "days_to_bear": "未到",
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 25.7,
     "tier_le2_after_trough": 72,
     "dd_tier_pct": -7.86,
@@ -7634,13 +7672,13 @@
     "state_at_peak": "牛市",
     "tier_at_peak": 2.0,
     "days_to_L3": -126,
-    "days_to_L4": null,
+    "days_to_L4": "未到",
     "days_to_tier3": 12,
     "days_to_tier4": 50,
     "days_to_bear": 50,
-    "bottom60_vs_trough": null,
+    "bottom60_vs_trough": "未到",
     "max_bottom_near_trough": 50.0,
-    "tier_le2_after_trough": null,
+    "tier_le2_after_trough": "未到",
     "dd_tier_pct": -16.24,
     "dd_bh_pct": -18.76,
     "ret_tier_pct": 6.11,
@@ -7795,6 +7833,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7819,6 +7871,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7843,6 +7909,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7867,6 +7947,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7891,6 +7985,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7915,6 +8023,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7939,6 +8061,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7963,6 +8099,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -7987,6 +8137,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -8011,6 +8175,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -8035,6 +8213,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -8059,6 +8251,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    },
    {
@@ -8083,6 +8289,20 @@
      "max_dd_pct": -40.1,
      "sharpe": 0.53,
      "avg_exposure_pct": 84.28
+    },
+    "state_2000": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
+    },
+    "state_2000_base": {
+     "days": 695,
+     "bear_days": 122,
+     "bear_pct": 17.6,
+     "unknown_days": 0,
+     "first_bear_day": 572
     }
    }
   ]
@@ -8223,7 +8443,7 @@
   },
   "days": 131
  },
- "seconds": 418,
+ "seconds": 428,
  "norgate_breadth": {
   "watchlist": "S&P 500 Current & Past",
   "symbols": 1307,
