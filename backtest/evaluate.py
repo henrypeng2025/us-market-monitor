@@ -55,6 +55,8 @@ def spearman(a: pd.Series, b: pd.Series) -> float | None:
     df = pd.concat([a, b], axis=1).dropna()
     if len(df) < 30:
         return None
+    if df.iloc[:, 0].nunique() < 2 or df.iloc[:, 1].nunique() < 2:
+        return None          # 一边是常数（例如从没出过信号），相关系数没有意义
     r = df.rank()
     return round(float(r.iloc[:, 0].corr(r.iloc[:, 1])), 3)
 

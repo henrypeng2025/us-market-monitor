@@ -147,7 +147,7 @@ def capture(data: Data, start: str = "1990-01-02", end: str | None = None, progr
                         ALT[i, col[iid]] = score_entry({"value": cond[iid]}, ANCHORS[iid])
         trig.append([(c["id"], c["min_level"]) for c in hard_trigger_checks(extra) if c["triggered"]])
         if i % SAMPLE_EVERY == 0 or i == len(dates) - 1:
-            sample[asof] = {k: (compute_reading(k, ind)["score"], compute_reading(k, ind)["coverage"]) for k in READINGS}
+            sample[asof] = {k: (r["score"], r["coverage"]) for k in READINGS for r in [compute_reading(k, ind)]}
         lv = (extra.get("key_levels") or {}).get("^GSPC") or {}
         X[i] = [lv.get("close", np.nan), lv.get("sma200", np.nan),
                 (ind.get("mt_spx200_slope20") or {}).get("value", np.nan),
@@ -156,7 +156,7 @@ def capture(data: Data, start: str = "1990-01-02", end: str | None = None, progr
                 extra.get("vix_close", np.nan), extra.get("spx_drawdown_pct", np.nan),
                 np.nan if active is None else float(active)]
         if progress and (i + 1) % progress == 0:
-            print(f"[capture{label}] {i + 1}/{len(dates)}（{time.time() - t0:.0f} 秒）", flush=True)
+            print(f"      逐日计分{label}：{i + 1}/{len(dates)} 天（{time.time() - t0:.0f} 秒）", flush=True)
     idx = pd.DatetimeIndex(dates)
     to_df = lambda a, cols: pd.DataFrame(a, index=idx, columns=list(cols)).astype(float)  # noqa: E731
     return Capture(S=to_df(S, IIDS), alt=to_df(ALT, IIDS), X=to_df(X, X_COLS), triggers=trig, first_seen=first_seen,

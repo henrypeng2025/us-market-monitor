@@ -50,7 +50,7 @@ def cached_capture(raw: dict, name: str, key: dict, start: str, say) -> bcap.Cap
         except Exception:  # noqa: BLE001
             pass
     data = engine.build_data(raw, "norgate")
-    cap = bcap.capture(data, start=start, label=f" {name}")
+    cap = bcap.capture(data, start=start, label="（正式版）" if name == "norgate" else "（代理版）")
     bdata.CACHE.mkdir(parents=True, exist_ok=True)
     with pkl.open("wb") as f:
         pickle.dump({"key": key, "cap": cap}, f)
