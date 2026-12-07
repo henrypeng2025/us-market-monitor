@@ -250,7 +250,7 @@ def checks(breadth: pd.DataFrame, stats: dict, extras: dict, found: dict, start:
         out.append({"item": "和 Norgate 自己算的 200 日线上方占比核对", "ok": cmp["corr"] >= 0.95 and cmp["mad"] <= 5,
                     "detail": f"代码 {found['breadth200'][0]}，重叠 {cmp['days']} 天，相关系数 {cmp['corr']:.3f}，"
                               f"相差中位数 {cmp['mad']:.1f} 个百分点"})
-    for key, need_from, expected_missing in (("pcr_equity", "1996-12-31", False), ("move", "1995-12-31", False),
+    for key, need_from, expected_missing in (("pcr_equity", "1997-01-31", False), ("move", "2002-12-31", False),
                                              ("vix3m", "2008-06-30", False), ("hy_oas", "1997-12-31", True),
                                              ("ig_oas", "1997-12-31", True)):
         s, hit, label = extras.get(key), found.get(key), LABELS[key]
