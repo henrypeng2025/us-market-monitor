@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-06 14:39 UTC",
+ "generated_utc": "2026-12-07 03:57 UTC",
  "rules_version": "v0.4",
  "variant": "sector_proxy",
  "variant_title": "宽度用行业 ETF 代理",
@@ -247,19 +247,19 @@
      },
      {
       "band": "偏弱",
-      "days": 869,
+      "days": 868,
       "fwd_mean_pct": 0.55,
-      "fwd_median_pct": 1.32,
-      "up_share_pct": 60.18,
-      "fwd_vol_pct": 17.55
+      "fwd_median_pct": 1.31,
+      "up_share_pct": 60.14,
+      "fwd_vol_pct": 17.56
      },
      {
       "band": "下降趋势",
-      "days": 1000,
+      "days": 1001,
       "fwd_mean_pct": 1.38,
-      "fwd_median_pct": 2.1,
-      "up_share_pct": 65.3,
-      "fwd_vol_pct": 25.85
+      "fwd_median_pct": 2.11,
+      "up_share_pct": 65.33,
+      "fwd_vol_pct": 25.84
      }
     ],
     "baseline_200dma": {
@@ -307,19 +307,19 @@
      },
      {
       "band": "偏弱",
-      "days": 285,
-      "fwd_mean_pct": -0.43,
-      "fwd_median_pct": -0.23,
-      "up_share_pct": 48.07,
-      "fwd_vol_pct": 17.41
+      "days": 284,
+      "fwd_mean_pct": -0.44,
+      "fwd_median_pct": -0.24,
+      "up_share_pct": 47.89,
+      "fwd_vol_pct": 17.43
      },
      {
       "band": "下降趋势",
-      "days": 355,
-      "fwd_mean_pct": 0.56,
-      "fwd_median_pct": 1.19,
-      "up_share_pct": 60.56,
-      "fwd_vol_pct": 22.8
+      "days": 356,
+      "fwd_mean_pct": 0.57,
+      "fwd_median_pct": 1.21,
+      "up_share_pct": 60.67,
+      "fwd_vol_pct": 22.77
      }
     ],
     "baseline_200dma": {
