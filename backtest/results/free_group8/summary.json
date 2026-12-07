@@ -1,0 +1,7026 @@
+{
+ "definition": {
+  "start": 0.05,
+  "checkpoints": [
+   "5%",
+   "8%",
+   "10%"
+  ],
+  "deep": "15%",
+  "deep2": "20%",
+  "select_end": "2007-12-31",
+  "n_judge": 15
+ },
+ "base_1990": {
+  "episodes": 51,
+  "by_depth": {
+   "5%–10%": 35,
+   "10%–15%": 5,
+   "15%–20%": 6,
+   "20% 以上": 4
+  },
+  "checkpoints": {
+   "5%": {
+    "reached": 51,
+    "15%": {
+     "n": 50,
+     "deep": 10,
+     "pct": 20.0
+    },
+    "20%": {
+     "n": 50,
+     "deep": 4,
+     "pct": 8.0
+    },
+    "median_further_pct": 2.2
+   },
+   "8%": {
+    "reached": 26,
+    "15%": {
+     "n": 25,
+     "deep": 10,
+     "pct": 40.0
+    },
+    "20%": {
+     "n": 25,
+     "deep": 4,
+     "pct": 16.0
+    },
+    "median_further_pct": 2.4
+   },
+   "10%": {
+    "reached": 16,
+    "15%": {
+     "n": 15,
+     "deep": 10,
+     "pct": 66.7
+    },
+    "20%": {
+     "n": 15,
+     "deep": 4,
+     "pct": 26.7
+    },
+    "median_further_pct": 9.8
+   }
+  },
+  "from": "1990-01-02",
+  "unfinished": 1
+ },
+ "base_1950": {
+  "episodes": 59,
+  "by_depth": {
+   "5%–10%": 41,
+   "10%–15%": 6,
+   "15%–20%": 6,
+   "20% 以上": 5
+  },
+  "checkpoints": {
+   "5%": {
+    "reached": 59,
+    "15%": {
+     "n": 58,
+     "deep": 11,
+     "pct": 19.0
+    },
+    "20%": {
+     "n": 58,
+     "deep": 5,
+     "pct": 8.6
+    },
+    "median_further_pct": 2.3
+   },
+   "8%": {
+    "reached": 29,
+    "15%": {
+     "n": 28,
+     "deep": 11,
+     "pct": 39.3
+    },
+    "20%": {
+     "n": 28,
+     "deep": 5,
+     "pct": 17.9
+    },
+    "median_further_pct": 2.3
+   },
+   "10%": {
+    "reached": 18,
+    "15%": {
+     "n": 17,
+     "deep": 11,
+     "pct": 64.7
+    },
+    "20%": {
+     "n": 17,
+     "deep": 5,
+     "pct": 29.4
+    },
+    "median_further_pct": 9.8
+   }
+  },
+  "from": "1950-01-01",
+  "unfinished": 1,
+  "data_from": "1984-01-03"
+ },
+ "rule_days": {
+  "R1": {
+   "known": 4330,
+   "first": "2009-09-18"
+  },
+  "R2": {
+   "known": 9300,
+   "first": "1990-01-02"
+  },
+  "R3": {
+   "known": 6832,
+   "first": "1999-10-07"
+  },
+  "R4": {
+   "known": 9300,
+   "first": "1990-01-02"
+  },
+  "R5": {
+   "known": 6955,
+   "first": "1990-08-06"
+  }
+ },
+ "judge": {
+  "5%": {
+   "R1": {
+    "n": 25,
+    "deep": 6,
+    "flagged": 15,
+    "flagged_deep": 4,
+    "false": 11,
+    "base_pct": 24.0,
+    "p_flag_pct": 26.7,
+    "p_noflag_pct": 20.0,
+    "hit_pct": 66.7,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 25,
+     "deep": 6,
+     "flagged": 15,
+     "flagged_deep": 4,
+     "false": 11,
+     "base_pct": 24.0,
+     "p_flag_pct": 26.7,
+     "p_noflag_pct": 20.0,
+     "hit_pct": 66.7
+    },
+    "perm_share": 0.5516,
+    "loo_n": 6,
+    "loo_same": 6,
+    "adopt": false
+   },
+   "R2": {
+    "n": 50,
+    "deep": 10,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 20.0,
+    "p_flag_pct": null,
+    "p_noflag_pct": 20.0,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 25,
+     "deep": 4,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 16.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 16.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 24.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 24.0,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 10,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R3": {
+    "n": 34,
+    "deep": 8,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 23.5,
+    "p_flag_pct": null,
+    "p_noflag_pct": 23.5,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 22.2,
+     "p_flag_pct": null,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 24.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 24.0,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 8,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R4": {
+    "n": 50,
+    "deep": 10,
+    "flagged": 5,
+    "flagged_deep": 1,
+    "false": 4,
+    "base_pct": 20.0,
+    "p_flag_pct": 20.0,
+    "p_noflag_pct": 20.0,
+    "hit_pct": 10.0,
+    "select": {
+     "n": 25,
+     "deep": 4,
+     "flagged": 2,
+     "flagged_deep": 0,
+     "false": 2,
+     "base_pct": 16.0,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 17.4,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 6,
+     "flagged": 3,
+     "flagged_deep": 1,
+     "false": 2,
+     "base_pct": 24.0,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 22.7,
+     "hit_pct": 16.7
+    },
+    "perm_share": 0.6994,
+    "loo_n": 10,
+    "loo_same": 9,
+    "adopt": false
+   },
+   "R5": {
+    "n": 36,
+    "deep": 8,
+    "flagged": 5,
+    "flagged_deep": 1,
+    "false": 4,
+    "base_pct": 22.2,
+    "p_flag_pct": 20.0,
+    "p_noflag_pct": 22.6,
+    "hit_pct": 12.5,
+    "select": {
+     "n": 11,
+     "deep": 2,
+     "flagged": 2,
+     "flagged_deep": 0,
+     "false": 2,
+     "base_pct": 18.2,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 6,
+     "flagged": 3,
+     "flagged_deep": 1,
+     "false": 2,
+     "base_pct": 24.0,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 22.7,
+     "hit_pct": 16.7
+    },
+    "perm_share": 0.7274,
+    "loo_n": 8,
+    "loo_same": 0,
+    "adopt": false
+   }
+  },
+  "8%": {
+   "R1": {
+    "n": 14,
+    "deep": 6,
+    "flagged": 12,
+    "flagged_deep": 6,
+    "false": 6,
+    "base_pct": 42.9,
+    "p_flag_pct": 50.0,
+    "p_noflag_pct": 0.0,
+    "hit_pct": 100.0,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 14,
+     "deep": 6,
+     "flagged": 12,
+     "flagged_deep": 6,
+     "false": 6,
+     "base_pct": 42.9,
+     "p_flag_pct": 50.0,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "perm_share": 0.3106,
+    "loo_n": 6,
+    "loo_same": 6,
+    "adopt": false
+   },
+   "R2": {
+    "n": 25,
+    "deep": 10,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 40.0,
+    "p_flag_pct": null,
+    "p_noflag_pct": 40.0,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 11,
+     "deep": 4,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 36.4,
+     "p_flag_pct": null,
+     "p_noflag_pct": 36.4,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 42.9,
+     "p_flag_pct": null,
+     "p_noflag_pct": 42.9,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 10,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R3": {
+    "n": 19,
+    "deep": 8,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 42.1,
+    "p_flag_pct": null,
+    "p_noflag_pct": 42.1,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 5,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 40.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 40.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 42.9,
+     "p_flag_pct": null,
+     "p_noflag_pct": 42.9,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 8,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R4": {
+    "n": 25,
+    "deep": 10,
+    "flagged": 11,
+    "flagged_deep": 6,
+    "false": 5,
+    "base_pct": 40.0,
+    "p_flag_pct": 54.5,
+    "p_noflag_pct": 28.6,
+    "hit_pct": 60.0,
+    "select": {
+     "n": 11,
+     "deep": 4,
+     "flagged": 5,
+     "flagged_deep": 4,
+     "false": 1,
+     "base_pct": 36.4,
+     "p_flag_pct": 80.0,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 6,
+     "flagged": 6,
+     "flagged_deep": 2,
+     "false": 4,
+     "base_pct": 42.9,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 50.0,
+     "hit_pct": 33.3
+    },
+    "perm_share": 0.184,
+    "loo_n": 10,
+    "loo_same": 10,
+    "adopt": false
+   },
+   "R5": {
+    "n": 22,
+    "deep": 10,
+    "flagged": 11,
+    "flagged_deep": 6,
+    "false": 5,
+    "base_pct": 45.5,
+    "p_flag_pct": 54.5,
+    "p_noflag_pct": 36.4,
+    "hit_pct": 60.0,
+    "select": {
+     "n": 8,
+     "deep": 4,
+     "flagged": 5,
+     "flagged_deep": 4,
+     "false": 1,
+     "base_pct": 50.0,
+     "p_flag_pct": 80.0,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 6,
+     "flagged": 6,
+     "flagged_deep": 2,
+     "false": 4,
+     "base_pct": 42.9,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 50.0,
+     "hit_pct": 33.3
+    },
+    "perm_share": 0.3352,
+    "loo_n": 10,
+    "loo_same": 10,
+    "adopt": false
+   }
+  },
+  "10%": {
+   "R1": {
+    "n": 9,
+    "deep": 6,
+    "flagged": 9,
+    "flagged_deep": 6,
+    "false": 3,
+    "base_pct": 66.7,
+    "p_flag_pct": 66.7,
+    "p_noflag_pct": null,
+    "hit_pct": 100.0,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 9,
+     "deep": 6,
+     "flagged": 9,
+     "flagged_deep": 6,
+     "false": 3,
+     "base_pct": 66.7,
+     "p_flag_pct": 66.7,
+     "p_noflag_pct": null,
+     "hit_pct": 100.0
+    },
+    "perm_share": null,
+    "loo_n": 6,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R2": {
+    "n": 15,
+    "deep": 10,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 66.7,
+    "p_flag_pct": null,
+    "p_noflag_pct": 66.7,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 6,
+     "deep": 4,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 66.7,
+     "p_flag_pct": null,
+     "p_noflag_pct": 66.7,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 66.7,
+     "p_flag_pct": null,
+     "p_noflag_pct": 66.7,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 10,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R3": {
+    "n": 11,
+    "deep": 8,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 72.7,
+    "p_flag_pct": null,
+    "p_noflag_pct": 72.7,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 2,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 100.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 100.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 6,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 66.7,
+     "p_flag_pct": null,
+     "p_noflag_pct": 66.7,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 8,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R4": {
+    "n": 15,
+    "deep": 10,
+    "flagged": 8,
+    "flagged_deep": 5,
+    "false": 3,
+    "base_pct": 66.7,
+    "p_flag_pct": 62.5,
+    "p_noflag_pct": 71.4,
+    "hit_pct": 50.0,
+    "select": {
+     "n": 6,
+     "deep": 4,
+     "flagged": 3,
+     "flagged_deep": 2,
+     "false": 1,
+     "base_pct": 66.7,
+     "p_flag_pct": 66.7,
+     "p_noflag_pct": 66.7,
+     "hit_pct": 50.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 6,
+     "flagged": 5,
+     "flagged_deep": 3,
+     "false": 2,
+     "base_pct": 66.7,
+     "p_flag_pct": 60.0,
+     "p_noflag_pct": 75.0,
+     "hit_pct": 50.0
+    },
+    "perm_share": 0.82,
+    "loo_n": 10,
+    "loo_same": 0,
+    "adopt": false
+   },
+   "R5": {
+    "n": 13,
+    "deep": 9,
+    "flagged": 8,
+    "flagged_deep": 5,
+    "false": 3,
+    "base_pct": 69.2,
+    "p_flag_pct": 62.5,
+    "p_noflag_pct": 80.0,
+    "hit_pct": 55.6,
+    "select": {
+     "n": 4,
+     "deep": 3,
+     "flagged": 3,
+     "flagged_deep": 2,
+     "false": 1,
+     "base_pct": 75.0,
+     "p_flag_pct": 66.7,
+     "p_noflag_pct": 100.0,
+     "hit_pct": 66.7
+    },
+    "validate": {
+     "n": 9,
+     "deep": 6,
+     "flagged": 5,
+     "flagged_deep": 3,
+     "false": 2,
+     "base_pct": 66.7,
+     "p_flag_pct": 60.0,
+     "p_noflag_pct": 75.0,
+     "hit_pct": 50.0
+    },
+    "perm_share": 0.9058,
+    "loo_n": 9,
+    "loo_same": 0,
+    "adopt": false
+   }
+  }
+ },
+ "judge20": {
+  "5%": {
+   "R1": {
+    "n": 25,
+    "deep": 2,
+    "flagged": 15,
+    "flagged_deep": 2,
+    "false": 13,
+    "base_pct": 8.0,
+    "p_flag_pct": 13.3,
+    "p_noflag_pct": 0.0,
+    "hit_pct": 100.0,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 15,
+     "flagged_deep": 2,
+     "false": 13,
+     "base_pct": 8.0,
+     "p_flag_pct": 13.3,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "perm_share": null,
+    "loo_n": 2,
+    "loo_same": 2,
+    "adopt": null
+   },
+   "R2": {
+    "n": 50,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 8.0,
+    "p_flag_pct": null,
+    "p_noflag_pct": 8.0,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 8.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 8.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 8.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 8.0,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R3": {
+    "n": 34,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 11.8,
+    "p_flag_pct": null,
+    "p_noflag_pct": 11.8,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 22.2,
+     "p_flag_pct": null,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 8.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 8.0,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R4": {
+    "n": 50,
+    "deep": 4,
+    "flagged": 5,
+    "flagged_deep": 0,
+    "false": 5,
+    "base_pct": 8.0,
+    "p_flag_pct": 0.0,
+    "p_noflag_pct": 8.9,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 2,
+     "flagged_deep": 0,
+     "false": 2,
+     "base_pct": 8.0,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 8.7,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 3,
+     "flagged_deep": 0,
+     "false": 3,
+     "base_pct": 8.0,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 9.1,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R5": {
+    "n": 36,
+    "deep": 4,
+    "flagged": 5,
+    "flagged_deep": 0,
+    "false": 5,
+    "base_pct": 11.1,
+    "p_flag_pct": 0.0,
+    "p_noflag_pct": 12.9,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 11,
+     "deep": 2,
+     "flagged": 2,
+     "flagged_deep": 0,
+     "false": 2,
+     "base_pct": 18.2,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 25,
+     "deep": 2,
+     "flagged": 3,
+     "flagged_deep": 0,
+     "false": 3,
+     "base_pct": 8.0,
+     "p_flag_pct": 0.0,
+     "p_noflag_pct": 9.1,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   }
+  },
+  "8%": {
+   "R1": {
+    "n": 14,
+    "deep": 2,
+    "flagged": 12,
+    "flagged_deep": 2,
+    "false": 10,
+    "base_pct": 14.3,
+    "p_flag_pct": 16.7,
+    "p_noflag_pct": 0.0,
+    "hit_pct": 100.0,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 14,
+     "deep": 2,
+     "flagged": 12,
+     "flagged_deep": 2,
+     "false": 10,
+     "base_pct": 14.3,
+     "p_flag_pct": 16.7,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "perm_share": null,
+    "loo_n": 2,
+    "loo_same": 2,
+    "adopt": null
+   },
+   "R2": {
+    "n": 25,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 16.0,
+    "p_flag_pct": null,
+    "p_noflag_pct": 16.0,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 11,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 18.2,
+     "p_flag_pct": null,
+     "p_noflag_pct": 18.2,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 14.3,
+     "p_flag_pct": null,
+     "p_noflag_pct": 14.3,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R3": {
+    "n": 19,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 21.1,
+    "p_flag_pct": null,
+    "p_noflag_pct": 21.1,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 5,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 40.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 40.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 14.3,
+     "p_flag_pct": null,
+     "p_noflag_pct": 14.3,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R4": {
+    "n": 25,
+    "deep": 4,
+    "flagged": 11,
+    "flagged_deep": 3,
+    "false": 8,
+    "base_pct": 16.0,
+    "p_flag_pct": 27.3,
+    "p_noflag_pct": 7.1,
+    "hit_pct": 75.0,
+    "select": {
+     "n": 11,
+     "deep": 2,
+     "flagged": 5,
+     "flagged_deep": 2,
+     "false": 3,
+     "base_pct": 18.2,
+     "p_flag_pct": 40.0,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 2,
+     "flagged": 6,
+     "flagged_deep": 1,
+     "false": 5,
+     "base_pct": 14.3,
+     "p_flag_pct": 16.7,
+     "p_noflag_pct": 12.5,
+     "hit_pct": 50.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 4,
+    "adopt": null
+   },
+   "R5": {
+    "n": 22,
+    "deep": 4,
+    "flagged": 11,
+    "flagged_deep": 3,
+    "false": 8,
+    "base_pct": 18.2,
+    "p_flag_pct": 27.3,
+    "p_noflag_pct": 9.1,
+    "hit_pct": 75.0,
+    "select": {
+     "n": 8,
+     "deep": 2,
+     "flagged": 5,
+     "flagged_deep": 2,
+     "false": 3,
+     "base_pct": 25.0,
+     "p_flag_pct": 40.0,
+     "p_noflag_pct": 0.0,
+     "hit_pct": 100.0
+    },
+    "validate": {
+     "n": 14,
+     "deep": 2,
+     "flagged": 6,
+     "flagged_deep": 1,
+     "false": 5,
+     "base_pct": 14.3,
+     "p_flag_pct": 16.7,
+     "p_noflag_pct": 12.5,
+     "hit_pct": 50.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 4,
+    "adopt": null
+   }
+  },
+  "10%": {
+   "R1": {
+    "n": 9,
+    "deep": 2,
+    "flagged": 9,
+    "flagged_deep": 2,
+    "false": 7,
+    "base_pct": 22.2,
+    "p_flag_pct": 22.2,
+    "p_noflag_pct": null,
+    "hit_pct": 100.0,
+    "select": {
+     "n": 0,
+     "deep": 0,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": null,
+     "p_flag_pct": null,
+     "p_noflag_pct": null,
+     "hit_pct": null
+    },
+    "validate": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 9,
+     "flagged_deep": 2,
+     "false": 7,
+     "base_pct": 22.2,
+     "p_flag_pct": 22.2,
+     "p_noflag_pct": null,
+     "hit_pct": 100.0
+    },
+    "perm_share": null,
+    "loo_n": 2,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R2": {
+    "n": 15,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 26.7,
+    "p_flag_pct": null,
+    "p_noflag_pct": 26.7,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 6,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 33.3,
+     "p_flag_pct": null,
+     "p_noflag_pct": 33.3,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 22.2,
+     "p_flag_pct": null,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R3": {
+    "n": 11,
+    "deep": 4,
+    "flagged": 0,
+    "flagged_deep": 0,
+    "false": 0,
+    "base_pct": 36.4,
+    "p_flag_pct": null,
+    "p_noflag_pct": 36.4,
+    "hit_pct": 0.0,
+    "select": {
+     "n": 2,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 100.0,
+     "p_flag_pct": null,
+     "p_noflag_pct": 100.0,
+     "hit_pct": 0.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 0,
+     "flagged_deep": 0,
+     "false": 0,
+     "base_pct": 22.2,
+     "p_flag_pct": null,
+     "p_noflag_pct": 22.2,
+     "hit_pct": 0.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   },
+   "R4": {
+    "n": 15,
+    "deep": 4,
+    "flagged": 8,
+    "flagged_deep": 2,
+    "false": 6,
+    "base_pct": 26.7,
+    "p_flag_pct": 25.0,
+    "p_noflag_pct": 28.6,
+    "hit_pct": 50.0,
+    "select": {
+     "n": 6,
+     "deep": 2,
+     "flagged": 3,
+     "flagged_deep": 1,
+     "false": 2,
+     "base_pct": 33.3,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 33.3,
+     "hit_pct": 50.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 5,
+     "flagged_deep": 1,
+     "false": 4,
+     "base_pct": 22.2,
+     "p_flag_pct": 20.0,
+     "p_noflag_pct": 25.0,
+     "hit_pct": 50.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 2,
+    "adopt": null
+   },
+   "R5": {
+    "n": 13,
+    "deep": 4,
+    "flagged": 8,
+    "flagged_deep": 2,
+    "false": 6,
+    "base_pct": 30.8,
+    "p_flag_pct": 25.0,
+    "p_noflag_pct": 40.0,
+    "hit_pct": 50.0,
+    "select": {
+     "n": 4,
+     "deep": 2,
+     "flagged": 3,
+     "flagged_deep": 1,
+     "false": 2,
+     "base_pct": 50.0,
+     "p_flag_pct": 33.3,
+     "p_noflag_pct": 100.0,
+     "hit_pct": 50.0
+    },
+    "validate": {
+     "n": 9,
+     "deep": 2,
+     "flagged": 5,
+     "flagged_deep": 1,
+     "false": 4,
+     "base_pct": 22.2,
+     "p_flag_pct": 20.0,
+     "p_noflag_pct": 25.0,
+     "hit_pct": 50.0
+    },
+    "perm_share": null,
+    "loo_n": 4,
+    "loo_same": 0,
+    "adopt": null
+   }
+  }
+ },
+ "path": {
+  "5%": {
+   "R1": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 6,
+    "deep_median_depth_at_alert_pct": 6.5,
+    "deep_median_further_pct": 14.2,
+    "shallow_n": 40,
+    "shallow_alerted": 15,
+    "shallow_median_depth_at_alert_pct": 6.0,
+    "shallow_median_rebound_pct": 6.9
+   },
+   "R2": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 14.3,
+    "deep_median_further_pct": 7.2,
+    "shallow_n": 40,
+    "shallow_alerted": 1,
+    "shallow_median_depth_at_alert_pct": 6.9,
+    "shallow_median_rebound_pct": 7.5
+   },
+   "R3": {
+    "deep_n": 10,
+    "deep_alerted": 7,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 15.0,
+    "deep_median_further_pct": 7.7,
+    "shallow_n": 40,
+    "shallow_alerted": 2,
+    "shallow_median_depth_at_alert_pct": 7.6,
+    "shallow_median_rebound_pct": 8.4
+   },
+   "R4": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 9,
+    "deep_median_depth_at_alert_pct": 10.4,
+    "deep_median_further_pct": 11.2,
+    "shallow_n": 40,
+    "shallow_alerted": 9,
+    "shallow_median_depth_at_alert_pct": 8.7,
+    "shallow_median_rebound_pct": 10.2
+   },
+   "R5": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 10,
+    "deep_median_depth_at_alert_pct": 10.4,
+    "deep_median_further_pct": 11.2,
+    "shallow_n": 40,
+    "shallow_alerted": 10,
+    "shallow_median_depth_at_alert_pct": 8.1,
+    "shallow_median_rebound_pct": 9.3
+   }
+  },
+  "8%": {
+   "R1": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 6,
+    "deep_median_depth_at_alert_pct": 8.7,
+    "deep_median_further_pct": 11.9,
+    "shallow_n": 15,
+    "shallow_alerted": 8,
+    "shallow_median_depth_at_alert_pct": 9.3,
+    "shallow_median_rebound_pct": 10.8
+   },
+   "R2": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 14.3,
+    "deep_median_further_pct": 7.2,
+    "shallow_n": 15,
+    "shallow_alerted": 0,
+    "shallow_median_depth_at_alert_pct": null,
+    "shallow_median_rebound_pct": null
+   },
+   "R3": {
+    "deep_n": 10,
+    "deep_alerted": 7,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 15.0,
+    "deep_median_further_pct": 7.7,
+    "shallow_n": 15,
+    "shallow_alerted": 1,
+    "shallow_median_depth_at_alert_pct": 9.8,
+    "shallow_median_rebound_pct": 10.9
+   },
+   "R4": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 9,
+    "deep_median_depth_at_alert_pct": 10.4,
+    "deep_median_further_pct": 11.2,
+    "shallow_n": 15,
+    "shallow_alerted": 7,
+    "shallow_median_depth_at_alert_pct": 9.4,
+    "shallow_median_rebound_pct": 10.7
+   },
+   "R5": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 10,
+    "deep_median_depth_at_alert_pct": 10.4,
+    "deep_median_further_pct": 11.2,
+    "shallow_n": 15,
+    "shallow_alerted": 7,
+    "shallow_median_depth_at_alert_pct": 9.4,
+    "shallow_median_rebound_pct": 10.7
+   }
+  },
+  "10%": {
+   "R1": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 6,
+    "deep_median_depth_at_alert_pct": 11.1,
+    "deep_median_further_pct": 10.2,
+    "shallow_n": 5,
+    "shallow_alerted": 3,
+    "shallow_median_depth_at_alert_pct": 10.3,
+    "shallow_median_rebound_pct": 11.6
+   },
+   "R2": {
+    "deep_n": 10,
+    "deep_alerted": 6,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 14.3,
+    "deep_median_further_pct": 6.6,
+    "shallow_n": 5,
+    "shallow_alerted": 0,
+    "shallow_median_depth_at_alert_pct": null,
+    "shallow_median_rebound_pct": null
+   },
+   "R3": {
+    "deep_n": 10,
+    "deep_alerted": 7,
+    "deep_alerted_early": 4,
+    "deep_median_depth_at_alert_pct": 15.0,
+    "deep_median_further_pct": 7.7,
+    "shallow_n": 5,
+    "shallow_alerted": 1,
+    "shallow_median_depth_at_alert_pct": 11.7,
+    "shallow_median_rebound_pct": 13.2
+   },
+   "R4": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 8,
+    "deep_median_depth_at_alert_pct": 12.0,
+    "deep_median_further_pct": 9.2,
+    "shallow_n": 5,
+    "shallow_alerted": 3,
+    "shallow_median_depth_at_alert_pct": 10.8,
+    "shallow_median_rebound_pct": 12.2
+   },
+   "R5": {
+    "deep_n": 10,
+    "deep_alerted": 10,
+    "deep_alerted_early": 10,
+    "deep_median_depth_at_alert_pct": 12.0,
+    "deep_median_further_pct": 9.2,
+    "shallow_n": 5,
+    "shallow_alerted": 3,
+    "shallow_median_depth_at_alert_pct": 10.8,
+    "shallow_median_rebound_pct": 12.2
+   }
+  }
+ },
+ "sim_need": 0.95,
+ "sim_m": 1,
+ "sim": [
+  {
+   "rule": "R1",
+   "k": "5%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.98,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.49,
+     "vol_pct": 17.68,
+     "calmar": 0.18,
+     "avg_exposure_pct": 97.5,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.72,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.52,
+     "vol_pct": 18.27,
+     "calmar": 0.19,
+     "avg_exposure_pct": 95.53,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.2,
+    "deep_n": 9,
+    "shallow_cost_pp": -20.4,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.6
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.15,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.72,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.42,
+     "changes_per_year": 1.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.24,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.47,
+     "vol_pct": 16.57,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.07,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -0.2,
+    "shallow_cost_pp": -0.6
+   },
+   "alert_days": 1064,
+   "alert_pct": 11.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "5%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.3,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.97,
+     "calmar": 0.17,
+     "avg_exposure_pct": 95.0,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 8.52,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 17.02,
+     "calmar": 0.16,
+     "avg_exposure_pct": 91.06,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -40.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.67,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.44,
+     "vol_pct": 16.43,
+     "calmar": 0.16,
+     "avg_exposure_pct": 88.24,
+     "changes_per_year": 1.9
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.39,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.43,
+     "vol_pct": 16.04,
+     "calmar": 0.14,
+     "avg_exposure_pct": 78.97,
+     "changes_per_year": 3.4
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -3.4,
+    "shallow_cost_pp": -11.8
+   },
+   "alert_days": 1064,
+   "alert_pct": 11.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "5%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 8.6,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.43,
+     "vol_pct": 16.45,
+     "calmar": 0.16,
+     "avg_exposure_pct": 92.51,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 7.27,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.43,
+     "vol_pct": 16.07,
+     "calmar": 0.14,
+     "avg_exposure_pct": 86.59,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.1,
+    "deep_n": 9,
+    "shallow_cost_pp": -60.9,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.7
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 7.96,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.4,
+     "vol_pct": 15.89,
+     "calmar": 0.14,
+     "avg_exposure_pct": 85.75,
+     "changes_per_year": 2.7
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 6.15,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.38,
+     "vol_pct": 15.03,
+     "calmar": 0.12,
+     "avg_exposure_pct": 74.5,
+     "changes_per_year": 4.9
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -4.1,
+    "shallow_cost_pp": -32.3
+   },
+   "alert_days": 1064,
+   "alert_pct": 11.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "5%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.69,
+     "max_dd_pct": -49.04,
+     "sharpe": 0.52,
+     "vol_pct": 17.68,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.56,
+     "changes_per_year": 1.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.43,
+     "max_dd_pct": -46.62,
+     "sharpe": 0.45,
+     "vol_pct": 16.56,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.83,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.9,
+     "max_dd_pct": -45.27,
+     "sharpe": 0.57,
+     "vol_pct": 18.52,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.34,
+     "changes_per_year": 1.4
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.7,
+    "deep_n": 9,
+    "shallow_cost_pp": -0.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.5,
+     "max_dd_pct": -49.04,
+     "sharpe": 0.49,
+     "vol_pct": 15.92,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.33,
+     "changes_per_year": 2.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.77,
+     "max_dd_pct": -45.27,
+     "sharpe": 0.53,
+     "vol_pct": 15.4,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.05,
+     "changes_per_year": 3.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 7.0,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 632,
+   "alert_pct": 6.8,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "5%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.73,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.54,
+     "vol_pct": 16.97,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.11,
+     "changes_per_year": 1.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.54,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.46,
+     "vol_pct": 16.28,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.67,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.88,
+     "max_dd_pct": -38.21,
+     "sharpe": 0.6,
+     "vol_pct": 17.51,
+     "calmar": 0.28,
+     "avg_exposure_pct": 96.67,
+     "changes_per_year": 1.4
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.0,
+    "deep_n": 9,
+    "shallow_cost_pp": -1.3,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.74,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.52,
+     "vol_pct": 15.23,
+     "calmar": 0.21,
+     "avg_exposure_pct": 87.02,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 9.11,
+     "max_dd_pct": -38.21,
+     "sharpe": 0.58,
+     "vol_pct": 14.35,
+     "calmar": 0.24,
+     "avg_exposure_pct": 78.62,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.6,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 632,
+   "alert_pct": 6.8,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "5%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.74,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.55,
+     "vol_pct": 16.45,
+     "calmar": 0.24,
+     "avg_exposure_pct": 95.67,
+     "changes_per_year": 1.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.64,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.47,
+     "vol_pct": 16.07,
+     "calmar": 0.24,
+     "avg_exposure_pct": 96.5,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.81,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.61,
+     "vol_pct": 16.75,
+     "calmar": 0.35,
+     "avg_exposure_pct": 95.01,
+     "changes_per_year": 1.4
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -2.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.74,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.54,
+     "vol_pct": 14.64,
+     "calmar": 0.22,
+     "avg_exposure_pct": 85.58,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 9.04,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.61,
+     "vol_pct": 13.41,
+     "calmar": 0.29,
+     "avg_exposure_pct": 76.96,
+     "changes_per_year": 3.8
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.1,
+    "shallow_cost_pp": -0.0
+   },
+   "alert_days": 632,
+   "alert_pct": 6.8,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "5%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.44,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.51,
+     "vol_pct": 17.38,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.61,
+     "changes_per_year": 1.7
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.49,
+     "max_dd_pct": -44.37,
+     "sharpe": 0.46,
+     "vol_pct": 16.22,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.1,
+     "changes_per_year": 0.9
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.4,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.55,
+     "vol_pct": 18.25,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.22,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -2.1,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.43,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.49,
+     "vol_pct": 15.77,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.02,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.6,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.52,
+     "vol_pct": 15.42,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.07,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 6.3,
+    "shallow_cost_pp": -0.9
+   },
+   "alert_days": 1020,
+   "alert_pct": 11.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "5%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.21,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.52,
+     "vol_pct": 16.41,
+     "calmar": 0.23,
+     "avg_exposure_pct": 95.21,
+     "changes_per_year": 1.7
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.65,
+     "max_dd_pct": -41.22,
+     "sharpe": 0.48,
+     "vol_pct": 15.66,
+     "calmar": 0.26,
+     "avg_exposure_pct": 96.2,
+     "changes_per_year": 0.9
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.87,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.56,
+     "vol_pct": 16.98,
+     "calmar": 0.25,
+     "avg_exposure_pct": 94.43,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -11.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -4.1,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.42,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.51,
+     "vol_pct": 14.92,
+     "calmar": 0.21,
+     "avg_exposure_pct": 86.19,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.47,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.54,
+     "vol_pct": 14.31,
+     "calmar": 0.21,
+     "avg_exposure_pct": 78.29,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 5.2,
+    "shallow_cost_pp": -1.9
+   },
+   "alert_days": 1020,
+   "alert_pct": 11.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "5%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.94,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.52,
+     "vol_pct": 15.68,
+     "calmar": 0.26,
+     "avg_exposure_pct": 92.82,
+     "changes_per_year": 1.7
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.77,
+     "max_dd_pct": -38.08,
+     "sharpe": 0.5,
+     "vol_pct": 15.24,
+     "calmar": 0.28,
+     "avg_exposure_pct": 94.3,
+     "changes_per_year": 0.9
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.28,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.55,
+     "vol_pct": 16.02,
+     "calmar": 0.27,
+     "avg_exposure_pct": 91.65,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -18.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -6.3,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.15,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.51,
+     "vol_pct": 14.11,
+     "calmar": 0.24,
+     "avg_exposure_pct": 83.79,
+     "changes_per_year": 2.8
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.88,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.53,
+     "vol_pct": 13.15,
+     "calmar": 0.23,
+     "avg_exposure_pct": 75.5,
+     "changes_per_year": 4.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -2.2,
+    "shallow_cost_pp": -4.0
+   },
+   "alert_days": 1020,
+   "alert_pct": 11.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "5%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.14,
+     "max_dd_pct": -50.51,
+     "sharpe": 0.51,
+     "vol_pct": 16.91,
+     "calmar": 0.2,
+     "avg_exposure_pct": 97.06,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.71,
+     "max_dd_pct": -47.35,
+     "sharpe": 0.42,
+     "vol_pct": 15.79,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.31,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.47,
+     "max_dd_pct": -46.63,
+     "sharpe": 0.57,
+     "vol_pct": 17.74,
+     "calmar": 0.22,
+     "avg_exposure_pct": 96.87,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -0.7,
+    "deep_n": 9,
+    "shallow_cost_pp": -13.4,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.4
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.13,
+     "max_dd_pct": -50.51,
+     "sharpe": 0.48,
+     "vol_pct": 15.64,
+     "calmar": 0.18,
+     "avg_exposure_pct": 87.8,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.67,
+     "max_dd_pct": -46.63,
+     "sharpe": 0.52,
+     "vol_pct": 15.52,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.29,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 2.8,
+    "shallow_cost_pp": -4.9
+   },
+   "alert_days": 1344,
+   "alert_pct": 14.5,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "5%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.59,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.51,
+     "vol_pct": 15.51,
+     "calmar": 0.2,
+     "avg_exposure_pct": 94.13,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.08,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.4,
+     "vol_pct": 14.86,
+     "calmar": 0.19,
+     "avg_exposure_pct": 94.62,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.0,
+     "max_dd_pct": -41.64,
+     "sharpe": 0.59,
+     "vol_pct": 16.0,
+     "calmar": 0.24,
+     "avg_exposure_pct": 93.73,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -2.7,
+    "deep_n": 9,
+    "shallow_cost_pp": -26.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.8
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.76,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.48,
+     "vol_pct": 14.54,
+     "calmar": 0.18,
+     "avg_exposure_pct": 85.64,
+     "changes_per_year": 2.8
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.51,
+     "max_dd_pct": -41.64,
+     "sharpe": 0.54,
+     "vol_pct": 14.29,
+     "calmar": 0.2,
+     "avg_exposure_pct": 78.56,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 3.7,
+    "shallow_cost_pp": -15.8
+   },
+   "alert_days": 1344,
+   "alert_pct": 14.5,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "5%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 8.98,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.49,
+     "vol_pct": 14.43,
+     "calmar": 0.18,
+     "avg_exposure_pct": 91.19,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 8.4,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.37,
+     "vol_pct": 14.16,
+     "calmar": 0.17,
+     "avg_exposure_pct": 91.94,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.43,
+     "max_dd_pct": -36.59,
+     "sharpe": 0.59,
+     "vol_pct": 14.64,
+     "calmar": 0.26,
+     "avg_exposure_pct": 90.6,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -39.9,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.15,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.47,
+     "vol_pct": 13.38,
+     "calmar": 0.17,
+     "avg_exposure_pct": 82.71,
+     "changes_per_year": 3.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.96,
+     "max_dd_pct": -36.59,
+     "sharpe": 0.55,
+     "vol_pct": 12.74,
+     "calmar": 0.22,
+     "avg_exposure_pct": 75.42,
+     "changes_per_year": 4.4
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 0.1,
+    "shallow_cost_pp": -29.1
+   },
+   "alert_days": 1344,
+   "alert_pct": 14.5,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "5%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -49.05,
+     "sharpe": 0.52,
+     "vol_pct": 16.67,
+     "calmar": 0.21,
+     "avg_exposure_pct": 96.08,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.21,
+     "max_dd_pct": -43.81,
+     "sharpe": 0.46,
+     "vol_pct": 15.58,
+     "calmar": 0.23,
+     "avg_exposure_pct": 96.45,
+     "changes_per_year": 1.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.39,
+     "max_dd_pct": -45.05,
+     "sharpe": 0.57,
+     "vol_pct": 17.48,
+     "calmar": 0.23,
+     "avg_exposure_pct": 95.8,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 3.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -15.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.4
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.38,
+     "max_dd_pct": -49.05,
+     "sharpe": 0.5,
+     "vol_pct": 15.47,
+     "calmar": 0.19,
+     "avg_exposure_pct": 87.23,
+     "changes_per_year": 2.6
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.72,
+     "max_dd_pct": -45.05,
+     "sharpe": 0.53,
+     "vol_pct": 15.39,
+     "calmar": 0.19,
+     "avg_exposure_pct": 79.96,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 8.8,
+    "shallow_cost_pp": -5.8
+   },
+   "alert_days": 1762,
+   "alert_pct": 18.9,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "5%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.93,
+     "max_dd_pct": -43.3,
+     "sharpe": 0.54,
+     "vol_pct": 15.04,
+     "calmar": 0.23,
+     "avg_exposure_pct": 92.17,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.06,
+     "max_dd_pct": -40.12,
+     "sharpe": 0.47,
+     "vol_pct": 14.46,
+     "calmar": 0.25,
+     "avg_exposure_pct": 92.9,
+     "changes_per_year": 1.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.82,
+     "max_dd_pct": -38.18,
+     "sharpe": 0.59,
+     "vol_pct": 15.48,
+     "calmar": 0.26,
+     "avg_exposure_pct": 91.59,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 6.5,
+    "deep_n": 9,
+    "shallow_cost_pp": -30.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.9
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.16,
+     "max_dd_pct": -43.3,
+     "sharpe": 0.51,
+     "vol_pct": 14.17,
+     "calmar": 0.21,
+     "avg_exposure_pct": 84.28,
+     "changes_per_year": 3.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.46,
+     "max_dd_pct": -38.18,
+     "sharpe": 0.55,
+     "vol_pct": 13.94,
+     "calmar": 0.22,
+     "avg_exposure_pct": 77.48,
+     "changes_per_year": 4.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.0,
+    "shallow_cost_pp": -16.6
+   },
+   "alert_days": 1762,
+   "alert_pct": 18.9,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "5%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.46,
+     "max_dd_pct": -37.39,
+     "sharpe": 0.54,
+     "vol_pct": 13.76,
+     "calmar": 0.25,
+     "avg_exposure_pct": 88.25,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.86,
+     "max_dd_pct": -36.46,
+     "sharpe": 0.48,
+     "vol_pct": 13.61,
+     "calmar": 0.27,
+     "avg_exposure_pct": 89.35,
+     "changes_per_year": 1.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.15,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.6,
+     "vol_pct": 13.88,
+     "calmar": 0.3,
+     "avg_exposure_pct": 87.39,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 7.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -44.8,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.3
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.7,
+     "max_dd_pct": -37.39,
+     "sharpe": 0.52,
+     "vol_pct": 12.8,
+     "calmar": 0.23,
+     "avg_exposure_pct": 80.36,
+     "changes_per_year": 3.6
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.8,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.56,
+     "vol_pct": 12.13,
+     "calmar": 0.25,
+     "avg_exposure_pct": 73.27,
+     "changes_per_year": 5.0
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.9,
+    "shallow_cost_pp": -31.6
+   },
+   "alert_days": 1762,
+   "alert_pct": 18.9,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "8%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.06,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.49,
+     "vol_pct": 17.77,
+     "calmar": 0.18,
+     "avg_exposure_pct": 97.99,
+     "changes_per_year": 1.4
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.86,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.52,
+     "vol_pct": 18.42,
+     "calmar": 0.19,
+     "avg_exposure_pct": 96.4,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -2.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -14.3,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.4
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.16,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.72,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.47,
+     "changes_per_year": 1.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.27,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.58,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.15,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -0.2,
+    "shallow_cost_pp": -0.1
+   },
+   "alert_days": 857,
+   "alert_pct": 9.2,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "8%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.47,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.47,
+     "vol_pct": 17.14,
+     "calmar": 0.17,
+     "avg_exposure_pct": 95.98,
+     "changes_per_year": 1.4
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 8.81,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.49,
+     "vol_pct": 17.32,
+     "calmar": 0.17,
+     "avg_exposure_pct": 92.8,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.5,
+    "deep_n": 9,
+    "shallow_cost_pp": -28.5,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.8
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.7,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.44,
+     "vol_pct": 16.47,
+     "calmar": 0.16,
+     "avg_exposure_pct": 88.54,
+     "changes_per_year": 1.9
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.45,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.44,
+     "vol_pct": 16.12,
+     "calmar": 0.14,
+     "avg_exposure_pct": 79.49,
+     "changes_per_year": 3.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -4.8,
+    "shallow_cost_pp": -9.3
+   },
+   "alert_days": 857,
+   "alert_pct": 9.2,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "8%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 8.85,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.44,
+     "vol_pct": 16.67,
+     "calmar": 0.16,
+     "avg_exposure_pct": 93.96,
+     "changes_per_year": 1.4
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 7.71,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.45,
+     "vol_pct": 16.48,
+     "calmar": 0.15,
+     "avg_exposure_pct": 89.2,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -9.5,
+    "deep_n": 9,
+    "shallow_cost_pp": -42.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.09,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.41,
+     "vol_pct": 15.99,
+     "calmar": 0.15,
+     "avg_exposure_pct": 86.52,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 6.37,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.39,
+     "vol_pct": 15.22,
+     "calmar": 0.12,
+     "avg_exposure_pct": 75.89,
+     "changes_per_year": 4.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -9.0,
+    "shallow_cost_pp": -23.6
+   },
+   "alert_days": 857,
+   "alert_pct": 9.2,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "8%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.71,
+     "max_dd_pct": -49.04,
+     "sharpe": 0.52,
+     "vol_pct": 17.69,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.59,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.43,
+     "max_dd_pct": -46.62,
+     "sharpe": 0.45,
+     "vol_pct": 16.56,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.83,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.94,
+     "max_dd_pct": -45.27,
+     "sharpe": 0.58,
+     "vol_pct": 18.53,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.4,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.7,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.5,
+     "max_dd_pct": -49.04,
+     "sharpe": 0.49,
+     "vol_pct": 15.92,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.33,
+     "changes_per_year": 2.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.77,
+     "max_dd_pct": -45.27,
+     "sharpe": 0.53,
+     "vol_pct": 15.4,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.05,
+     "changes_per_year": 3.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 7.0,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 617,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "8%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.78,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.54,
+     "vol_pct": 16.98,
+     "calmar": 0.24,
+     "avg_exposure_pct": 97.18,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.54,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.46,
+     "vol_pct": 16.28,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.67,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.96,
+     "max_dd_pct": -38.21,
+     "sharpe": 0.6,
+     "vol_pct": 17.53,
+     "calmar": 0.29,
+     "avg_exposure_pct": 96.8,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.0,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.74,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.52,
+     "vol_pct": 15.23,
+     "calmar": 0.21,
+     "avg_exposure_pct": 87.02,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 9.11,
+     "max_dd_pct": -38.21,
+     "sharpe": 0.58,
+     "vol_pct": 14.35,
+     "calmar": 0.24,
+     "avg_exposure_pct": 78.62,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.6,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 617,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "8%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.8,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.55,
+     "vol_pct": 16.46,
+     "calmar": 0.24,
+     "avg_exposure_pct": 95.77,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.64,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.47,
+     "vol_pct": 16.07,
+     "calmar": 0.24,
+     "avg_exposure_pct": 96.5,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.93,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.62,
+     "vol_pct": 16.77,
+     "calmar": 0.35,
+     "avg_exposure_pct": 95.2,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.9,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.76,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.54,
+     "vol_pct": 14.64,
+     "calmar": 0.22,
+     "avg_exposure_pct": 85.61,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 9.08,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.61,
+     "vol_pct": 13.41,
+     "calmar": 0.29,
+     "avg_exposure_pct": 77.02,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.1,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 617,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "8%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.44,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.51,
+     "vol_pct": 17.39,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.69,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.56,
+     "max_dd_pct": -44.37,
+     "sharpe": 0.46,
+     "vol_pct": 16.22,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.2,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.36,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.55,
+     "vol_pct": 18.26,
+     "calmar": 0.22,
+     "avg_exposure_pct": 97.29,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -1.9,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.46,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.49,
+     "vol_pct": 15.78,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.06,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.6,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.52,
+     "vol_pct": 15.42,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.07,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 6.3,
+    "shallow_cost_pp": -0.1
+   },
+   "alert_days": 985,
+   "alert_pct": 10.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "8%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.23,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.52,
+     "vol_pct": 16.43,
+     "calmar": 0.23,
+     "avg_exposure_pct": 95.38,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.78,
+     "max_dd_pct": -41.22,
+     "sharpe": 0.49,
+     "vol_pct": 15.67,
+     "calmar": 0.26,
+     "avg_exposure_pct": 96.39,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.79,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.55,
+     "vol_pct": 17.0,
+     "calmar": 0.24,
+     "avg_exposure_pct": 94.57,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -11.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -3.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.46,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.51,
+     "vol_pct": 14.93,
+     "calmar": 0.21,
+     "avg_exposure_pct": 86.31,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.43,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.54,
+     "vol_pct": 14.32,
+     "calmar": 0.21,
+     "avg_exposure_pct": 78.36,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 5.2,
+    "shallow_cost_pp": -0.8
+   },
+   "alert_days": 985,
+   "alert_pct": 10.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "8%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.96,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.52,
+     "vol_pct": 15.7,
+     "calmar": 0.26,
+     "avg_exposure_pct": 93.06,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.97,
+     "max_dd_pct": -38.08,
+     "sharpe": 0.51,
+     "vol_pct": 15.26,
+     "calmar": 0.29,
+     "avg_exposure_pct": 94.59,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.16,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.54,
+     "vol_pct": 16.05,
+     "calmar": 0.27,
+     "avg_exposure_pct": 91.86,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -18.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -5.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.19,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.52,
+     "vol_pct": 14.13,
+     "calmar": 0.24,
+     "avg_exposure_pct": 84.0,
+     "changes_per_year": 2.7
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.81,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.53,
+     "vol_pct": 13.17,
+     "calmar": 0.23,
+     "avg_exposure_pct": 75.64,
+     "changes_per_year": 4.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -2.2,
+    "shallow_cost_pp": -2.7
+   },
+   "alert_days": 985,
+   "alert_pct": 10.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "8%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.18,
+     "max_dd_pct": -50.51,
+     "sharpe": 0.51,
+     "vol_pct": 16.93,
+     "calmar": 0.2,
+     "avg_exposure_pct": 97.15,
+     "changes_per_year": 1.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.78,
+     "max_dd_pct": -47.35,
+     "sharpe": 0.43,
+     "vol_pct": 15.82,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.43,
+     "changes_per_year": 1.4
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.5,
+     "max_dd_pct": -46.63,
+     "sharpe": 0.57,
+     "vol_pct": 17.76,
+     "calmar": 0.23,
+     "avg_exposure_pct": 96.92,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -1.0,
+    "deep_n": 9,
+    "shallow_cost_pp": -11.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.3
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.16,
+     "max_dd_pct": -50.51,
+     "sharpe": 0.48,
+     "vol_pct": 15.65,
+     "calmar": 0.18,
+     "avg_exposure_pct": 87.85,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.67,
+     "max_dd_pct": -46.63,
+     "sharpe": 0.52,
+     "vol_pct": 15.52,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.29,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 2.8,
+    "shallow_cost_pp": -4.0
+   },
+   "alert_days": 1309,
+   "alert_pct": 14.1,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "8%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.68,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.51,
+     "vol_pct": 15.55,
+     "calmar": 0.2,
+     "avg_exposure_pct": 94.29,
+     "changes_per_year": 1.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.21,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.41,
+     "vol_pct": 14.92,
+     "calmar": 0.19,
+     "avg_exposure_pct": 94.87,
+     "changes_per_year": 1.4
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.05,
+     "max_dd_pct": -41.64,
+     "sharpe": 0.59,
+     "vol_pct": 16.03,
+     "calmar": 0.24,
+     "avg_exposure_pct": 93.83,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -3.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -23.4,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.7
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.85,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.48,
+     "vol_pct": 14.57,
+     "calmar": 0.19,
+     "avg_exposure_pct": 85.77,
+     "changes_per_year": 2.6
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.57,
+     "max_dd_pct": -41.64,
+     "sharpe": 0.55,
+     "vol_pct": 14.29,
+     "calmar": 0.21,
+     "avg_exposure_pct": 78.59,
+     "changes_per_year": 3.6
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 3.4,
+    "shallow_cost_pp": -12.7
+   },
+   "alert_days": 1309,
+   "alert_pct": 14.1,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "8%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.11,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.5,
+     "vol_pct": 14.49,
+     "calmar": 0.19,
+     "avg_exposure_pct": 91.44,
+     "changes_per_year": 1.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 8.6,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.38,
+     "vol_pct": 14.24,
+     "calmar": 0.18,
+     "avg_exposure_pct": 92.3,
+     "changes_per_year": 1.4
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.51,
+     "max_dd_pct": -36.59,
+     "sharpe": 0.59,
+     "vol_pct": 14.68,
+     "calmar": 0.26,
+     "avg_exposure_pct": 90.75,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -6.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -34.9,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.29,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.47,
+     "vol_pct": 13.43,
+     "calmar": 0.17,
+     "avg_exposure_pct": 82.92,
+     "changes_per_year": 3.0
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.04,
+     "max_dd_pct": -36.59,
+     "sharpe": 0.56,
+     "vol_pct": 12.75,
+     "calmar": 0.22,
+     "avg_exposure_pct": 75.51,
+     "changes_per_year": 4.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -0.5,
+    "shallow_cost_pp": -24.3
+   },
+   "alert_days": 1309,
+   "alert_pct": 14.1,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "8%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.38,
+     "max_dd_pct": -49.05,
+     "sharpe": 0.53,
+     "vol_pct": 16.7,
+     "calmar": 0.21,
+     "avg_exposure_pct": 96.28,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.34,
+     "max_dd_pct": -43.81,
+     "sharpe": 0.46,
+     "vol_pct": 15.61,
+     "calmar": 0.24,
+     "avg_exposure_pct": 96.67,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.41,
+     "max_dd_pct": -45.05,
+     "sharpe": 0.57,
+     "vol_pct": 17.52,
+     "calmar": 0.23,
+     "avg_exposure_pct": 95.98,
+     "changes_per_year": 2.9
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 3.5,
+    "deep_n": 9,
+    "shallow_cost_pp": -12.5,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.4
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.44,
+     "max_dd_pct": -49.05,
+     "sharpe": 0.5,
+     "vol_pct": 15.49,
+     "calmar": 0.19,
+     "avg_exposure_pct": 87.33,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.72,
+     "max_dd_pct": -45.05,
+     "sharpe": 0.53,
+     "vol_pct": 15.39,
+     "calmar": 0.19,
+     "avg_exposure_pct": 79.96,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 8.8,
+    "shallow_cost_pp": -4.0
+   },
+   "alert_days": 1677,
+   "alert_pct": 18.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "8%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.07,
+     "max_dd_pct": -43.3,
+     "sharpe": 0.55,
+     "vol_pct": 15.11,
+     "calmar": 0.23,
+     "avg_exposure_pct": 92.57,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.33,
+     "max_dd_pct": -40.12,
+     "sharpe": 0.48,
+     "vol_pct": 14.53,
+     "calmar": 0.26,
+     "avg_exposure_pct": 93.34,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.87,
+     "max_dd_pct": -38.18,
+     "sharpe": 0.59,
+     "vol_pct": 15.56,
+     "calmar": 0.26,
+     "avg_exposure_pct": 91.96,
+     "changes_per_year": 2.9
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 5.9,
+    "deep_n": 9,
+    "shallow_cost_pp": -25.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.7
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.29,
+     "max_dd_pct": -43.3,
+     "sharpe": 0.52,
+     "vol_pct": 14.21,
+     "calmar": 0.21,
+     "avg_exposure_pct": 84.53,
+     "changes_per_year": 2.9
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.48,
+     "max_dd_pct": -38.18,
+     "sharpe": 0.55,
+     "vol_pct": 13.96,
+     "calmar": 0.22,
+     "avg_exposure_pct": 77.59,
+     "changes_per_year": 4.0
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 11.7,
+    "shallow_cost_pp": -12.4
+   },
+   "alert_days": 1677,
+   "alert_pct": 18.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "8%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.68,
+     "max_dd_pct": -37.39,
+     "sharpe": 0.56,
+     "vol_pct": 13.86,
+     "calmar": 0.26,
+     "avg_exposure_pct": 88.85,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.26,
+     "max_dd_pct": -36.46,
+     "sharpe": 0.5,
+     "vol_pct": 13.7,
+     "calmar": 0.28,
+     "avg_exposure_pct": 90.01,
+     "changes_per_year": 1.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.23,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.6,
+     "vol_pct": 13.99,
+     "calmar": 0.3,
+     "avg_exposure_pct": 87.94,
+     "changes_per_year": 2.9
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 7.0,
+    "deep_n": 9,
+    "shallow_cost_pp": -37.4,
+    "shallow_n": 35,
+    "shallow_mean_pp": -1.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.9,
+     "max_dd_pct": -37.39,
+     "sharpe": 0.53,
+     "vol_pct": 12.87,
+     "calmar": 0.24,
+     "avg_exposure_pct": 80.82,
+     "changes_per_year": 3.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.85,
+     "max_dd_pct": -30.93,
+     "sharpe": 0.56,
+     "vol_pct": 12.18,
+     "calmar": 0.25,
+     "avg_exposure_pct": 73.57,
+     "changes_per_year": 4.8
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 12.3,
+    "shallow_cost_pp": -24.9
+   },
+   "alert_days": 1677,
+   "alert_pct": 18.0,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "10%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.21,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.49,
+     "vol_pct": 17.86,
+     "calmar": 0.19,
+     "avg_exposure_pct": 98.41,
+     "changes_per_year": 1.1
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.14,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.54,
+     "vol_pct": 18.58,
+     "calmar": 0.2,
+     "avg_exposure_pct": 97.16,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.5,
+    "deep_n": 9,
+    "shallow_cost_pp": -5.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.16,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.72,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.47,
+     "changes_per_year": 1.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.27,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.58,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.15,
+     "changes_per_year": 2.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -0.2,
+    "shallow_cost_pp": -0.1
+   },
+   "alert_days": 676,
+   "alert_pct": 7.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "10%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.78,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.48,
+     "vol_pct": 17.3,
+     "calmar": 0.18,
+     "avg_exposure_pct": 96.83,
+     "changes_per_year": 1.1
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.37,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.52,
+     "vol_pct": 17.61,
+     "calmar": 0.18,
+     "avg_exposure_pct": 94.32,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -11.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -11.1,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.3
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.81,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.44,
+     "vol_pct": 16.52,
+     "calmar": 0.16,
+     "avg_exposure_pct": 88.77,
+     "changes_per_year": 1.7
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.64,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.45,
+     "vol_pct": 16.2,
+     "calmar": 0.15,
+     "avg_exposure_pct": 79.9,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -6.7,
+    "shallow_cost_pp": -3.4
+   },
+   "alert_days": 676,
+   "alert_pct": 7.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R1",
+   "k": "10%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.32,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.89,
+     "calmar": 0.17,
+     "avg_exposure_pct": 95.24,
+     "changes_per_year": 1.1
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 8.55,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.49,
+     "vol_pct": 16.88,
+     "calmar": 0.16,
+     "avg_exposure_pct": 91.48,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -18.4,
+    "deep_n": 9,
+    "shallow_cost_pp": -16.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.5
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.36,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.42,
+     "vol_pct": 16.09,
+     "calmar": 0.15,
+     "avg_exposure_pct": 87.18,
+     "changes_per_year": 2.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 6.84,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.41,
+     "vol_pct": 15.41,
+     "calmar": 0.13,
+     "avg_exposure_pct": 77.06,
+     "changes_per_year": 3.8
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -13.8,
+    "shallow_cost_pp": -8.9
+   },
+   "alert_days": 676,
+   "alert_pct": 7.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "10%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.69,
+     "max_dd_pct": -49.27,
+     "sharpe": 0.52,
+     "vol_pct": 17.69,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.6,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.43,
+     "max_dd_pct": -46.62,
+     "sharpe": 0.45,
+     "vol_pct": 16.56,
+     "calmar": 0.22,
+     "avg_exposure_pct": 98.83,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.89,
+     "max_dd_pct": -45.52,
+     "sharpe": 0.57,
+     "vol_pct": 18.54,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.41,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.0,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.48,
+     "max_dd_pct": -49.27,
+     "sharpe": 0.49,
+     "vol_pct": 15.92,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.34,
+     "changes_per_year": 2.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.74,
+     "max_dd_pct": -45.52,
+     "sharpe": 0.53,
+     "vol_pct": 15.41,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.05,
+     "changes_per_year": 3.3
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 6.6,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 615,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "10%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.73,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.54,
+     "vol_pct": 16.99,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.19,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.54,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.46,
+     "vol_pct": 16.28,
+     "calmar": 0.23,
+     "avg_exposure_pct": 97.67,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.88,
+     "max_dd_pct": -38.77,
+     "sharpe": 0.6,
+     "vol_pct": 17.53,
+     "calmar": 0.28,
+     "avg_exposure_pct": 96.82,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -0.3,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.7,
+     "max_dd_pct": -45.82,
+     "sharpe": 0.52,
+     "vol_pct": 15.23,
+     "calmar": 0.21,
+     "avg_exposure_pct": 87.03,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 9.04,
+     "max_dd_pct": -38.77,
+     "sharpe": 0.58,
+     "vol_pct": 14.35,
+     "calmar": 0.23,
+     "avg_exposure_pct": 78.63,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 11.6,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 615,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R2",
+   "k": "10%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.73,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.55,
+     "vol_pct": 16.47,
+     "calmar": 0.24,
+     "avg_exposure_pct": 95.79,
+     "changes_per_year": 0.9
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.64,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.47,
+     "vol_pct": 16.07,
+     "calmar": 0.24,
+     "avg_exposure_pct": 96.5,
+     "changes_per_year": 0.5
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.8,
+     "max_dd_pct": -31.69,
+     "sharpe": 0.61,
+     "vol_pct": 16.78,
+     "calmar": 0.34,
+     "avg_exposure_pct": 95.22,
+     "changes_per_year": 1.3
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -1.0,
+    "deep_n": 9,
+    "shallow_cost_pp": 0.0,
+    "shallow_n": 35,
+    "shallow_mean_pp": 0.0
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.7,
+     "max_dd_pct": -45.11,
+     "sharpe": 0.53,
+     "vol_pct": 14.65,
+     "calmar": 0.22,
+     "avg_exposure_pct": 85.62,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.97,
+     "max_dd_pct": -31.69,
+     "sharpe": 0.6,
+     "vol_pct": 13.42,
+     "calmar": 0.28,
+     "avg_exposure_pct": 77.04,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 10.4,
+    "shallow_cost_pp": 0.6
+   },
+   "alert_days": 615,
+   "alert_pct": 6.6,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "10%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.41,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.51,
+     "vol_pct": 17.4,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.73,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.56,
+     "max_dd_pct": -44.37,
+     "sharpe": 0.46,
+     "vol_pct": 16.22,
+     "calmar": 0.24,
+     "avg_exposure_pct": 98.2,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.3,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.55,
+     "vol_pct": 18.27,
+     "calmar": 0.22,
+     "avg_exposure_pct": 97.37,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -5.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -2.8,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.46,
+     "max_dd_pct": -49.8,
+     "sharpe": 0.49,
+     "vol_pct": 15.78,
+     "calmar": 0.19,
+     "avg_exposure_pct": 88.06,
+     "changes_per_year": 2.2
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.6,
+     "max_dd_pct": -46.09,
+     "sharpe": 0.52,
+     "vol_pct": 15.42,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.07,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 6.3,
+    "shallow_cost_pp": -0.1
+   },
+   "alert_days": 966,
+   "alert_pct": 10.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "10%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.16,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.52,
+     "vol_pct": 16.44,
+     "calmar": 0.23,
+     "avg_exposure_pct": 95.46,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.78,
+     "max_dd_pct": -41.22,
+     "sharpe": 0.49,
+     "vol_pct": 15.67,
+     "calmar": 0.26,
+     "avg_exposure_pct": 96.39,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.68,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.54,
+     "vol_pct": 17.03,
+     "calmar": 0.24,
+     "avg_exposure_pct": 94.73,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -11.6,
+    "deep_n": 9,
+    "shallow_cost_pp": -5.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.43,
+     "max_dd_pct": -44.17,
+     "sharpe": 0.51,
+     "vol_pct": 14.94,
+     "calmar": 0.21,
+     "avg_exposure_pct": 86.36,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.37,
+     "max_dd_pct": -40.04,
+     "sharpe": 0.53,
+     "vol_pct": 14.34,
+     "calmar": 0.21,
+     "avg_exposure_pct": 78.44,
+     "changes_per_year": 3.7
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 5.2,
+    "shallow_cost_pp": -1.7
+   },
+   "alert_days": 966,
+   "alert_pct": 10.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R3",
+   "k": "10%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.87,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.52,
+     "vol_pct": 15.73,
+     "calmar": 0.26,
+     "avg_exposure_pct": 93.2,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.97,
+     "max_dd_pct": -38.08,
+     "sharpe": 0.51,
+     "vol_pct": 15.26,
+     "calmar": 0.29,
+     "avg_exposure_pct": 94.59,
+     "changes_per_year": 0.8
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.0,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.53,
+     "vol_pct": 16.09,
+     "calmar": 0.27,
+     "avg_exposure_pct": 92.1,
+     "changes_per_year": 2.2
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -18.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -8.3,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.13,
+     "max_dd_pct": -38.35,
+     "sharpe": 0.51,
+     "vol_pct": 14.14,
+     "calmar": 0.24,
+     "avg_exposure_pct": 84.09,
+     "changes_per_year": 2.7
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.7,
+     "max_dd_pct": -33.79,
+     "sharpe": 0.52,
+     "vol_pct": 13.2,
+     "calmar": 0.23,
+     "avg_exposure_pct": 75.8,
+     "changes_per_year": 4.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -2.2,
+    "shallow_cost_pp": -4.4
+   },
+   "alert_days": 966,
+   "alert_pct": 10.4,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "10%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.3,
+     "max_dd_pct": -51.28,
+     "sharpe": 0.51,
+     "vol_pct": 17.01,
+     "calmar": 0.2,
+     "avg_exposure_pct": 97.51,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.92,
+     "max_dd_pct": -47.35,
+     "sharpe": 0.43,
+     "vol_pct": 15.9,
+     "calmar": 0.21,
+     "avg_exposure_pct": 97.83,
+     "changes_per_year": 1.2
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.6,
+     "max_dd_pct": -47.67,
+     "sharpe": 0.57,
+     "vol_pct": 17.84,
+     "calmar": 0.22,
+     "avg_exposure_pct": 97.26,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -4.0,
+    "deep_n": 9,
+    "shallow_cost_pp": -4.6,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.1
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.14,
+     "max_dd_pct": -51.28,
+     "sharpe": 0.48,
+     "vol_pct": 15.7,
+     "calmar": 0.18,
+     "avg_exposure_pct": 88.06,
+     "changes_per_year": 2.3
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.53,
+     "max_dd_pct": -47.67,
+     "sharpe": 0.51,
+     "vol_pct": 15.54,
+     "calmar": 0.18,
+     "avg_exposure_pct": 80.35,
+     "changes_per_year": 3.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 1.1,
+    "shallow_cost_pp": -2.2
+   },
+   "alert_days": 1141,
+   "alert_pct": 12.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "10%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.92,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.52,
+     "vol_pct": 15.71,
+     "calmar": 0.21,
+     "avg_exposure_pct": 95.02,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.5,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.42,
+     "vol_pct": 15.07,
+     "calmar": 0.2,
+     "avg_exposure_pct": 95.66,
+     "changes_per_year": 1.2
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.25,
+     "max_dd_pct": -43.48,
+     "sharpe": 0.6,
+     "vol_pct": 16.21,
+     "calmar": 0.24,
+     "avg_exposure_pct": 94.52,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -9.3,
+    "deep_n": 9,
+    "shallow_cost_pp": -9.2,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.3
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.92,
+     "max_dd_pct": -47.61,
+     "sharpe": 0.49,
+     "vol_pct": 14.68,
+     "calmar": 0.19,
+     "avg_exposure_pct": 86.27,
+     "changes_per_year": 2.5
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.47,
+     "max_dd_pct": -43.48,
+     "sharpe": 0.54,
+     "vol_pct": 14.36,
+     "calmar": 0.19,
+     "avg_exposure_pct": 78.86,
+     "changes_per_year": 3.5
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -0.8,
+    "shallow_cost_pp": -5.7
+   },
+   "alert_days": 1141,
+   "alert_pct": 12.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R4",
+   "k": "10%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 9.47,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.52,
+     "vol_pct": 14.72,
+     "calmar": 0.19,
+     "avg_exposure_pct": 92.54,
+     "changes_per_year": 1.6
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 9.03,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.4,
+     "vol_pct": 14.45,
+     "calmar": 0.18,
+     "avg_exposure_pct": 93.49,
+     "changes_per_year": 1.2
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.82,
+     "max_dd_pct": -39.37,
+     "sharpe": 0.61,
+     "vol_pct": 14.93,
+     "calmar": 0.25,
+     "avg_exposure_pct": 91.78,
+     "changes_per_year": 2.0
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": -16.0,
+    "deep_n": 9,
+    "shallow_cost_pp": -13.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.4
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 8.48,
+     "max_dd_pct": -48.88,
+     "sharpe": 0.48,
+     "vol_pct": 13.6,
+     "calmar": 0.17,
+     "avg_exposure_pct": 83.78,
+     "changes_per_year": 2.8
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.05,
+     "max_dd_pct": -39.37,
+     "sharpe": 0.55,
+     "vol_pct": 12.9,
+     "calmar": 0.2,
+     "avg_exposure_pct": 76.12,
+     "changes_per_year": 4.1
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": -7.9,
+    "shallow_cost_pp": -10.3
+   },
+   "alert_days": 1141,
+   "alert_pct": 12.3,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "10%",
+   "cap": 80,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.52,
+     "max_dd_pct": -49.27,
+     "sharpe": 0.53,
+     "vol_pct": 16.79,
+     "calmar": 0.21,
+     "avg_exposure_pct": 96.65,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.48,
+     "max_dd_pct": -43.81,
+     "sharpe": 0.47,
+     "vol_pct": 15.7,
+     "calmar": 0.24,
+     "avg_exposure_pct": 97.06,
+     "changes_per_year": 1.3
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.55,
+     "max_dd_pct": -45.52,
+     "sharpe": 0.58,
+     "vol_pct": 17.6,
+     "calmar": 0.23,
+     "avg_exposure_pct": 96.33,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.4,
+    "deep_n": 9,
+    "shallow_cost_pp": -5.9,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.2
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.46,
+     "max_dd_pct": -49.27,
+     "sharpe": 0.5,
+     "vol_pct": 15.53,
+     "calmar": 0.19,
+     "avg_exposure_pct": 87.53,
+     "changes_per_year": 2.4
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.66,
+     "max_dd_pct": -45.52,
+     "sharpe": 0.52,
+     "vol_pct": 15.4,
+     "calmar": 0.19,
+     "avg_exposure_pct": 80.0,
+     "changes_per_year": 3.2
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 8.0,
+    "shallow_cost_pp": -2.2
+   },
+   "alert_days": 1509,
+   "alert_pct": 16.2,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "10%",
+   "cap": 60,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.35,
+     "max_dd_pct": -42.99,
+     "sharpe": 0.56,
+     "vol_pct": 15.28,
+     "calmar": 0.24,
+     "avg_exposure_pct": 93.3,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -40.12,
+     "sharpe": 0.5,
+     "vol_pct": 14.69,
+     "calmar": 0.26,
+     "avg_exposure_pct": 94.12,
+     "changes_per_year": 1.3
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 10.14,
+     "max_dd_pct": -38.77,
+     "sharpe": 0.6,
+     "vol_pct": 15.73,
+     "calmar": 0.26,
+     "avg_exposure_pct": 92.65,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 1.7,
+    "deep_n": 9,
+    "shallow_cost_pp": -11.8,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.3
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.41,
+     "max_dd_pct": -42.99,
+     "sharpe": 0.53,
+     "vol_pct": 14.32,
+     "calmar": 0.22,
+     "avg_exposure_pct": 85.02,
+     "changes_per_year": 2.8
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 8.47,
+     "max_dd_pct": -38.77,
+     "sharpe": 0.55,
+     "vol_pct": 14.02,
+     "calmar": 0.22,
+     "avg_exposure_pct": 77.83,
+     "changes_per_year": 3.9
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 9.2,
+    "shallow_cost_pp": -5.9
+   },
+   "alert_days": 1509,
+   "alert_pct": 16.2,
+   "candidate": false,
+   "adopt": false
+  },
+  {
+   "rule": "R5",
+   "k": "10%",
+   "cap": 40,
+   "alone": {
+    "all": {
+     "cagr_pct": 10.1,
+     "max_dd_pct": -36.46,
+     "sharpe": 0.58,
+     "vol_pct": 14.1,
+     "calmar": 0.28,
+     "avg_exposure_pct": 89.95,
+     "changes_per_year": 2.0
+    },
+    "all_ref": {
+     "cagr_pct": 10.61,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.5,
+     "vol_pct": 18.55,
+     "calmar": 0.19,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "select": {
+     "cagr_pct": 10.69,
+     "max_dd_pct": -36.46,
+     "sharpe": 0.52,
+     "vol_pct": 13.92,
+     "calmar": 0.29,
+     "avg_exposure_pct": 91.19,
+     "changes_per_year": 1.3
+    },
+    "select_ref": {
+     "cagr_pct": 10.31,
+     "max_dd_pct": -47.52,
+     "sharpe": 0.44,
+     "vol_pct": 16.91,
+     "calmar": 0.22,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "validate": {
+     "cagr_pct": 9.64,
+     "max_dd_pct": -31.69,
+     "sharpe": 0.62,
+     "vol_pct": 14.24,
+     "calmar": 0.3,
+     "avg_exposure_pct": 88.98,
+     "changes_per_year": 2.6
+    },
+    "validate_ref": {
+     "cagr_pct": 10.85,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.55,
+     "vol_pct": 19.75,
+     "calmar": 0.21,
+     "avg_exposure_pct": 100.0,
+     "changes_per_year": 0.0
+    },
+    "deep_saved_pp": 0.7,
+    "deep_n": 9,
+    "shallow_cost_pp": -17.7,
+    "shallow_n": 35,
+    "shallow_mean_pp": -0.5
+   },
+   "overlay": {
+    "all": {
+     "cagr_pct": 9.17,
+     "max_dd_pct": -36.46,
+     "sharpe": 0.55,
+     "vol_pct": 13.05,
+     "calmar": 0.25,
+     "avg_exposure_pct": 81.67,
+     "changes_per_year": 3.1
+    },
+    "all_ref": {
+     "cagr_pct": 9.2,
+     "max_dd_pct": -55.19,
+     "sharpe": 0.46,
+     "vol_pct": 16.76,
+     "calmar": 0.17,
+     "avg_exposure_pct": 89.92,
+     "changes_per_year": 2.4
+    },
+    "validate": {
+     "cagr_pct": 7.98,
+     "max_dd_pct": -31.69,
+     "sharpe": 0.57,
+     "vol_pct": 12.33,
+     "calmar": 0.25,
+     "avg_exposure_pct": 74.16,
+     "changes_per_year": 4.6
+    },
+    "validate_ref": {
+     "cagr_pct": 8.34,
+     "max_dd_pct": -51.87,
+     "sharpe": 0.48,
+     "vol_pct": 16.64,
+     "calmar": 0.16,
+     "avg_exposure_pct": 81.96,
+     "changes_per_year": 4.3
+    },
+    "deep_saved_pp": 7.6,
+    "shallow_cost_pp": -11.8
+   },
+   "alert_days": 1509,
+   "alert_pct": 16.2,
+   "candidate": false,
+   "adopt": false
+  }
+ ],
+ "warning": {
+  "top_total": {
+   "deep_n": 10,
+   "deep_warned": 3,
+   "deep_median_lead_days": 55,
+   "shallow_n": 40,
+   "shallow_warned": 8,
+   "clusters": 18,
+   "false_clusters": 12
+  },
+  "top_trigger": {
+   "deep_n": 6,
+   "deep_warned": 1,
+   "deep_median_lead_days": 55,
+   "shallow_n": 19,
+   "shallow_warned": 4,
+   "clusters": 8,
+   "false_clusters": 7
+  },
+  "level3": {
+   "deep_n": 6,
+   "deep_warned": 2,
+   "deep_median_lead_days": 126,
+   "shallow_n": 19,
+   "shallow_warned": 12,
+   "clusters": 16,
+   "false_clusters": 12
+  }
+ },
+ "top_sim": {
+  "alone": {
+   "all": {
+    "cagr_pct": 10.84,
+    "max_dd_pct": -55.19,
+    "sharpe": 0.51,
+    "vol_pct": 18.44,
+    "calmar": 0.2,
+    "avg_exposure_pct": 99.09,
+    "changes_per_year": 1.0
+   },
+   "all_ref": {
+    "cagr_pct": 10.61,
+    "max_dd_pct": -55.19,
+    "sharpe": 0.5,
+    "vol_pct": 18.55,
+    "calmar": 0.19,
+    "avg_exposure_pct": 100.0,
+    "changes_per_year": 0.0
+   },
+   "select": {
+    "cagr_pct": 10.5,
+    "max_dd_pct": -47.6,
+    "sharpe": 0.45,
+    "vol_pct": 16.77,
+    "calmar": 0.22,
+    "avg_exposure_pct": 99.21,
+    "changes_per_year": 1.1
+   },
+   "select_ref": {
+    "cagr_pct": 10.31,
+    "max_dd_pct": -47.52,
+    "sharpe": 0.44,
+    "vol_pct": 16.91,
+    "calmar": 0.22,
+    "avg_exposure_pct": 100.0,
+    "changes_per_year": 0.0
+   },
+   "validate": {
+    "cagr_pct": 11.11,
+    "max_dd_pct": -51.87,
+    "sharpe": 0.56,
+    "vol_pct": 19.67,
+    "calmar": 0.21,
+    "avg_exposure_pct": 99.0,
+    "changes_per_year": 1.0
+   },
+   "validate_ref": {
+    "cagr_pct": 10.85,
+    "max_dd_pct": -51.87,
+    "sharpe": 0.55,
+    "vol_pct": 19.75,
+    "calmar": 0.21,
+    "avg_exposure_pct": 100.0,
+    "changes_per_year": 0.0
+   },
+   "deep_saved_pp": 1.4,
+   "deep_n": 9,
+   "shallow_cost_pp": 8.4,
+   "shallow_n": 35,
+   "shallow_mean_pp": 0.2,
+   "boot_validate": {
+    "diff": 0.013,
+    "p5": 0.004,
+    "p95": 0.027,
+    "share_pos": 0.994
+   }
+  },
+  "alert_days": 408,
+  "alert_pct": 4.4,
+  "first_day_with_data": "1990-01-02",
+  "adopt": false
+ },
+ "diagnostics": {
+  "5%": {
+   "系统性风险读数": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.698
+   },
+   "中期趋势": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.434
+   },
+   "短期趋势": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.509
+   },
+   "顶部风险总分": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.394
+   },
+   "顶部触发信号": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.362
+   },
+   "顶部脆弱度": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.535
+   },
+   "底部形成": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.706
+   },
+   "200 日线上方占比": {
+    "n": 34,
+    "deep": 8,
+    "auc": 0.5
+   },
+   "VIX": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.694
+   },
+   "系统性风险·信用维度": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.529
+   },
+   "系统性风险·资金与流动性维度": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.682
+   },
+   "系统性风险·衰退维度": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.552
+   },
+   "系统性风险·银行维度": {
+    "n": 28,
+    "deep": 7,
+    "auc": 0.578
+   },
+   "系统性风险·市场传染维度": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.69
+   },
+   "CAPE 得分": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.58
+   },
+   "从前高跌到 5% 用的交易日数": {
+    "n": 50,
+    "deep": 10,
+    "auc": 0.378
+   }
+  },
+  "8%": {
+   "系统性风险读数": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.68
+   },
+   "中期趋势": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.413
+   },
+   "短期趋势": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.45
+   },
+   "顶部风险总分": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.317
+   },
+   "顶部触发信号": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.213
+   },
+   "顶部脆弱度": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.493
+   },
+   "底部形成": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.613
+   },
+   "200 日线上方占比": {
+    "n": 19,
+    "deep": 8,
+    "auc": 0.46
+   },
+   "VIX": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.713
+   },
+   "系统性风险·信用维度": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.553
+   },
+   "系统性风险·资金与流动性维度": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.54
+   },
+   "系统性风险·衰退维度": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.633
+   },
+   "系统性风险·银行维度": {
+    "n": 16,
+    "deep": 7,
+    "auc": 0.651
+   },
+   "系统性风险·市场传染维度": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.733
+   },
+   "CAPE 得分": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.493
+   },
+   "从前高跌到 5% 用的交易日数": {
+    "n": 25,
+    "deep": 10,
+    "auc": 0.387
+   }
+  },
+  "10%": {
+   "系统性风险读数": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.71
+   },
+   "中期趋势": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.28
+   },
+   "短期趋势": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.33
+   },
+   "顶部风险总分": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.18
+   },
+   "顶部触发信号": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.29
+   },
+   "顶部脆弱度": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.38
+   },
+   "底部形成": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.68
+   },
+   "200 日线上方占比": {
+    "n": 11,
+    "deep": 8,
+    "auc": 0.521
+   },
+   "VIX": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.56
+   },
+   "系统性风险·信用维度": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.64
+   },
+   "系统性风险·资金与流动性维度": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.64
+   },
+   "系统性风险·衰退维度": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.8
+   },
+   "系统性风险·银行维度": {
+    "n": 10,
+    "deep": 7,
+    "auc": 0.571
+   },
+   "系统性风险·市场传染维度": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.54
+   },
+   "CAPE 得分": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.44
+   },
+   "从前高跌到 5% 用的交易日数": {
+    "n": 15,
+    "deep": 10,
+    "auc": 0.44
+   }
+  }
+ },
+ "episodes": [
+  {
+   "peak": "1990-07-16",
+   "start5": "1990-08-03",
+   "low": "1990-10-11",
+   "depth_pct": 19.9,
+   "days_to_5": 14,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": null,
+    "R4": false,
+    "R5": null
+   },
+   "r5_alert_depth_pct": 9.4
+  },
+  {
+   "peak": "1997-10-07",
+   "start5": "1997-10-27",
+   "low": "1997-10-27",
+   "depth_pct": 10.8,
+   "days_to_5": 14,
+   "ended": true,
+   "deep": false,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": null,
+    "R4": true,
+    "R5": true
+   },
+   "r5_alert_depth_pct": 10.8
+  },
+  {
+   "peak": "1998-07-17",
+   "start5": "1998-07-29",
+   "low": "1998-08-31",
+   "depth_pct": 19.3,
+   "days_to_5": 8,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": null,
+    "R4": false,
+    "R5": null
+   },
+   "r5_alert_depth_pct": 9.7
+  },
+  {
+   "peak": "1999-07-16",
+   "start5": "1999-07-26",
+   "low": "1999-10-15",
+   "depth_pct": 12.1,
+   "days_to_5": 6,
+   "ended": true,
+   "deep": false,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": null,
+    "R4": false,
+    "R5": null
+   },
+   "r5_alert_depth_pct": null
+  },
+  {
+   "peak": "2000-03-24",
+   "start5": "2000-04-13",
+   "low": "2002-10-09",
+   "depth_pct": 49.1,
+   "days_to_5": 14,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 11.2
+  },
+  {
+   "peak": "2007-10-09",
+   "start5": "2007-11-07",
+   "low": "2009-03-09",
+   "depth_pct": 56.8,
+   "days_to_5": 21,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": null,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 8.0
+  },
+  {
+   "peak": "2010-04-23",
+   "start5": "2010-05-06",
+   "low": "2010-07-02",
+   "depth_pct": 16.0,
+   "days_to_5": 9,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "R5": true
+   },
+   "r5_alert_depth_pct": 7.3
+  },
+  {
+   "peak": "2011-04-29",
+   "start5": "2011-06-06",
+   "low": "2011-10-03",
+   "depth_pct": 19.4,
+   "days_to_5": 25,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": false,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 12.0
+  },
+  {
+   "peak": "2015-05-21",
+   "start5": "2015-08-21",
+   "low": "2016-02-11",
+   "depth_pct": 14.2,
+   "days_to_5": 64,
+   "ended": true,
+   "deep": false,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 11.2
+  },
+  {
+   "peak": "2018-01-26",
+   "start5": "2018-02-05",
+   "low": "2018-02-08",
+   "depth_pct": 10.2,
+   "days_to_5": 6,
+   "ended": true,
+   "deep": false,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "R5": true
+   },
+   "r5_alert_depth_pct": 7.8
+  },
+  {
+   "peak": "2018-09-20",
+   "start5": "2018-10-11",
+   "low": "2018-12-24",
+   "depth_pct": 19.8,
+   "days_to_5": 15,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 13.1
+  },
+  {
+   "peak": "2020-02-19",
+   "start5": "2020-02-25",
+   "low": "2020-03-23",
+   "depth_pct": 33.9,
+   "days_to_5": 4,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 12.0
+  },
+  {
+   "peak": "2022-01-03",
+   "start5": "2022-01-19",
+   "low": "2022-10-12",
+   "depth_pct": 25.4,
+   "days_to_5": 11,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 9.2
+  },
+  {
+   "peak": "2023-07-31",
+   "start5": "2023-09-21",
+   "low": "2023-10-27",
+   "depth_pct": 10.3,
+   "days_to_5": 37,
+   "ended": true,
+   "deep": false,
+   "flags5": {
+    "R1": false,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": null
+  },
+  {
+   "peak": "2025-02-19",
+   "start5": "2025-03-04",
+   "low": "2025-04-08",
+   "depth_pct": 18.9,
+   "days_to_5": 9,
+   "ended": true,
+   "deep": true,
+   "flags5": {
+    "R1": false,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 12.2
+  },
+  {
+   "peak": "2026-10-06",
+   "start5": "2026-11-05",
+   "low": "2026-11-20",
+   "depth_pct": 11.6,
+   "days_to_5": 22,
+   "ended": false,
+   "deep": null,
+   "flags5": {
+    "R1": false,
+    "R2": false,
+    "R3": false,
+    "R4": false,
+    "R5": false
+   },
+   "r5_alert_depth_pct": 11.6
+  }
+ ],
+ "generated_utc": "2026-12-07 08:59 UTC",
+ "seconds": 444
+}
