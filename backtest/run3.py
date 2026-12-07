@@ -1,4 +1,4 @@
-"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断）。
+"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断），第 5 次运行加第九组（确认后降仓、底部确认后加仓）。
 
 在用户电脑上由 local.py 调用。最耗时的是两次逐日计分（正式版、代理版各一次），结果缓存在本机
 backtest/.cache/ 里；各组检验都在缓存的分数上重新组合，只输出汇总统计。
@@ -20,13 +20,14 @@ from . import consistency
 from . import data as bdata
 from . import engine
 from . import group8 as G8
+from . import group9 as G9
 from . import groups as G
 from . import metrics as M
 from . import proxy as bproxy
 from . import recombine as rc
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN3_VERSION = "run4-1"
+RUN3_VERSION = "run5-1"
 
 
 def code_hash() -> str:
@@ -75,7 +76,7 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
            "date_range": [str(base.index[0].date()), str(base.index[-1].date())], "days": len(base),
            "selfcheck": {**selfcheck, **cap.checks}, "first_seen": cap.first_seen}
 
-    say("\n[4/6] 第二到八组检验（几十个方案，每个一两秒；第八组是本次新增的两种判断）。")
+    say("\n[4/6] 第二到九组检验（几十个方案，每个一两秒；第九组是本次新增的确认后降仓、底部确认后加仓）。")
     cand, cand_info = cands.build(extra, base.index)
     res["candidates_info"] = cand_info
     steps = [("group2", lambda: G.group2(base, ctx)), ("group3", lambda: G.group3(cap, ctx, base)),
@@ -83,7 +84,8 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
              ("group6", lambda: G.group6(cap, ctx, base, cand, n_boot=200 if quick else 500)),
              ("group7", lambda: G.group7(base, ctx, n_boot=200 if quick else boot, n_rand=200 if quick else boot)),
              ("group8", lambda: G8.run(cap, base, ctx, boot=200 if quick else boot, n_perm=1000 if quick else G8.N_PERM,
-                                       spx_long=bdata.spx_long(log)))]
+                                       spx_long=bdata.spx_long(log))),
+             ("group9", lambda: G9.run(cap, base, ctx, boot=200 if quick else boot))]
     for name, f in steps:
         t1 = time.time()
         try:

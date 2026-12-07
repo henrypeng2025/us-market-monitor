@@ -19,9 +19,10 @@ from . import capture as bcap
 from . import data as bdata
 from . import engine
 from . import group8 as G8
+from . import group9 as G9
 from . import metrics as M
 from . import recombine as rc
-from . import report8
+from . import report8, report9
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "results" / "free_group8"
@@ -59,15 +60,17 @@ def main(argv=None) -> int:
     spx = raw["prices"]["^GSPC"]["Close"]
     ctx = M.make_ctx(base.index, spx, raw["prices"]["SPY"]["Close"], raw["fred"].get("DTB3"))
     res = json_safe(G8.run(cap, base, ctx, spx_long=bdata.spx_long(log)))
+    res["group9"] = json_safe(G9.run(cap, base, ctx))
     res["generated_utc"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     res["seconds"] = round(time.time() - t0)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    head = ["# 第八组免费数据试跑（只用来检查程序）\n",
+    head = ["# 第八、九组免费数据试跑（只用来检查程序）\n",
             "> 宽度用行业 SPDR 粗略代理（1999 年以前没有），高收益利差 2023 年以前没有，所以 R1、R3 和降仓模拟的结论不作数，"
             "正式结论以你电脑上的 Norgate 版为准。不看系统时的基础概率只用标普价格，和 Norgate 版相同。"
             f"生成于 {res['generated_utc']}，用时 {round(res['seconds'] / 60)} 分钟。\n"]
-    (OUT / "报告.md").write_text("\n".join(head + report8.render(res)) + "\n", encoding="utf-8")
+    (OUT / "报告.md").write_text("\n".join(head + report9.render(res["group9"]) + report8.render(res)) + "\n",
+                                 encoding="utf-8")
     print(f"[try8] 完成，写入 {OUT}", flush=True)
     return 0
 

@@ -11,6 +11,7 @@ on:
       - "tests/test_norgate.py"
       - "tests/test_run3.py"
       - "tests/test_group8.py"
+      - "tests/test_group9.py"
       - ".github/workflows/backtest.yml"
   workflow_dispatch:
     inputs:
@@ -48,14 +49,14 @@ jobs:
           restore-keys: |
             backtest-data-${{ steps.key.outputs.week }}-
       - name: Tests
-        run: python -m pytest -q tests/test_backtest.py tests/test_norgate.py tests/test_run3.py tests/test_group8.py
+        run: python -m pytest -q tests/test_backtest.py tests/test_norgate.py tests/test_run3.py tests/test_group8.py tests/test_group9.py
       - name: Run backtest
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           if [ "${{ inputs.refresh }}" = "true" ]; then python -m backtest.run --variant all --refresh
           else python -m backtest.run --variant all; fi
-      - name: Group 8 trial on free data (program check before the Norgate run)
+      - name: Groups 8-9 trial on free data (program check before the Norgate run)
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m backtest.try8
