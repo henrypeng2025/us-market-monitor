@@ -3,13 +3,13 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED BAA10Y",
@@ -39,7 +39,7 @@
   "source": "FRED SOFR",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED IORB",
@@ -123,7 +123,7 @@
   "source": "Yahoo 指数与 ETF",
   "ok": true,
   "detail": "21/21 成功",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "标普 500 成分股名单",
@@ -135,7 +135,13 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
+ },
+ {
+  "source": "未收盘日线",
+  "ok": true,
+  "detail": "美东 16:30 前运行，已剔除 2026-12-06 之后的 524 根未收盘日线",
+  "last_date": "2026-12-06"
  },
  {
   "source": "AAII 情绪调查",
