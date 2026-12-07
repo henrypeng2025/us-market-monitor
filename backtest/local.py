@@ -103,7 +103,7 @@ def main(argv=None) -> int:
     ap.add_argument("--quick", action="store_true", help="重抽样次数减少（测试用）")
     a = ap.parse_args(argv)
     t0 = time.time()
-    say("美股监控系统回测（Norgate 版，第 5 次运行：新增第九组“确认后降仓、底部确认后加仓”，其余各组照旧）")
+    say("美股监控系统回测（Norgate 版，第 6 次运行：新增第十组“市场状态改法和新仓位表”，其余各组照旧）")
     say("Norgate 的数据只在这台电脑上计算；屏幕上不显示任何数值；结果文件夹里只有汇总统计。\n")
 
     ok, msg = norgate.check_ready()

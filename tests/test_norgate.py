@@ -237,14 +237,18 @@ def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "短期" not in out and "[year]" not in out                    # 屏幕上不打印任何读数
     res = json.loads((tmp_path / "回测结果" / "summary.json").read_text(encoding="utf-8"))
-    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "proxy", "proxy_checks", "selfcheck"):
+    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "group10", "proxy", "proxy_checks", "selfcheck"):
         assert k in res and "error" not in (res[k] if isinstance(res[k], dict) else {}), k
     assert res["selfcheck"]["mismatch"] == 0 and res["selfcheck"]["cond_mismatch"] == 0
     assert res["norgate_breadth"]["used"] == 510
     assert 15 <= len(res["group6"]["rows"]) <= 17                      # 15 个写定的方案 + 两项候选数据（假数据太短时没有）
     assert "error" not in res["proxy"]
+    g10 = res["group10"]
+    assert len(g10["rows"]) == 9 and g10["definition"]["has_proxy"]
+    assert {r["code"] for r in g10["rows"]} >= {"X0+E0", "XB+E1", "XC+E2"}
+    assert "official" in g10["positions"] and "proxy" in g10["positions"]
     text = (tmp_path / "回测结果" / "报告.md").read_text(encoding="utf-8")
-    for h in ("第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
+    for h in ("第十组：市场状态改法和新仓位表", "10.2 九种组合", "10.3 新仓位表的代价", "第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
         assert h in text, h
     chk = (tmp_path / "回测结果" / "数据检查.md").read_text(encoding="utf-8")
     assert "著名退市股" in chk and "安然" in chk and "幸存者偏差" in chk and "自检" in chk

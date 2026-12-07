@@ -35,7 +35,7 @@ def _frac(a, b):
 
 
 def render(g: dict) -> list:
-    L = ["## 第八组：两种判断（第 4 次运行新增，先看这一节）\n"]
+    L = ["## 第八组：两种判断（第 4 次运行新增）\n"]
     if not g or "error" in g:
         L.append(f"没有算出来：{(g or {}).get('error', '没有结果')}\n")
         return L

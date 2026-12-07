@@ -39,7 +39,10 @@ class Scheme:
     level_scale: float = 1.0                 # 风险等级分界 20/40/60/80 同比例挪动
     downgrade_days: int | None = None
     state: dict = field(default_factory=dict)        # STATE_RULES 的覆盖，如 {"bull": {"above200_min": 50}}
-    bear_exit: str = "A"                     # A 现行；B 200 日线备用出口；C 中期趋势备用出口；D 熊市最长 120 天
+    bear_exit: str = "A"                     # A 现行；B 200 日线备用出口；C 中期趋势备用出口；D 熊市最长 120 天；
+                                             # C2 中期趋势不低于 50 连续 20 天且标普在 200 日线之上（第十组 XC）
+    bear_entry: str = "E0"                   # 第十组：E0 现行；E1 连续 20 天收在下降的 200 日线之下；E2 回撤 ≥ 20% 且在 200 日线之下
+    cap_table: dict | None = None            # 第十组：{市场状态: [L1..L5 的仓位上限 %]}；None 用现行档位表
     tier_mode: str = "A"                     # A 现行；B 等级只在 L4、L5 时参与定档；C 等级不参与定档
     bottom_resume: float | None = None       # 第 4 档恢复补仓的底部形成门槛（只影响报告用的统计）
     triggers: tuple | None = None            # 只启用这些硬触发；None 为全部
@@ -134,7 +137,7 @@ def all_readings(cap: Capture, sch: Scheme) -> dict[str, pd.DataFrame]:
 # ------------------------------------------------------------------ 临时替换规则参数
 @contextlib.contextmanager
 def patched(sch: Scheme):
-    saved = (mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal)
+    saved = (mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal, mstate.entry_checks)
     try:
         if sch.level_scale != 1.0:
             mscoring.LEVELS = [(u * sch.level_scale if u < 101 else u, n) for u, n in LEVELS]
@@ -148,19 +151,62 @@ def patched(sch: Scheme):
                 else:
                     r[k] = v
             mstate.R = r
-        if sch.bear_exit != "A":
-            mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3])
+        entry_state = None
+        if sch.bear_entry != "E0":
+            mstate.entry_checks, entry_state = _bear_entry_variant(sch.bear_entry, saved[4])
+        if sch.bear_exit != "A" or entry_state is not None:
+            mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3], entry_state)
         yield
     finally:
-        mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal = saved
+        mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal, mstate.entry_checks = saved
 
 
-def _bear_exit_variant(kind: str, original):
-    """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条。"""
+ENTRY_DESC_SHORT = "新熊市入口成立"
+ENTRY_DESC = {"E1": "新熊市入口：标普连续 20 个交易日收在下降的 200 日线之下",
+              "E2": "新熊市入口：标普距 52 周最高收盘跌了 20% 以上，且收在 200 日线之下"}
+
+
+def _bear_entry_variant(kind: str, original):
+    """第十组的熊市新入口：和现行入口二选一（任一全部满足就进入熊市）。
+
+    run_market_state 每个可用的交易日先调用一次 entry_checks、再调用 exit_signal，
+    所以这里逐日更新"新入口今天是否成立"，供 exit_signal 在牛市、震荡时直接转出用。
+    """
+    st = {"n": 0, "ok": False}
+
+    def entry_checks(d, mids):
+        checks = original(d, mids)
+        below = d["close"] < d["sma200"]
+        if kind == "E1":
+            st["n"] = st["n"] + 1 if (below and d["slope"] < 0) else 0
+            ok = st["n"] >= 20
+        elif kind == "E2":
+            dd = d.get("spx_dd")
+            ok = bool(below and dd is not None and dd >= 20)
+        else:
+            raise ValueError(kind)
+        st["ok"] = ok
+        if ok and not all(c["ok"] for c in checks[mstate.BEAR]):
+            checks = dict(checks)
+            checks[mstate.BEAR] = [{"cond": ENTRY_DESC[kind], "ok": True, "value": None}]
+        return checks
+
+    return entry_checks, st
+
+
+def _bear_exit_variant(kind: str, original, entry_state: dict | None = None):
+    """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条。
+
+    entry_state 不为空时（第十组的新入口），牛市、震荡里新入口成立就发出转换信号，
+    第二天由趋势转换按入口条件判为熊市（每天最多变一次）。
+    """
     streak = {"n": 0}
 
     def exit_signal(state, d, mids, days_in_state):
         sig = original(state, d, mids, days_in_state)
+        if (entry_state is not None and not sig and state in (mstate.BULL, mstate.RANGE)
+                and entry_state["ok"]):
+            sig = ENTRY_DESC_SHORT
         if state != mstate.BEAR:
             streak["n"] = 0
             return sig
@@ -176,6 +222,9 @@ def _bear_exit_variant(kind: str, original):
         elif kind == "C":
             if len(mids) >= 20 and min(mids[-20:]) >= 50:
                 return "备用出口：中期趋势连续 20 个交易日不低于 50"
+        elif kind == "C2":
+            if len(mids) >= 20 and min(mids[-20:]) >= 50 and d["close"] > d["sma200"]:
+                return "备用出口：中期趋势连续 20 个交易日不低于 50，且标普收在 200 日线之上"
         elif kind == "D":
             if days_in_state >= 120:
                 return "备用出口：熊市已满 120 个交易日"
@@ -197,6 +246,18 @@ def tier_of(level, state, mode: str):
     if level is None:
         return None
     return st if st is not None else 2
+
+
+NEW_TABLE_20261208 = {"牛市": [110, 110, 100, 60, 40], "震荡": [100, 100, 80, 60, 40],
+                      "趋势转换": [80, 80, 80, 60, 40], "熊市": [60, 60, 60, 60, 40]}
+
+
+def table_cap(level, state, table: dict) -> float:
+    """第十组的仓位上限表：市场状态 × 系统性风险等级。未定按震荡；等级没数按 L2 计，但最多 100%（没数据不借钱）。"""
+    row = table.get(state or "", table["震荡"])
+    if level is None or not isinstance(level, str) or len(level) < 2 or not level[1].isdigit():
+        return float(min(row[1], 100))
+    return float(row[int(level[1]) - 1])
 
 
 def _none(v):
@@ -236,7 +297,8 @@ def apply(cap: Capture, sch: Scheme | None = None) -> pd.DataFrame:
                          "bottom": _none(rd["bottom"]["score"].iat[i]), "bottom_cov": float(rd["bottom"]["coverage"].iat[i]),
                          "level_rule": r["level_rule"], "close": _none(X["close"].iat[i]),
                          "sma200": _none(X["sma200"].iat[i]), "slope": _none(X["slope"].iat[i]),
-                         "above200": _none(X["above200"].iat[i]), "hy3m_chg": _none(X["hy3m_chg"].iat[i])})
+                         "above200": _none(X["above200"].iat[i]), "hy3m_chg": _none(X["hy3m_chg"].iat[i]),
+                         "spx_dd": _none(X["drawdown"].iat[i])})
         days = mstate.run_market_state(days)
     out = pd.DataFrame(index=cap.S.index)
     for k, f in rd.items():
@@ -250,7 +312,10 @@ def apply(cap: Capture, sch: Scheme | None = None) -> pd.DataFrame:
     out["state_event"] = [d["state_event"] for d in days]
     tiers = [tier_of(r["level_rule"], d["market_state"], sch.tier_mode) for r, d in zip(rows, days)]
     out["tier"] = tiers
-    out["exposure"] = [None if t is None else EXPOSURE[t] for t in tiers]
+    if sch.cap_table:
+        out["exposure"] = [table_cap(r["level_rule"], d["market_state"], sch.cap_table) for r, d in zip(rows, days)]
+    else:
+        out["exposure"] = [None if t is None else EXPOSURE[t] for t in tiers]
     out["exposure"] = out["exposure"].astype(float)
     out["spx_close"] = X["close"]
     out["spx_sma200"] = X["sma200"]

@@ -25,7 +25,7 @@ def _p3(x):
 
 
 def render(g: dict) -> list:
-    L = ["## 第九组：确认后降仓、底部确认后加仓（第 5 次运行新增，先看这一节）\n"]
+    L = ["## 第九组：确认后降仓、底部确认后加仓（第 5 次运行新增）\n"]
     if not g or "error" in g:
         L.append(f"没有算出来：{(g or {}).get('error', '没有结果')}\n")
         return L
