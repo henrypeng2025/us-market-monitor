@@ -27,7 +27,7 @@ from . import proxy as bproxy
 from . import recombine as rc
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN3_VERSION = "run5-1"
+RUN3_VERSION = "run5-2"
 
 
 def code_hash() -> str:

@@ -1,7 +1,7 @@
 """第九组（设计说明书第 12.1 节，2026-12-07 用户提出，第 5 次运行之前写定）：确认后降仓、底部确认后加仓。
 
 三个减仓信号（R2 宏观与信用确认、R5 任一确认、系统性风险 L4 以上）× 三个降仓比例（20%、40%、60%）
-× 两种加回（A 回到 100%；B 底部形成 ≥ 60 后融资到 110% 持有 6 个月）= 18 个方案。
+× 两种加回（A 回到 100%；B 底部形成 ≥ 60 后融资到 110%，趋势走坏才减回）= 18 个方案。
 过关标准四条：选、验两段夏普和收益 ÷ 最大回撤都高于买入持有；整段年化少不超过 1 个百分点；
 验段按年重抽样夏普更高的比例不低于 1 − 5%/18；轮流拿掉每一次大跌后仍更好。只输出汇总统计。
 """
@@ -21,8 +21,9 @@ SIGNAL_NAMES = {"R2": "R2 宏观与信用确认", "R5": "R5 任一确认（跌�
 SIGNAL_K = {"R2": 0.05, "R5": 0.10}
 CAPS = (0.2, 0.4, 0.6)
 MODES = ("A", "B")
-MODE_NAMES = {"A": "解除后回到 100%", "B": "底部确认后融资 110% 持有 6 个月"}
-BOOST, BOOST_DAYS = 1.1, 126
+MODE_NAMES = {"A": "解除后回到 100%", "B": "底部确认后融资 110%，趋势走坏（连续 10 天收在 50 日线之下）才减回"}
+BOOST = 1.1
+TREND_BREAK_DAYS = 10       # 融资加仓：标普连续 10 个交易日收在 50 日线之下才减回 100%
 N9 = len(SIGNALS) * len(CAPS) * len(MODES)
 NEED = 1 - 0.05 / N9
 PERIODS = {"R2": {"select": ("1993-02-01", "2007-12-31"), "validate": ("2008-01-01", None), "all": ("1993-02-01", None)},
@@ -37,30 +38,43 @@ def exposure_path(entry: np.ndarray, exit_extra: np.ndarray, px: np.ndarray, sma
 
     降仓开始：entry 当天成立（且底部形成没到 60）。
     降仓解除：底部形成 ≥ 60，或连续 10 个交易日收在 50 日线之上，或 exit_extra（回调结束 / 等级回到 L3 以下）。
-    B：底部形成 ≥ 60 的日子（且不在降仓）起 6 个月仓位 110%；期间再降仓就按降仓。
+    B：底部形成 ≥ 60 的日子（且不在降仓）起用融资加到 110%，一直持有到标普连续 10 个交易日收在 50 日线之下
+       （从加仓那天之后算）才回到 100%；期间再降仓就按降仓。因趋势走坏减回后，要等底部形成先回落到 60 以下、
+       再重新达到 60，才会再加仓。（2026-12-07 用户更正：不是固定持有 6 个月。）
     """
     n = len(px)
     e = np.ones(n)
     on_a = np.zeros(n, bool)
     on_b = np.zeros(n, bool)
-    on, streak, boost = False, 0, 0
+    on, streak = False, 0
+    boosting, below, blocked = False, 0, False
     for i in range(n):
-        above = np.isfinite(sma50[i]) and px[i] > sma50[i]
+        has50 = np.isfinite(sma50[i])
+        above = has50 and px[i] > sma50[i]
+        under = has50 and px[i] < sma50[i]
         streak = streak + 1 if above else 0
         if on and (b60[i] or streak >= 10 or exit_extra[i]):
             on = False
         if not on and entry[i] and not b60[i]:
             on = True
-        if mode == "B" and b60[i] and not on:
-            boost = BOOST_DAYS
         if on:
-            boost = 0
+            boosting = False
             e[i] = cap
             on_a[i] = True
-        elif boost > 0:
+            continue
+        if mode != "B":
+            continue
+        if not b60[i]:
+            blocked = False
+        if boosting:
+            below = below + 1 if under else 0
+            if below >= TREND_BREAK_DAYS:
+                boosting, blocked = False, True
+        elif b60[i] and not blocked:
+            boosting, below = True, 0
+        if boosting:
             e[i] = BOOST
             on_b[i] = True
-            boost -= 1
     return e, on_a, on_b
 
 
