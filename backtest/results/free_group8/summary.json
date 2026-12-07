@@ -7035,7 +7035,7 @@
    ],
    "modes": {
     "A": "解除后回到 100%",
-    "B": "底部确认后融资 110% 持有 6 个月"
+    "B": "底部确认后融资 110%，趋势走坏（连续 10 天收在 50 日线之下）才减回"
    },
    "n": 18,
    "need": 0.9972,
@@ -7382,15 +7382,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.8,
+     "cagr_pct": 10.83,
      "max_dd_pct": -44.5,
      "sharpe": 0.48,
      "vol_pct": 16.09,
      "calmar": 0.24,
-     "avg_exposure_pct": 95.95,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 96.18,
+     "changes_per_year": 0.8,
      "cut_days_pct": 5.8,
-     "boost_days_pct": 6.1
+     "boost_days_pct": 8.4
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -7400,15 +7400,15 @@
      "calmar": 0.22
     },
     "validate": {
-     "cagr_pct": 10.73,
+     "cagr_pct": 10.72,
      "max_dd_pct": -29.92,
      "sharpe": 0.61,
-     "vol_pct": 16.49,
+     "vol_pct": 16.47,
      "calmar": 0.36,
-     "avg_exposure_pct": 94.14,
+     "avg_exposure_pct": 94.13,
      "changes_per_year": 1.6,
      "cut_days_pct": 8.3,
-     "boost_days_pct": 7.9
+     "boost_days_pct": 7.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -7418,15 +7418,15 @@
      "calmar": 0.21
     },
     "all": {
-     "cagr_pct": 10.76,
+     "cagr_pct": 10.77,
      "max_dd_pct": -44.5,
      "sharpe": 0.56,
-     "vol_pct": 16.31,
+     "vol_pct": 16.3,
      "calmar": 0.24,
-     "avg_exposure_pct": 94.94,
+     "avg_exposure_pct": 95.03,
      "changes_per_year": 1.2,
      "cut_days_pct": 7.2,
-     "boost_days_pct": 7.1
+     "boost_days_pct": 8.1
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -7437,9 +7437,9 @@
     },
     "boot_validate": {
      "diff": 0.066,
-     "p5": -0.143,
-     "p95": 0.311,
-     "share_pos": 0.586
+     "p5": -0.144,
+     "p95": 0.309,
+     "share_pos": 0.58
     },
     "loo": {
      "n": 11,
@@ -7596,7 +7596,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -7626,9 +7626,9 @@
       "cagr_pct": 9.71,
       "max_dd_pct": -44.5,
       "sharpe": 0.55,
-      "vol_pct": 14.28,
+      "vol_pct": 14.29,
       "calmar": 0.22,
-      "avg_exposure_pct": 84.18,
+      "avg_exposure_pct": 84.22,
       "changes_per_year": 2.5
      },
      "tier": {
@@ -7940,15 +7940,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.71,
+     "cagr_pct": 10.75,
      "max_dd_pct": -45.11,
      "sharpe": 0.47,
      "vol_pct": 16.21,
      "calmar": 0.24,
-     "avg_exposure_pct": 97.12,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 97.34,
+     "changes_per_year": 0.8,
      "cut_days_pct": 5.8,
-     "boost_days_pct": 6.1
+     "boost_days_pct": 8.4
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -7958,15 +7958,15 @@
      "calmar": 0.22
     },
     "validate": {
-     "cagr_pct": 10.86,
+     "cagr_pct": 10.84,
      "max_dd_pct": -31.92,
      "sharpe": 0.61,
-     "vol_pct": 16.95,
+     "vol_pct": 16.94,
      "calmar": 0.34,
-     "avg_exposure_pct": 95.8,
+     "avg_exposure_pct": 95.79,
      "changes_per_year": 1.6,
      "cut_days_pct": 8.3,
-     "boost_days_pct": 7.9
+     "boost_days_pct": 7.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -7979,12 +7979,12 @@
      "cagr_pct": 10.8,
      "max_dd_pct": -45.11,
      "sharpe": 0.55,
-     "vol_pct": 16.63,
+     "vol_pct": 16.62,
      "calmar": 0.24,
-     "avg_exposure_pct": 96.38,
+     "avg_exposure_pct": 96.48,
      "changes_per_year": 1.2,
      "cut_days_pct": 7.2,
-     "boost_days_pct": 7.1
+     "boost_days_pct": 8.1
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -7994,10 +7994,10 @@
      "calmar": 0.19
     },
     "boot_validate": {
-     "diff": 0.061,
+     "diff": 0.06,
      "p5": -0.103,
      "p95": 0.238,
-     "share_pos": 0.62
+     "share_pos": 0.618
     },
     "loo": {
      "n": 11,
@@ -8013,7 +8013,7 @@
       },
       {
        "excluded": "互联网泡沫破裂",
-       "sharpe": 0.7,
+       "sharpe": 0.71,
        "sharpe_bh": 0.65,
        "calmar": 0.36,
        "calmar_bh": 0.24,
@@ -8154,7 +8154,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -8184,9 +8184,9 @@
       "cagr_pct": 9.75,
       "max_dd_pct": -45.11,
       "sharpe": 0.54,
-      "vol_pct": 14.64,
+      "vol_pct": 14.65,
       "calmar": 0.22,
-      "avg_exposure_pct": 85.62,
+      "avg_exposure_pct": 85.67,
       "changes_per_year": 2.5
      },
      "tier": {
@@ -8498,15 +8498,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.62,
+     "cagr_pct": 10.65,
      "max_dd_pct": -45.82,
      "sharpe": 0.46,
      "vol_pct": 16.41,
      "calmar": 0.23,
-     "avg_exposure_pct": 98.28,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 98.51,
+     "changes_per_year": 0.8,
      "cut_days_pct": 5.8,
-     "boost_days_pct": 6.1
+     "boost_days_pct": 8.4
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -8516,15 +8516,15 @@
      "calmar": 0.22
     },
     "validate": {
-     "cagr_pct": 10.93,
+     "cagr_pct": 10.92,
      "max_dd_pct": -39.11,
      "sharpe": 0.59,
-     "vol_pct": 17.71,
+     "vol_pct": 17.7,
      "calmar": 0.28,
-     "avg_exposure_pct": 97.47,
+     "avg_exposure_pct": 97.45,
      "changes_per_year": 1.6,
      "cut_days_pct": 8.3,
-     "boost_days_pct": 7.9
+     "boost_days_pct": 7.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -8537,12 +8537,12 @@
      "cagr_pct": 10.8,
      "max_dd_pct": -45.82,
      "sharpe": 0.54,
-     "vol_pct": 17.15,
+     "vol_pct": 17.14,
      "calmar": 0.24,
-     "avg_exposure_pct": 97.83,
+     "avg_exposure_pct": 97.92,
      "changes_per_year": 1.2,
      "cut_days_pct": 7.2,
-     "boost_days_pct": 7.1
+     "boost_days_pct": 8.1
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -8552,10 +8552,10 @@
      "calmar": 0.19
     },
     "boot_validate": {
-     "diff": 0.046,
+     "diff": 0.045,
      "p5": -0.066,
      "p95": 0.151,
-     "share_pos": 0.621
+     "share_pos": 0.622
     },
     "loo": {
      "n": 11,
@@ -8712,7 +8712,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -8744,8 +8744,8 @@
       "sharpe": 0.52,
       "vol_pct": 15.23,
       "calmar": 0.21,
-      "avg_exposure_pct": 87.06,
-      "changes_per_year": 2.3
+      "avg_exposure_pct": 87.11,
+      "changes_per_year": 2.4
      },
      "tier": {
       "cagr_pct": 9.2,
@@ -9056,15 +9056,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.83,
+     "cagr_pct": 10.86,
      "max_dd_pct": -34.01,
      "sharpe": 0.54,
-     "vol_pct": 13.55,
+     "vol_pct": 13.57,
      "calmar": 0.32,
-     "avg_exposure_pct": 88.7,
+     "avg_exposure_pct": 89.01,
      "changes_per_year": 1.5,
      "cut_days_pct": 14.7,
-     "boost_days_pct": 4.5
+     "boost_days_pct": 7.6
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -9074,15 +9074,15 @@
      "calmar": 0.22
     },
     "validate": {
-     "cagr_pct": 9.07,
+     "cagr_pct": 9.06,
      "max_dd_pct": -28.99,
-     "sharpe": 0.61,
-     "vol_pct": 13.46,
+     "sharpe": 0.6,
+     "vol_pct": 13.48,
      "calmar": 0.31,
-     "avg_exposure_pct": 85.82,
+     "avg_exposure_pct": 85.98,
      "changes_per_year": 2.6,
      "cut_days_pct": 18.4,
-     "boost_days_pct": 5.2
+     "boost_days_pct": 6.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -9092,15 +9092,15 @@
      "calmar": 0.21
     },
     "all": {
-     "cagr_pct": 9.84,
+     "cagr_pct": 9.85,
      "max_dd_pct": -34.01,
      "sharpe": 0.58,
-     "vol_pct": 13.5,
+     "vol_pct": 13.52,
      "calmar": 0.29,
-     "avg_exposure_pct": 87.09,
+     "avg_exposure_pct": 87.32,
      "changes_per_year": 2.1,
      "cut_days_pct": 16.7,
-     "boost_days_pct": 4.9
+     "boost_days_pct": 7.2
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -9110,10 +9110,10 @@
      "calmar": 0.19
     },
     "boot_validate": {
-     "diff": 0.058,
-     "p5": -0.195,
-     "p95": 0.292,
-     "share_pos": 0.549
+     "diff": 0.057,
+     "p5": -0.197,
+     "p95": 0.293,
+     "share_pos": 0.548
     },
     "loo": {
      "n": 11,
@@ -9302,7 +9302,7 @@
       "sharpe": 0.55,
       "vol_pct": 12.24,
       "calmar": 0.26,
-      "avg_exposure_pct": 78.36,
+      "avg_exposure_pct": 78.41,
       "changes_per_year": 3.3
      },
      "tier": {
@@ -9614,15 +9614,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.79,
+     "cagr_pct": 10.83,
      "max_dd_pct": -36.46,
      "sharpe": 0.53,
-     "vol_pct": 14.02,
+     "vol_pct": 14.05,
      "calmar": 0.3,
-     "avg_exposure_pct": 91.64,
+     "avg_exposure_pct": 91.95,
      "changes_per_year": 1.5,
      "cut_days_pct": 14.7,
-     "boost_days_pct": 4.5
+     "boost_days_pct": 7.6
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -9635,12 +9635,12 @@
      "cagr_pct": 9.66,
      "max_dd_pct": -32.67,
      "sharpe": 0.61,
-     "vol_pct": 14.42,
+     "vol_pct": 14.44,
      "calmar": 0.3,
-     "avg_exposure_pct": 89.5,
+     "avg_exposure_pct": 89.66,
      "changes_per_year": 2.6,
      "cut_days_pct": 18.4,
-     "boost_days_pct": 5.2
+     "boost_days_pct": 6.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -9650,15 +9650,15 @@
      "calmar": 0.21
     },
     "all": {
-     "cagr_pct": 10.16,
+     "cagr_pct": 10.17,
      "max_dd_pct": -37.31,
      "sharpe": 0.58,
-     "vol_pct": 14.25,
+     "vol_pct": 14.27,
      "calmar": 0.27,
-     "avg_exposure_pct": 90.44,
+     "avg_exposure_pct": 90.67,
      "changes_per_year": 2.1,
      "cut_days_pct": 16.7,
-     "boost_days_pct": 4.9
+     "boost_days_pct": 7.2
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -9668,10 +9668,10 @@
      "calmar": 0.19
     },
     "boot_validate": {
-     "diff": 0.065,
-     "p5": -0.127,
-     "p95": 0.217,
-     "share_pos": 0.639
+     "diff": 0.064,
+     "p5": -0.129,
+     "p95": 0.216,
+     "share_pos": 0.635
     },
     "loo": {
      "n": 11,
@@ -9727,7 +9727,7 @@
       },
       {
        "excluded": "加息与贸易摩擦",
-       "sharpe": 0.59,
+       "sharpe": 0.6,
        "sharpe_bh": 0.51,
        "calmar": 0.28,
        "calmar_bh": 0.2,
@@ -9860,7 +9860,7 @@
       "sharpe": 0.55,
       "vol_pct": 13.06,
       "calmar": 0.25,
-      "avg_exposure_pct": 81.71,
+      "avg_exposure_pct": 81.76,
       "changes_per_year": 3.3
      },
      "tier": {
@@ -10172,15 +10172,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 10.71,
+     "cagr_pct": 10.75,
      "max_dd_pct": -40.12,
      "sharpe": 0.5,
-     "vol_pct": 14.79,
+     "vol_pct": 14.81,
      "calmar": 0.27,
-     "avg_exposure_pct": 94.58,
+     "avg_exposure_pct": 94.89,
      "changes_per_year": 1.5,
      "cut_days_pct": 14.7,
-     "boost_days_pct": 4.5
+     "boost_days_pct": 7.6
     },
     "select_bh": {
      "cagr_pct": 10.31,
@@ -10190,15 +10190,15 @@
      "calmar": 0.22
     },
     "validate": {
-     "cagr_pct": 10.17,
+     "cagr_pct": 10.16,
      "max_dd_pct": -39.65,
      "sharpe": 0.6,
-     "vol_pct": 15.89,
+     "vol_pct": 15.9,
      "calmar": 0.26,
-     "avg_exposure_pct": 93.17,
+     "avg_exposure_pct": 93.33,
      "changes_per_year": 2.6,
      "cut_days_pct": 18.4,
-     "boost_days_pct": 5.2
+     "boost_days_pct": 6.8
     },
     "validate_bh": {
      "cagr_pct": 10.85,
@@ -10208,15 +10208,15 @@
      "calmar": 0.21
     },
     "all": {
-     "cagr_pct": 10.41,
+     "cagr_pct": 10.42,
      "max_dd_pct": -43.81,
      "sharpe": 0.56,
-     "vol_pct": 15.41,
+     "vol_pct": 15.43,
      "calmar": 0.24,
-     "avg_exposure_pct": 93.79,
+     "avg_exposure_pct": 94.02,
      "changes_per_year": 2.1,
      "cut_days_pct": 16.7,
-     "boost_days_pct": 4.9
+     "boost_days_pct": 7.2
     },
     "all_bh": {
      "cagr_pct": 10.61,
@@ -10226,10 +10226,10 @@
      "calmar": 0.19
     },
     "boot_validate": {
-     "diff": 0.051,
-     "p5": -0.066,
-     "p95": 0.144,
-     "share_pos": 0.717
+     "diff": 0.05,
+     "p5": -0.068,
+     "p95": 0.143,
+     "share_pos": 0.71
     },
     "loo": {
      "n": 11,
@@ -10418,7 +10418,7 @@
       "sharpe": 0.53,
       "vol_pct": 14.32,
       "calmar": 0.22,
-      "avg_exposure_pct": 85.06,
+      "avg_exposure_pct": 85.11,
       "changes_per_year": 2.9
      },
      "tier": {
@@ -10700,15 +10700,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 7.43,
-     "max_dd_pct": -53.23,
-     "sharpe": 0.43,
-     "vol_pct": 21.77,
+     "cagr_pct": 7.3,
+     "max_dd_pct": -52.81,
+     "sharpe": 0.42,
+     "vol_pct": 21.76,
      "calmar": 0.14,
-     "avg_exposure_pct": 101.48,
-     "changes_per_year": 0.4,
+     "avg_exposure_pct": 101.81,
+     "changes_per_year": 0.9,
      "cut_days_pct": 0.0,
-     "boost_days_pct": 14.8
+     "boost_days_pct": 18.1
     },
     "select_bh": {
      "cagr_pct": 7.07,
@@ -10718,15 +10718,15 @@
      "calmar": 0.14
     },
     "validate": {
-     "cagr_pct": 12.54,
+     "cagr_pct": 12.53,
      "max_dd_pct": -30.04,
      "sharpe": 0.62,
-     "vol_pct": 17.5,
+     "vol_pct": 17.49,
      "calmar": 0.42,
-     "avg_exposure_pct": 99.4,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 99.5,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.9,
-     "boost_days_pct": 9.4
+     "boost_days_pct": 10.4
     },
     "validate_bh": {
      "cagr_pct": 14.41,
@@ -10736,15 +10736,15 @@
      "calmar": 0.43
     },
     "all": {
-     "cagr_pct": 10.08,
-     "max_dd_pct": -53.23,
+     "cagr_pct": 10.01,
+     "max_dd_pct": -52.81,
      "sharpe": 0.51,
-     "vol_pct": 19.65,
+     "vol_pct": 19.64,
      "calmar": 0.19,
-     "avg_exposure_pct": 100.39,
-     "changes_per_year": 0.6,
+     "avg_exposure_pct": 100.6,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.0,
-     "boost_days_pct": 12.0
+     "boost_days_pct": 14.1
     },
     "all_bh": {
      "cagr_pct": 10.85,
@@ -10755,9 +10755,9 @@
     },
     "boot_validate": {
      "diff": -0.073,
-     "p5": -0.174,
-     "p95": 0.007,
-     "share_pos": 0.097
+     "p5": -0.173,
+     "p95": 0.006,
+     "share_pos": 0.082
     },
     "loo": {
      "n": 9,
@@ -10767,7 +10767,7 @@
        "excluded": "金融危机",
        "sharpe": 0.76,
        "sharpe_bh": 0.8,
-       "calmar": 0.46,
+       "calmar": 0.45,
        "calmar_bh": 0.43,
        "still_better": false
       },
@@ -10805,7 +10805,7 @@
       },
       {
        "excluded": "新冠疫情",
-       "sharpe": 0.59,
+       "sharpe": 0.58,
        "sharpe_bh": 0.59,
        "calmar": 0.21,
        "calmar_bh": 0.22,
@@ -10829,7 +10829,7 @@
       },
       {
        "excluded": "关税冲击",
-       "sharpe": 0.52,
+       "sharpe": 0.51,
        "sharpe_bh": 0.55,
        "calmar": 0.19,
        "calmar_bh": 0.21,
@@ -10840,9 +10840,9 @@
     "crises": [
      {
       "name": "金融危机",
-      "dd": -56.4,
+      "dd": -56.1,
       "dd_bh": -55.2,
-      "ret": -36.8,
+      "ret": -37.0,
       "ret_bh": -36.9
      },
      {
@@ -10884,7 +10884,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -10914,10 +10914,10 @@
       "cagr_pct": 7.82,
       "max_dd_pct": -51.87,
       "sharpe": 0.45,
-      "vol_pct": 16.43,
+      "vol_pct": 16.44,
       "calmar": 0.15,
-      "avg_exposure_pct": 80.91,
-      "changes_per_year": 2.9
+      "avg_exposure_pct": 80.99,
+      "changes_per_year": 3.0
      },
      "tier": {
       "cagr_pct": 8.34,
@@ -11198,15 +11198,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 7.43,
-     "max_dd_pct": -53.23,
-     "sharpe": 0.43,
-     "vol_pct": 21.77,
+     "cagr_pct": 7.3,
+     "max_dd_pct": -52.81,
+     "sharpe": 0.42,
+     "vol_pct": 21.76,
      "calmar": 0.14,
-     "avg_exposure_pct": 101.48,
-     "changes_per_year": 0.4,
+     "avg_exposure_pct": 101.81,
+     "changes_per_year": 0.9,
      "cut_days_pct": 0.0,
-     "boost_days_pct": 14.8
+     "boost_days_pct": 18.1
     },
     "select_bh": {
      "cagr_pct": 7.07,
@@ -11216,15 +11216,15 @@
      "calmar": 0.14
     },
     "validate": {
-     "cagr_pct": 13.06,
+     "cagr_pct": 13.05,
      "max_dd_pct": -30.96,
      "sharpe": 0.64,
-     "vol_pct": 17.61,
+     "vol_pct": 17.6,
      "calmar": 0.42,
-     "avg_exposure_pct": 99.79,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 99.88,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.9,
-     "boost_days_pct": 9.4
+     "boost_days_pct": 10.4
     },
     "validate_bh": {
      "cagr_pct": 14.41,
@@ -11234,15 +11234,15 @@
      "calmar": 0.43
     },
     "all": {
-     "cagr_pct": 10.34,
-     "max_dd_pct": -53.23,
-     "sharpe": 0.53,
-     "vol_pct": 19.7,
+     "cagr_pct": 10.27,
+     "max_dd_pct": -52.81,
+     "sharpe": 0.52,
+     "vol_pct": 19.69,
      "calmar": 0.19,
-     "avg_exposure_pct": 100.59,
-     "changes_per_year": 0.6,
+     "avg_exposure_pct": 100.8,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.0,
-     "boost_days_pct": 12.0
+     "boost_days_pct": 14.1
     },
     "all_bh": {
      "cagr_pct": 10.85,
@@ -11252,10 +11252,10 @@
      "calmar": 0.21
     },
     "boot_validate": {
-     "diff": -0.049,
+     "diff": -0.05,
      "p5": -0.122,
-     "p95": 0.006,
-     "share_pos": 0.084
+     "p95": 0.004,
+     "share_pos": 0.076
     },
     "loo": {
      "n": 9,
@@ -11263,7 +11263,7 @@
      "rows": [
       {
        "excluded": "金融危机",
-       "sharpe": 0.78,
+       "sharpe": 0.77,
        "sharpe_bh": 0.8,
        "calmar": 0.45,
        "calmar_bh": 0.43,
@@ -11279,7 +11279,7 @@
       },
       {
        "excluded": "美债降级",
-       "sharpe": 0.55,
+       "sharpe": 0.54,
        "sharpe_bh": 0.57,
        "calmar": 0.2,
        "calmar_bh": 0.22,
@@ -11303,7 +11303,7 @@
       },
       {
        "excluded": "新冠疫情",
-       "sharpe": 0.59,
+       "sharpe": 0.58,
        "sharpe_bh": 0.59,
        "calmar": 0.21,
        "calmar_bh": 0.22,
@@ -11327,7 +11327,7 @@
       },
       {
        "excluded": "关税冲击",
-       "sharpe": 0.53,
+       "sharpe": 0.52,
        "sharpe_bh": 0.55,
        "calmar": 0.19,
        "calmar_bh": 0.21,
@@ -11338,9 +11338,9 @@
     "crises": [
      {
       "name": "金融危机",
-      "dd": -56.4,
+      "dd": -56.1,
       "dd_bh": -55.2,
-      "ret": -36.8,
+      "ret": -37.0,
       "ret_bh": -36.9
      },
      {
@@ -11382,7 +11382,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -11412,10 +11412,10 @@
       "cagr_pct": 8.08,
       "max_dd_pct": -51.87,
       "sharpe": 0.47,
-      "vol_pct": 16.49,
+      "vol_pct": 16.5,
       "calmar": 0.16,
-      "avg_exposure_pct": 81.11,
-      "changes_per_year": 2.9
+      "avg_exposure_pct": 81.19,
+      "changes_per_year": 3.0
      },
      "tier": {
       "cagr_pct": 8.34,
@@ -11696,15 +11696,15 @@
      ]
     },
     "select": {
-     "cagr_pct": 7.43,
-     "max_dd_pct": -53.23,
-     "sharpe": 0.43,
-     "vol_pct": 21.77,
+     "cagr_pct": 7.3,
+     "max_dd_pct": -52.81,
+     "sharpe": 0.42,
+     "vol_pct": 21.76,
      "calmar": 0.14,
-     "avg_exposure_pct": 101.48,
-     "changes_per_year": 0.4,
+     "avg_exposure_pct": 101.81,
+     "changes_per_year": 0.9,
      "cut_days_pct": 0.0,
-     "boost_days_pct": 14.8
+     "boost_days_pct": 18.1
     },
     "select_bh": {
      "cagr_pct": 7.07,
@@ -11714,15 +11714,15 @@
      "calmar": 0.14
     },
     "validate": {
-     "cagr_pct": 13.57,
+     "cagr_pct": 13.56,
      "max_dd_pct": -31.89,
      "sharpe": 0.66,
-     "vol_pct": 17.79,
+     "vol_pct": 17.78,
      "calmar": 0.43,
-     "avg_exposure_pct": 100.17,
-     "changes_per_year": 0.7,
+     "avg_exposure_pct": 100.27,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.9,
-     "boost_days_pct": 9.4
+     "boost_days_pct": 10.4
     },
     "validate_bh": {
      "cagr_pct": 14.41,
@@ -11732,15 +11732,15 @@
      "calmar": 0.43
     },
     "all": {
-     "cagr_pct": 10.6,
-     "max_dd_pct": -53.23,
-     "sharpe": 0.54,
-     "vol_pct": 19.78,
+     "cagr_pct": 10.53,
+     "max_dd_pct": -52.81,
+     "sharpe": 0.53,
+     "vol_pct": 19.77,
      "calmar": 0.2,
-     "avg_exposure_pct": 100.79,
-     "changes_per_year": 0.6,
+     "avg_exposure_pct": 101.0,
+     "changes_per_year": 0.8,
      "cut_days_pct": 1.0,
-     "boost_days_pct": 12.0
+     "boost_days_pct": 14.1
     },
     "all_bh": {
      "cagr_pct": 10.85,
@@ -11752,8 +11752,8 @@
     "boot_validate": {
      "diff": -0.029,
      "p5": -0.07,
-     "p95": 0.007,
-     "share_pos": 0.119
+     "p95": 0.008,
+     "share_pos": 0.121
     },
     "loo": {
      "n": 9,
@@ -11761,7 +11761,7 @@
      "rows": [
       {
        "excluded": "金融危机",
-       "sharpe": 0.79,
+       "sharpe": 0.78,
        "sharpe_bh": 0.8,
        "calmar": 0.45,
        "calmar_bh": 0.43,
@@ -11777,7 +11777,7 @@
       },
       {
        "excluded": "美债降级",
-       "sharpe": 0.56,
+       "sharpe": 0.55,
        "sharpe_bh": 0.57,
        "calmar": 0.21,
        "calmar_bh": 0.22,
@@ -11803,7 +11803,7 @@
        "excluded": "新冠疫情",
        "sharpe": 0.59,
        "sharpe_bh": 0.59,
-       "calmar": 0.21,
+       "calmar": 0.22,
        "calmar_bh": 0.22,
        "still_better": false
       },
@@ -11836,9 +11836,9 @@
     "crises": [
      {
       "name": "金融危机",
-      "dd": -56.4,
+      "dd": -56.1,
       "dd_bh": -55.2,
-      "ret": -36.8,
+      "ret": -37.0,
       "ret_bh": -36.9
      },
      {
@@ -11880,7 +11880,7 @@
       "name": "加息熊市",
       "dd": -24.5,
       "dd_bh": -24.5,
-      "ret": -12.7,
+      "ret": -13.1,
       "ret_bh": -13.0
      },
      {
@@ -11910,10 +11910,10 @@
       "cagr_pct": 8.34,
       "max_dd_pct": -51.87,
       "sharpe": 0.48,
-      "vol_pct": 16.59,
+      "vol_pct": 16.6,
       "calmar": 0.16,
-      "avg_exposure_pct": 81.31,
-      "changes_per_year": 2.7
+      "avg_exposure_pct": 81.39,
+      "changes_per_year": 2.8
      },
      "tier": {
       "cagr_pct": 8.34,
@@ -11932,6 +11932,6 @@
   ],
   "adopted": []
  },
- "generated_utc": "2026-12-07 10:54 UTC",
- "seconds": 7
+ "generated_utc": "2026-12-07 11:15 UTC",
+ "seconds": 11
 }
