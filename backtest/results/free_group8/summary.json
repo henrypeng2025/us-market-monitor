@@ -67,60 +67,60 @@
   "unfinished": 1
  },
  "base_1950": {
-  "episodes": 59,
+  "episodes": 96,
   "by_depth": {
-   "5%–10%": 41,
-   "10%–15%": 6,
-   "15%–20%": 6,
-   "20% 以上": 5
+   "5%–10%": 60,
+   "10%–15%": 16,
+   "15%–20%": 8,
+   "20% 以上": 11
   },
   "checkpoints": {
    "5%": {
-    "reached": 59,
+    "reached": 96,
     "15%": {
-     "n": 58,
-     "deep": 11,
-     "pct": 19.0
+     "n": 95,
+     "deep": 19,
+     "pct": 20.0
     },
     "20%": {
-     "n": 58,
-     "deep": 5,
-     "pct": 8.6
+     "n": 95,
+     "deep": 11,
+     "pct": 11.6
     },
-    "median_further_pct": 2.3
+    "median_further_pct": 2.6
    },
    "8%": {
-    "reached": 29,
+    "reached": 50,
     "15%": {
-     "n": 28,
-     "deep": 11,
-     "pct": 39.3
+     "n": 49,
+     "deep": 19,
+     "pct": 38.8
     },
     "20%": {
-     "n": 28,
-     "deep": 5,
-     "pct": 17.9
+     "n": 49,
+     "deep": 11,
+     "pct": 22.4
     },
-    "median_further_pct": 2.3
+    "median_further_pct": 5.6
    },
    "10%": {
-    "reached": 18,
+    "reached": 36,
     "15%": {
-     "n": 17,
-     "deep": 11,
-     "pct": 64.7
+     "n": 35,
+     "deep": 19,
+     "pct": 54.3
     },
     "20%": {
-     "n": 17,
-     "deep": 5,
-     "pct": 29.4
+     "n": 35,
+     "deep": 11,
+     "pct": 31.4
     },
-    "median_further_pct": 9.8
+    "median_further_pct": 7.8
    }
   },
   "from": "1950-01-01",
   "unfinished": 1,
-  "data_from": "1984-01-03"
+  "data_from": "1928-01-03"
  },
  "rule_days": {
   "R1": {
@@ -7021,6 +7021,6 @@
    "r5_alert_depth_pct": 11.6
   }
  ],
- "generated_utc": "2026-12-07 08:59 UTC",
- "seconds": 444
+ "generated_utc": "2026-12-07 09:35 UTC",
+ "seconds": 445
 }
