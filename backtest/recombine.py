@@ -43,6 +43,8 @@ class Scheme:
                                              # C2 中期趋势不低于 50 连续 20 天且标普在 200 日线之上（第十组 XC）
     bear_entry: str = "E0"                   # 第十组：E0 现行；E1 连续 20 天收在下降的 200 日线之下；E2 回撤 ≥ 20% 且在 200 日线之下
     cap_table: dict | None = None            # 第十组：{市场状态: [L1..L5 的仓位上限 %]}；None 用现行档位表
+    bear_fix: bool = False                   # 第十一组"修断"：熊市至少 20 个交易日；结束后标普创 52 周收盘新高之前，
+                                             # 只有收盘跌破这段熊市的最低收盘才重新判熊市
     tier_mode: str = "A"                     # A 现行；B 等级只在 L4、L5 时参与定档；C 等级不参与定档
     bottom_resume: float | None = None       # 第 4 档恢复补仓的底部形成门槛（只影响报告用的统计）
     triggers: tuple | None = None            # 只启用这些硬触发；None 为全部
@@ -152,8 +154,8 @@ def patched(sch: Scheme):
                     r[k] = v
             mstate.R = r
         entry_state = None
-        if sch.bear_entry != "E0":
-            mstate.entry_checks, entry_state = _bear_entry_variant(sch.bear_entry, saved[4])
+        if sch.bear_entry != "E0" or sch.bear_fix:
+            mstate.entry_checks, entry_state = _bear_entry_variant(sch.bear_entry, saved[4], sch.bear_fix)
         if sch.bear_exit != "A" or entry_state is not None:
             mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3], entry_state)
         yield
@@ -164,20 +166,29 @@ def patched(sch: Scheme):
 ENTRY_DESC_SHORT = "新熊市入口成立"
 ENTRY_DESC = {"E1": "新熊市入口：标普连续 20 个交易日收在下降的 200 日线之下",
               "E2": "新熊市入口：标普距 52 周最高收盘跌了 20% 以上，且收在 200 日线之下"}
+MIN_BEAR_DAYS = 20          # 修断第 1 条：熊市至少保持的交易日数
+LOCK_DESC = "修断：上一段熊市结束后，标普还没创 52 周收盘新高，也没跌破那段熊市的最低收盘"
 
 
-def _bear_entry_variant(kind: str, original):
-    """第十组的熊市新入口：和现行入口二选一（任一全部满足就进入熊市）。
+def _bear_entry_variant(kind: str, original, fix: bool = False):
+    """第十组的熊市新入口（和现行入口二选一，任一全部满足就进入熊市），以及第十一组的修断锁。
 
     run_market_state 每个可用的交易日先调用一次 entry_checks、再调用 exit_signal，
     所以这里逐日更新"新入口今天是否成立"，供 exit_signal 在牛市、震荡时直接转出用。
+    kind 为 E0 时没有新入口，只用来挂修断锁。
+
+    修断锁（fix）：熊市结束那天由 exit_signal 记下这段熊市的最低收盘；之后标普创 52 周收盘新高、
+    或收盘跌破这个最低收盘，锁才解开；锁着的时候熊市的进入条件（现行的和新入口）一律不成立。
     """
-    st = {"n": 0, "ok": False}
+    st = {"n": 0, "ok": False, "fix": fix, "lock": None, "low": None, "prev_close": None, "close": None}
 
     def entry_checks(d, mids):
         checks = original(d, mids)
+        st["prev_close"], st["close"] = st["close"], d["close"]
         below = d["close"] < d["sma200"]
-        if kind == "E1":
+        if kind == "E0":
+            ok = False
+        elif kind == "E1":
             st["n"] = st["n"] + 1 if (below and d["slope"] < 0) else 0
             ok = st["n"] >= 20
         elif kind == "E2":
@@ -185,8 +196,16 @@ def _bear_entry_variant(kind: str, original):
             ok = bool(below and dd is not None and dd >= 20)
         else:
             raise ValueError(kind)
-        st["ok"] = ok
-        if ok and not all(c["ok"] for c in checks[mstate.BEAR]):
+        if fix and st["lock"] is not None:
+            dd = d.get("spx_dd")
+            if d["close"] < st["lock"] or (dd is not None and dd <= 1e-9):
+                st["lock"] = None
+        st["ok"] = ok and st["lock"] is None
+        if st["lock"] is not None:
+            checks = dict(checks)
+            checks[mstate.BEAR] = list(checks[mstate.BEAR]) + [
+                {"cond": LOCK_DESC, "ok": False, "value": f"那段熊市最低收盘 {st['lock']:.2f}"}]
+        elif ok and not all(c["ok"] for c in checks[mstate.BEAR]):
             checks = dict(checks)
             checks[mstate.BEAR] = [{"cond": ENTRY_DESC[kind], "ok": True, "value": None}]
         return checks
@@ -195,29 +214,21 @@ def _bear_entry_variant(kind: str, original):
 
 
 def _bear_exit_variant(kind: str, original, entry_state: dict | None = None):
-    """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条。
+    """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条（kind 为 A 时不加）。
 
     entry_state 不为空时（第十组的新入口），牛市、震荡里新入口成立就发出转换信号，
     第二天由趋势转换按入口条件判为熊市（每天最多变一次）。
+    entry_state["fix"] 为真时（第十一组修断）：熊市满 MIN_BEAR_DAYS 个交易日之前不看任何出熊信号；
+    熊市结束那天把这段熊市的最低收盘交给入口一侧上锁。
     """
     streak = {"n": 0}
+    fix = bool(entry_state and entry_state.get("fix"))
 
-    def exit_signal(state, d, mids, days_in_state):
-        sig = original(state, d, mids, days_in_state)
-        if (entry_state is not None and not sig and state in (mstate.BULL, mstate.RANGE)
-                and entry_state["ok"]):
-            sig = ENTRY_DESC_SHORT
-        if state != mstate.BEAR:
-            streak["n"] = 0
-            return sig
-        if sig:
-            streak["n"] = 0
-            return sig
+    def alternative(d, mids, days_in_state):
         if kind == "B":
             ok = d["close"] > d["sma200"] and d["slope"] > 0
             streak["n"] = streak["n"] + 1 if ok else 0
             if streak["n"] >= 20:
-                streak["n"] = 0
                 return "备用出口：标普收于上升的 200 日线之上连续 20 个交易日"
         elif kind == "C":
             if len(mids) >= 20 and min(mids[-20:]) >= 50:
@@ -229,6 +240,32 @@ def _bear_exit_variant(kind: str, original, entry_state: dict | None = None):
             if days_in_state >= 120:
                 return "备用出口：熊市已满 120 个交易日"
         return None
+
+    def exit_signal(state, d, mids, days_in_state):
+        if state == mstate.BEAR and entry_state is not None:
+            low = entry_state["low"]
+            if low is None:                     # 这段熊市第一次调用：进入那天的收盘也算
+                pc = entry_state["prev_close"]
+                low = d["close"] if pc is None else min(pc, d["close"])
+            entry_state["low"] = min(low, d["close"])
+        sig = original(state, d, mids, days_in_state)
+        if (entry_state is not None and not sig and state in (mstate.BULL, mstate.RANGE)
+                and entry_state["ok"]):
+            sig = ENTRY_DESC_SHORT
+        if state != mstate.BEAR:
+            streak["n"] = 0
+            return sig
+        if not sig:
+            sig = alternative(d, mids, days_in_state)
+        if sig and fix and days_in_state <= MIN_BEAR_DAYS:
+            return None
+        if sig:
+            streak["n"] = 0
+            if entry_state is not None:
+                if fix:
+                    entry_state["lock"] = entry_state["low"]
+                entry_state["low"] = None
+        return sig
 
     return exit_signal
 

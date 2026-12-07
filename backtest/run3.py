@@ -1,4 +1,4 @@
-"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断），第 5 次运行加第九组（确认后降仓、底部确认后加仓），第 6 次运行加第十组（市场状态改法和新仓位表）。
+"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断），第 5 次运行加第九组（确认后降仓、底部确认后加仓），第 6 次运行加第十组（市场状态改法和新仓位表），第 7 次运行把第十组换成第十一组（修正后复核）。
 
 在用户电脑上由 local.py 调用。最耗时的是两次逐日计分（正式版、代理版各一次），结果缓存在本机
 backtest/.cache/ 里；各组检验都在缓存的分数上重新组合，只输出汇总统计。
@@ -21,14 +21,14 @@ from . import data as bdata
 from . import engine
 from . import group8 as G8
 from . import group9 as G9
-from . import group10 as G10
+from . import group11 as G11
 from . import groups as G
 from . import metrics as M
 from . import proxy as bproxy
 from . import recombine as rc
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN3_VERSION = "run6-1"
+RUN3_VERSION = "run7-1"
 
 
 def code_hash() -> str:
@@ -96,7 +96,7 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
         say(f"      {name} 完成（{time.time() - t1:.0f} 秒）")
     res["coverage"] = _coverage(base)
 
-    say("\n[5/6] 代理版：2007 年以前缺数据的指标换成代理，再计分一次；然后跑第十组。")
+    say("\n[5/6] 代理版：2007 年以前缺数据的指标换成代理，再计分一次；然后跑第十一组。")
     pcap = pbase = None
     try:
         praw, prow, cut = bproxy.build(merged, extra, ngd.get("extras", {}))
@@ -112,13 +112,13 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
         res["proxy"] = {"error": f"{type(e).__name__}: {e}"[:300]}
         pcap = pbase = None
 
-    say("      第十组：市场状态的 9 种改法（正式版 + 代理版）和新仓位表的代价。")
+    say("      第十一组：现行规则、现行规则加修断、XC+E2 加修断（正式版 + 代理版）和新仓位表的代价。")
     t1 = time.time()
     try:
-        res["group10"] = G10.run(cap, base, ctx, pcap, pbase)
+        res["group11"] = G11.run(cap, base, ctx, pcap, pbase)
     except Exception as e:  # noqa: BLE001
-        res["group10"] = {"error": f"{type(e).__name__}: {e}"[:300]}
-    say(f"      group10 完成（{time.time() - t1:.0f} 秒）")
+        res["group11"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+    say(f"      group11 完成（{time.time() - t1:.0f} 秒）")
 
     say("\n[6/6] 和每日管线对数（从公开仓库下载管线记录）。")
     live, daily = consistency.fetch_live(log)
