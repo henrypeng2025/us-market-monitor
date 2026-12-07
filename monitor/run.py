@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import external, judge, position, sources, state as mstate
+from . import external, judge, observe, position, sources, state as mstate
 from .indicators import Data, compute
 from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
@@ -218,6 +218,8 @@ def keep_previous_if_worse(started, log, asof, ind) -> bool:
 def main() -> int:
     started = now_utc()
     data, log = collect()
+    # 观察数据（日元、CFTC）：只记录、不计分，失败只记提示，不影响本次是否完整
+    observations = observe.build(log, session_cutoff(started))
     spx = data.close("^GSPC")
     if spx is None or len(spx) < 260:
         print("标普 500 数据不足，停止", flush=True)
@@ -340,7 +342,8 @@ def main() -> int:
                  "status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入。"
                  "ETF 资金流只含道富 SPDR 系列（见 extra.etf_flows），数据日通常比 asof 晚一个交易日更新。"
                  "position 是用户确认的仓位档位表查表结果，不是买卖建议。"
-                 "回填历史（live=0）用的是当前已修订数据，非时点数据。"),
+                 "回填历史（live=0）用的是当前已修订数据，非时点数据。"
+                 "observations 是观察数据（日元、CFTC 资管机构持仓），只记录、不计分。"),
         "readings": readings,
         "top_risk": {"score": top, "fragility": readings["top_fragility"]["score"],
                      "trigger": readings["top_trigger"]["score"], "coverage": top_cov,
@@ -373,6 +376,7 @@ def main() -> int:
         "key_levels": extra.get("key_levels"),
         "breadth": extra.get("breadth"),
         "extra": {k: v for k, v in extra.items() if k not in ("key_levels", "breadth")},
+        "observations": observations,
         "indicators": indicator_table(ind),
         "history_tail": json.loads(merged.tail(15).to_json(orient="records", force_ascii=False)),
         "fetch_log": log.entries,

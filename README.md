@@ -42,6 +42,7 @@ monitor/
   state.py        市场状态（逐日推算）
   judge.py        报告判定（涨跌、倾向、盘中验证、错误复盘、标签）
   position.py     仓位档位：按风险等级和市场状态查用户确认的档位表（不读持仓）
+  observe.py      观察数据，只记录、不计分（latest.json 的 observations）：美元兑日元、CFTC 资管机构标普 500 期货净多头
   run.py          主程序
 tools/
   report_tool.py  报告用：brief / premarket / intraday / logrow / changes / review / rescore

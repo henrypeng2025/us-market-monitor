@@ -357,6 +357,7 @@ def test_full_run(tmp_path, monkeypatch):
     assert out["market_state"]["state"] in ("牛市", "熊市", "震荡", "趋势转换", "未定")
     assert out["provisional_state"]["state"] == out["market_state"]["state"]
     assert len(out["hard_trigger_checks"]) == 5
+    assert set(out["observations"]) == {"note", "jpy", "cftc_asset_mgr_spx"}   # 观察数据：只记录、不计分
     j = out["judgement"]
     assert j["session"]["result"] in ("上涨", "下跌", "持平") and j["session"]["log_text"]
     assert j["next_session"]["signal_1_short_trend"]["verdict"] in ("偏多", "偏空", "中性")
