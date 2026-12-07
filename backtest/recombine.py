@@ -1,0 +1,245 @@
+"""在 capture.py 存下的逐日指标分数上，按给定的"方案"重新组合出六个读数、风险等级、市场状态和仓位档位。
+
+方案（Scheme）只描述和现行规则 v0.4 不同的地方；全部取默认值时，结果与 engine.run_engine() 逐日一致
+（tests/test_run3.py 核对）。重新组合不重算指标，一个方案只要一两秒。
+
+规则逻辑仍然调用 monitor/ 里的函数（run_level_state、run_market_state、tier_of）。要换门槛或出口时，
+只在这次组合期间临时替换 monitor.state / monitor.scoring 里的参数，结束后立刻还原；管线代码不改。
+"""
+from __future__ import annotations
+
+import contextlib
+import copy
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+import monitor.scoring as mscoring
+import monitor.state as mstate
+from monitor import position
+from monitor.rules import (BOTTOM_CAP_DIMS, LEVELS, MIN_COVERAGE, POSITION, POSITION_TIERS, READINGS, STATE_RULES,
+                           TOP_WEIGHTS)
+
+from .capture import COND_BOTTOM, Capture
+
+EXPOSURE = {t["tier"]: t["exposure_cap"] for t in POSITION_TIERS}
+READING_KEYS = list(READINGS)
+
+
+@dataclass
+class Scheme:
+    name: str = "现行 v0.4"
+    drop_dims: tuple = ()                    # ((读数, 维度), ...) 去掉的维度
+    equal_weights: bool = False              # 各读数里的维度改成等权
+    bottom_cap: bool = True                  # 底部形成的封顶规则
+    no_breadth_div_fixed: bool = False       # 宽度背离远离高点时不再固定记 25
+    no_bottom_conditional: bool = False      # 底部条件型指标不再只在回撤时计分
+    top_weights: tuple | None = None         # (脆弱度, 触发信号)
+    level_scale: float = 1.0                 # 风险等级分界 20/40/60/80 同比例挪动
+    downgrade_days: int | None = None
+    state: dict = field(default_factory=dict)        # STATE_RULES 的覆盖，如 {"bull": {"above200_min": 50}}
+    bear_exit: str = "A"                     # A 现行；B 200 日线备用出口；C 中期趋势备用出口；D 熊市最长 120 天
+    tier_mode: str = "A"                     # A 现行；B 等级只在 L4、L5 时参与定档；C 等级不参与定档
+    bottom_resume: float | None = None       # 第 4 档恢复补仓的底部形成门槛（只影响报告用的统计）
+    triggers: tuple | None = None            # 只启用这些硬触发；None 为全部
+    add_items: dict = field(default_factory=dict)    # {(读数, 维度): {指标编号: 分数序列}} 候选指标
+    price_only: tuple = ()                   # 只保留价格维度的读数，如 ("short_trend",)
+
+
+# ------------------------------------------------------------------ 读数
+def reading_frame(S: pd.DataFrame, key: str, sch: Scheme, alt: pd.DataFrame | None = None,
+                  inactive: pd.Series | None = None) -> pd.DataFrame:
+    spec = READINGS[key]
+    dims = [(dk, w, [it[0] for it in items]) for dk, (_n, w, items) in spec["dims"].items()
+            if (key, dk) not in sch.drop_dims and not (key in sch.price_only and dk != "price")]
+    for (k, dk), extra in sch.add_items.items():
+        if k == key:
+            dims = [(d, w, cols + list(extra)) if d == dk else (d, w, cols) for d, w, cols in dims]
+    if sch.equal_weights or key in sch.price_only:
+        dims = [(d, 1.0 / len(dims), cols) for d, _w, cols in dims]
+    idx = S.index
+    num = pd.Series(0.0, index=idx)
+    den = pd.Series(0.0, index=idx)
+    cov = pd.Series(0.0, index=idx)
+    tot = 0.0
+    out = pd.DataFrame(index=idx)
+    for dk, w, cols in dims:
+        sub = pd.DataFrame({c: _col(S, alt, inactive, c, sch) if c in S.columns else _extra(sch, key, dk, c, idx)
+                            for c in cols}, index=idx)
+        ds = sub.mean(axis=1, skipna=True)
+        tot += w
+        cov += w * sub.notna().sum(axis=1) / len(cols)
+        ok = ds.notna()
+        num += (ds * w).where(ok, 0.0)
+        den += w * ok
+        out[f"dim_{dk}"] = ds
+        out[f"dimw_{dk}"] = w
+    score = (num / den.replace(0, np.nan))
+    if key == "bottom" and sch.bottom_cap:
+        cap_num = pd.Series(0.0, index=idx)
+        cap_den = pd.Series(0.0, index=idx)
+        for dk, w, _cols in dims:
+            if dk in BOTTOM_CAP_DIMS:
+                ds = out[f"dim_{dk}"].round(1)
+                ok = ds.notna()
+                cap_num += (ds * round(w, 4)).where(ok, 0.0)
+                cap_den += round(w, 4) * ok
+        cap_avg = cap_num / cap_den.replace(0, np.nan)
+        hit = (cap_avg < 40) & (score > 60)
+        score = score.where(~hit, 60.0)
+    out["score"] = score.round(1)
+    out["coverage"] = (cov / tot * 100).round(1) if tot else 0.0
+    return out
+
+
+def _col(S, alt, inactive, c, sch):
+    s = S[c]
+    if alt is not None:
+        if sch.no_breadth_div_fixed and c == "d_breadth_div":
+            s = alt[c].combine_first(s)
+        if sch.no_bottom_conditional and c in COND_BOTTOM and inactive is not None:
+            s = s.where(~inactive, alt[c])          # 不在回撤期的日子改用照常计算的数值（算不出就不计分）
+    return s
+
+
+def _extra(sch, key, dk, c, idx):
+    return sch.add_items[(key, dk)][c].reindex(idx)
+
+
+def all_readings(cap: Capture, sch: Scheme) -> dict[str, pd.DataFrame]:
+    inactive = cap.X["cond_active"] == 0
+    return {k: reading_frame(cap.S, k, sch, cap.alt, inactive) for k in READING_KEYS}
+
+
+# ------------------------------------------------------------------ 临时替换规则参数
+@contextlib.contextmanager
+def patched(sch: Scheme):
+    saved = (mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal)
+    try:
+        if sch.level_scale != 1.0:
+            mscoring.LEVELS = [(u * sch.level_scale if u < 101 else u, n) for u, n in LEVELS]
+        if sch.downgrade_days is not None:
+            mscoring.DOWNGRADE_DAYS = sch.downgrade_days
+        if sch.state:
+            r = copy.deepcopy(STATE_RULES)
+            for k, v in sch.state.items():
+                if isinstance(v, dict):
+                    r[k].update(v)
+                else:
+                    r[k] = v
+            mstate.R = r
+        if sch.bear_exit != "A":
+            mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3])
+        yield
+    finally:
+        mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal = saved
+
+
+def _bear_exit_variant(kind: str, original):
+    """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条。"""
+    streak = {"n": 0}
+
+    def exit_signal(state, d, mids, days_in_state):
+        sig = original(state, d, mids, days_in_state)
+        if state != mstate.BEAR:
+            streak["n"] = 0
+            return sig
+        if sig:
+            streak["n"] = 0
+            return sig
+        if kind == "B":
+            ok = d["close"] > d["sma200"] and d["slope"] > 0
+            streak["n"] = streak["n"] + 1 if ok else 0
+            if streak["n"] >= 20:
+                streak["n"] = 0
+                return "备用出口：标普收于上升的 200 日线之上连续 20 个交易日"
+        elif kind == "C":
+            if len(mids) >= 20 and min(mids[-20:]) >= 50:
+                return "备用出口：中期趋势连续 20 个交易日不低于 50"
+        elif kind == "D":
+            if days_in_state >= 120:
+                return "备用出口：熊市已满 120 个交易日"
+        return None
+
+    return exit_signal
+
+
+def tier_of(level, state, mode: str):
+    if mode == "A":
+        return position.tier_of(level, state)[0]
+    st = POSITION["state_tier"].get(state or "")
+    if mode == "C":
+        return st
+    # B：等级只在 L4、L5 时参与定档
+    if level in ("L4", "L5"):
+        lt = POSITION["level_tier"][level]
+        return lt if st is None else max(lt, st)
+    if level is None:
+        return None
+    return st if st is not None else 2
+
+
+def _none(v):
+    return None if v is None or (isinstance(v, float) and np.isnan(v)) else v
+
+
+# ------------------------------------------------------------------ 整套组合
+def apply(cap: Capture, sch: Scheme | None = None) -> pd.DataFrame:
+    sch = sch or Scheme()
+    rd = all_readings(cap, sch)
+    fw, tw = sch.top_weights or (TOP_WEIGHTS["fragility"], TOP_WEIGHTS["trigger"])
+    frag, trig = rd["top_fragility"], rd["top_trigger"]
+    top = (fw * frag["score"] + tw * trig["score"]).round(1)
+    if sch.top_weights and fw == 0:
+        top = trig["score"]
+    elif sch.top_weights and tw == 0:
+        top = frag["score"]
+    top_cov = np.minimum(frag["coverage"].fillna(0), trig["coverage"].fillna(0))
+    if sch.top_weights and fw == 0:
+        top_cov = trig["coverage"]
+    elif sch.top_weights and tw == 0:
+        top_cov = frag["coverage"]
+    X = cap.X
+    rows = []
+    for i, d in enumerate(cap.S.index):
+        trg = [t for t in cap.triggers[i] if sch.triggers is None or t[0] in sch.triggers]
+        rows.append({"date": d, "systemic_score": _none(rd["systemic"]["score"].iat[i]),
+                     "systemic_coverage": float(rd["systemic"]["coverage"].iat[i]),
+                     "triggers": [{"rule": t[0], "min_level": t[1]} for t in trg]})
+    with patched(sch):
+        rows = mscoring.run_level_state(rows)
+        days = []
+        for i, r in enumerate(rows):
+            days.append({"date": str(r["date"].date()),
+                         "mid": _none(rd["mid_trend"]["score"].iat[i]), "mid_cov": float(rd["mid_trend"]["coverage"].iat[i]),
+                         "top": _none(top.iat[i]), "top_cov": float(top_cov.iat[i]),
+                         "bottom": _none(rd["bottom"]["score"].iat[i]), "bottom_cov": float(rd["bottom"]["coverage"].iat[i]),
+                         "level_rule": r["level_rule"], "close": _none(X["close"].iat[i]),
+                         "sma200": _none(X["sma200"].iat[i]), "slope": _none(X["slope"].iat[i]),
+                         "above200": _none(X["above200"].iat[i]), "hy3m_chg": _none(X["hy3m_chg"].iat[i])})
+        days = mstate.run_market_state(days)
+    out = pd.DataFrame(index=cap.S.index)
+    for k, f in rd.items():
+        out[k] = f["score"]
+        out[f"cov_{k}"] = f["coverage"]
+    out["top_risk"] = top
+    out["top_cov"] = top_cov
+    out["level_raw"] = [r["level_raw"] for r in rows]
+    out["level_rule"] = [r["level_rule"] for r in rows]
+    out["market_state"] = [d["market_state"] for d in days]
+    out["state_event"] = [d["state_event"] for d in days]
+    tiers = [tier_of(r["level_rule"], d["market_state"], sch.tier_mode) for r, d in zip(rows, days)]
+    out["tier"] = tiers
+    out["exposure"] = [None if t is None else EXPOSURE[t] for t in tiers]
+    out["exposure"] = out["exposure"].astype(float)
+    out["spx_close"] = X["close"]
+    out["spx_sma200"] = X["sma200"]
+    out["vix"] = X["vix"]
+    out["hard_triggers"] = ["；".join(t[0] for t in trg if sch.triggers is None or t[0] in sch.triggers)
+                            for trg in cap.triggers]
+    return out
+
+
+def readings_cov_ok(df: pd.DataFrame, key: str) -> pd.Series:
+    return df[key].where(df[f"cov_{key}"] >= MIN_COVERAGE)

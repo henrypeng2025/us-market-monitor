@@ -49,6 +49,17 @@ FRED_TIMING = {
     "SAHMREALTIME": {"lag": ("month", 40), "first_release": True, "max_gap": 50},  # 失业率次月第一个周五公布
     "DTB3": {"lag": ("bday", 1)},              # 3 个月国库券，只用于模拟现金收益
 }
+# 第 3 次运行另外要用的序列：代理版（第 12.1 节末）和两项候选数据
+EXTRA_FRED = {
+    "DFF": {"lag": ("bday", 1)},               # 联邦基金实际利率（日），代理 SOFR
+    "DFEDTAR": {"lag": ("days", 0)},           # 联邦基金目标利率（到 2008-12-15），代理 IORB
+    "IOER": {"lag": ("days", 0)},              # 超额准备金利率（2008-10 到 2021-07），代理 IORB
+    "DTWEXM": {"lag": ("days", 7)},            # 主要货币美元指数（已停更），代理广义美元指数
+    "REAINTRATREARAT10Y": {"lag": ("month", 45)},   # 克利夫兰联储 10 年期实际利率（月），代理 TIPS
+    "DGS7": {"lag": ("bday", 1)},              # 7 年、10 年国债收益率：推算中期国债回报，代理 IEF
+    "DGS10": {"lag": ("bday", 1)},
+    "DEXJPUS": {"lag": ("days", 7)},           # 美元兑日元（H.10，每周一公布上一周），候选数据
+}
 # ICE BofA 系列在 FRED 上从 2026-04 起只保留近 3 年；更早的历史用它被截短之前的存档版本补
 ICE_SERIES = ("BAMLH0A0HYM2", "BAMLC0A0CM")
 ICE_VINTAGE = "2026-03-02"
@@ -148,7 +159,7 @@ def _fred_csv(sid: str) -> pd.Series:
 
 
 def fetch_fred_history(sid: str, log: sources.FetchLog) -> tuple[pd.Series | None, dict]:
-    spec = FRED_TIMING[sid]
+    spec = FRED_TIMING.get(sid) or EXTRA_FRED[sid]
     info = {"series": sid}
     if not fred_key():
         try:
@@ -295,3 +306,60 @@ def collect(refresh: bool = False, pcr: bool = True, cache_name: str = "raw.pkl"
     with pkl.open("wb") as f:
         pickle.dump({**raw, "_log": log.entries}, f)
     return raw, log
+
+
+CFTC_AVAIL_DAYS = 3        # 周二的报告日，周五公布
+
+
+def fetch_cftc_history(log: sources.FetchLog) -> pd.Series | None:
+    """CFTC 金融期货持仓（TFF，仅期货）里资管机构在 E-mini 标普 500 上的净多头占未平仓比例，全部历史。
+    按公布日（报告日 + 3 天）索引。"""
+    from monitor import observe
+    try:
+        r = sources._get(observe.CFTC_DATASET + "?" + "&".join(
+            [f"$where=cftc_contract_market_code='{observe.CFTC_CODE}'", "$limit=50000"]), timeout=90)
+        df, _f = observe.cftc_frame(r.json())
+        s = pd.Series(((df["long"] - df["short"]) / df["oi"] * 100).values,
+                      index=pd.DatetimeIndex(df["date"]) + pd.Timedelta(days=CFTC_AVAIL_DAYS))
+        log.add("CFTC 资管机构持仓（全部历史）", True, f"{len(s)} 周", str(df["date"].iloc[-1].date()))
+        return s.sort_index()
+    except Exception as e:  # noqa: BLE001
+        log.add("CFTC 资管机构持仓（全部历史）", False, repr(e)[:200])
+        return None
+
+
+def fetch_yahoo_close(ticker: str, log: sources.FetchLog) -> pd.Series | None:
+    """单只基金的复权收盘价全部历史（代理用）。"""
+    try:
+        got = sources.fetch_yahoo([ticker], log, period="max", label=f"Yahoo {ticker}（全部历史）")
+        df = got.get(ticker)
+        return None if df is None else df["Close"].dropna()
+    except Exception as e:  # noqa: BLE001
+        log.add(f"Yahoo {ticker}", False, repr(e)[:200])
+        return None
+
+
+def collect_extra(log: sources.FetchLog, refresh: bool = False, cache_name: str = "raw_extra.pkl") -> dict:
+    """第 3 次运行另外要的免费数据：代理版用的 FRED 序列和高收益债基金，两项候选数据的长历史。"""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    pkl = CACHE / cache_name
+    if pkl.exists() and not refresh:
+        with pkl.open("rb") as f:
+            ex = pickle.load(f)
+        log.entries += ex.pop("_log", [])
+        return ex
+    sub = sources.FetchLog()
+    ex = {"fred": {}, "fred_info": {}}
+    for sid in EXTRA_FRED:
+        s, info = fetch_fred_history(sid, sub)
+        ex["fred_info"][sid] = info
+        if s is not None:
+            ex["fred"][sid] = s
+        time.sleep(0.6)
+    ex["VWEHX"] = fetch_yahoo_close("VWEHX", sub)
+    ex["cftc"] = fetch_cftc_history(sub)
+    ex["_created"] = pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC")
+    with pkl.open("wb") as f:
+        pickle.dump({**ex, "_log": sub.entries}, f)
+    log.entries += sub.entries
+    return ex

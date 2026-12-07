@@ -20,8 +20,7 @@ import pandas as pd
 from monitor.run import json_safe
 
 from . import data as bdata
-from . import norgate, report
-from . import run as brun
+from . import norgate, report3, run3
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "回测结果"
@@ -30,6 +29,7 @@ TRIAL_WARMUP = 210    # 试用版只有近 2 年：前 210 个交易日留给 20
 NG_CACHE = bdata.CACHE / "norgate.pkl"
 NG_MAX_AGE_DAYS = 7
 CRITICAL = 3          # 数据检查的前 3 项（成分股相关）不通过就不跑
+NG_VERSION = 2        # Norgate 缓存的格式：2 = 第 3 次运行（多了退市股、单日大涨跌、等权指数、幸存者偏差、罗素 2000 等）
 
 
 def say(msg: str = "") -> None:
@@ -47,6 +47,8 @@ def load_or_read_norgate(ng, refresh: bool) -> dict:
             same_start = True
         if not same_start:
             say("      Norgate 的历史长度变了（例如试用版升级成正式订阅），重新读取")
+        elif saved.get("version") != NG_VERSION:
+            say("      程序更新后要多读几项（退市股核对、等权指数、罗素 2000 等），重新读取")
         elif age < NG_MAX_AGE_DAYS:
             say(f"      {age:.1f} 天前读过，直接用（要重新读就双击 RERUN_WITH_FRESH_DATA.bat）")
             return saved
@@ -55,7 +57,7 @@ def load_or_read_norgate(ng, refresh: bool) -> dict:
     breadth, stats = norgate.fetch_breadth(ng, days, progress=lambda m: say("      " + m.replace("[norgate] ", "")))
     fx = norgate.find_extras(ng)
     extras = norgate.fetch_extras(ng, fx["found"])
-    saved = {"created_ts": time.time(), "created": time.strftime("%Y-%m-%d %H:%M"), "breadth": breadth,
+    saved = {"version": NG_VERSION, "created_ts": time.time(), "created": time.strftime("%Y-%m-%d %H:%M"), "breadth": breadth,
              "stats": stats, "found": fx["found"], "candidates": fx["candidates"], "extras": extras}
     bdata.CACHE.mkdir(parents=True, exist_ok=True)
     with NG_CACHE.open("wb") as f:
@@ -67,10 +69,13 @@ def _mark(c: dict) -> str:
     return "通过" if c["ok"] else ("跳过" if c["ok"] is None else "不通过")
 
 
-def check_report(items: list[dict], candidates: dict) -> str:
+def check_report(items: list[dict], candidates: dict, lines: list[str] | None = None) -> str:
     L = ["# Norgate 数据检查\n",
-         "只列通过与否和数量，不含任何 Norgate 数值，可以发给 Claude。\n"]
+         "只列通过与否、数量、名称和日期，不含任何 Norgate 数值，可以发给 Claude。\n"]
     L += [f"- {_mark(c)}：{c['item']}（{c['detail']}）" for c in items]
+    if lines:
+        L.append("")
+        L += lines
     L.append("\n## 附加数据按名称找到的候选代码\n")
     for key, hits in candidates.items():
         names = "；".join(f"{h[0]} {h[1]}（{h[2]}）" for h in hits) or "没有"
@@ -95,9 +100,10 @@ def main(argv=None) -> int:
     ap.add_argument("--start", default="1990-01-02")
     ap.add_argument("--refresh", action="store_true", help="重新下载免费数据、重新读取 Norgate")
     ap.add_argument("--no-open", action="store_true", help="跑完不自动打开结果文件夹")
+    ap.add_argument("--quick", action="store_true", help="重抽样次数减少（测试用）")
     a = ap.parse_args(argv)
     t0 = time.time()
-    say("美股监控系统回测（Norgate 版）")
+    say("美股监控系统回测（Norgate 版，第 3 次运行：第二到七组 + 代理版）")
     say("Norgate 的数据只在这台电脑上计算；屏幕上不显示任何数值；结果文件夹里只有汇总统计。\n")
 
     ok, msg = norgate.check_ready()
@@ -107,7 +113,7 @@ def main(argv=None) -> int:
         return 2
     ng = norgate._ng()
 
-    say("\n[1/4] 下载免费数据（FRED、Cboe、Yahoo 等）。第一次大约 10–20 分钟，之后用缓存。")
+    say("\n[1/6] 下载免费数据（FRED、Cboe、Yahoo、CFTC 等）。第一次大约 10–20 分钟，之后用缓存。")
     if bdata.fred_key():
         say("      找到 FRED 密钥文件，按首次公布值入账")
     else:
@@ -116,8 +122,9 @@ def main(argv=None) -> int:
     if "^GSPC" not in raw.get("prices", {}) or "SPY" not in raw["prices"] or raw["cboe"].get("VIX") is None:
         say("核心数据（标普 500、SPY、VIX）没下载到。检查网络后重新运行。")
         return 1
+    extra = bdata.collect_extra(log, refresh=a.refresh)
 
-    say("\n[2/4] 从 Norgate 读取标普 500 历史成分股（含已退市的，约两千只）。第一次大约 20–60 分钟。")
+    say("\n[2/6] 从 Norgate 读取标普 500 历史成分股（含已退市的），顺带做数据检查。第一次大约 10–30 分钟。")
     ngd = load_or_read_norgate(ng, a.refresh)
     days = ngd["breadth"].index
     trial = norgate.is_trial(days)
@@ -128,28 +135,35 @@ def main(argv=None) -> int:
         say(f"      这是 Norgate 试用版（历史从 {days[0].date()} 开始，只有近 2 年）：只用来测通程序，结果不作结论。")
     items = norgate.checks(ngd["breadth"], ngd["stats"], ngd["extras"], ngd["found"],
                            start=str(days[0].date()) if trial else "1990-06-01", trial=trial)
+    more, lines = norgate.extra_checks(ngd)
+    items += more
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "数据检查.md").write_text(check_report(items, ngd["candidates"]), encoding="utf-8")
+    (out_dir / "数据检查.md").write_text(check_report(items, ngd["candidates"], lines), encoding="utf-8")
     for c in items:
         say(f"      {_mark(c)}：{c['item']}")
     if not all(c["ok"] for c in items[:CRITICAL]):
         say(f"\n成分股数据检查没通过，先不跑回测。请把“{out_dir.name}”文件夹里的“数据检查.md”发给 Claude。")
         return 3
 
-    say("\n[3/4] 逐日计算 1990 年至今的四个评分、风险等级和市场状态（约九千个交易日，大约 30–90 分钟）。")
     merged = norgate.merge_into_raw(raw, ngd["breadth"], ngd["extras"], ngd["found"], ngd["stats"])
-    df, first_seen = brun.daily_results(merged, "norgate", start, show_values=False,
-                                        extra_key=ngd.get("created"))
-
-    say("\n[4/4] 汇总统计、写报告。")
-    res = brun.build_results(merged, log, "norgate", df, first_seen, private=True)
+    res = run3.run(merged, log, extra, ngd, start=start, say=say, quick=a.quick)
+    res["norgate_breadth"] = {k: v for k, v in ngd["stats"].items() if k in ("watchlist", "symbols", "used")}
+    res["norgate_extras"] = merged.get("norgate_extras")
+    res["data_log"] = [{"source": e["source"], "ok": e["ok"], "last_date": e.get("last_date")} for e in log.entries]
     if trial:
         res["trial"] = True
-        res["variant_title"] += "（试用版，只有近 2 年）"
-        res["variant_note"] = "试用版数据只有近 2 年，这份结果只用来测通程序，不作任何结论。" + res["variant_note"]
     res = json_safe(res)
+    text = report3.render(res)
+    if trial:
+        text = text.replace("\n", "\n> 试用版数据只有近 2 年，这份结果只用来测通程序，不作任何结论。\n", 1)
     (out_dir / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out_dir / "报告.md").write_text(report.render(res), encoding="utf-8")
+    (out_dir / "报告.md").write_text(text, encoding="utf-8")
+    sc = res.get("selfcheck") or {}
+    with (out_dir / "数据检查.md").open("a", encoding="utf-8") as f:
+        f.write(f"\n## 自检\n\n- {'通过' if not sc.get('mismatch') else '不通过'}：重新组合的读数和管线计分一致"
+                f"（抽查 {sc.get('days')} 天、{sc.get('values')} 个读数，不一致 {sc.get('mismatch')} 个）\n"
+                f"- {'通过' if not sc.get('cond_mismatch') else '不通过'}：底部条件型指标照抄的计算和管线一致"
+                f"（核对 {sc.get('cond_checked')} 个数，不一致 {sc.get('cond_mismatch')} 个）\n")
     if not privacy_ok(out_dir):
         say("结果文件夹没通过隐私检查（上面列出了位置），先别发出去，告诉 Claude。")
         return 4

@@ -42,6 +42,9 @@ EXTRA_SPECS = {
     "move": {"all": ["move"], "none": ["remove", "movement"]},
     "vix3m": {"all": ["s&p 500", "3-month", "volatility"], "none": ["futures", "etf", "etn"]},
     "breadth200": {"all": ["s&p 500", "200"], "none": ["new high", "new low", "equal weight"], "any": ["above", "%"]},
+    "rut": {"all": ["russell 2000"], "none": ["value", "growth", "equal", "total return", "net", "dividend", "volatility",
+                                              "1000", "3000", "micro", "mid", "futures", "etf", "%", "above"]},
+    "bkx": {"all": ["kbw", "bank"], "none": ["regional", "total return", "net", "volatility", "equal", "%", "futures"]},
 }
 
 
@@ -94,7 +97,7 @@ class BreadthAccumulator:
     """逐只股票累加，内存里只保留按日计数的数组，不保留每只股票的价格。"""
 
     COLS = ("above20", "above50", "above200", "valid20", "valid50", "valid200", "new_highs", "new_lows",
-            "adv", "dec", "n")
+            "adv", "dec", "n", "ret_sum", "ret_n")
 
     def __init__(self, days: pd.DatetimeIndex):
         self.days = days
@@ -124,10 +127,19 @@ class BreadthAccumulator:
         out["adv"] = (chg > 0) & m
         out["dec"] = (chg < 0) & m
         out["n"] = m
+        r = c.pct_change()
+        rv = r.notna() & m & (c.shift(1) > 0)
         for k, v in out.items():
             self.acc[k] += v.reindex(self.days).fillna(False).astype(float).to_numpy()
+        self.acc["ret_sum"] += r.where(rv, 0.0).reindex(self.days).fillna(0.0).to_numpy()
+        self.acc["ret_n"] += rv.reindex(self.days).fillna(False).astype(float).to_numpy()
         self.used += 1
         return True
+
+    def ew_index(self) -> pd.Series:
+        """成分股等权指数（每天成分股日收益的平均，连乘）。代理 RSP 用。"""
+        r = pd.Series(self.acc["ret_sum"], index=self.days) / pd.Series(self.acc["ret_n"], index=self.days).replace(0, np.nan)
+        return (1 + r.fillna(0)).cumprod()
 
     def frame(self) -> pd.DataFrame:
         a = self.acc
@@ -144,13 +156,35 @@ class BreadthAccumulator:
         return out
 
 
+FAMOUS = {"安然": ["enron"], "世通": ["worldcom"], "贝尔斯登": ["bear stearns"], "雷曼兄弟": ["lehman"],
+          "华盛顿互惠": ["washington mutual"]}
+CURRENT_WATCHLIST = "S&P 500 Current"
+
+
+def _name(ng, sym) -> str:
+    try:
+        return str(ng.security_name(sym) or "")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def fetch_breadth(ng, days: pd.DatetimeIndex, progress=print) -> tuple[pd.DataFrame, dict]:
+    """历史成分股宽度，顺带做第一组数据检查要的几件事（都只留数量、名称和日期，不留价格）：
+    著名退市股在不在、入选期间有没有价格；成分股单日涨跌超过 50% 的事件；只用今天的成分股算宽度（量化幸存者偏差）；
+    成分股等权指数（代理版用，只在本机）。"""
     symbols = ng.watchlist_symbols(WATCHLIST)
     if not symbols:
         names = [w for w in (ng.watchlists() or []) if "S&P 500" in w]
         raise RuntimeError(f"Norgate 里没有名单“{WATCHLIST}”。含 S&P 500 的名单有：{names[:10]}")
+    try:
+        current = set(ng.watchlist_symbols(CURRENT_WATCHLIST) or [])
+    except Exception:  # noqa: BLE001
+        current = set()
     acc = BreadthAccumulator(days)
+    acc_cur = BreadthAccumulator(days)
     no_price, no_member, never_member, errors = 0, 0, 0, 0
+    famous = {k: {"found": False} for k in FAMOUS}
+    big = []
     t0 = time.time()
     for i, sym in enumerate(symbols):
         try:
@@ -164,14 +198,67 @@ def fetch_breadth(ng, days: pd.DatetimeIndex, progress=print) -> tuple[pd.DataFr
                 continue
             if not acc.add(c, m):
                 never_member += 1
+                continue
+            name = _name(ng, sym)
+            low = name.lower()
+            mm = m.reindex(c.index).fillna(0) > 0.5
+            for k, words in FAMOUS.items():
+                if any(w in low for w in words) and not famous[k]["found"]:
+                    member_days = int((m > 0.5).sum())
+                    priced = int(mm.sum())
+                    famous[k] = {"found": True, "symbol": sym, "name": name, "member_days": member_days,
+                                 "priced_member_days": priced}
+            r = c.pct_change()
+            ev = r[(r.abs() > 0.5) & mm]
+            for d, v in ev.items():
+                big.append({"name": name or sym, "symbol": sym, "date": str(d.date()), "direction": "涨" if v > 0 else "跌"})
+            if sym in current:
+                acc_cur.add(c, pd.Series(1.0, index=c.index))
         except Exception:  # noqa: BLE001
             errors += 1
         if progress and (i + 1) % 200 == 0:
             progress(f"[norgate] 成分股 {i + 1}/{len(symbols)}（{time.time() - t0:.0f} 秒）")
     b = acc.frame()
+    b["ew_index"] = acc.ew_index()
+    cur = acc_cur.frame() if acc_cur.used else None
+    surv = None
+    if cur is not None:
+        d = (cur["above200"] - b["above200"]).dropna()
+        surv = {"current_symbols": acc_cur.used,
+                "by_decade": {f"{y}0 年代": round(float(v), 1) for y, v in d.groupby(d.index.year // 10).mean().items()},
+                "by_period": {name: round(float(d[(d.index >= pd.Timestamp(a)) & (d.index <= pd.Timestamp(e))].mean()), 1)
+                              for name, a, e in (("2000–2002 熊市", "2000-03-24", "2002-10-09"),
+                                                 ("2007–2009 金融危机", "2007-10-09", "2009-03-09"),
+                                                 ("2020 年新冠", "2020-02-19", "2020-03-23"))
+                              if ((d.index >= pd.Timestamp(a)) & (d.index <= pd.Timestamp(e))).any()}}
     stats = {"watchlist": WATCHLIST, "symbols": len(symbols), "used": acc.used, "no_price": no_price,
-             "no_membership": no_member, "never_member_in_window": never_member, "errors": errors}
+             "no_membership": no_member, "never_member_in_window": never_member, "errors": errors,
+             "famous": famous, "big_moves": big, "survivorship": surv}
     return b, stats
+
+
+def discrepancy_periods(ours: pd.Series, theirs: pd.Series, limit: float = 5.0, gap: int = 5) -> dict:
+    """我们算的 200 日线上方占比和 Norgate 自己算的相差超过 limit 个百分点的时段（只报日期和天数）。"""
+    both = ours.dropna().index.intersection(theirs.dropna().index)
+    if not len(both):
+        return {"days": 0, "periods": []}
+    b = theirs.reindex(both)
+    if b.abs().max() <= 1.5:
+        b = b * 100
+    bad = (ours.reindex(both) - b).abs() > limit
+    days = list(bad[bad].index)
+    periods = []
+    if days:
+        pos = {d: i for i, d in enumerate(both)}
+        st = pv = days[0]
+        for d in days[1:]:
+            if pos[d] - pos[pv] > gap:
+                periods.append((st, pv))
+                st = d
+            pv = d
+        periods.append((st, pv))
+    return {"days": len(days), "overlap": len(both),
+            "periods": [{"from": str(a.date()), "to": str(e.date()), "days": int(bad[a:e].sum())} for a, e in periods]}
 
 
 def find_extras(ng) -> dict:
@@ -265,7 +352,8 @@ def checks(breadth: pd.DataFrame, stats: dict, extras: dict, found: dict, start:
 
 
 LABELS = {"hy_oas": "高收益 OAS", "ig_oas": "投资级 OAS", "pcr_equity": "股票认沽/认购比", "move": "MOVE",
-          "vix3m": "VIX3M", "breadth200": "标普 500 成分股 200 日线上方占比（只用来核对）"}
+          "vix3m": "VIX3M", "breadth200": "标普 500 成分股 200 日线上方占比（只用来核对）",
+          "rut": "罗素 2000 指数（代理版用）", "bkx": "KBW 银行指数（代理版用）"}
 
 
 def _fill(base: pd.Series | None, extra: pd.Series) -> tuple[pd.Series, int]:
@@ -320,3 +408,45 @@ def merge_into_raw(raw: dict, breadth: pd.DataFrame, extras: dict, found: dict, 
     out["norgate_extras"] = info
     out["norgate_breadth"] = stats
     return out
+
+
+def extra_checks(ngd: dict) -> tuple[list[dict], list[str]]:
+    """第一组还差的几项（第 12.1 节）：著名退市股、单日涨跌超过 50%、和 Norgate 自算宽度相差大的时段、幸存者偏差。
+    返回（检查项，附在数据检查.md 后面的说明行）。"""
+    st = ngd["stats"]
+    items, lines = [], []
+    fam = st.get("famous") or {}
+    if fam:
+        rows = []
+        for k, v in fam.items():
+            ok = bool(v.get("found")) and v.get("member_days", 0) > 0 and v.get("priced_member_days", 0) >= 0.95 * v["member_days"]
+            rows.append(ok)
+            lines.append(f"- {k}：" + (f"{v['name']}（{v['symbol']}），入选 {v['member_days']} 天，其中有价格的 "
+                                       f"{v['priced_member_days']} 天" if v.get("found") else "名单里没找到"))
+        items.append({"item": "著名退市股（安然、世通、贝尔斯登、雷曼、华盛顿互惠）都在名单里、入选期间有价格",
+                      "ok": all(rows), "detail": f"{sum(rows)}/{len(rows)} 家通过"})
+    big = st.get("big_moves")
+    if big is not None:
+        items.append({"item": "成分股单日涨跌超过 50% 的事件（逐次核对是不是真实的大涨大跌）", "ok": None,
+                      "detail": f"共 {len(big)} 次，名单见下"})
+        if big:
+            lines.append("")
+            lines.append("单日涨跌超过 50%（只列公司、日期和方向）：")
+            lines += [f"- {b['date']} {b['name']} {b['direction']}" for b in sorted(big, key=lambda x: x["date"])[:200]]
+    ex = ngd.get("extras") or {}
+    if ex.get("breadth200") is not None:
+        dp = discrepancy_periods(ngd["breadth"]["above200"], ex["breadth200"])
+        items.append({"item": "和 Norgate 自算的 200 日线上方占比相差超过 5 个百分点的时段（逐段查原因）",
+                      "ok": dp["days"] <= max(20, dp.get("overlap", 0) // 200),
+                      "detail": f"{dp['days']} 天，{len(dp['periods'])} 段"})
+        if dp["periods"]:
+            lines.append("")
+            lines.append("相差超过 5 个百分点的时段：")
+            lines += [f"- {p['from']} 至 {p['to']}（{p['days']} 天）" for p in dp["periods"][:60]]
+    sv = st.get("survivorship")
+    if sv:
+        items.append({"item": "幸存者偏差有多大：只用今天的成分股算历史宽度，200 日线上方占比平均高出多少个百分点", "ok": None,
+                      "detail": "按年代 " + "；".join(f"{k} {v:+.1f}" for k, v in sv["by_decade"].items())
+                                + ("；大跌期间 " + "；".join(f"{k} {v:+.1f}" for k, v in sv["by_period"].items())
+                                   if sv["by_period"] else "")})
+    return items, lines

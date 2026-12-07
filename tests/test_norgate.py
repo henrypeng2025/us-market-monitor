@@ -37,7 +37,12 @@ class FakeNG(types.ModuleType):
         return ["S&P 500 Current & Past", "S&P 500 Current"]
 
     def watchlist_symbols(self, name):
+        if name == "S&P 500 Current":
+            return [s for s in self.stocks if self.members[s].iloc[-1] > 0.5]
         return list(self.stocks) + ["NOPRICE", "BROKEN"] if name == "S&P 500 Current & Past" else []
+
+    def security_name(self, sym):
+        return {"S000": "Enron Corp", "S001": "Lehman Brothers Holdings Inc"}.get(sym, f"Company {sym}")
 
     def price_timeseries(self, sym, stock_price_adjustment_setting=None, padding_setting=None, start_date=None,
                          timeseriesformat=None):
@@ -63,6 +68,8 @@ class FakeNG(types.ModuleType):
                            {"symbol": "#SPXA200R", "securityname": "S&P 500 % of Stocks Above 200 Day Moving Average"},
                            {"symbol": "#SPXNH", "securityname": "S&P 500 52 Week New Highs"}],
             "World Indices": [{"symbol": "$VIX3M", "securityname": "Cboe S&P 500 3-Month Volatility Index"},
+                              {"symbol": "$RUT", "securityname": "Russell 2000 Index"},
+                              {"symbol": "$BKX", "securityname": "KBW Nasdaq Bank Index"},
                               {"symbol": "$VIX", "securityname": "Cboe Volatility Index"}]}
         return rows.get(name, [])
 
@@ -89,7 +96,9 @@ def fake_world(n_members=500):
     early = pd.bdate_range("2020-01-01", days[-1])
     extras = {"%HYOAS": pd.Series(350.0, index=early), "%IGOAS": pd.Series(95.0, index=early),
               "%PCREQ": pd.Series(0.6, index=early), "$MOVE": pd.Series(90.0, index=early),
-              "$VIX3M": pd.Series(21.0, index=early)}
+              "$VIX3M": pd.Series(21.0, index=early),
+              "$RUT": pd.Series(2000 * np.exp(np.cumsum(rng.normal(0, 0.012, len(early)))), index=early),
+              "$BKX": pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.015, len(early)))), index=early)}
     ng = FakeNG(days, stocks, members, extras)
     # Norgate 自己算的 200 日线上方占比：按同样的股票算一遍（0–1 表示），核对应该完全一致
     acc = norgate.BreadthAccumulator(days)
@@ -182,6 +191,23 @@ def _local_env(monkeypatch, tmp_path, ng, d):
     log = sources.FetchLog()
     log.add("测试", True, "", "2026-12-03")
     monkeypatch.setattr(bdata, "collect", lambda **kw: (raw, log))
+    _no_network(monkeypatch, d)
+
+
+def _no_network(monkeypatch, d):
+    """第 3 次运行另外要的免费数据和管线记录：换成假数据，不上网。"""
+    from backtest import consistency
+    idx = d.prices["^GSPC"].index
+    rng = np.random.default_rng(5)
+    walk = lambda s, v: pd.Series(s * np.exp(np.cumsum(rng.normal(0, v, len(idx)))), index=idx)  # noqa: E731
+    extra = {"fred": {"DEXJPUS": walk(140, 0.006), "DGS7": walk(3, 0.01), "DGS10": walk(3.5, 0.01),
+                      "DFF": pd.Series(4.0, index=idx), "DFEDTAR": pd.Series(4.0, index=idx[idx < "2024-06-01"]),
+                      "IOER": pd.Series(4.1, index=idx), "DTWEXM": walk(100, 0.003),
+                      "REAINTRATREARAT10Y": walk(1.5, 0.02).resample("MS").last()},
+             "VWEHX": walk(5, 0.003), "cftc": walk(20, 0.02).resample("W-FRI").last()}
+    monkeypatch.setattr(bdata, "collect_extra", lambda log, refresh=False: extra)
+    live = None
+    monkeypatch.setattr(consistency, "fetch_live", lambda log=None: (live, {}))
 
 
 def test_local_trial_mode(monkeypatch, tmp_path, capsys):
@@ -191,40 +217,37 @@ def test_local_trial_mode(monkeypatch, tmp_path, capsys):
     assert local.main(["--no-open"]) == 0
     assert "试用版" in capsys.readouterr().out
     res = json.loads((tmp_path / "回测结果_试用" / "summary.json").read_text(encoding="utf-8"))
-    assert res["trial"] is True and res["private"] is True
+    assert res["trial"] is True
     assert res["date_range"][0] > "2024-08-01"                   # 前 210 个交易日留作起算
     assert "只用来测通" in (tmp_path / "回测结果_试用" / "报告.md").read_text(encoding="utf-8")
     assert not (tmp_path / "回测结果").exists()
 
 
 def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
+    """第 3 次运行全过程：数据检查补充项、第二到七组、代理版、和管线对数，只输出汇总统计。"""
     d, ng = fake_world(500)
     monkeypatch.setattr(norgate, "TRIAL_IF_AFTER", "2099-01-01")      # 当作完整版
-    monkeypatch.setitem(sys.modules, "norgatedata", ng)
     monkeypatch.setattr(norgate, "MIN_USED", 500)
-    monkeypatch.setattr(bdata, "CACHE", tmp_path / ".cache")
-    monkeypatch.setattr(local, "NG_CACHE", tmp_path / ".cache" / "norgate.pkl")
-    monkeypatch.setattr(local, "OUT", tmp_path / "回测结果")
-    fred = dict(d.fred)
-    fred["DTB3"] = pd.Series(4.0, index=d.prices["^GSPC"].index)
-    raw = {"fred": fred, "fred_info": {}, "cboe": d.cboe, "prices": d.prices, "aaii": None, "pcr": None, "cape": None,
-           "margin": None, "etf": {}, "_created": "test"}
-    log = sources.FetchLog()
-    log.add("测试", True, "", "2026-12-03")
-    monkeypatch.setattr(bdata, "collect", lambda **kw: (raw, log))
-    assert local.main(["--start", "2024-11-01", "--no-open"]) == 0
+    _local_env(monkeypatch, tmp_path, ng, d)
+    assert local.main(["--start", "2024-01-02", "--no-open", "--quick"]) == 0
     out = capsys.readouterr().out
     assert "短期" not in out and "[year]" not in out                    # 屏幕上不打印任何读数
     res = json.loads((tmp_path / "回测结果" / "summary.json").read_text(encoding="utf-8"))
-    assert res["private"] is True and res["snapshots"] == {} and res["crisis_months"] == {}
-    assert res["variant"] == "norgate" and res["norgate_breadth"]["used"] == 510
-    assert "br_above20" in res["indicator_first_dates"]
+    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "proxy", "proxy_checks", "selfcheck"):
+        assert k in res and "error" not in (res[k] if isinstance(res[k], dict) else {}), k
+    assert res["selfcheck"]["mismatch"] == 0 and res["selfcheck"]["cond_mismatch"] == 0
+    assert res["norgate_breadth"]["used"] == 510
+    assert 15 <= len(res["group6"]["rows"]) <= 17                      # 15 个写定的方案 + 两项候选数据（假数据太短时没有）
+    assert "error" not in res["proxy"]
     text = (tmp_path / "回测结果" / "报告.md").read_text(encoding="utf-8")
-    assert "Norgate" in text and "关键日期抽查" in text and "不列逐日读数" in text
-    assert (tmp_path / "回测结果" / "数据检查.md").exists()
-    # 第二次运行：Norgate 读过的数据和逐日结果都用缓存
-    assert local.main(["--start", "2024-11-01", "--no-open"]) == 0
-    assert "直接用" in capsys.readouterr().out
+    for h in ("一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
+        assert h in text, h
+    chk = (tmp_path / "回测结果" / "数据检查.md").read_text(encoding="utf-8")
+    assert "著名退市股" in chk and "安然" in chk and "幸存者偏差" in chk and "自检" in chk
+    # 第二次运行：Norgate 读过的数据和逐日计分都用缓存
+    assert local.main(["--start", "2024-01-02", "--no-open", "--quick"]) == 0
+    o2 = capsys.readouterr().out
+    assert "直接用" in o2 and "用上次的逐日计分" in o2
 
 
 def test_local_stops_when_norgate_not_ready(monkeypatch, tmp_path):

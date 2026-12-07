@@ -1,0 +1,140 @@
+"""第 3 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查。
+
+在用户电脑上由 local.py 调用。最耗时的是两次逐日计分（正式版、代理版各一次），结果缓存在本机
+backtest/.cache/ 里；各组检验都在缓存的分数上重新组合，只输出汇总统计。
+"""
+from __future__ import annotations
+
+import hashlib
+import pickle
+import time
+from pathlib import Path
+
+import pandas as pd
+
+from monitor.rules import RULES_VERSION
+
+from . import candidates as cands
+from . import capture as bcap
+from . import consistency
+from . import data as bdata
+from . import engine
+from . import groups as G
+from . import metrics as M
+from . import proxy as bproxy
+from . import recombine as rc
+
+ROOT = Path(__file__).resolve().parent.parent
+RUN3_VERSION = "run3-1"
+
+
+def code_hash() -> str:
+    h = hashlib.sha256()
+    for sub in ("monitor", "backtest"):
+        for f in sorted((ROOT / sub).glob("*.py")):
+            if f.name in ("local.py", "report3.py", "report.py"):
+                continue
+            h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def cached_capture(raw: dict, name: str, key: dict, start: str, say) -> bcap.Capture:
+    pkl = bdata.CACHE / f"capture_{name}.pkl"
+    if pkl.exists():
+        try:
+            with pkl.open("rb") as f:
+                saved = pickle.load(f)
+            if saved.get("key") == key:
+                say(f"      {name}：代码和数据都没变，用上次的逐日计分")
+                return saved["cap"]
+        except Exception:  # noqa: BLE001
+            pass
+    data = engine.build_data(raw, "norgate")
+    cap = bcap.capture(data, start=start, label=f" {name}")
+    bdata.CACHE.mkdir(parents=True, exist_ok=True)
+    with pkl.open("wb") as f:
+        pickle.dump({"key": key, "cap": cap}, f)
+    return cap
+
+
+def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", say=print,
+        boot: int = 1000, quick: bool = False) -> dict:
+    """返回第 3 次运行的全部汇总结果（只有汇总统计）。"""
+    t0 = time.time()
+    key = {"v": RUN3_VERSION, "code": code_hash(), "raw": merged.get("_created"), "norgate": ngd.get("created"),
+           "start": start}
+    say("\n[3/6] 正式版逐日计分（1990 年至今，只算一次，之后的方案都在这份结果上比较）。")
+    cap = cached_capture(merged, "norgate", key, start, say)
+    base = rc.apply(cap)
+    selfcheck = bcap.sample_mismatch(cap, base)
+    spx = merged["prices"]["^GSPC"]["Close"]
+    spy = merged["prices"]["SPY"]["Close"] if "SPY" in merged["prices"] else None
+    ctx = M.make_ctx(base.index, spx, spy, merged["fred"].get("DTB3"))
+    res = {"version": RUN3_VERSION, "rules_version": RULES_VERSION,
+           "date_range": [str(base.index[0].date()), str(base.index[-1].date())], "days": len(base),
+           "selfcheck": {**selfcheck, **cap.checks}, "first_seen": cap.first_seen}
+
+    say("\n[4/6] 第二到七组检验（几十个方案，每个一两秒）。")
+    cand, cand_info = cands.build(extra, base.index)
+    res["candidates_info"] = cand_info
+    steps = [("group2", lambda: G.group2(base, ctx)), ("group3", lambda: G.group3(cap, ctx, base)),
+             ("group4", lambda: G.group4(base, ctx)), ("group5", lambda: G.group5(cap, ctx, base)),
+             ("group6", lambda: G.group6(cap, ctx, base, cand, n_boot=200 if quick else 500)),
+             ("group7", lambda: G.group7(base, ctx, n_boot=200 if quick else boot, n_rand=200 if quick else boot))]
+    for name, f in steps:
+        t1 = time.time()
+        try:
+            res[name] = f()
+        except Exception as e:  # noqa: BLE001
+            res[name] = {"error": f"{type(e).__name__}: {e}"[:300]}
+        say(f"      {name} 完成（{time.time() - t1:.0f} 秒）")
+    res["coverage"] = _coverage(base)
+
+    say("\n[5/6] 代理版：2007 年以前缺数据的指标换成代理，再计分一次。")
+    try:
+        praw, prow, cut = bproxy.build(merged, extra, ngd.get("extras", {}))
+        res["proxy_checks"] = prow
+        pkey = dict(key, proxy=[r["proxy"] for r in prow if r.get("used")])
+        pcap = cached_capture(praw, "proxy", pkey, start, say)
+        pcap = bproxy.drop_pre_original(pcap, cut)
+        pbase = rc.apply(pcap)
+        res["proxy"] = {"group2": G.group2(pbase, ctx), "group4": G.group4(pbase, ctx), "coverage": _coverage(pbase),
+                        "first_seen": pcap.first_seen,
+                        "group6": _proxy_group6(pcap, ctx, pbase, cand)}
+    except Exception as e:  # noqa: BLE001
+        res["proxy"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+
+    say("\n[6/6] 和每日管线对数（从公开仓库下载管线记录）。")
+    live, daily = consistency.fetch_live(log)
+    res["consistency"] = consistency.compare(base, cap, live, daily)
+    res["seconds"] = round(time.time() - t0)
+    return res
+
+
+def _proxy_group6(pcap, ctx, pbase, cand) -> list:
+    """第六组的方案在代理版上再跑一遍，重点看 2000–2002 年。"""
+    out = []
+    for q, label, sch in G.alternatives(cand):
+        if q not in ("熊市出口", "牛熊宽度线", "系统性风险参与定档"):
+            continue
+        df = rc.apply(pcap, sch)
+        out.append({"question": q, "label": label, "crisis_2000": G._window_tier(df, ctx, "2000-03-01", "2002-12-31"),
+                    "crisis_2000_base": G._window_tier(pbase, ctx, "2000-03-01", "2002-12-31"),
+                    "tier_1993": G._tier_brief(M.tier(df, ctx, "1993-02-01")),
+                    "tier_1993_base": G._tier_brief(M.tier(pbase, ctx, "1993-02-01"))})
+    return out
+
+
+def _coverage(df) -> dict:
+    out = {}
+    for k in rc.READING_KEYS:
+        ok = df[f"cov_{k}"] >= 70
+        out[k] = {"first_ok": str(ok[ok].index[0].date()) if ok.any() else None,
+                  "by_decade": {f"{y}0 年代": round(float(v * 100), 1)
+                                for y, v in ok.groupby(ok.index.year // 10).mean().items()}}
+    st = df["market_state"].fillna("未定")
+    known = st != "未定"
+    out["market_state"] = {"first_known": str(known[known].index[0].date()) if known.any() else None}
+    tier = df["tier"].notna()
+    out["tier"] = {"first": str(tier[tier].index[0].date()) if tier.any() else None}
+    return out
