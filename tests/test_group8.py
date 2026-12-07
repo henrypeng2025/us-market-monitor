@@ -94,6 +94,10 @@ def world():
 def test_group8_runs_on_fake_world(world):
     cap, base, ctx = world
     res = G8.run(cap, base, ctx, boot=50, n_perm=200)
+    assert res["base_1950"]["data_from"] == str(ctx.spx.dropna().index[0].date())     # 没有长历史时照实写起点
+    longer = pd.concat([pd.Series(ctx.spx.dropna().iloc[0], index=pd.bdate_range("2015-01-01", "2015-12-31")), ctx.spx])
+    res2 = G8.run(cap, base, ctx, boot=0, n_perm=50, spx_long=longer)
+    assert res2["base_1950"]["data_from"] == "2015-01-01"
     for k in ("base_1990", "base_1950", "judge", "judge20", "path", "sim", "warning", "top_sim", "diagnostics", "episodes"):
         assert k in res, k
     assert len(res["sim"]) == len(G8.RULES) * len(G8.CHECKPOINTS) * len(G8.CAPS)

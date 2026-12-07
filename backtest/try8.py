@@ -58,7 +58,7 @@ def main(argv=None) -> int:
     base = rc.apply(cap)
     spx = raw["prices"]["^GSPC"]["Close"]
     ctx = M.make_ctx(base.index, spx, raw["prices"]["SPY"]["Close"], raw["fred"].get("DTB3"))
-    res = json_safe(G8.run(cap, base, ctx))
+    res = json_safe(G8.run(cap, base, ctx, spx_long=bdata.spx_long(log)))
     res["generated_utc"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     res["seconds"] = round(time.time() - t0)
     OUT.mkdir(parents=True, exist_ok=True)

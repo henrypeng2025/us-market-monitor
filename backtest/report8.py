@@ -98,7 +98,7 @@ def _summary(g) -> list:
 def _base(g) -> list:
     L = ["### 8.2 不看系统时：跌到判断点以后，最终跌深的比例\n"]
     rows = []
-    for tag, extra in (("base_1990", "（回测区间）"), ("base_1950", "（只用标普价格）")):
+    for tag, extra in (("base_1990", "（回测区间）"), ("base_1950", "（只用标普价格，更长的历史）")):
         b = g.get(tag) or {}
         label = _since(b) + extra
         for k in KS:

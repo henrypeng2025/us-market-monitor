@@ -339,6 +339,24 @@ def fetch_yahoo_close(ticker: str, log: sources.FetchLog) -> pd.Series | None:
         return None
 
 
+def spx_long(log: sources.FetchLog, refresh: bool = False, cache_name: str = "spx_long.pkl"):
+    """第八组的长期基础概率用：标普 500 收盘的全部历史（Yahoo ^GSPC，不截到 1984 年）。拿不到返回 None。"""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    pkl = CACHE / cache_name
+    if pkl.exists() and not refresh:
+        with pkl.open("rb") as f:
+            return pickle.load(f)
+    try:
+        got = sources.fetch_yahoo(["^GSPC"], log, period="max", label="Yahoo ^GSPC（全部历史，第八组基础概率用）")
+        s = got["^GSPC"]["Close"].dropna() if "^GSPC" in got else None
+    except Exception:  # noqa: BLE001
+        s = None
+    if s is not None and len(s):
+        with pkl.open("wb") as f:
+            pickle.dump(s, f)
+    return s
+
+
 def collect_extra(log: sources.FetchLog, refresh: bool = False, cache_name: str = "raw_extra.pkl") -> dict:
     """第 3 次运行另外要的免费数据：代理版用的 FRED 序列和高收益债基金，两项候选数据的长历史。"""
     CACHE.mkdir(parents=True, exist_ok=True)

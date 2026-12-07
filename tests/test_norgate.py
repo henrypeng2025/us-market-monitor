@@ -199,6 +199,10 @@ def _no_network(monkeypatch, d):
     from backtest import consistency
     idx = d.prices["^GSPC"].index
     rng = np.random.default_rng(5)
+    early = pd.bdate_range("2012-01-02", idx[0] - pd.Timedelta(days=1))   # 第八组基础概率用的长历史：在前面接一段假价格
+    head = pd.Series(d.prices["^GSPC"]["Close"].iloc[0] * np.exp(-np.cumsum(rng.normal(0, 0.01, len(early)))[::-1]),
+                     index=early)
+    monkeypatch.setattr(bdata, "spx_long", lambda log, **kw: pd.concat([head, d.prices["^GSPC"]["Close"]]))
     walk = lambda s, v: pd.Series(s * np.exp(np.cumsum(rng.normal(0, v, len(idx)))), index=idx)  # noqa: E731
     extra = {"fred": {"DEXJPUS": walk(140, 0.006), "DGS7": walk(3, 0.01), "DGS10": walk(3.5, 0.01),
                       "DFF": pd.Series(4.0, index=idx), "DFEDTAR": pd.Series(4.0, index=idx[idx < "2024-06-01"]),

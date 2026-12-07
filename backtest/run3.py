@@ -82,7 +82,8 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
              ("group4", lambda: G.group4(base, ctx)), ("group5", lambda: G.group5(cap, ctx, base)),
              ("group6", lambda: G.group6(cap, ctx, base, cand, n_boot=200 if quick else 500)),
              ("group7", lambda: G.group7(base, ctx, n_boot=200 if quick else boot, n_rand=200 if quick else boot)),
-             ("group8", lambda: G8.run(cap, base, ctx, boot=200 if quick else boot, n_perm=1000 if quick else G8.N_PERM))]
+             ("group8", lambda: G8.run(cap, base, ctx, boot=200 if quick else boot, n_perm=1000 if quick else G8.N_PERM,
+                                       spx_long=bdata.spx_long(log)))]
     for name, f in steps:
         t1 = time.time()
         try:

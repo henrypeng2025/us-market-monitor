@@ -473,18 +473,20 @@ def episode_table(eps, rules, on5: pd.Series, pxv: pd.Series, min_depth=0.10) ->
 
 
 # ------------------------------------------------------------------ 总入口
-def run(cap, df: pd.DataFrame, c: M.Ctx, boot: int = 1000, n_perm: int = N_PERM, seed: int = 88) -> dict:
+def run(cap, df: pd.DataFrame, c: M.Ctx, boot: int = 1000, n_perm: int = N_PERM, seed: int = 88,
+        spx_long: pd.Series | None = None) -> dict:
     rng = np.random.default_rng(seed)
     spx = c.spx
     idx = df.index
-    eps_all = find_episodes(spx)
-    eps = [e for e in eps_all if e["start"] >= idx[0]]
+    eps = [e for e in find_episodes(spx) if e["start"] >= idx[0]]
+    long = spx_long.dropna() if spx_long is not None and len(spx_long.dropna()) > len(spx.dropna()) else spx.dropna()
+    long_from = max(pd.Timestamp("1950-01-01"), long.index[min(199, len(long) - 1)])
     pxv = spx.reindex(idx)
     res = {"definition": {"start": START, "checkpoints": [_kname(k) for k in CHECKPOINTS], "deep": _kname(DEEP),
                           "deep2": _kname(DEEP2), "select_end": SELECT_END, "n_judge": N_JUDGE}}
     res["base_1990"] = base_rates(eps, start=idx[0])
-    res["base_1950"] = base_rates([e for e in eps_all if e["start"] >= pd.Timestamp("1950-01-01")], start="1950-01-01")
-    res["base_1950"]["data_from"] = str(spx.dropna().index[0].date())
+    res["base_1950"] = base_rates(find_episodes(long), start=long_from)
+    res["base_1950"]["data_from"] = str(long.index[0].date())
     rules = rule_series(df, cap, spx)
     res["rule_days"] = {r: {"known": int(s.notna().sum()), "first": str(s.dropna().index[0].date()) if s.notna().any() else None}
                         for r, s in rules.items()}
