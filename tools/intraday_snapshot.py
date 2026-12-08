@@ -220,7 +220,7 @@ def confirmations(spx_pct: float | None, br: dict, q: dict) -> list[dict]:
         extra = ""
         v3 = q.get("^VIX3M")
         if v3 and v3.get("last"):
-            extra = f"；VIX/VIX3M {vix['last'] / v3['last']:.3f}（VIX3M{at('^VIX3M')[1:] or ' 日线'}）"
+            extra = f"；VIX/VIX3M {vix['last'] / v3['last']:.3f}（VIX3M 为 {at('^VIX3M')[1:] or '日线'}）"
         rows.append({"item": "VIX", "reading": f"{vix['last']:.2f}（{vix['last'] - vix['prev_close']:+.2f}{at('^VIX')}）{extra}",
                      "verdict": verdict((vix["pct"] < 0) == up)})
     hyg = q.get("HYG")
