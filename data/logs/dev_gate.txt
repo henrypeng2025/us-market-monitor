@@ -1,5 +1,5 @@
-run=false slot=recheck reason=上一次运行完整，不需要补跑  <- 2026-12-04T12:35:00Z
+run=true slot=recheck reason=上一次运行不完整，盘前报告前补跑  <- 2026-12-04T12:35:00Z
 run=true slot=midday reason=本时段第一次运行  <- 2026-12-04T15:55:00Z
 run=true slot=evening reason=本时段第一次运行  <- 2026-12-04T22:15:00Z
-run=false slot=weekend reason=上一次运行完整，不需要补跑  <- 2026-12-05T07:30:00Z
+run=true slot=weekend reason=上一次运行不完整，周度报告前补跑  <- 2026-12-05T07:30:00Z
 run=true slot=midday reason=本时段第一次运行  <- 2026-07-06T14:35:00Z
