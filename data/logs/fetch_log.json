@@ -3,13 +3,13 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED BAA10Y",
@@ -21,19 +21,19 @@
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
  },
  {
   "source": "FRED SOFR",
@@ -45,13 +45,13 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
  },
  {
   "source": "Cboe SKEW",
@@ -136,12 +136,6 @@
   "ok": true,
   "detail": "503/503 成功",
   "last_date": "2026-12-08"
- },
- {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-07 之后的 524 根未收盘日线",
-  "last_date": "2026-12-07"
  },
  {
   "source": "AAII 情绪调查",
@@ -182,8 +176,8 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "160.74",
-  "last_date": "2026-12-07"
+  "detail": "160.763",
+  "last_date": "2026-12-08"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
