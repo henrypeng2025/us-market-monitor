@@ -193,6 +193,10 @@ def confirmations(spx_pct: float | None, br: dict, q: dict) -> list[dict]:
         return rows
     up = spx_pct > 0
 
+    def at(k):
+        t = (q.get(k) or {}).get("last_bar")
+        return f"，{t}" if t else ""
+
     def verdict(agrees: bool | None):
         if agrees is None:
             return "未获取"
@@ -208,7 +212,7 @@ def confirmations(spx_pct: float | None, br: dict, q: dict) -> list[dict]:
     rsp = q.get("RSP")
     if rsp and rsp.get("pct") is not None:
         rel = rsp["pct"] - spx_pct
-        rows.append({"item": "等权标普 RSP 相对标普", "reading": f"RSP {rsp['pct']:+.2f}%，相对标普 {rel:+.2f} 个百分点"
+        rows.append({"item": "等权标普 RSP 相对标普", "reading": f"RSP {rsp['pct']:+.2f}%{at('RSP')}，相对标普 {rel:+.2f} 个百分点"
                      + (f"；成分股等权平均 {br['eq_weight_avg_pct']:+.2f}%" if br.get("eq_weight_avg_pct") is not None else ""),
                      "verdict": verdict((rsp["pct"] > 0) == up)})
     vix = q.get("^VIX")
@@ -216,20 +220,20 @@ def confirmations(spx_pct: float | None, br: dict, q: dict) -> list[dict]:
         extra = ""
         v3 = q.get("^VIX3M")
         if v3 and v3.get("last"):
-            extra = f"；VIX/VIX3M {vix['last'] / v3['last']:.3f}"
-        rows.append({"item": "VIX", "reading": f"{vix['last']:.2f}（{vix['last'] - vix['prev_close']:+.2f}）{extra}",
+            extra = f"；VIX/VIX3M {vix['last'] / v3['last']:.3f}（VIX3M{at('^VIX3M')[1:] or ' 日线'}）"
+        rows.append({"item": "VIX", "reading": f"{vix['last']:.2f}（{vix['last'] - vix['prev_close']:+.2f}{at('^VIX')}）{extra}",
                      "verdict": verdict((vix["pct"] < 0) == up)})
     hyg = q.get("HYG")
     if hyg and hyg.get("pct") is not None:
-        rows.append({"item": "高收益债 ETF HYG", "reading": f"{hyg['last']:.2f}（{hyg['pct']:+.2f}%）",
+        rows.append({"item": "高收益债 ETF HYG", "reading": f"{hyg['last']:.2f}（{hyg['pct']:+.2f}%{at('HYG')}）",
                      "verdict": verdict((hyg["pct"] > 0) == up)})
     tnx = q.get("^TNX")
     if tnx and tnx.get("last") is not None:
-        rows.append({"item": "10 年美债收益率", "reading": f"{tnx['last']:.3f}%（{(tnx['last'] - tnx['prev_close']) * 100:+.1f}bp）",
+        rows.append({"item": "10 年美债收益率", "reading": f"{tnx['last']:.3f}%（{(tnx['last'] - tnx['prev_close']) * 100:+.1f}bp{at('^TNX')}）",
                      "verdict": "只列数值"})
     dxy = q.get("DX-Y.NYB")
     if dxy and dxy.get("pct") is not None:
-        rows.append({"item": "美元指数", "reading": f"{dxy['last']:.2f}（{dxy['pct']:+.2f}%）", "verdict": "只列数值"})
+        rows.append({"item": "美元指数", "reading": f"{dxy['last']:.2f}（{dxy['pct']:+.2f}%{at('DX-Y.NYB')}）", "verdict": "只列数值"})
     return rows
 
 
@@ -242,7 +246,7 @@ def run(out_dir: Path) -> int:
         "kind": "intraday_snapshot", "version": 1,
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_et": now_et.strftime("%Y-%m-%d %H:%M"), "et_date": str(et_date),
-        "source": "Yahoo（GitHub Actions 取数）", "notes": [],
+        "source": "Yahoo，经 GitHub Actions 取数", "notes": [],
     }
 
     # 1. 标普分钟线 → 开盘区间
@@ -355,7 +359,7 @@ def render(s: dict, now_et: dt.datetime | None = None, max_age: int | None = Non
             tail = "" if r["complete"] else "（区间还没走完）"
             gap = "" if r["bars"] >= 0.9 * r["expected_bars"] else f"（分钟线只有 {r['bars']}/{r['expected_bars']} 根，可能有缺口）"
             L.append(f"  {name}：高 {fmt(r['high'])}（{r['high_time']}）、低 {fmt(r['low'])}（{r['low_time']}）{tail}{gap}"
-                     + (f"；现价在区间{r['now_vs']}" if r.get("now_vs") else ""))
+                     + (("；现价在区间内" if r["now_vs"] == "区间内" else f"；现价在区间{r['now_vs']}") if r.get("now_vs") else ""))
         a = o.get("after_or60")
         if a:
             moves = [x for x, f in (("向上突破过", a["broke_up"]), ("向下跌破过", a["broke_down"])) if f]
