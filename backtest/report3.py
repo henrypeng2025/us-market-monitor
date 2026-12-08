@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from monitor.rules import READINGS
 
-from . import report8, report9, report10, report11
+from . import report8, report9, report10, report11, report12
 from .groups import PERIODS3
 
 DIRS = {"trigger": "顶部触发信号有用（倍数 > 1）", "bottom": "底部形成好于回撤期间随便哪天",
@@ -60,11 +60,13 @@ def _pc(v):
 
 
 def render(res: dict) -> str:
-    L = [f"# 美股监控系统回测：第二到九组、第十一组 + 代理版（程序版本 {res.get('version')}）\n",
+    L = [f"# 美股监控系统回测：第二到九组、第十一、十二组 + 代理版（程序版本 {res.get('version')}）\n",
          f"规则版本 {res.get('rules_version')}；回测区间 {res['date_range'][0]} 至 {res['date_range'][1]}，"
          f"{res['days']} 个交易日；运行用时 {round(res.get('seconds', 0) / 60)} 分钟。\n",
          "> 按设计说明书第 12.1 节进行。所有方案都只在回测里比较，每日管线的规则一条没改；规则改不改，"
          "等第一期过关、你看过证据并同意后再定。本报告只含汇总统计，不含任何逐日数据。\n"]
+    if "group12" in res:
+        L += report12.render(res.get("group12") or {})
     if "group11" in res:
         L += report11.render(res.get("group11") or {})
     if "group10" in res:

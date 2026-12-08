@@ -237,7 +237,7 @@ def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "短期" not in out and "[year]" not in out                    # 屏幕上不打印任何读数
     res = json.loads((tmp_path / "回测结果" / "summary.json").read_text(encoding="utf-8"))
-    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "group11", "proxy", "proxy_checks", "selfcheck"):
+    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "group11", "group12", "proxy", "proxy_checks", "selfcheck"):
         assert k in res and "error" not in (res[k] if isinstance(res[k], dict) else {}), k
     assert res["selfcheck"]["mismatch"] == 0 and res["selfcheck"]["cond_mismatch"] == 0
     assert res["norgate_breadth"]["used"] == 510
@@ -248,8 +248,14 @@ def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     assert all("fix" in r["official"] or r["official"].get("note") for r in g11["rows"])
     assert "official" in g11["positions"] and "proxy" in g11["positions"]
     assert len(g11["positions"]["proxy"]["rows"]) == 8
+    g12 = res["group12"]
+    assert [r["code"] for r in g12["rows"]] == ["W20", "W15", "W10", "K17", "A10"] and g12["definition"]["has_proxy"]
+    assert g12["selfcheck"]["ok"] and g12["selfcheck"]["vs_run7_official"] == 0 and g12["selfcheck"]["explicit20_proxy"] == 0
+    assert all("binding" in r and "proxy" in r["binding"] for r in g12["rows"])
+    assert len(g12["positions"]["proxy"]["rows"]) == 6
     text = (tmp_path / "回测结果" / "报告.md").read_text(encoding="utf-8")
-    for h in ("第十一组：修正后复核", "11.2 三种规则比一比", "11.3 修断有没有生效", "11.5 仓位的代价", "第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
+    assert "state_checks" not in json.dumps(res, ensure_ascii=False)           # 逐日条件只在内存里用，不写出
+    for h in ("第十二组：确认天数", "12.2 五种写法比一比", "12.3 卡点", "12.6 新仓位表配每种写法的代价", "第十一组：修正后复核", "11.2 三种规则比一比", "11.3 修断有没有生效", "11.5 仓位的代价", "第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
         assert h in text, h
     chk = (tmp_path / "回测结果" / "数据检查.md").read_text(encoding="utf-8")
     assert "著名退市股" in chk and "安然" in chk and "幸存者偏差" in chk and "自检" in chk

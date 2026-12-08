@@ -45,6 +45,10 @@ class Scheme:
     cap_table: dict | None = None            # 第十组：{市场状态: [L1..L5 的仓位上限 %]}；None 用现行档位表
     bear_fix: bool = False                   # 第十一组"修断"：熊市至少 20 个交易日；结束后标普创 52 周收盘新高之前，
                                              # 只有收盘跌破这段熊市的最低收盘才重新判熊市
+    mid_window: dict | None = None           # 第十二组：三处"中期趋势连续 20 个交易日"的写法，键 bull / bear / xc，
+                                             # 值 ("run", n) 连续 n 天，或 ("kofn", n, k, slack) 近 n 天里至少 k 天满足、
+                                             # 其余离门槛不超过 slack 分；缺的键或 None 照现行（连续 20 天）
+    keep_checks: bool = False                # 第十二组卡点诊断：输出逐日的牛市、熊市进入条件（只在本机内存里用，不写出）
     tier_mode: str = "A"                     # A 现行；B 等级只在 L4、L5 时参与定档；C 等级不参与定档
     bottom_resume: float | None = None       # 第 4 档恢复补仓的底部形成门槛（只影响报告用的统计）
     triggers: tuple | None = None            # 只启用这些硬触发；None 为全部
@@ -154,13 +158,63 @@ def patched(sch: Scheme):
                     r[k] = v
             mstate.R = r
         entry_state = None
+        win = sch.mid_window or {}
+        base_entry = saved[4]
+        if win.get("bull") or win.get("bear"):
+            base_entry = _window_entry(win.get("bull"), win.get("bear"), saved[4])
+            mstate.entry_checks = base_entry
         if sch.bear_entry != "E0" or sch.bear_fix:
-            mstate.entry_checks, entry_state = _bear_entry_variant(sch.bear_entry, saved[4], sch.bear_fix)
+            mstate.entry_checks, entry_state = _bear_entry_variant(sch.bear_entry, base_entry, sch.bear_fix)
         if sch.bear_exit != "A" or entry_state is not None:
-            mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3], entry_state)
+            mstate.exit_signal = _bear_exit_variant(sch.bear_exit, saved[3], entry_state, win.get("xc"))
         yield
     finally:
         mscoring.LEVELS, mscoring.DOWNGRADE_DAYS, mstate.R, mstate.exit_signal, mstate.entry_checks = saved
+
+
+def window_ok(mids: list, thr: float, ge: bool, spec=None) -> bool:
+    """第十二组：中期趋势在最近一段时间里是否"持续"在门槛的一侧。
+
+    ge 为真表示要求不低于 thr（牛市入口、XC 出口），否则要求不高于 thr（熊市入口）。
+    spec 为 None 或 ("run", 20) 时就是现行的"连续 20 个交易日"；("run", n) 连续 n 天；
+    ("kofn", n, k, slack) 近 n 天里至少 k 天满足，没满足的那几天离门槛不超过 slack 分。
+    mids 为截至当日（含）的有效中期趋势读数。
+    """
+    kind, n = ("run", 20) if spec is None else (spec[0], int(spec[1]))
+    if len(mids) < n:
+        return False
+    last = mids[-n:]
+    if kind == "run":
+        return min(last) >= thr if ge else max(last) <= thr
+    if kind == "kofn":
+        k, slack = int(spec[2]), float(spec[3])
+        hits = sum(1 for m in last if (m >= thr if ge else m <= thr))
+        edge = min(last) >= thr - slack if ge else max(last) <= thr + slack
+        return hits >= k and edge
+    raise ValueError(spec)
+
+
+def window_text(spec=None) -> str:
+    kind, n = ("run", 20) if spec is None else (spec[0], int(spec[1]))
+    if kind == "run":
+        return f"连续 {n} 个交易日"
+    return f"近 {n} 个交易日里至少 {spec[2]} 天（其余离门槛不超过 {spec[3]:g} 分）"
+
+
+def _window_entry(bull_spec, bear_spec, original):
+    """第十二组：把牛市、现行熊市入口里"中期趋势连续 20 个交易日"那一条换成别的写法，其余条件照旧。"""
+    def entry_checks(d, mids):
+        checks = dict(original(d, mids))
+        for st, spec, key, ge in ((mstate.BULL, bull_spec, "mid_min", True), (mstate.BEAR, bear_spec, "mid_max", False)):
+            if spec is None:
+                continue
+            thr = mstate.R["bull" if st == mstate.BULL else "bear"][key]
+            ok = window_ok(mids, thr, ge, spec)
+            lst = list(checks[st])
+            lst[0] = {"cond": f"中期趋势{window_text(spec)}{'不低于' if ge else '不高于'} {thr}", "ok": ok, "value": None}
+            checks[st] = lst
+        return checks
+    return entry_checks
 
 
 ENTRY_DESC_SHORT = "新熊市入口成立"
@@ -213,7 +267,7 @@ def _bear_entry_variant(kind: str, original, fix: bool = False):
     return entry_checks, st
 
 
-def _bear_exit_variant(kind: str, original, entry_state: dict | None = None):
+def _bear_exit_variant(kind: str, original, entry_state: dict | None = None, xc_spec=None):
     """熊市的备用出口。现行出口（底部形成 ≥ 60）照旧保留，另加一条（kind 为 A 时不加）。
 
     entry_state 不为空时（第十组的新入口），牛市、震荡里新入口成立就发出转换信号，
@@ -234,8 +288,8 @@ def _bear_exit_variant(kind: str, original, entry_state: dict | None = None):
             if len(mids) >= 20 and min(mids[-20:]) >= 50:
                 return "备用出口：中期趋势连续 20 个交易日不低于 50"
         elif kind == "C2":
-            if len(mids) >= 20 and min(mids[-20:]) >= 50 and d["close"] > d["sma200"]:
-                return "备用出口：中期趋势连续 20 个交易日不低于 50，且标普收在 200 日线之上"
+            if window_ok(mids, 50, True, xc_spec) and d["close"] > d["sma200"]:
+                return f"备用出口：中期趋势{window_text(xc_spec)}不低于 50，且标普收在 200 日线之上"
         elif kind == "D":
             if days_in_state >= 120:
                 return "备用出口：熊市已满 120 个交易日"
@@ -301,6 +355,13 @@ def _none(v):
     return None if v is None or (isinstance(v, float) and np.isnan(v)) else v
 
 
+def _compact_checks(checks):
+    """只留牛市、熊市两组进入条件的（条件文字, 是否满足），给第十二组的卡点诊断用；不含任何数值。"""
+    if not checks:
+        return None
+    return {st: tuple((c["cond"], bool(c["ok"])) for c in checks.get(st) or ()) for st in (mstate.BULL, mstate.BEAR)}
+
+
 # ------------------------------------------------------------------ 整套组合
 def apply(cap: Capture, sch: Scheme | None = None) -> pd.DataFrame:
     sch = sch or Scheme()
@@ -338,6 +399,8 @@ def apply(cap: Capture, sch: Scheme | None = None) -> pd.DataFrame:
                          "spx_dd": _none(X["drawdown"].iat[i])})
         days = mstate.run_market_state(days)
     out = pd.DataFrame(index=cap.S.index)
+    if sch.keep_checks:
+        out["state_checks"] = [_compact_checks(d.get("state_checks")) for d in days]
     for k, f in rd.items():
         out[k] = f["score"]
         out[f"cov_{k}"] = f["coverage"]
