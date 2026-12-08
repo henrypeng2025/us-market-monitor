@@ -34,8 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 try:
     from monitor.rules import MIN_COVERAGE
-except Exception:  # noqa: BLE001  规则文件读不到时用回测时的值
-    MIN_COVERAGE = 60.0
+except Exception:  # noqa: BLE001  规则文件读不到时用 monitor/rules.py 里的值
+    MIN_COVERAGE = 70
 
 START, K, EPS = 0.05, 0.10, 1e-12
 WIN_HIGH, WIN_SMA50, WIN_DROP, RELEASE_STREAK = 252, 50, 15, 10
