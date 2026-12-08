@@ -73,3 +73,18 @@ def test_render_rejects_old_snapshot():
     s = {"source": "Yahoo", "generated_et": "2026-12-07 11:30", "generated_utc": "x", "et_date": "2026-12-07"}
     txt = S.render(s, dt.datetime(2026, 12, 8, 11, 46, tzinfo=S.ET), 60)
     assert "不可用" in txt
+
+
+def _latest(slot, started_et, complete=True):
+    return {"asof": "2026-12-07", "run": {"slot": slot, "started_et": started_et, "complete": complete}}
+
+
+def test_gate_waits_until_midday_pipeline_done():
+    at = lambda h, m: dt.datetime(2026, 12, 8, h, m, tzinfo=S.ET)  # noqa: E731
+    # 今天中午那次还没跑（上一次是前一晚）：管线随时可能启动 → 等
+    assert S.pipeline_would_run(_latest("evening", "2026-12-07 17:30"), at(11, 0))
+    # 中午那次已完整跑完：到傍晚之前不会再跑 → 可以取数
+    assert S.pipeline_would_run(_latest("midday", "2026-12-08 11:12"), at(11, 30)) is None
+    # 中午那次不完整：40 分钟内不会重跑 → 可以；快到 40 分钟 → 等
+    assert S.pipeline_would_run(_latest("midday", "2026-12-08 11:10", False), at(11, 20)) is None
+    assert S.pipeline_would_run(_latest("midday", "2026-12-08 11:10", False), at(11, 46))

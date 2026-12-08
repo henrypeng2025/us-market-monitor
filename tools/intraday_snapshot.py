@@ -13,10 +13,20 @@ GitHub Actions 能连上 Yahoo，所以由这里在报告前取一次数，报�
   内部确认   RSP、SPY、HYG、VIX、VIX3M、10 年美债收益率（^TNX）、美元指数（DX-Y.NYB）、罗素 2000（IWM）、纳指 100（QQQ）
   行业       11 只行业 SPDR 的当天涨跌，领涨、领跌各 3 个
 
+和每日管线错开（用户 2026-12-09 的条件：不能影响 12-20 第一期核对）：
+  gate 先查每日管线（daily-data）是否正在运行或排队，再用管线自己的时段规则（tools/should_run.py 的 decide）
+  推算接下来几分钟它会不会启动（今天中午那次还没跑完、或不完整待重跑时会）。任何一种情况都先等；
+  等到美东 11:52 仍不行就跳过，原因写进 skip.json。两边从不同时向 Yahoo 取数。
+
+结果只写到单独的 intraday-data 分支（定时运行）或 intraday-test 分支（试跑），不写 main 上的任何数据文件。
+
 用法：
-  python tools/intraday_snapshot.py run  [--out data/intraday]          取数，写 latest.json 和 <美东日期>.json
-  python tools/intraday_snapshot.py show [--file data/intraday/latest.json] [--max-age 60]
-                                                                        打印给报告用的文字版（只读，不联网）
+  python tools/intraday_snapshot.py gate --event schedule|push --repo owner/name [--out /tmp/intraday]
+                                                      判断这次能不能取数（GitHub Actions 里用，结果写 $GITHUB_OUTPUT）
+  python tools/intraday_snapshot.py run  [--out DIR]  取数，写 latest.json、<美东日期>.json
+  python tools/intraday_snapshot.py publish --src DIR --branch intraday-data   把结果提交到单独的分支
+  python tools/intraday_snapshot.py show --branch intraday-data   报告用：从分支读最新快照，打印文字版（不取行情）
+  python tools/intraday_snapshot.py show --file data/intraday/latest.json         同上，读本地文件
 """
 from __future__ import annotations
 
@@ -24,6 +34,9 @@ import argparse
 import datetime as dt
 import io
 import json
+import os
+import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -393,22 +406,188 @@ def render(s: dict, now_et: dt.datetime | None = None, max_age: int | None = Non
     return "\n".join(L)
 
 
+# ---------------------------------------------------------------- gate：和每日管线错开
+
+GATE_START, GATE_END = dt.time(10, 38), dt.time(11, 52)
+BUSY = {"queued", "in_progress", "waiting", "requested", "pending"}
+
+
+def pipeline_would_run(latest: dict | None, now_et: dt.datetime, minutes: int = 6) -> str | None:
+    """按每日管线自己的闸门规则推算：从现在起 minutes 分钟内，它的定时运行会不会真的跑。会就返回原因。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import should_run
+    for m in range(0, minutes + 1):
+        d = should_run.decide("schedule", now_et + dt.timedelta(minutes=m), latest)
+        if d["run"]:
+            return f"每日管线按它的时段规则 {m} 分钟内可能运行（{d['slot']}：{d['reason']}）"
+    return None
+
+
+def _sh(*args, cwd=None) -> subprocess.CompletedProcess:
+    return subprocess.run(list(args), cwd=cwd or ROOT, capture_output=True, text=True)
+
+
+def pipeline_busy(repo: str) -> str | None:
+    r = _sh("gh", "run", "list", "-R", repo, "--workflow", "daily.yml", "--limit", "10", "--json", "status,createdAt")
+    if r.returncode != 0:
+        return f"查不到每日管线的运行状态（{(r.stderr or r.stdout).strip()[:120]}），保守起见视为可能在运行"
+    busy = [x for x in json.loads(r.stdout or "[]") if x.get("status") in BUSY]
+    return f"每日管线有 {len(busy)} 次运行正在进行或排队" if busy else None
+
+
+def main_latest() -> dict | None:
+    """main 分支上最新的 data/latest.json（每日管线的闸门也读它）。"""
+    _sh("git", "fetch", "-q", "--depth", "1", "origin", "main")
+    r = _sh("git", "show", "FETCH_HEAD:data/latest.json")
+    try:
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    except ValueError:
+        return None
+
+
+def gate(event: str, repo: str, out_dir: Path, max_wait_min: int = 13) -> int:
+    now = dt.datetime.now(ET)
+    outputs = {"run": "false", "skip_record": "false", "reason": ""}
+
+    def finish():
+        lines = [f"{k}={v}" for k, v in outputs.items()]
+        print("\n".join(lines), flush=True)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        return 0
+
+    if event == "schedule" and (now.weekday() >= 5 or not (GATE_START <= now.time() <= GATE_END)):
+        outputs["reason"] = f"美东 {now:%a %H:%M} 不在快照时段（周一至周五 10:38–11:52）"
+        return finish()
+    deadline = min(now + dt.timedelta(minutes=max_wait_min),
+                   dt.datetime.combine(now.date(), GATE_END, tzinfo=ET) if event == "schedule" else now + dt.timedelta(minutes=max_wait_min))
+    why = None
+    while True:
+        now = dt.datetime.now(ET)
+        why = pipeline_busy(repo) or pipeline_would_run(main_latest(), now)
+        if not why:
+            outputs.update(run="true", reason="每日管线没有在运行，接下来几分钟也不会启动")
+            return finish()
+        print(f"[gate] 美东 {now:%H:%M:%S} 等待：{why}", flush=True)
+        if now + dt.timedelta(seconds=30) > deadline:
+            break
+        time.sleep(30)
+    outputs.update(skip_record="true", reason=f"为避免和每日管线同时取数，跳过：{why}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "skip.json").write_text(json.dumps(
+        {"et": now.strftime("%Y-%m-%d %H:%M"), "et_date": str(now.date()), "reason": outputs["reason"]},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return finish()
+
+
+# ---------------------------------------------------------------- publish：提交到单独的分支
+
+def publish(src: Path, branch: str) -> int:
+    files = [f for f in sorted(src.glob("*")) if f.is_file() and f.suffix in (".json", ".txt")]
+    if not files:
+        print("[publish] 没有要提交的文件")
+        return 0
+    wt = Path("/tmp/intraday-publish")
+    shutil.rmtree(wt, ignore_errors=True)
+    _sh("git", "worktree", "prune")
+    if _sh("git", "fetch", "-q", "--depth", "1", "origin", branch).returncode == 0:
+        r = _sh("git", "worktree", "add", "--detach", str(wt), "FETCH_HEAD")
+    else:   # 分支还不存在：建一个只放快照的空分支
+        r = _sh("git", "worktree", "add", "--detach", str(wt), "HEAD")
+        if r.returncode == 0:
+            _sh("git", "checkout", "-q", "--orphan", branch, cwd=wt)
+            _sh("git", "rm", "-rfq", ".", cwd=wt)
+            (wt / "README.md").write_text("# intraday-data\n\n盘中快照（tools/intraday_snapshot.py 在 main 分支）。"
+                                          "只给美股睡前趋势预判读，不参与评分。\n", encoding="utf-8")
+    if r.returncode != 0:
+        print(f"[publish] 建工作区失败：{r.stderr.strip()[:300]}")
+        return 1
+    dest = wt / "data" / "intraday"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        shutil.copy2(f, dest / f.name)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import privacy_check
+    problems = privacy_check.scan([dest / f.name for f in files])
+    if problems:
+        print("[publish] 隐私检查未通过，不提交：" + "；".join(problems[:5]))
+        return 1
+    for k, v in (("user.name", "github-actions[bot]"), ("user.email", "41898282+github-actions[bot]@users.noreply.github.com")):
+        if not _sh("git", "config", k, cwd=wt).stdout.strip():
+            _sh("git", "config", k, v, cwd=wt)
+    _sh("git", "add", "-A", ".", cwd=wt)
+    if _sh("git", "diff", "--cached", "--quiet", cwd=wt).returncode == 0:
+        print("[publish] 没有变化")
+        return 0
+    _sh("git", "commit", "-qm", f"intraday: {dt.datetime.now(ET):%Y-%m-%d %H:%M} ET", cwd=wt)
+    for _ in range(4):
+        r = _sh("git", "push", "-q", "origin", f"HEAD:refs/heads/{branch}", cwd=wt)
+        if r.returncode == 0:
+            print(f"[publish] 已推送到 {branch}")
+            return 0
+        _sh("git", "fetch", "-q", "--depth", "5", "origin", branch, cwd=wt)
+        _sh("git", "rebase", "-q", "FETCH_HEAD", cwd=wt)
+        time.sleep(3)
+    print(f"[publish] 推送失败：{r.stderr.strip()[:300]}")
+    return 1
+
+
+def read_branch(branch: str) -> tuple[dict | None, dict | None, str]:
+    """报告用：从分支读 latest.json 和 skip.json（只读，用 git，不取行情）。"""
+    r = _sh("git", "fetch", "-q", "--depth", "1", "origin", branch)
+    if r.returncode != 0:
+        return None, None, f"读不到 {branch} 分支：{(r.stderr or r.stdout).strip()[:150]}"
+    out = []
+    for name in ("latest.json", "skip.json"):
+        x = _sh("git", "show", f"FETCH_HEAD:data/intraday/{name}")
+        try:
+            out.append(json.loads(x.stdout) if x.returncode == 0 else None)
+        except ValueError:
+            out.append(None)
+    return out[0], out[1], ""
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("gate")
+    p.add_argument("--event", default="schedule")
+    p.add_argument("--repo", required=True)
+    p.add_argument("--out", default="/tmp/intraday")
     p = sub.add_parser("run")
     p.add_argument("--out", default=str(ROOT / "data" / "intraday"))
+    p = sub.add_parser("publish")
+    p.add_argument("--src", required=True)
+    p.add_argument("--branch", required=True)
     p = sub.add_parser("show")
+    p.add_argument("--branch", default=None, help="从这个分支读（报告用 intraday-data）")
     p.add_argument("--file", default=str(ROOT / "data" / "intraday" / "latest.json"))
     p.add_argument("--max-age", type=int, default=60, help="超过多少分钟算旧（默认 60）")
     a = ap.parse_args(argv)
+    if a.cmd == "gate":
+        return gate(a.event, a.repo, Path(a.out))
     if a.cmd == "run":
         return run(Path(a.out))
-    f = Path(a.file)
-    if not f.exists():
-        print("盘中快照不存在：盘中数据按原办法上网取，拿不到的写“未获取”。")
+    if a.cmd == "publish":
+        return publish(Path(a.src), a.branch)
+    now = dt.datetime.now(ET)
+    if a.branch:
+        snap, skip, err = read_branch(a.branch)
+        if err:
+            print(f"盘中快照不可用（{err}）：盘中数据按原办法上网取，拿不到的写“未获取”。")
+            return 0
+    else:
+        f = Path(a.file)
+        snap = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        skip = None
+    if snap is None or snap.get("et_date") != str(now.date()):
+        why = "今天还没有盘中快照"
+        if skip and skip.get("et_date") == str(now.date()):
+            why += f"（美东 {skip['et'][11:]}：{skip['reason']}）"
+        print(f"【不可用】{why}：本次盘中数据按原办法上网取，拿不到的写“未获取（盘中快照未运行）”并注明上面的原因。")
         return 0
-    print(render(json.loads(f.read_text(encoding="utf-8")), dt.datetime.now(ET), a.max_age))
+    print(render(snap, now, a.max_age))
     return 0
 
 
