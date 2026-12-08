@@ -277,6 +277,8 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
         extra["vix_date"] = str(d.date())
         # sigma_pct：下一个交易日的预期波幅（用 asof 当天的 VIX 收盘）
         extra["sigma_pct"] = round(float(vix.iloc[-1]) / JUDGE["sigma_divisor"], 3)
+    if vix3m is not None:
+        extra["vix3m_date"] = str(vix3m.index[-1].date())
     if vix is not None and spx is not None:
         # sigma_session_pct：asof 这个交易日自己的预期波幅（用它前一个交易日的 VIX 收盘）
         prior = vix[vix.index < spx.index[-1]]

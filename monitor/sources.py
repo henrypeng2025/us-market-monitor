@@ -128,13 +128,21 @@ def fetch_sp500_list(log: FetchLog) -> list[str]:
         return []
 
 
+RETRY_MAX = 60   # 缺失或落后的代码不超过这么多时才逐个重试
+
+
 def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: str = "Yahoo",
-                strict: bool = False) -> dict[str, pd.DataFrame]:
+                strict: bool = False, ref_date: pd.Timestamp | None = None) -> dict[str, pd.DataFrame]:
     """返回 {ticker: DataFrame[Open, High, Low, Close, Volume]}，未复权收盘价用于指数，ETF/个股用复权价。
 
     批量下载偶尔会静默丢掉个别代码（例如 yfinance 缓存的 "database is locked"），
     所以批量后对缺失代码逐个单线程重试。strict=True 时缺任何一个即记为失败；
-    否则缺失超过 2% 记为失败。缺失代码一律写入日志。"""
+    否则缺失超过 2% 记为失败。缺失代码一律写入日志。
+
+    Yahoo 还会给出"有数据但不是最新"的日线：2026-12-04 美东 20:22 和 12-07 20:14 两次，指数有当天的日线，
+    ETF 和成分股却停在前一个交易日。所以再按参考日期（ref_date；没给就用这一批里最新的日期）找出最后一根
+    落后的代码，数量不多时逐个重试，取到更新的才替换。日志里的日期是这一批里最多代码所在的那一天，
+    落后的代码单独写明，不再用最新的那个日期把落后的掩盖掉。"""
     import yfinance as yf
 
     out: dict[str, pd.DataFrame] = {}
@@ -167,13 +175,31 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
         sub = sub[sub["Close"].notna()]
         if len(sub):
             sub.index = pd.to_datetime(sub.index).tz_localize(None)
+            if t in out and sub.index[-1] <= out[t].index[-1]:
+                return          # 重试拿到的不比已有的新，保留已有的
             out[t] = sub[["Open", "High", "Low", "Close", "Volume"]].astype(float)
 
-    retry = [t for t in tickers if t not in out]
-    if 0 < len(retry) <= 60:
-        print(f"[fetch] {label} 批量缺 {len(retry)} 个，逐个重试: {retry[:10]}", flush=True)
+    def _ref():
+        if ref_date is not None:
+            return pd.Timestamp(ref_date)
+        return max((d.index[-1] for d in out.values()), default=None)
+
+    def _lagging(ref):
+        return [] if ref is None else [t for t in tickers if t in out and out[t].index[-1] < ref]
+
+    ref = _ref()
+    missing0 = [t for t in tickers if t not in out]
+    lagging0 = _lagging(ref)
+    retry = missing0 + lagging0
+    if 0 < len(retry) <= RETRY_MAX:
+        msg = []
+        if missing0:
+            msg.append(f"缺 {len(missing0)} 个 {missing0[:10]}")
+        if lagging0:
+            msg.append(f"{len(lagging0)} 个最后一根早于 {ref.date()} {lagging0[:10]}")
+        print(f"[fetch] {label} 批量{'，'.join(msg)}，逐个重试", flush=True)
         for t in retry:
-            for attempt in range(3):
+            for attempt in range(3 if t in missing0 else 2):
                 try:
                     df = yf.download(t, period=period, auto_adjust=True, progress=False, threads=False)
                     if df is not None and not df.empty:
@@ -182,13 +208,17 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
                         _take(t, df)
                 except Exception as e:  # noqa: BLE001
                     print(f"[fetch] yahoo {t} attempt {attempt} failed: {e!r}", flush=True)
-                if t in out:
+                if t in out and (ref is None or out[t].index[-1] >= ref):
                     break
                 time.sleep(3)
 
     missing = [t for t in tickers if t not in out]
     ok = (not missing) if strict else (len(out) >= 0.98 * len(tickers))
-    last = max((d.index[-1] for d in out.values()), default=None)
-    log.add(label, ok, f"{len(out)}/{len(tickers)} 成功" + (f"，缺 {missing[:10]}" if missing else ""),
-            str(last.date()) if last is not None else None)
+    lagging = _lagging(ref)
+    lasts = pd.Series([d.index[-1] for d in out.values()])
+    common = lasts.mode().max() if len(lasts) else None      # 最多代码所在的日期
+    detail = f"{len(out)}/{len(tickers)} 成功" + (f"，缺 {missing[:10]}" if missing else "")
+    if lagging:
+        detail += f"；{len(lagging)} 个最后一根早于 {ref.date()}：{lagging[:10]}"
+    log.add(label, ok, detail, str(common.date()) if common is not None else None)
     return out
