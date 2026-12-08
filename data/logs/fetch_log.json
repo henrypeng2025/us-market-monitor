@@ -117,7 +117,7 @@
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "Yahoo 指数与 ETF",
@@ -135,7 +135,7 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "AAII 情绪调查",
