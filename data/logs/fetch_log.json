@@ -135,7 +135,7 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-04"
  },
  {
   "source": "AAII 情绪调查",
@@ -171,7 +171,7 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
