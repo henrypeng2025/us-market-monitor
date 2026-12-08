@@ -1,0 +1,1041 @@
+{
+ "definition": {
+  "schemes": {
+   "W20": "连续 20 个交易日（不改，对照）",
+   "W15": "连续 15 个交易日",
+   "W10": "连续 10 个交易日",
+   "K17": "近 20 个交易日里至少 17 天满足，其余离门槛不超过 5 分",
+   "A10": "只把现行熊市入口改成连续 10 个交易日"
+  },
+  "fall_margin": 2.0,
+  "switch_slack": 0.5,
+  "false_bear_fall": -5.0,
+  "short_bull": 20,
+  "near_high_max": 10.0,
+  "new_high_bear_max": 1.0,
+  "deep": [
+   "互联网泡沫破裂",
+   "金融危机",
+   "新冠疫情",
+   "加息熊市"
+  ],
+  "deep_need": 3,
+  "has_proxy": false,
+  "cur2000_first_bear_day": null
+ },
+ "selfcheck": {
+  "vs_run7_official": 0,
+  "explicit20_official": 0,
+  "ok": true
+ },
+ "rows": [
+  {
+   "code": "W20",
+   "name": "连续 20 个交易日（不改，对照）",
+   "official_periods": [
+    {
+     "start": "2008-07-11",
+     "end": "2008-12-30",
+     "days": 119,
+     "dd_at_start_pct": 20.81,
+     "further_fall_pct": -39.29,
+     "trough": "2008-11-20",
+     "exit_after_trough_days": 26,
+     "rise_at_exit_pct": 18.37
+    },
+    {
+     "start": "2009-02-23",
+     "end": "2009-03-23",
+     "days": 20,
+     "dd_at_start_pct": 47.9,
+     "further_fall_pct": -8.99,
+     "trough": "2009-03-09",
+     "exit_after_trough_days": 10,
+     "rise_at_exit_pct": 21.64
+    },
+    {
+     "start": "2011-08-29",
+     "end": "2011-10-12",
+     "days": 31,
+     "dd_at_start_pct": 11.26,
+     "further_fall_pct": -9.16,
+     "trough": "2011-10-03",
+     "exit_after_trough_days": 7,
+     "rise_at_exit_pct": 9.83
+    },
+    {
+     "start": "2016-02-03",
+     "end": "2016-04-08",
+     "days": 45,
+     "dd_at_start_pct": 10.24,
+     "further_fall_pct": -4.36,
+     "trough": "2016-02-11",
+     "exit_after_trough_days": 39,
+     "rise_at_exit_pct": 11.95
+    },
+    {
+     "start": "2019-01-03",
+     "end": "2019-03-15",
+     "days": 49,
+     "dd_at_start_pct": 16.48,
+     "further_fall_pct": 0.0,
+     "trough": "2019-01-03",
+     "exit_after_trough_days": 49,
+     "rise_at_exit_pct": 15.3
+    },
+    {
+     "start": "2020-03-12",
+     "end": "2020-07-13",
+     "days": 84,
+     "dd_at_start_pct": 26.74,
+     "further_fall_pct": -9.81,
+     "trough": "2020-03-23",
+     "exit_after_trough_days": 77,
+     "rise_at_exit_pct": 41.02
+    },
+    {
+     "start": "2022-06-13",
+     "end": "2022-11-01",
+     "days": 98,
+     "dd_at_start_pct": 21.83,
+     "further_fall_pct": -4.6,
+     "trough": "2022-10-12",
+     "exit_after_trough_days": 14,
+     "rise_at_exit_pct": 7.8
+    },
+    {
+     "start": "2025-05-01",
+     "end": "2025-06-24",
+     "days": 36,
+     "dd_at_start_pct": 8.79,
+     "further_fall_pct": 0.0,
+     "trough": "2025-05-01",
+     "exit_after_trough_days": 36,
+     "rise_at_exit_pct": 8.71
+    }
+   ],
+   "official": {
+    "from": "2008-01-02",
+    "days": 4762,
+    "bear_days": 482,
+    "bear_near_high_pct": 3.11,
+    "new_high_bear_pct": 0.0,
+    "new_high_bull_pct": 95.2,
+    "changes_per_year": 3.6,
+    "bear_periods": 8,
+    "bear_max_run": 119,
+    "median_further_fall_pct": -6.79,
+    "false_bears": 4,
+    "fix": {
+     "one_day_breaks": 0,
+     "reentry_next_day_all": 0,
+     "short_bears": 0,
+     "bad_reentries": 0,
+     "short_bear_starts": [],
+     "bad_reentry_starts": []
+    },
+    "segments": {
+     "牛市": {
+      "segments": 16,
+      "avg_days": 185.4
+     },
+     "熊市": {
+      "segments": 8,
+      "avg_days": 60.2
+     },
+     "震荡": {
+      "segments": 10,
+      "avg_days": 16.3
+     },
+     "趋势转换": {
+      "segments": 35,
+      "avg_days": 32.9
+     },
+     "全部": {
+      "segments": 69,
+      "avg_days": 69.0
+     }
+    },
+    "bull_segments": 16,
+    "short_bulls": 0,
+    "bull_rise_from_low_median_pct": 23.58
+   },
+   "binding": {
+    "official": {
+     "牛市": {
+      "entries": 16,
+      "counts": {
+       "中期趋势": 13,
+       "200 日线上升": 3
+      }
+     },
+     "熊市": {
+      "entries": 8,
+      "counts": {
+       "E2 入口（跌 20% 以上且在 200 日线之下）": 4,
+       "中期趋势": 4
+      }
+     }
+    }
+   },
+   "deep": {
+    "金融危机": {
+     "name": "金融危机",
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "bear_before_trough": true,
+     "first_bear_day": 190,
+     "state_known": true
+    },
+    "新冠疫情": {
+     "name": "新冠疫情",
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "bear_before_trough": true,
+     "first_bear_day": 16,
+     "state_known": true
+    },
+    "加息熊市": {
+     "name": "加息熊市",
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "bear_before_trough": true,
+     "first_bear_day": 111,
+     "state_known": true
+    }
+   },
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": true,
+    "c4": true,
+    "deep_hits": 3,
+    "earlier_2000": false,
+    "deeper": false,
+    "deep_not_later": true
+   },
+   "passed": false
+  },
+  {
+   "code": "W15",
+   "name": "连续 15 个交易日",
+   "official": {
+    "from": "2008-01-02",
+    "days": 4762,
+    "bear_days": 574,
+    "bear_near_high_pct": 6.27,
+    "new_high_bear_pct": 0.0,
+    "new_high_bull_pct": 97.52,
+    "changes_per_year": 3.39,
+    "bear_periods": 8,
+    "bear_max_run": 139,
+    "median_further_fall_pct": -5.96,
+    "false_bears": 3,
+    "fix": {
+     "one_day_breaks": 0,
+     "reentry_next_day_all": 0,
+     "short_bears": 0,
+     "bad_reentries": 0,
+     "short_bear_starts": [],
+     "bad_reentry_starts": []
+    },
+    "segments": {
+     "牛市": {
+      "segments": 16,
+      "avg_days": 189.3
+     },
+     "熊市": {
+      "segments": 8,
+      "avg_days": 71.8
+     },
+     "震荡": {
+      "segments": 8,
+      "avg_days": 18.1
+     },
+     "趋势转换": {
+      "segments": 33,
+      "avg_days": 30.7
+     },
+     "全部": {
+      "segments": 65,
+      "avg_days": 73.3
+     }
+    },
+    "bull_segments": 16,
+    "short_bulls": 0,
+    "bull_rise_from_low_median_pct": 23.1
+   },
+   "binding": {
+    "official": {
+     "牛市": {
+      "entries": 16,
+      "counts": {
+       "中期趋势": 12,
+       "200 日线上升": 3,
+       "200 日线上方占比高于 55%": 1
+      }
+     },
+     "熊市": {
+      "entries": 8,
+      "counts": {
+       "E2 入口（跌 20% 以上且在 200 日线之下）": 4,
+       "中期趋势": 3,
+       "200 日线下降": 1
+      }
+     }
+    }
+   },
+   "deep": {
+    "金融危机": {
+     "name": "金融危机",
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "bear_before_trough": true,
+     "first_bear_day": 190,
+     "state_known": true
+    },
+    "新冠疫情": {
+     "name": "新冠疫情",
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "bear_before_trough": true,
+     "first_bear_day": 16,
+     "state_known": true
+    },
+    "加息熊市": {
+     "name": "加息熊市",
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "bear_before_trough": true,
+     "first_bear_day": 111,
+     "state_known": true
+    }
+   },
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": true,
+    "c4": true,
+    "deep_hits": 3,
+    "earlier_2000": false,
+    "deeper": false,
+    "deep_not_later": true
+   },
+   "passed": false
+  },
+  {
+   "code": "W10",
+   "name": "连续 10 个交易日",
+   "official": {
+    "from": "2008-01-02",
+    "days": 4762,
+    "bear_days": 550,
+    "bear_near_high_pct": 5.09,
+    "new_high_bear_pct": 0.0,
+    "new_high_bull_pct": 98.51,
+    "changes_per_year": 3.39,
+    "bear_periods": 8,
+    "bear_max_run": 138,
+    "median_further_fall_pct": -4.99,
+    "false_bears": 4,
+    "fix": {
+     "one_day_breaks": 0,
+     "reentry_next_day_all": 0,
+     "short_bears": 0,
+     "bad_reentries": 0,
+     "short_bear_starts": [],
+     "bad_reentry_starts": []
+    },
+    "segments": {
+     "牛市": {
+      "segments": 17,
+      "avg_days": 183.5
+     },
+     "熊市": {
+      "segments": 8,
+      "avg_days": 68.8
+     },
+     "震荡": {
+      "segments": 7,
+      "avg_days": 16.7
+     },
+     "趋势转换": {
+      "segments": 33,
+      "avg_days": 29.6
+     },
+     "全部": {
+      "segments": 65,
+      "avg_days": 73.3
+     }
+    },
+    "bull_segments": 17,
+    "short_bulls": 1,
+    "bull_rise_from_low_median_pct": 20.51
+   },
+   "binding": {
+    "official": {
+     "牛市": {
+      "entries": 17,
+      "counts": {
+       "中期趋势": 11,
+       "200 日线上升": 4,
+       "进入趋势转换时条件已全部满足": 1,
+       "200 日线上方占比高于 55%": 1
+      }
+     },
+     "熊市": {
+      "entries": 8,
+      "counts": {
+       "E2 入口（跌 20% 以上且在 200 日线之下）": 4,
+       "200 日线下降": 3,
+       "系统性风险至少 L3 或信用利差扩大": 1
+      }
+     }
+    }
+   },
+   "deep": {
+    "金融危机": {
+     "name": "金融危机",
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "bear_before_trough": true,
+     "first_bear_day": 190,
+     "state_known": true
+    },
+    "新冠疫情": {
+     "name": "新冠疫情",
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "bear_before_trough": true,
+     "first_bear_day": 16,
+     "state_known": true
+    },
+    "加息熊市": {
+     "name": "加息熊市",
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "bear_before_trough": true,
+     "first_bear_day": 111,
+     "state_known": true
+    }
+   },
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "deep_hits": 3,
+    "earlier_2000": false,
+    "deeper": false,
+    "deep_not_later": true
+   },
+   "passed": false
+  },
+  {
+   "code": "K17",
+   "name": "近 20 个交易日里至少 17 天满足，其余离门槛不超过 5 分",
+   "official": {
+    "from": "2008-01-02",
+    "days": 4762,
+    "bear_days": 466,
+    "bear_near_high_pct": 1.29,
+    "new_high_bear_pct": 0.0,
+    "new_high_bull_pct": 96.69,
+    "changes_per_year": 3.6,
+    "bear_periods": 8,
+    "bear_max_run": 119,
+    "median_further_fall_pct": -6.79,
+    "false_bears": 4,
+    "fix": {
+     "one_day_breaks": 0,
+     "reentry_next_day_all": 0,
+     "short_bears": 0,
+     "bad_reentries": 0,
+     "short_bear_starts": [],
+     "bad_reentry_starts": []
+    },
+    "segments": {
+     "牛市": {
+      "segments": 17,
+      "avg_days": 176.9
+     },
+     "熊市": {
+      "segments": 8,
+      "avg_days": 58.2
+     },
+     "震荡": {
+      "segments": 9,
+      "avg_days": 15.0
+     },
+     "趋势转换": {
+      "segments": 35,
+      "avg_days": 33.0
+     },
+     "全部": {
+      "segments": 69,
+      "avg_days": 69.0
+     }
+    },
+    "bull_segments": 17,
+    "short_bulls": 1,
+    "bull_rise_from_low_median_pct": 23.83
+   },
+   "binding": {
+    "official": {
+     "牛市": {
+      "entries": 17,
+      "counts": {
+       "中期趋势": 13,
+       "200 日线上升": 3,
+       "200 日线上方占比高于 55%": 1
+      }
+     },
+     "熊市": {
+      "entries": 8,
+      "counts": {
+       "E2 入口（跌 20% 以上且在 200 日线之下）": 4,
+       "中期趋势": 4
+      }
+     }
+    }
+   },
+   "deep": {
+    "金融危机": {
+     "name": "金融危机",
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "bear_before_trough": true,
+     "first_bear_day": 190,
+     "state_known": true
+    },
+    "新冠疫情": {
+     "name": "新冠疫情",
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "bear_before_trough": true,
+     "first_bear_day": 16,
+     "state_known": true
+    },
+    "加息熊市": {
+     "name": "加息熊市",
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "bear_before_trough": true,
+     "first_bear_day": 111,
+     "state_known": true
+    }
+   },
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "deep_hits": 3,
+    "earlier_2000": false,
+    "deeper": false,
+    "deep_not_later": true
+   },
+   "passed": false
+  },
+  {
+   "code": "A10",
+   "name": "只把现行熊市入口改成连续 10 个交易日",
+   "official": {
+    "from": "2008-01-02",
+    "days": 4762,
+    "bear_days": 579,
+    "bear_near_high_pct": 5.01,
+    "new_high_bear_pct": 0.0,
+    "new_high_bull_pct": 95.2,
+    "changes_per_year": 3.39,
+    "bear_periods": 8,
+    "bear_max_run": 148,
+    "median_further_fall_pct": -4.99,
+    "false_bears": 4,
+    "fix": {
+     "one_day_breaks": 0,
+     "reentry_next_day_all": 0,
+     "short_bears": 0,
+     "bad_reentries": 0,
+     "short_bear_starts": [],
+     "bad_reentry_starts": []
+    },
+    "segments": {
+     "牛市": {
+      "segments": 16,
+      "avg_days": 185.4
+     },
+     "熊市": {
+      "segments": 8,
+      "avg_days": 72.4
+     },
+     "震荡": {
+      "segments": 8,
+      "avg_days": 18.1
+     },
+     "趋势转换": {
+      "segments": 33,
+      "avg_days": 32.5
+     },
+     "全部": {
+      "segments": 65,
+      "avg_days": 73.3
+     }
+    },
+    "bull_segments": 16,
+    "short_bulls": 0,
+    "bull_rise_from_low_median_pct": 23.58
+   },
+   "binding": {
+    "official": {
+     "牛市": {
+      "entries": 16,
+      "counts": {
+       "中期趋势": 13,
+       "200 日线上升": 3
+      }
+     },
+     "熊市": {
+      "entries": 8,
+      "counts": {
+       "E2 入口（跌 20% 以上且在 200 日线之下）": 4,
+       "200 日线下降": 3,
+       "系统性风险至少 L3 或信用利差扩大": 1
+      }
+     }
+    }
+   },
+   "deep": {
+    "金融危机": {
+     "name": "金融危机",
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "bear_before_trough": true,
+     "first_bear_day": 190,
+     "state_known": true
+    },
+    "新冠疫情": {
+     "name": "新冠疫情",
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "bear_before_trough": true,
+     "first_bear_day": 16,
+     "state_known": true
+    },
+    "加息熊市": {
+     "name": "加息熊市",
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "bear_before_trough": true,
+     "first_bear_day": 111,
+     "state_known": true
+    }
+   },
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": true,
+    "c4": true,
+    "deep_hits": 3,
+    "earlier_2000": false,
+    "deeper": false,
+    "deep_not_later": true
+   },
+   "passed": false
+  }
+ ],
+ "chosen": null,
+ "slow": [
+  {
+   "version": "official",
+   "start": "2016-02-03",
+   "end": "2016-04-08",
+   "peak": "2015-05-21",
+   "w20_last": [
+    "中期趋势"
+   ],
+   "schemes": {
+    "W20": {
+     "bear": true,
+     "date": "2016-02-03",
+     "day_after_peak": 177,
+     "dd_at_bear_pct": 10.24,
+     "further_fall_pct": -4.36
+    },
+    "W15": {
+     "bear": true,
+     "date": "2015-09-11",
+     "day_after_peak": 78,
+     "dd_at_bear_pct": 7.97,
+     "further_fall_pct": -6.73
+    },
+    "W10": {
+     "bear": true,
+     "date": "2015-09-04",
+     "day_after_peak": 74,
+     "dd_at_bear_pct": 9.84,
+     "further_fall_pct": -4.8
+    },
+    "K17": {
+     "bear": true,
+     "date": "2016-02-02",
+     "day_after_peak": 176,
+     "dd_at_bear_pct": 10.69,
+     "further_fall_pct": -3.89
+    },
+    "A10": {
+     "bear": true,
+     "date": "2015-09-04",
+     "day_after_peak": 74,
+     "dd_at_bear_pct": 9.84,
+     "further_fall_pct": -4.8
+    }
+   }
+  },
+  {
+   "version": "official",
+   "start": "2019-01-03",
+   "end": "2019-03-15",
+   "peak": "2018-09-20",
+   "w20_last": [
+    "中期趋势"
+   ],
+   "schemes": {
+    "W20": {
+     "bear": true,
+     "date": "2019-01-03",
+     "day_after_peak": 71,
+     "dd_at_bear_pct": 16.48,
+     "further_fall_pct": 0.0
+    },
+    "W15": {
+     "bear": true,
+     "date": "2018-12-26",
+     "day_after_peak": 66,
+     "dd_at_bear_pct": 15.8,
+     "further_fall_pct": -0.8
+    },
+    "W10": {
+     "bear": true,
+     "date": "2018-12-21",
+     "day_after_peak": 64,
+     "dd_at_bear_pct": 17.54,
+     "further_fall_pct": -2.71
+    },
+    "K17": {
+     "bear": true,
+     "date": "2019-01-03",
+     "day_after_peak": 71,
+     "dd_at_bear_pct": 16.48,
+     "further_fall_pct": 0.0
+    },
+    "A10": {
+     "bear": true,
+     "date": "2018-12-21",
+     "day_after_peak": 64,
+     "dd_at_bear_pct": 17.54,
+     "further_fall_pct": -2.71
+    }
+   }
+  },
+  {
+   "version": "official",
+   "start": "2022-06-13",
+   "end": "2022-11-01",
+   "peak": "2022-01-03",
+   "w20_last": [
+    "E2 入口（跌 20% 以上且在 200 日线之下）"
+   ],
+   "schemes": {
+    "W20": {
+     "bear": true,
+     "date": "2022-06-13",
+     "day_after_peak": 111,
+     "dd_at_bear_pct": 21.83,
+     "further_fall_pct": -4.6
+    },
+    "W15": {
+     "bear": true,
+     "date": "2022-06-13",
+     "day_after_peak": 111,
+     "dd_at_bear_pct": 21.83,
+     "further_fall_pct": -4.6
+    },
+    "W10": {
+     "bear": true,
+     "date": "2022-06-13",
+     "day_after_peak": 111,
+     "dd_at_bear_pct": 21.83,
+     "further_fall_pct": -4.6
+    },
+    "K17": {
+     "bear": true,
+     "date": "2022-06-13",
+     "day_after_peak": 111,
+     "dd_at_bear_pct": 21.83,
+     "further_fall_pct": -4.6
+    },
+    "A10": {
+     "bear": true,
+     "date": "2022-06-13",
+     "day_after_peak": 111,
+     "dd_at_bear_pct": 21.83,
+     "further_fall_pct": -4.6
+    }
+   }
+  },
+  {
+   "version": "official",
+   "start": "2025-05-01",
+   "end": "2025-06-24",
+   "peak": "2025-02-19",
+   "w20_last": [
+    "中期趋势"
+   ],
+   "schemes": {
+    "W20": {
+     "bear": true,
+     "date": "2025-05-01",
+     "day_after_peak": 50,
+     "dd_at_bear_pct": 8.79,
+     "further_fall_pct": 0.0
+    },
+    "W15": {
+     "bear": true,
+     "date": "2025-04-24",
+     "day_after_peak": 45,
+     "dd_at_bear_pct": 10.73,
+     "further_fall_pct": 0.0
+    },
+    "W10": {
+     "bear": true,
+     "date": "2025-04-21",
+     "day_after_peak": 42,
+     "dd_at_bear_pct": 16.05,
+     "further_fall_pct": 0.0
+    },
+    "K17": {
+     "bear": true,
+     "date": "2025-05-01",
+     "day_after_peak": 50,
+     "dd_at_bear_pct": 8.79,
+     "further_fall_pct": 0.0
+    },
+    "A10": {
+     "bear": true,
+     "date": "2025-04-21",
+     "day_after_peak": 42,
+     "dd_at_bear_pct": 16.05,
+     "further_fall_pct": 0.0
+    }
+   }
+  }
+ ],
+ "positions": {
+  "official": {
+   "rows": [
+    {
+     "name": "新表 + W20",
+     "1993 年起": {
+      "cagr_pct": 9.93,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.5,
+      "vol_pct": 16.54,
+      "calmar": 0.21,
+      "avg_exposure_pct": 97.69,
+      "changes_per_year": 2.5,
+      "margin_days_pct": 28.77
+     },
+     "2008–2016": {
+      "cagr_pct": 7.62,
+      "max_dd_pct": -39.7,
+      "sharpe": 0.5,
+      "vol_pct": 16.89,
+      "calmar": 0.19,
+      "avg_exposure_pct": 94.89,
+      "changes_per_year": 4.1,
+      "margin_days_pct": 47.68
+     },
+     "2017 年以后": {
+      "cagr_pct": 11.55,
+      "max_dd_pct": -28.98,
+      "sharpe": 0.62,
+      "vol_pct": 15.71,
+      "calmar": 0.4,
+      "avg_exposure_pct": 96.99,
+      "changes_per_year": 4.5,
+      "margin_days_pct": 54.91
+     }
+    },
+    {
+     "name": "新表 + W15",
+     "1993 年起": {
+      "cagr_pct": 10.0,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.51,
+      "vol_pct": 16.52,
+      "calmar": 0.21,
+      "avg_exposure_pct": 97.67,
+      "changes_per_year": 2.4,
+      "margin_days_pct": 29.45
+     },
+     "2008–2016": {
+      "cagr_pct": 7.57,
+      "max_dd_pct": -39.7,
+      "sharpe": 0.5,
+      "vol_pct": 16.78,
+      "calmar": 0.19,
+      "avg_exposure_pct": 94.23,
+      "changes_per_year": 3.9,
+      "margin_days_pct": 48.57
+     },
+     "2017 年以后": {
+      "cagr_pct": 11.86,
+      "max_dd_pct": -28.98,
+      "sharpe": 0.63,
+      "vol_pct": 15.73,
+      "calmar": 0.41,
+      "avg_exposure_pct": 97.52,
+      "changes_per_year": 4.5,
+      "margin_days_pct": 56.43
+     }
+    },
+    {
+     "name": "新表 + W10",
+     "1993 年起": {
+      "cagr_pct": 10.04,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.51,
+      "vol_pct": 16.51,
+      "calmar": 0.21,
+      "avg_exposure_pct": 97.92,
+      "changes_per_year": 2.5,
+      "margin_days_pct": 30.45
+     },
+     "2008–2016": {
+      "cagr_pct": 7.81,
+      "max_dd_pct": -39.7,
+      "sharpe": 0.52,
+      "vol_pct": 16.81,
+      "calmar": 0.2,
+      "avg_exposure_pct": 94.75,
+      "changes_per_year": 3.9,
+      "margin_days_pct": 50.29
+     },
+     "2017 年以后": {
+      "cagr_pct": 11.9,
+      "max_dd_pct": -28.98,
+      "sharpe": 0.63,
+      "vol_pct": 15.75,
+      "calmar": 0.41,
+      "avg_exposure_pct": 98.26,
+      "changes_per_year": 4.6,
+      "margin_days_pct": 58.28
+     }
+    },
+    {
+     "name": "新表 + K17",
+     "1993 年起": {
+      "cagr_pct": 9.95,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.51,
+      "vol_pct": 16.55,
+      "calmar": 0.21,
+      "avg_exposure_pct": 97.85,
+      "changes_per_year": 2.5,
+      "margin_days_pct": 29.08
+     },
+     "2008–2016": {
+      "cagr_pct": 7.62,
+      "max_dd_pct": -39.7,
+      "sharpe": 0.5,
+      "vol_pct": 16.89,
+      "calmar": 0.19,
+      "avg_exposure_pct": 94.92,
+      "changes_per_year": 4.1,
+      "margin_days_pct": 47.82
+     },
+     "2017 年以后": {
+      "cagr_pct": 11.65,
+      "max_dd_pct": -28.98,
+      "sharpe": 0.62,
+      "vol_pct": 15.74,
+      "calmar": 0.4,
+      "avg_exposure_pct": 97.49,
+      "changes_per_year": 4.6,
+      "margin_days_pct": 55.87
+     }
+    },
+    {
+     "name": "新表 + A10",
+     "1993 年起": {
+      "cagr_pct": 9.83,
+      "max_dd_pct": -47.52,
+      "sharpe": 0.5,
+      "vol_pct": 16.5,
+      "calmar": 0.21,
+      "avg_exposure_pct": 97.44,
+      "changes_per_year": 2.4,
+      "margin_days_pct": 28.77
+     },
+     "2008–2016": {
+      "cagr_pct": 7.43,
+      "max_dd_pct": -39.7,
+      "sharpe": 0.5,
+      "vol_pct": 16.75,
+      "calmar": 0.19,
+      "avg_exposure_pct": 93.88,
+      "changes_per_year": 3.9,
+      "margin_days_pct": 47.68
+     },
+     "2017 年以后": {
+      "cagr_pct": 11.39,
+      "max_dd_pct": -28.98,
+      "sharpe": 0.61,
+      "vol_pct": 15.67,
+      "calmar": 0.39,
+      "avg_exposure_pct": 97.05,
+      "changes_per_year": 4.5,
+      "margin_days_pct": 54.91
+     }
+    },
+    {
+     "name": "对照：买入持有",
+     "1993 年起": {
+      "cagr_pct": 10.61,
+      "max_dd_pct": -55.19,
+      "sharpe": 0.5,
+      "vol_pct": 18.55,
+      "calmar": 0.19,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0,
+      "margin_days_pct": 0.0
+     },
+     "2008–2016": {
+      "cagr_pct": 7.07,
+      "max_dd_pct": -51.87,
+      "sharpe": 0.41,
+      "vol_pct": 21.32,
+      "calmar": 0.14,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0,
+      "margin_days_pct": 0.0
+     },
+     "2017 年以后": {
+      "cagr_pct": 14.41,
+      "max_dd_pct": -33.72,
+      "sharpe": 0.69,
+      "vol_pct": 18.22,
+      "calmar": 0.43,
+      "avg_exposure_pct": 100.0,
+      "changes_per_year": 0.0,
+      "margin_days_pct": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "seconds": 9.5,
+ "generated_utc": "2026-12-08 03:25 UTC",
+ "total_seconds": 11
+}
