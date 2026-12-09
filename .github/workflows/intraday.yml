@@ -5,14 +5,18 @@ name: intraday-snapshot
 # 和每日管线（daily-data）完全分开：
 #   - 不改 monitor/、daily.yml、requirements.txt，不读写 main 上的 data/；结果只写到 intraday-data 分支。
 #   - 不参与评分、风险等级、市场状态和仓位档位。
-#   - 不同时向 Yahoo 取数：每日管线正在运行、排队，或按它自己的时段规则几分钟内会启动（今天中午那次还没跑完）时，
-#     gate 先等它跑完；等到美东 11:52 仍不行就跳过，原因记在 intraday-data 分支的 data/intraday/skip.json。
+#   - 不同时向 Yahoo 取数：每次取数前，每日管线正在运行、排队，或按它自己的时段规则几分钟内会启动时，先等它跑完；
+#     等不到就跳过这一次，原因记在 intraday-data 分支的 data/intraday/skip.json。
 #   - 第一期核对（美东 12-07 到 12-18）只看 main 上 daily-data 的运行，这里的运行不算。
-# 定时只在美东 10:38–11:52 真正取数（gate 判断）；推送到 intraday-test 分支时也运行一次，用来试跑，结果写回 intraday-test。
+#
+# GitHub 的定时经常延迟或不启动（2026-12-09：只启动了 18 次中的 2 次）。所以美东 08:00 起多排启动时间，
+# 任何一次在 08:00–11:52 之间启动的运行都留下来，按 10:40、11:00、11:15、11:30、11:40 取数，到 11:52 结束；
+# 同时只跑一个（concurrency），后面排队的启动时发现已取过就直接结束。
+# 推送到 intraday-test 分支时立刻取一次，用来试跑，结果写回 intraday-test。
 on:
   schedule:
-    # 每 10 分钟：冬令时覆盖美东 09:00–11:50（UTC 14–16 点），夏令时覆盖 10:00–12:50；不在时段内的那些次几秒就结束
-    - cron: "0,10,20,30,40,50 14-16 * * 1-5"
+    # 冬令时 = 美东 08:07–11:57，夏令时 = 美东 09:07–12:57（避开整点，整点时 GitHub 最容易丢）
+    - cron: "7,17,27,37,47,57 13-16 * * 1-5"
   push:
     branches: [intraday-test]
     paths:
@@ -27,30 +31,29 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 260
     steps:
       - uses: actions/checkout@v4
-      - name: Gate (wait for daily-data)
-        id: gate
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/intraday_snapshot.py gate --event "${{ github.event_name }}" --repo "${{ github.repository }}" --out /tmp/intraday
+      - name: Precheck (US Eastern 08:00–11:52 on weekdays)
+        id: pre
+        run: python3 tools/intraday_snapshot.py precheck --event "${{ github.event_name }}"
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run == 'true'
+        if: steps.pre.outputs.go == 'true'
         with:
           python-version: "3.12"
       - name: Install
-        if: steps.gate.outputs.run == 'true'
+        if: steps.pre.outputs.go == 'true'
         run: pip install pandas numpy requests "yfinance>=0.2.50" lxml pytest
       - name: Tests
-        if: steps.gate.outputs.run == 'true'
+        if: steps.pre.outputs.go == 'true'
         run: python -m pytest -q tests/test_intraday_snapshot.py
-      - name: Snapshot
-        if: steps.gate.outputs.run == 'true'
-        run: |
-          mkdir -p /tmp/intraday
-          set -o pipefail
-          python tools/intraday_snapshot.py run --out /tmp/intraday 2>&1 | tee /tmp/intraday/last_run.txt
-      - name: Publish to its own branch
-        if: always() && (steps.gate.outputs.run == 'true' || steps.gate.outputs.skip_record == 'true')
-        run: python3 tools/intraday_snapshot.py publish --src /tmp/intraday --branch "${{ github.event_name == 'push' && 'intraday-test' || 'intraday-data' }}"
+      - name: Snapshots (wait for daily-data before each one)
+        if: steps.pre.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/intraday_snapshot.py loop
+          --event "${{ github.event_name }}"
+          --repo "${{ github.repository }}"
+          --branch "${{ github.event_name == 'push' && 'intraday-test' || 'intraday-data' }}"
+          --out /tmp/intraday
