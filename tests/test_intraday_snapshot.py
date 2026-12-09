@@ -88,3 +88,16 @@ def test_gate_waits_until_midday_pipeline_done():
     # 中午那次不完整：40 分钟内不会重跑 → 可以；快到 40 分钟 → 等
     assert S.pipeline_would_run(_latest("midday", "2026-12-08 11:10", False), at(11, 20)) is None
     assert S.pipeline_would_run(_latest("midday", "2026-12-08 11:10", False), at(11, 46))
+
+
+def test_loop_plan():
+    at = lambda h, m: dt.datetime(2026, 12, 9, h, m, tzinfo=S.ET)  # noqa: E731
+    assert S.plan(at(10, 28), None) == ("sleep", at(10, 40))          # 早启动：等到 10:40
+    assert S.plan(at(10, 40), None) == ("take", None)
+    assert S.plan(at(10, 41), at(10, 40)) == ("sleep", at(11, 0))
+    assert S.plan(at(11, 20), at(10, 40)) == ("take", None)           # 11:15 那次还没取
+    assert S.plan(at(11, 41), at(11, 40)) == ("done", None)           # 时刻表取完
+    assert S.plan(at(11, 46), None) == ("take", None)                 # 晚启动、今天还没取过
+    assert S.plan(at(11, 46), at(11, 41)) == ("done", None)           # 别的运行刚取过
+    assert S.plan(at(12, 6), None) == ("done", None)                  # 过了 11:52
+    assert S.plan(dt.datetime(2026, 12, 12, 11, 0, tzinfo=S.ET), None) == ("done", None)  # 周六

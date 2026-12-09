@@ -21,6 +21,9 @@ GitHub Actions 能连上 Yahoo，所以由这里在报告前取一次数，报�
 结果只写到单独的 intraday-data 分支（定时运行）或 intraday-test 分支（试跑），不写 main 上的任何数据文件。
 
 用法：
+  python tools/intraday_snapshot.py precheck --event schedule|push   定时运行是否在美东 08:00–11:52 内（写 $GITHUB_OUTPUT）
+  python tools/intraday_snapshot.py loop --event schedule|push --repo owner/name --branch intraday-data
+                                                      定时：留下来按 10:40、11:00、11:15、11:30、11:40 取数到 11:52；试跑：立刻取一次
   python tools/intraday_snapshot.py gate --event schedule|push --repo owner/name [--out /tmp/intraday]
                                                       判断这次能不能取数（GitHub Actions 里用，结果写 $GITHUB_OUTPUT）
   python tools/intraday_snapshot.py run  [--out DIR]  取数，写 latest.json、<美东日期>.json
@@ -481,6 +484,96 @@ def gate(event: str, repo: str, out_dir: Path, max_wait_min: int = 13) -> int:
     return finish()
 
 
+# ---------------------------------------------------------------- loop：一次启动，按时刻表取数到 11:52
+# 2026-12-09 实测：GitHub 当天只启动了 18 个定时中的 2 个（美东 10:28、12:06），都不在时段内，快照一次没取。
+# 所以改为：任何一次在美东 08:00–11:52 之间启动的运行都留下来，按下面的时刻表取数，直到 11:52。
+
+TARGETS = [dt.time(10, 40), dt.time(11, 0), dt.time(11, 15), dt.time(11, 30), dt.time(11, 40)]
+EARLIEST = dt.time(8, 0)
+
+
+def plan(now: dt.datetime, last_taken: dt.datetime | None) -> tuple[str, dt.datetime | None]:
+    """("take", None) 现在取一次；("sleep", 到几点)；("done", None) 今天不用再取。"""
+    if now.weekday() >= 5 or now.time() > GATE_END:
+        return "done", None
+    ts = [dt.datetime.combine(now.date(), t, tzinfo=ET) for t in TARGETS]
+    due = [t for t in ts if t <= now]
+    if due and (last_taken is None or last_taken < due[-1]):
+        return "take", None
+    future = [t for t in ts if t > now]
+    if future:
+        return "sleep", future[0]
+    if last_taken is None or now - last_taken > dt.timedelta(minutes=10):
+        return "take", None
+    return "done", None
+
+
+def wait_for_pipeline(repo: str, deadline: dt.datetime) -> str | None:
+    """等到每日管线不在运行、几分钟内也不会启动；到 deadline 还不行就返回原因。"""
+    while True:
+        now = dt.datetime.now(ET)
+        why = pipeline_busy(repo) or pipeline_would_run(main_latest(), now)
+        if not why:
+            return None
+        print(f"[wait] 美东 {now:%H:%M:%S} 等每日管线：{why}", flush=True)
+        if now + dt.timedelta(seconds=30) > deadline:
+            return why
+        time.sleep(30)
+
+
+def precheck(event: str) -> int:
+    now = dt.datetime.now(ET)
+    go = event != "schedule" or (now.weekday() < 5 and EARLIEST <= now.time() <= GATE_END)
+    line = f"go={'true' if go else 'false'}"
+    print(f"{line}（美东 {now:%a %H:%M}）", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    return 0
+
+
+def take_once(repo: str, branch: str, out_dir: Path, deadline: dt.datetime) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    why = wait_for_pipeline(repo, deadline)
+    now = dt.datetime.now(ET)
+    if why:
+        (out_dir / "skip.json").write_text(json.dumps(
+            {"et": now.strftime("%Y-%m-%d %H:%M"), "et_date": str(now.date()),
+             "reason": f"为避免和每日管线同时取数，跳过：{why}"}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[loop] 美东 {now:%H:%M} 跳过：{why}", flush=True)
+    else:
+        try:
+            run(out_dir)
+            snap = json.loads((out_dir / "latest.json").read_text(encoding="utf-8"))
+            (out_dir / "last_run.txt").write_text(render(snap), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            print(f"[loop] 取数出错：{e!r}", flush=True)
+            (out_dir / "last_run.txt").write_text(f"美东 {now:%Y-%m-%d %H:%M} 取数出错：{e!r}", encoding="utf-8")
+    publish(out_dir, branch)
+
+
+def loop(event: str, repo: str, branch: str, out_dir: Path) -> int:
+    if event != "schedule":       # 试跑：立刻取一次
+        take_once(repo, branch, out_dir, dt.datetime.now(ET) + dt.timedelta(minutes=10))
+        return 0
+    snap, _, _ = read_branch(branch)
+    last = None
+    if snap and snap.get("et_date") == str(dt.datetime.now(ET).date()):
+        last = dt.datetime.strptime(snap["generated_et"], "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+    while True:
+        now = dt.datetime.now(ET)
+        action, until = plan(now, last)
+        print(f"[loop] 美东 {now:%H:%M:%S} → {action}" + (f" 到 {until:%H:%M}" if until else ""), flush=True)
+        if action == "done":
+            return 0
+        if action == "sleep":
+            time.sleep(max(5, min((until - now).total_seconds(), 600)))
+            continue
+        cap = dt.datetime.combine(now.date(), GATE_END, tzinfo=ET)
+        take_once(repo, branch, out_dir, min(now + dt.timedelta(minutes=10), cap))
+        last = dt.datetime.now(ET)
+
+
 # ---------------------------------------------------------------- publish：提交到单独的分支
 
 def publish(src: Path, branch: str) -> int:
@@ -557,6 +650,13 @@ def main(argv=None) -> int:
     p.add_argument("--out", default="/tmp/intraday")
     p = sub.add_parser("run")
     p.add_argument("--out", default=str(ROOT / "data" / "intraday"))
+    p = sub.add_parser("precheck")
+    p.add_argument("--event", default="schedule")
+    p = sub.add_parser("loop")
+    p.add_argument("--event", default="schedule")
+    p.add_argument("--repo", required=True)
+    p.add_argument("--branch", required=True)
+    p.add_argument("--out", default="/tmp/intraday")
     p = sub.add_parser("publish")
     p.add_argument("--src", required=True)
     p.add_argument("--branch", required=True)
@@ -569,6 +669,10 @@ def main(argv=None) -> int:
         return gate(a.event, a.repo, Path(a.out))
     if a.cmd == "run":
         return run(Path(a.out))
+    if a.cmd == "precheck":
+        return precheck(a.event)
+    if a.cmd == "loop":
+        return loop(a.event, a.repo, a.branch, Path(a.out))
     if a.cmd == "publish":
         return publish(Path(a.src), a.branch)
     now = dt.datetime.now(ET)
