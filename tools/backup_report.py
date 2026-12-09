@@ -8,8 +8,8 @@ PDF 文件名须是交付时的格式："YYYYMMDD 报告名称 悉尼HHMM.pdf"�
 
 做的事：
 1. 检查文件确实是 PDF 且非空，按文件名里的悉尼日期放入 reports/YYYY-MM/，文件名不变。
-2. 用 pdfminer 抽出文字版（同名 .txt），方便搜索和复盘对照。reportlab 内置中文字体
-   生成的 PDF 不嵌入字体，pdftotext 读不出中文，pdfminer 可以。
+2. 用 pdfminer 抽出文字版（同名 .txt），方便搜索和复盘对照。2026-12-10 以前的报告用 reportlab
+   内置中文字体，不嵌入字体，pdftotext 读不出中文，pdfminer 可以；之后的报告嵌入字体（tools/pdf_fonts.py），都读得出。
 3. 在 reports/README.md 的索引表最上方加一行（同一文件重复备份时不重复加）。
 4. 提交并推送（--no-push 时只写文件）。
 """

@@ -49,10 +49,17 @@ def discipline(core):
 - 来源优先级：官方（FRED、美联储、BLS、Cboe、FINRA、FactSet Earnings Insight、Atlanta Fed 市场概率追踪）> 主流财经媒体（Reuters、CNBC、WSJ、Bloomberg、MarketWatch）> 其他。"""
 
 
+# 报告 PDF 的中文字体（2026-12-10 起）：必须嵌入，GPT 等其他 AI 才读得出文字。A 股仓库的生成脚本里有同样的两段。
+FONT = """中文字体必须嵌入 PDF，这样 GPT 等其他 AI 和各种 PDF 软件才读得出文字（用户 2026-12-10 要求，美股和 A 股所有报告都这样）。reportlab 内置的 STSong-Light 等 CID 字体不嵌入文件，GPT 读出来是空白，不要用。用仓库里的工具注册字体：import sys; sys.path.insert(0, "<{repo} 目录的完整路径>/tools"); from pdf_fonts import register_cjk; FONT = register_cjk()。它嵌入文泉驿正黑（没有就自动找别的能嵌入的中文字体），把 reportlab 各处的默认字体都换成它，字体里没有的几个符号（− ✓ ✗ ⚠ 等）也会自动替换。所有段落和表格都用 fontName=FONT，表格单元格里放 Paragraph 以便自动换行{charts}。"""
+
+FONT_CHECK = """- 生成后先在仓库根目录运行 python tools/pdf_fonts.py check "<PDF 的完整路径>"（只读）：第一行是"字体检查：通过"才往下走；是"字体检查：不通过"就按它写的原因改好，重新生成，再检查。然后用 pdftoppm -png -r 80 渲染前两页，用 Read 查看，确认没有乱码、文字溢出或空白页，有问题修好再交付。
+- 仓库下载不下来、用不了 tools/pdf_fonts.py 时，直接写：from reportlab.pdfbase import pdfmetrics; from reportlab.pdfbase.ttfonts import TTFont; pdfmetrics.registerFont(TTFont('CJK', '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', subfontIndex=0)); pdfmetrics.registerFontFamily('CJK', normal='CJK', bold='CJK', italic='CJK', boldItalic='CJK')；文字里的 − 换成 -、✓ 换成 √、✗ 换成 ×；生成后运行 pdffonts，确认中文字体那几行 emb 和 uni 都是 yes。实在找不到能嵌入的中文字体时，才退回 STSong-Light，报告照常交付，摘要消息最后单独一行写"本份 PDF 字体没有嵌入，GPT 可能读不出：<报错原文前 100 字>"{note}。"""
+
+
 def pdf(contents, charts="", holiday=True, fail="写日志失败时，另发一条 SendUserMessage 注明。"):
     s = f"""【PDF 与交付】
-- 用 python reportlab 生成 A4 PDF，内容是完整报告：{contents}；第一页顶部是标题和决策卡。中文字体用 reportlab 内置 CID 字体（已验证可用）：from reportlab.pdfbase import pdfmetrics; from reportlab.pdfbase.cidfonts import UnicodeCIDFont; pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'))。所有段落和表格都用这个字体，表格单元格里放 Paragraph 以便自动换行{charts}。
-- 生成后用 pdftoppm -png -r 80 渲染前两页，用 Read 查看，确认没有乱码、文字溢出或空白页，有问题修好再交付。
+- 用 python reportlab 生成 A4 PDF，内容是完整报告：{contents}；第一页顶部是标题和决策卡。{FONT.format(repo="us-market-monitor", charts=charts)}
+{FONT_CHECK.format(note="，并按【运行备注】记一行")}
 - 先用 SendUserFile 发送 PDF（status 用 proactive），再用 SendUserMessage 发送摘要：第一行是报告标题，其后是决策卡内容，不超过 200 字，手机上不打开 PDF 也能看懂。用户很可能不在线，所有要让用户看到的内容都必须通过这两个工具发出。{fail}"""
     if holiday:
         s += """
@@ -219,12 +226,12 @@ for name, text in FILES.items():
 
 指令里不写评分规则的数字：分数和判定由数据管线算好，报告用 `python tools/report_tool.py` 读取。
 
-最近一次修改：2026-12-08（四份报告加【R5 下跌确认提示】：运行 tools/r5_check.py，成立时在决策卡之前放醒目提示框，不改仓位档位）。
-此前：2026-12-08（盘后报告由美东 20:15 改到 23:00，睡前报告里提到的时间同步改）；2026-12-05（仓库改为公开，任务直接下载、只读；备份不再由定时任务做）。
+最近一次修改：2026-12-10（四份报告的 PDF 改为嵌入中文字体：用 tools/pdf_fonts.py 注册字体，生成后用它检查。原来的 STSong-Light 不嵌入字体，GPT 等读出来是空白。用户要求美股和 A 股所有报告都这样）。
+此前：2026-12-08（四份报告加【R5 下跌确认提示】：运行 tools/r5_check.py，成立时在决策卡之前放醒目提示框，不改仓位档位）；2026-12-08（盘后报告由美东 20:15 改到 23:00，睡前报告里提到的时间同步改）；2026-12-05（仓库改为公开，任务直接下载、只读；备份不再由定时任务做）。
 
 ## 已安装到定时任务的版本
 
-四个任务的指令与本目录文件一致（2026-12-08 悉尼 16:45 前后加入【R5 下跌确认提示】后重新安装）。
+四个任务的指令与本目录文件一致（2026-12-10 悉尼凌晨改 PDF 字体后重新安装）。
 
 ## 仓库是公开的，定时任务只读
 
