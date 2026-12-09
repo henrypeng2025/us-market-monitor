@@ -3,61 +3,61 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
  },
  {
   "source": "FRED SOFR",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
  },
  {
   "source": "FRED DTWEXBGS",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-11-27"
+  "last_date": "2026-12-04"
  },
  {
   "source": "FRED STLFSI4",
@@ -99,31 +99,31 @@
   "source": "Cboe VIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
  },
  {
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-03"
+  "last_date": "2026-12-07"
  },
  {
   "source": "Yahoo 指数与 ETF",
   "ok": true,
   "detail": "21/21 成功",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
  },
  {
   "source": "标普 500 成分股名单",
@@ -135,19 +135,19 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "AAII 情绪调查",
-  "ok": true,
-  "detail": "2052 周",
-  "last_date": "2026-12-03"
+  "ok": false,
+  "detail": "ValueError('Excel file format cannot be determined, you must specify an engine manually.')",
+  "last_date": null
  },
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 174 天，本次新增 0，错误 0",
-  "last_date": "2026-12-03"
+  "detail": "缓存 176 天，本次新增 0，错误 0",
+  "last_date": "2026-12-07"
  },
  {
   "source": "Shiller CAPE",
@@ -171,6 +171,18 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-08"
+ },
+ {
+  "source": "观察 美元兑日元（Yahoo JPY=X）",
+  "ok": true,
+  "detail": "160.332",
+  "last_date": "2026-12-08"
+ },
+ {
+  "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
+  "ok": true,
+  "detail": "净多头占未平仓 44.49%",
+  "last_date": "2026-12-01"
  }
 ]
