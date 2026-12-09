@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-08T23:02:09Z",
+ "generated_utc": "2026-12-09T00:02:47Z",
  "asof": "2026-12-08",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-08T23:00:02Z",
-  "finished_utc": "2026-12-08T23:02:09Z",
-  "started_et": "2026-12-08 18:00",
+  "started_utc": "2026-12-09T00:00:25Z",
+  "finished_utc": "2026-12-09T00:02:47Z",
+  "started_et": "2026-12-08 19:00",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-07，不是 2026-12-08",
@@ -882,12 +882,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 160.763,
-   "data_date": "2026-12-08",
-   "usdjpy_chg_5d_pct": 0.72,
-   "usdjpy_chg_21d_pct": 1.56,
-   "yen_chg_5d_pct": -0.72,
-   "yen_chg_21d_pct": -1.54,
+   "usd_jpy": 160.74,
+   "data_date": "2026-12-07",
+   "usdjpy_chg_5d_pct": 0.74,
+   "usdjpy_chg_21d_pct": 2.06,
+   "yen_chg_5d_pct": -0.73,
+   "yen_chg_21d_pct": -2.02,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -2431,7 +2431,7 @@
    "source_type": "pipeline",
    "value": 1.56,
    "fixed_score": null,
-   "data_date": "2026-12-04",
+   "data_date": "2026-12-07",
    "source": "FRED BAA10Y",
    "score": 2.4,
    "status": "ok"
@@ -2857,7 +2857,7 @@
    "spx_o2c_pct": -0.951,
    "sigma_session_pct": 1.441,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-18",
@@ -2894,7 +2894,7 @@
    "spx_o2c_pct": -0.436,
    "sigma_session_pct": 1.601,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-19",
@@ -2931,7 +2931,7 @@
    "spx_o2c_pct": -2.888,
    "sigma_session_pct": 1.545,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-20",
@@ -2968,7 +2968,7 @@
    "spx_o2c_pct": -3.356,
    "sigma_session_pct": 1.789,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-23",
@@ -3005,7 +3005,7 @@
    "spx_o2c_pct": 0.135,
    "sigma_session_pct": 2.257,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-24",
@@ -3042,7 +3042,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-25",
@@ -3079,7 +3079,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-27",
@@ -3116,7 +3116,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-11-30",
@@ -3153,7 +3153,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-12-01",
@@ -3190,7 +3190,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-12-02",
@@ -3227,7 +3227,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   },
   {
    "date": "2026-12-03",
@@ -3375,7 +3375,7 @@
    "spx_o2c_pct": 0.301,
    "sigma_session_pct": 1.463,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T23:00:02Z"
+   "run_utc": "2026-12-09T00:00:25Z"
   }
  ],
  "fetch_log": [
@@ -3395,7 +3395,7 @@
    "source": "FRED BAA10Y",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-04"
+   "last_date": "2026-12-07"
   },
   {
    "source": "FRED DFII10",
@@ -3551,13 +3551,13 @@
    "source": "道富 ETF 净值与份额",
    "ok": true,
    "detail": "17/17 只",
-   "last_date": "2026-12-07"
+   "last_date": "2026-12-08"
   },
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "160.763",
-   "last_date": "2026-12-08"
+   "detail": "160.74",
+   "last_date": "2026-12-07"
   },
   {
    "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",

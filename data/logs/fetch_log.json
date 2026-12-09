@@ -15,7 +15,7 @@
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-07"
  },
  {
   "source": "FRED DFII10",
@@ -171,13 +171,13 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-07"
+  "last_date": "2026-12-08"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "160.763",
-  "last_date": "2026-12-08"
+  "detail": "160.74",
+  "last_date": "2026-12-07"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
