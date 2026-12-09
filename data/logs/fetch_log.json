@@ -146,8 +146,8 @@
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 176 天，本次新增 0，错误 0",
-  "last_date": "2026-12-07"
+  "detail": "缓存 177 天，本次新增 1，错误 0",
+  "last_date": "2026-12-08"
  },
  {
   "source": "Shiller CAPE",
