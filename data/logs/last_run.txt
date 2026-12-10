@@ -15,9 +15,13 @@
 [fetch] FRED ICSA: OK 2026-12-05 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
 [fetch] Cboe VIX: OK 2026-12-09 
-[fetch] Cboe VIX3M: OK 2026-12-09 
-[fetch] Cboe VVIX: OK 2026-12-09 
+[fetch] Cboe VIX3M: OK 2026-12-10 
+[fetch] Cboe VVIX: OK 2026-12-10 
 [fetch] Cboe SKEW: OK 2026-12-09 
+
+1 Failed download:
+['^GSPC']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF 批量缺 1 个，逐个重试: ['^GSPC']
 [fetch] Yahoo 指数与 ETF: OK 2026-12-10 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-10 503/503 成功
@@ -28,7 +32,7 @@
 [fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
 [fetch] FactSet Earnings Insight: OK 2026-12-04 缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-10-31 13 个月；最新 2026-10 借方余额 1,448,360 百万美元
-[fetch] 道富 ETF 净值与份额: OK 2026-12-09 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-10 161.356
+[fetch] 道富 ETF 净值与份额: OK 2026-12-10 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-10 161.573
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-01 净多头占未平仓 44.49%
 [done] asof 2026-12-10；采集 31/31 成功；不完整：VIX 只更新到 2026-12-09，不是 2026-12-10；VIX3M 只更新到 2026-12-09，不是 2026-12-10；Cboe 认沽/认购比只更新到 2026-12-09，不是 2026-12-10；规则等级 L2；市场状态 趋势转换；短期 23.7 中期 36.3 系统 25.4

@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "Cboe SKEW",
@@ -171,12 +171,12 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.356",
+  "detail": "161.573",
   "last_date": "2026-12-10"
  },
  {
