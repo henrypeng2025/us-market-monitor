@@ -3,37 +3,37 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-08"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "FRED SOFR",
@@ -45,13 +45,13 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -75,13 +75,13 @@
   "source": "FRED WALCL",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED WTREGEN",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-02"
+  "last_date": "2026-12-09"
  },
  {
   "source": "FRED ICSA",
@@ -138,16 +138,10 @@
   "last_date": "2026-12-10"
  },
  {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-09 之后的 524 根未收盘日线",
-  "last_date": "2026-12-09"
- },
- {
   "source": "AAII 情绪调查",
   "ok": true,
-  "detail": "2052 周",
-  "last_date": "2026-12-03"
+  "detail": "2053 周",
+  "last_date": "2026-12-10"
  },
  {
   "source": "Cboe 认沽/认购比",
@@ -182,8 +176,8 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "160.734",
-  "last_date": "2026-12-09"
+  "detail": "161.356",
+  "last_date": "2026-12-10"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
