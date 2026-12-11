@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-11T22:10:32Z",
+ "generated_utc": "2026-12-11T23:29:33Z",
  "asof": "2026-12-11",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-11T22:09:13Z",
-  "finished_utc": "2026-12-11T22:10:32Z",
-  "started_et": "2026-12-11 17:09",
+  "started_utc": "2026-12-11T23:28:19Z",
+  "finished_utc": "2026-12-11T23:29:33Z",
+  "started_et": "2026-12-11 18:28",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-10，不是 2026-12-11",
@@ -551,7 +551,7 @@
    "change_pct": 1.281,
    "open_to_close_pct": 1.143,
    "close_location": 0.666,
-   "volume_vs_prev": 0.199,
+   "volume_vs_prev": 0.201,
    "sma20": 26764.63,
    "sma50": 28306.03,
    "sma200": 28197.97,
@@ -2857,7 +2857,7 @@
    "spx_o2c_pct": -3.356,
    "sigma_session_pct": 1.789,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-11-23",
@@ -2894,7 +2894,7 @@
    "spx_o2c_pct": 0.135,
    "sigma_session_pct": 2.257,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-11-24",
@@ -2931,7 +2931,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-11-25",
@@ -2968,7 +2968,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-11-27",
@@ -3005,7 +3005,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-11-30",
@@ -3042,7 +3042,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-12-01",
@@ -3079,7 +3079,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-12-02",
@@ -3116,7 +3116,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   },
   {
    "date": "2026-12-03",
@@ -3375,7 +3375,7 @@
    "spx_o2c_pct": 0.433,
    "sigma_session_pct": 1.65,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T22:09:13Z"
+   "run_utc": "2026-12-11T23:28:19Z"
   }
  ],
  "fetch_log": [
@@ -3485,13 +3485,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-10"
+   "last_date": "2026-12-11"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-10"
+   "last_date": "2026-12-11"
   },
   {
    "source": "Cboe SKEW",
@@ -3538,7 +3538,7 @@
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 33 期，本次新增 1；最新远期市盈率 16.6（对应收盘 7046.57）",
+   "detail": "缓存 33 期，本次新增 0；最新远期市盈率 16.6（对应收盘 7046.57）",
    "last_date": "2026-12-11"
   },
   {
@@ -3551,7 +3551,7 @@
    "source": "道富 ETF 净值与份额",
    "ok": true,
    "detail": "17/17 只",
-   "last_date": "2026-12-10"
+   "last_date": "2026-12-11"
   },
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",

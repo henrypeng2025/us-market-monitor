@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "Cboe SKEW",
@@ -158,7 +158,7 @@
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 33 期，本次新增 1；最新远期市盈率 16.6（对应收盘 7046.57）",
+  "detail": "缓存 33 期，本次新增 0；最新远期市盈率 16.6（对应收盘 7046.57）",
   "last_date": "2026-12-11"
  },
  {
@@ -171,7 +171,7 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
