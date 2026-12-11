@@ -15,25 +15,25 @@
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-10"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED SOFR",
@@ -45,13 +45,13 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-11"
+  "last_date": "2026-12-14"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -138,12 +138,6 @@
   "last_date": "2026-12-11"
  },
  {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-10 之后的 524 根未收盘日线",
-  "last_date": "2026-12-10"
- },
- {
   "source": "AAII 情绪调查",
   "ok": true,
   "detail": "2053 周",
@@ -164,8 +158,8 @@
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）",
-  "last_date": "2026-12-04"
+  "detail": "缓存 33 期，本次新增 1；最新远期市盈率 16.6（对应收盘 7046.57）",
+  "last_date": "2026-12-11"
  },
  {
   "source": "FINRA 融资余额（人工录入）",
@@ -182,13 +176,13 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.094",
-  "last_date": "2026-12-10"
+  "detail": "161.37",
+  "last_date": "2026-12-11"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
   "ok": true,
-  "detail": "净多头占未平仓 44.49%",
-  "last_date": "2026-12-01"
+  "detail": "净多头占未平仓 43.12%",
+  "last_date": "2026-12-08"
  }
 ]
