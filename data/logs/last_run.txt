@@ -18,13 +18,9 @@
 [fetch] Cboe VIX3M: OK 2026-12-11 
 [fetch] Cboe VVIX: OK 2026-12-11 
 [fetch] Cboe SKEW: OK 2026-12-10 
-
-1 Failed download:
-['XLF']: OperationalError('database is locked')
-[fetch] Yahoo 指数与 ETF 批量缺 1 个，逐个重试: ['XLF']
 [fetch] Yahoo 指数与 ETF: OK 2026-12-11 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
-[fetch] Yahoo 标普 500 成分股: OK 2026-12-11 503/503 成功
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-10 503/503 成功
 /home/runner/work/us-market-monitor/us-market-monitor/monitor/external.py:49: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   dates = pd.to_datetime(raw[0], errors="coerce")
 [fetch] AAII 情绪调查: OK 2026-12-10 2053 周
@@ -35,4 +31,4 @@
 [fetch] 道富 ETF 净值与份额: OK 2026-12-11 17/17 只
 [fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-11 161.56
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-08 净多头占未平仓 43.12%
-[done] asof 2026-12-11；采集 31/31 成功；不完整：VIX 只更新到 2026-12-10，不是 2026-12-11；VIX3M 只更新到 2026-12-10，不是 2026-12-11；Cboe 认沽/认购比只更新到 2026-12-10，不是 2026-12-11；规则等级 L2；市场状态 趋势转换；短期 25.8 中期 35.5 系统 32.1
+[done] asof 2026-12-11；采集 31/31 成功；不完整：VIX 只更新到 2026-12-10，不是 2026-12-11；VIX3M 只更新到 2026-12-10，不是 2026-12-11；成分股宽度不是 2026-12-11 的数据；Cboe 认沽/认购比只更新到 2026-12-10，不是 2026-12-11；规则等级 L2；市场状态 趋势转换；短期 24.0 中期 36.2 系统 30.9
