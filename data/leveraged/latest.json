@@ -1,8 +1,8 @@
 {
  "kind": "leveraged_etf_flows",
  "version": 1,
- "generated_utc": "2026-12-12T12:09:49Z",
- "generated_et": "2026-12-12 07:09",
+ "generated_utc": "2026-12-12T12:13:41Z",
+ "generated_et": "2026-12-12 07:13",
  "refs": {
   "TQQQ": "2026-12-11",
   "SOXL": "2026-12-11"
@@ -749,7 +749,8 @@
      "pct": 1.5897242457482734,
      "nav_chg_pct": -7.0089989138196085,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -758,7 +759,8 @@
      "pct": 1.5897242457482734,
      "nav_chg_pct": -7.0089989138196085,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -767,7 +769,8 @@
      "pct": 7.091464552337022,
      "nav_chg_pct": -23.22730506283882,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -776,7 +779,8 @@
      "pct": 15.008923837037342,
      "nav_chg_pct": -35.62312711793211,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -797,7 +801,8 @@
      "pct": -0.11352438771626444,
      "nav_chg_pct": -4.525640140796472,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -806,7 +811,8 @@
      "pct": -0.11352438771626444,
      "nav_chg_pct": -4.525640140796472,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -815,7 +821,8 @@
      "pct": 2.983397354779786,
      "nav_chg_pct": -14.929290593644161,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -824,7 +831,8 @@
      "pct": 2.8697165505783926,
      "nav_chg_pct": -23.11726422382405,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -845,7 +853,8 @@
      "pct": -0.39529491574233466,
      "nav_chg_pct": 6.038971496054546,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -854,7 +863,8 @@
      "pct": -0.39529491574233466,
      "nav_chg_pct": 6.038971496054546,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -863,7 +873,8 @@
      "pct": -26.23467449585768,
      "nav_chg_pct": 15.800375175863724,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -872,7 +883,8 @@
      "pct": -52.34759013897919,
      "nav_chg_pct": 23.082355018095235,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -893,7 +905,8 @@
      "pct": 4.413218112358615,
      "nav_chg_pct": 4.185456639123575,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -902,7 +915,8 @@
      "pct": 4.413218112358615,
      "nav_chg_pct": 4.185456639123575,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -911,7 +925,8 @@
      "pct": -0.9449852181682823,
      "nav_chg_pct": 11.937825601380325,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -920,7 +935,8 @@
      "pct": -10.16002269710794,
      "nav_chg_pct": 17.45758013810146,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -941,7 +957,8 @@
      "pct": -1.1721288193613955,
      "nav_chg_pct": -9.63199882056156,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -950,7 +967,8 @@
      "pct": -1.1721288193613955,
      "nav_chg_pct": -9.63199882056156,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -959,7 +977,8 @@
      "pct": 0.09403178773991512,
      "nav_chg_pct": -21.28637573215193,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -968,7 +987,8 @@
      "pct": 1.9557435824542286,
      "nav_chg_pct": -24.873008998997758,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -989,7 +1009,8 @@
      "pct": -1.413590755739471,
      "nav_chg_pct": -6.395083508434718,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -998,7 +1019,8 @@
      "pct": -1.413590755739471,
      "nav_chg_pct": -6.395083508434718,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1007,7 +1029,8 @@
      "pct": -2.8103269692024613,
      "nav_chg_pct": -14.124624777899585,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1016,7 +1039,8 @@
      "pct": -18.887388037432206,
      "nav_chg_pct": -16.220678825247848,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1032,25 +1056,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 199.62227538145999,
    "aum_bn": 5.080387108080432,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "SPXU": {
    "issuer": "ProShares",
@@ -1065,7 +1089,8 @@
      "pct": 7.159365039686007,
      "nav_chg_pct": 9.762676822353455,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1074,7 +1099,8 @@
      "pct": 7.159365039686007,
      "nav_chg_pct": 9.762676822353455,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1083,7 +1109,8 @@
      "pct": -19.34531406643997,
      "nav_chg_pct": 20.641470611511224,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1092,7 +1119,8 @@
      "pct": -29.271418185111038,
      "nav_chg_pct": 20.7882687856201,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1113,7 +1141,8 @@
      "pct": 21.22800090818059,
      "nav_chg_pct": 6.5147435919036045,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1122,7 +1151,8 @@
      "pct": 21.22800090818059,
      "nav_chg_pct": 6.5147435919036045,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1131,7 +1161,8 @@
      "pct": -8.158646294157462,
      "nav_chg_pct": 14.121964471705773,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1140,7 +1171,8 @@
      "pct": -4.822683559213285,
      "nav_chg_pct": 14.362050439747009,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1156,25 +1188,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 30.615616333351902,
    "aum_bn": 0.3097459055798372,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "SOXL": {
    "issuer": "Direxion",
@@ -1184,25 +1216,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 30.596400981768785,
    "aum_bn": 12.272218269571518,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "USD": {
    "issuer": "ProShares",
@@ -1217,7 +1249,8 @@
      "pct": 1.626003124712962,
      "nav_chg_pct": -5.784858906482038,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1226,7 +1259,8 @@
      "pct": 1.626003124712962,
      "nav_chg_pct": -5.784858906482038,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1235,7 +1269,8 @@
      "pct": 3.745615831577075,
      "nav_chg_pct": -35.188865449595966,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1244,7 +1279,8 @@
      "pct": 6.397077218437579,
      "nav_chg_pct": -54.88876524878239,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1260,25 +1296,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 55.05453712720769,
    "aum_bn": 1.3415839355498955,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "TNA": {
    "issuer": "Direxion",
@@ -1288,25 +1324,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 47.042728602231136,
    "aum_bn": 0.9878973476895825,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "URTY": {
    "issuer": "ProShares",
@@ -1321,7 +1357,8 @@
      "pct": 3.3650795488294407,
      "nav_chg_pct": -13.55683222573857,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1330,7 +1367,8 @@
      "pct": 3.3650795488294407,
      "nav_chg_pct": -13.55683222573857,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1339,7 +1377,8 @@
      "pct": -0.3105491212004562,
      "nav_chg_pct": -17.07645083815309,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1348,7 +1387,8 @@
      "pct": 0.8951478736819202,
      "nav_chg_pct": -25.96550295315835,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1364,25 +1404,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 53.51565557575436,
    "aum_bn": 0.1970405766401038,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "SRTY": {
    "issuer": "ProShares",
@@ -1397,7 +1437,8 @@
      "pct": 2.78324302521421,
      "nav_chg_pct": 14.469870902179238,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1406,7 +1447,8 @@
      "pct": 2.78324302521421,
      "nav_chg_pct": 14.469870902179238,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1415,7 +1457,8 @@
      "pct": -35.11468289549028,
      "nav_chg_pct": 16.042642003288933,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1424,7 +1467,8 @@
      "pct": -46.31237475822162,
      "nav_chg_pct": 22.085695017582154,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1440,25 +1484,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 78.19928526102548,
    "aum_bn": 2.6274959847704564,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   },
   "ROM": {
    "issuer": "ProShares",
@@ -1473,7 +1517,8 @@
      "pct": -0.10689458814507169,
      "nav_chg_pct": -6.185966384828257,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "5": {
      "ok": true,
@@ -1482,7 +1527,8 @@
      "pct": -0.10689458814507169,
      "nav_chg_pct": -6.185966384828257,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "20": {
      "ok": true,
@@ -1491,7 +1537,8 @@
      "pct": -0.16964675334221146,
      "nav_chg_pct": -21.498689438726124,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     },
     "60": {
      "ok": true,
@@ -1500,7 +1547,8 @@
      "pct": -0.04559391522256839,
      "nav_chg_pct": -34.783823925444146,
      "approx_start": null,
-     "split": false
+     "split": false,
+     "end": null
     }
    },
    "date": "2026-12-11",
@@ -1516,25 +1564,25 @@
    "windows": {
     "week": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "5": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "20": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     },
     "60": {
      "ok": false,
-     "why": "份额记录从 2026-12-11 起，不够这个窗口"
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
     }
    },
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "nav": 86.16048627330737,
    "aum_bn": 0.088211708970016,
-   "first_date": "2026-12-11"
+   "first_date": "2026-12-10"
   }
  },
  "percentiles": [
@@ -1739,6 +1787,8 @@
    "n": 2752
   }
  ],
- "notes": [],
+ "notes": [
+  "Direxion 基金截至 2026-12-10：它当天收盘的份额要下一个交易日的文件才公布，所以比 ProShares（截至 2026-12-11）少最后一个交易日；分组合计把两者加在一起"
+ ],
  "errors": []
 }
