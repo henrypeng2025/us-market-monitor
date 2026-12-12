@@ -55,6 +55,9 @@ tools/
   backup_doc.py、backup_report.py   说明书与报告的备份（要推送，只在有写入权限的对话里用）
   analyze_thresholds.py  2026-12-04 调整规则时用的取证分析
   analyze_flows.py       SPY 资金流指标的历史分布（定锚点的依据；dev 分支试跑时会运行）
+  intraday_snapshot.py   盘中快照（睡前报告用；工作流 intraday.yml，结果在 intraday-data 分支，不参与评分）
+  leveraged_flows.py     杠杆 ETF 资金流（周度报告用；工作流 leveraged.yml，从 ProShares、Direxion 官网的每日份额算净流入，
+                         结果在 leveraged-data 分支，不参与评分）
 data/
   latest.json             最新交易日的完整结果
   daily/                  每个交易日一份
