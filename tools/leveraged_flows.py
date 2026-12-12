@@ -8,7 +8,10 @@
   ProShares  每只基金的净值历史 CSV：日期、净值、份额（千份）、净资产，有多年的完整历史。
              https://accounts.profunds.com/etfdata/ByFund/<代码>-historical_nav.csv
   Direxion   每只基金的每日持仓 CSV：第 3 行是份额；每个持仓行的"市值 ÷ 占净资产比例"都等于净资产（2026-12-12 核对过
-             SOXL、SOXS，股票、现金、互换各行算出来一致），净资产 ÷ 份额 = 净值。只有当天，没有历史，所以从上线那天起
+             SOXL、SOXS，股票、现金、互换各行算出来一致），净资产 ÷ 份额 = 净值。注意文件标的交易日 T 里装的是 T 的
+             前一个交易日收盘的份额和净值（2026-12-12 用 Yahoo 收盘价核对：8 只全部吻合前一交易日收盘，差 0.02%–0.45%；
+             和当天收盘差 0.6%–13%），所以按前一个交易日入账；当天收盘的份额要等下一个交易日的文件，周六的周报里
+             Direxion 基金通常只到周四。只有当天，没有历史，所以从上线那天起
              每次运行记一次（结果分支上的 data/leveraged/direxion.csv）：近 5 日要攒满 6 个交易日，近 20 日 21 个，
              近 60 日 61 个；攒够之前这几只在对应窗口里标"缺"，不估计。
              https://www.direxion.com/holdings/<代码>.csv
@@ -160,6 +163,15 @@ def parse_direxion(text: str, ticker: str) -> dict:
 
 # ---------------------------------------------------------------- 计算
 
+def direxion_data_date(label: pd.Timestamp, cal: pd.DatetimeIndex) -> pd.Timestamp:
+    """Direxion 文件标的交易日 → 数据所属的交易日（前一个交易日）。日历还没有那天时按工作日往前推一天。"""
+    prev_b = (label - pd.offsets.BDay(1)).normalize()
+    if len(cal) and prev_b > cal[-1]:
+        return prev_b
+    before = cal[cal < label]
+    return before[-1] if len(before) else pd.NaT
+
+
 def daily_flows(df: pd.DataFrame) -> pd.DataFrame:
     """每一行相对上一行的净流入（美元）= (份额 − 上一行份额 × 拆并股比例) × 当行净值；另给按比例还原后的净值涨跌。
 
@@ -192,21 +204,32 @@ def window_starts(cal: pd.DatetimeIndex, end: pd.Timestamp) -> dict:
     return out
 
 
-def fund_window(df: pd.DataFrame, fl: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp) -> dict:
-    """一只基金在 (start, end] 的净流入。要求有 end 那天的数据、有 start 当天或之前的数据。"""
-    if df.empty or df.index[-1] < end or end not in df.index:
-        last = None if df.empty else str(df.index[-1].date())
-        return {"ok": False, "why": "没有截止日的数据" + (f"（只到 {last}）" if last else "")}
+def fund_window(df: pd.DataFrame, fl: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp,
+                cal: pd.DatetimeIndex, max_lag: int = 1) -> dict:
+    """一只基金在 (start, end] 的净流入。
+
+    要求有 start 当天或之前的数据；最新数据可以比 end 晚 max_lag 个交易日（Direxion 当天收盘的份额要下一个交易日
+    才公布），这时窗口截止到它自己的最新一天，并在 "end" 里写明。
+    """
+    df = df[df.index <= end]
+    if df.empty:
+        return {"ok": False, "why": "没有数据"}
+    fe = df.index[-1]
+    lag = int(((cal > fe) & (cal <= end)).sum())
+    if lag > max_lag:
+        return {"ok": False, "why": f"数据只到 {fe.date()}"}
     before = df.index[df.index <= start]
     if not len(before):
         return {"ok": False, "why": f"份额记录从 {df.index[0].date()} 起，不够这个窗口"}
     s0 = before[-1]
-    part = fl[(fl.index > s0) & (fl.index <= end)]
+    if s0 >= fe:
+        return {"ok": False, "why": f"数据只到 {fe.date()}，窗口里没有新的记录"}
+    part = fl[(fl.index > s0) & (fl.index <= fe)]
     flow = float(part["flow"].sum())
     base = float(df.loc[s0, "tna"])
     return {"ok": True, "flow": flow, "base": base, "pct": flow / base * 100 if base > 0 else None,
             "nav_chg_pct": (float(part["ret"].prod()) - 1) * 100, "approx_start": str(s0.date()) if s0 != start else None,
-            "split": bool(part["split"].any())}
+            "split": bool(part["split"].any()), "end": str(fe.date()) if fe != end else None}
 
 
 def history_percentiles(frames: dict[str, pd.DataFrame], flows: dict[str, pd.DataFrame], end: pd.Timestamp) -> list[dict]:
@@ -238,18 +261,19 @@ def history_percentiles(frames: dict[str, pd.DataFrame], flows: dict[str, pd.Dat
 
 def compute(prosh: dict[str, pd.DataFrame], direx: pd.DataFrame, errors: list[str]) -> dict:
     """ProShares 的净值历史 + Direxion 的份额记录 → 各组、各基金、各窗口的净流入。"""
-    frames: dict[str, pd.DataFrame] = dict(prosh)
-    if direx is not None and not direx.empty:
-        for t, g in direx.groupby("ticker"):
-            d = g.copy()
-            d.index = pd.to_datetime(d["trade_date"])
-            d = d[~d.index.duplicated(keep="last")].sort_index()
-            frames[t] = pd.DataFrame({"nav": d["nav"].astype(float), "shares": d["shares"].astype(float),
-                                      "tna": d["net_assets"].astype(float)})
     if not prosh:
         raise RuntimeError("ProShares 的文件一个都没取到，没有交易日历，无法计算")
     cal_src = prosh.get(CALENDAR_REF)
     cal = cal_src.index if cal_src is not None else pd.DatetimeIndex(sorted(set().union(*[f.index for f in prosh.values()])))
+    frames: dict[str, pd.DataFrame] = dict(prosh)
+    if direx is not None and not direx.empty:
+        for t, g in direx.groupby("ticker"):
+            d = g.copy()
+            d.index = pd.DatetimeIndex([direxion_data_date(pd.Timestamp(x), cal) for x in d["trade_date"]])
+            d = d[d.index.notna()]
+            d = d[~d.index.duplicated(keep="last")].sort_index()
+            frames[t] = pd.DataFrame({"nav": d["nav"].astype(float), "shares": d["shares"].astype(float),
+                                      "tna": d["net_assets"].astype(float)})
     # 截止日：至少八成取到的 ProShares 基金都有数据的最新一天（个别文件更新慢时不拖累全部；慢的那几只在窗口里标"缺"）
     lasts = sorted((f.index[-1] for f in prosh.values()), reverse=True)
     end = lasts[max(0, -(-len(lasts) * 8 // 10) - 1)]
@@ -258,10 +282,13 @@ def compute(prosh: dict[str, pd.DataFrame], direx: pd.DataFrame, errors: list[st
         notes.append(f"部分 ProShares 基金已有 {lasts[0].date()} 的数据，多数还没有，统一截至 {end.date()}")
     lag = [t for t, f in prosh.items() if f.index[-1] < end]
     if lag:
-        notes.append(f"{'、'.join(lag)} 的 ProShares 文件没有更新到 {end.date()}，在各窗口里标“缺”")
-    dlast = [frames[t].index[-1] for t in frames if FUNDS[t][0] == "Direxion"]
+        notes.append(f"{'、'.join(lag)} 的 ProShares 文件没有更新到 {end.date()}：晚一个交易日的截至它自己的最新一天，更晚的标“缺”")
+    dlast = [frames[t].index[-1] for t in frames if FUNDS[t][0] == "Direxion" and len(frames[t])]
     if dlast and max(dlast) > end:
         notes.append(f"Direxion 已有 {max(dlast).date()} 的份额，ProShares 还没发布那天的净值，统一截至 {end.date()}")
+    elif dlast and max(dlast) < end:
+        notes.append(f"Direxion 基金截至 {max(dlast).date()}：它当天收盘的份额要下一个交易日的文件才公布，"
+                     f"所以比 ProShares（截至 {end.date()}）少最后一个交易日；分组合计把两者加在一起")
     wins = window_starts(cal, end)
     flows = {t: daily_flows(f) for t, f in frames.items() if len(f) >= 2}
 
@@ -280,14 +307,15 @@ def compute(prosh: dict[str, pd.DataFrame], direx: pd.DataFrame, errors: list[st
             rec.update(date=str(f.index[-1].date()), nav=float(f["nav"].iloc[-1]), aum_bn=float(f["tna"].iloc[-1]) / 1e9,
                        first_date=str(f.index[0].date()))
         for k, w in wins.items():
-            rec["windows"][k] = fund_window(f, fl, w["start"], end)
+            rec["windows"][k] = fund_window(f, fl, w["start"], end, cal)
         funds[t] = rec
 
     groups = []
     for g, gname in GROUPS.items():
         for side, sname in SIDES.items():
             tks = [t for t in FUNDS if FUNDS[t][1] == g and side_of(t) == side]
-            cur = [funds[t]["aum_bn"] for t in tks if funds[t].get("date") == str(end.date())]
+            recent = {str(d.date()) for d in cal[cal <= end][-2:]}      # 截止日和前一个交易日
+            cur = [funds[t]["aum_bn"] for t in tks if funds[t].get("date") in recent]
             row = {"group": g, "side": side, "name": f"{gname} {sname}", "funds": tks,
                    "aum_bn": sum(cur) if cur else None,
                    "windows": {}}
@@ -514,6 +542,9 @@ def render(r: dict, now_et: dt.datetime | None = None) -> str:
             s = f"{WLABEL[k]} {_f(c['flow_bn'])}（{_f(c['pct'], 1)}%）"
             if c["missing"] and c["included"]:
                 s += f"［缺 {'、'.join(c['missing'])}］"
+            short = [t for t in c["included"] if r["funds"][t]["windows"][k].get("end")]
+            if short:
+                s += f"［{'、'.join(short)} 截至 {r['funds'][short[0]]['windows'][k]['end'][5:]}］"
             elif not c["included"]:
                 s = f"{WLABEL[k]} 缺"
             cells.append(s)
@@ -531,6 +562,7 @@ def render(r: dict, now_et: dt.datetime | None = None) -> str:
             c = f["windows"].get(k0, {})
             if c.get("ok"):
                 cells.append(f"{tk} {_f(c['flow'] / 1e9)} / {_f(c['pct'], 1)}% / {_f(c['nav_chg_pct'], 1)}%"
+                             + (f"（截至 {c['end'][5:]}）" if c.get("end") else "")
                              + ("（含拆并股，已还原）" if c.get("split") else ""))
             else:
                 cells.append(f"{tk} 缺（{c.get('why') or f.get('error') or '无数据'}）")
@@ -542,7 +574,8 @@ def render(r: dict, now_et: dt.datetime | None = None) -> str:
                      f"第 {p['pctile']:.0f} 百分位")
     dfirst = r.get("direxion_first") or {}
     if dfirst:
-        L.append("Direxion 只公布当天份额，系统从下面的日期起逐日记录（近 5 日要 6 个交易日的记录，20 日要 21 个，60 日要 61 个）："
+        L.append("Direxion 只公布当天的文件（里面是前一个交易日收盘的份额），系统从下面的文件日期起逐日记录"
+                 "（近 5 日要 6 个交易日的记录，20 日要 21 个，60 日要 61 个）："
                  + "、".join(f"{t} {d}" for t, d in sorted(dfirst.items())))
     for n in r.get("notes") or []:
         L.append(f"注：{n}")

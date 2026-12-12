@@ -103,9 +103,10 @@ def _prosh_frames(extra_week_inflow=0.0):
 
 def test_compute_week_window_and_missing_direxion_history():
     prosh = _prosh_frames(extra_week_inflow=1000.0)          # 本周 5 天 TQQQ 净增 5000 千份
+    # Direxion 文件标的日期是下一个交易日：12-07 的文件是 12-04 收盘，12-14（周一）的文件是 12-11 收盘
     direx = L.merge_direxion(None, [
-        {"ticker": "SOXL", "trade_date": "2026-12-04", "shares": 4e8, "net_assets": 1.2e10, "nav": 30.0, "fetched_utc": "x"},
-        {"ticker": "SOXL", "trade_date": "2026-12-11", "shares": 4.2e8, "net_assets": 1.26e10, "nav": 30.0, "fetched_utc": "y"},
+        {"ticker": "SOXL", "trade_date": "2026-12-07", "shares": 4e8, "net_assets": 1.2e10, "nav": 30.0, "fetched_utc": "x"},
+        {"ticker": "SOXL", "trade_date": "2026-12-14", "shares": 4.2e8, "net_assets": 1.26e10, "nav": 30.0, "fetched_utc": "y"},
     ])
     r = L.compute(prosh, direx, [])
     assert r["end_date"] == "2026-12-11"
@@ -117,6 +118,7 @@ def test_compute_week_window_and_missing_direxion_history():
     # SOXL 有 12-04 和 12-11 两条记录：本周（12-04 之后）可以算，中间隔了几天也照算；20 日不够
     sx = r["funds"]["SOXL"]["windows"]
     assert sx["week"]["ok"] and abs(sx["week"]["flow"] - 2e7 * 30.0) < 1e-3
+    assert sx["week"]["end"] is None and sx["week"]["approx_start"] is None
     assert not sx["20"]["ok"] and "不够" in sx["20"]["why"]
     semi = next(g for g in r["groups"] if g["group"] == "semi" and g["side"] == "long")
     assert semi["windows"]["week"]["included"] == ["SOXL", "USD"]
@@ -131,10 +133,13 @@ def test_compute_week_window_and_missing_direxion_history():
 
 def test_compute_end_date_ignores_one_stale_file():
     prosh = _prosh_frames()
-    prosh["ROM"] = prosh["ROM"].iloc[:-1]                    # ROM 的文件晚一天
+    prosh["ROM"] = prosh["ROM"].iloc[:-1]                    # ROM 的文件晚一天：截至它自己的最新一天，照算
+    prosh["USD"] = prosh["USD"].iloc[:-2]                    # USD 晚两天：标缺
     r = L.compute(prosh, None, [])
     assert r["end_date"] == "2026-12-11"
-    assert not r["funds"]["ROM"]["windows"]["week"]["ok"] and any("ROM" in n for n in r["notes"])
+    assert r["funds"]["ROM"]["windows"]["week"]["ok"] and r["funds"]["ROM"]["windows"]["week"]["end"] == "2026-12-10"
+    assert not r["funds"]["USD"]["windows"]["week"]["ok"]
+    assert any("ROM" in n and "USD" in n for n in r["notes"])
 
 
 def test_render_and_show_staleness():
@@ -156,3 +161,30 @@ def test_privacy_scan_passes_on_output(tmp_path):
     f = tmp_path / "latest.json"
     f.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     assert privacy_check.scan([f]) == []
+
+
+def test_direxion_dates_and_one_day_lag():
+    cal = pd.DatetimeIndex(DAYS)
+    assert L.direxion_data_date(pd.Timestamp("2026-12-11"), cal) == pd.Timestamp("2026-12-10")
+    assert L.direxion_data_date(pd.Timestamp("2026-12-14"), cal) == pd.Timestamp("2026-12-11")   # 日历还没到的周一
+    assert L.direxion_data_date(pd.Timestamp("2026-12-15"), cal) == pd.Timestamp("2026-12-14")
+    # 周六取数：ProShares 到周五，Direxion 最新的文件是周五标的（周四收盘）→ 本周截至周四，照算并注明
+    direx = L.merge_direxion(None, [
+        {"ticker": "SOXL", "trade_date": "2026-12-07", "shares": 4e8, "net_assets": 1.2e10, "nav": 30.0, "fetched_utc": "x"},
+        {"ticker": "SOXL", "trade_date": "2026-12-11", "shares": 4.1e8, "net_assets": 1.23e10, "nav": 30.0, "fetched_utc": "y"},
+    ])
+    r = L.compute(_prosh_frames(), direx, [])
+    w = r["funds"]["SOXL"]["windows"]["week"]
+    assert w["ok"] and w["end"] == "2026-12-10" and abs(w["flow"] - 1e7 * 30.0) < 1e-3
+    semi = next(g for g in r["groups"] if g["group"] == "semi" and g["side"] == "long")
+    assert "SOXL" in semi["windows"]["week"]["included"] and semi["aum_bn"] > 12
+    assert any("Direxion 基金截至 2026-12-10" in n for n in r["notes"])
+    r.update(generated_et="2026-12-12 01:40", direxion_first={"SOXL": "2026-12-07"})
+    assert "SOXL 截至 12-10" in L.render(r)
+    # 晚两个交易日以上就不算
+    direx2 = L.merge_direxion(None, [
+        {"ticker": "SOXL", "trade_date": "2026-12-01", "shares": 4e8, "net_assets": 1.2e10, "nav": 30.0, "fetched_utc": "x"},
+        {"ticker": "SOXL", "trade_date": "2026-12-10", "shares": 4.1e8, "net_assets": 1.23e10, "nav": 30.0, "fetched_utc": "y"},
+    ])
+    w2 = L.compute(_prosh_frames(), direx2, [])["funds"]["SOXL"]["windows"]["week"]
+    assert not w2["ok"] and "只到 2026-12-09" in w2["why"]
