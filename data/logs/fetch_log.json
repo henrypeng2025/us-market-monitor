@@ -15,25 +15,25 @@
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-10"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-11"
+  "last_date": "2026-12-14"
  },
  {
   "source": "FRED SOFR",
@@ -45,19 +45,19 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-15"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-11"
+  "last_date": "2026-12-14"
  },
  {
   "source": "FRED DTWEXBGS",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED STLFSI4",
@@ -138,12 +138,6 @@
   "last_date": "2026-12-14"
  },
  {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-13 之后的 524 根未收盘日线",
-  "last_date": "2026-12-13"
- },
- {
   "source": "AAII 情绪调查",
   "ok": true,
   "detail": "2053 周",
@@ -182,8 +176,8 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.56",
-  "last_date": "2026-12-11"
+  "detail": "161.708",
+  "last_date": "2026-12-14"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
