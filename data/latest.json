@@ -1,17 +1,18 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-15T00:49:19Z",
+ "generated_utc": "2026-12-15T01:38:24Z",
  "asof": "2026-12-14",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-15T00:48:20Z",
-  "finished_utc": "2026-12-15T00:49:19Z",
-  "started_et": "2026-12-14 19:48",
+  "started_utc": "2026-12-15T01:37:15Z",
+  "finished_utc": "2026-12-15T01:38:24Z",
+  "started_et": "2026-12-14 20:37",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-11，不是 2026-12-14",
    "VIX3M 只更新到 2026-12-11，不是 2026-12-14",
+   "成分股宽度不是 2026-12-14 的数据",
    "Cboe 认沽/认购比只更新到 2026-12-11，不是 2026-12-14"
   ],
   "warnings": []
@@ -20,28 +21,28 @@
  "readings": {
   "short_trend": {
    "name": "短期趋势",
-   "score": 19.8,
+   "score": 21.0,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "price": {
      "name": "价格",
      "weight": 0.35,
-     "score": 10.2,
+     "score": 11.9,
      "valid": 4,
      "total": 4
     },
     "breadth": {
      "name": "宽度",
      "weight": 0.35,
-     "score": 17.5,
+     "score": 21.8,
      "valid": 3,
      "total": 3
     },
     "risk": {
      "name": "风险偏好",
      "weight": 0.15,
-     "score": 38.2,
+     "score": 32.6,
      "valid": 3,
      "total": 3
     },
@@ -59,28 +60,28 @@
   },
   "mid_trend": {
    "name": "中期趋势",
-   "score": 31.6,
+   "score": 34.3,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "price": {
      "name": "价格",
      "weight": 0.4,
-     "score": 42.8,
+     "score": 43.6,
      "valid": 5,
      "total": 5
     },
     "breadth": {
      "name": "宽度",
      "weight": 0.3,
-     "score": 42.2,
+     "score": 48.6,
      "valid": 2,
      "total": 2
     },
     "credit": {
      "name": "信用确认",
      "weight": 0.3,
-     "score": 6.3,
+     "score": 7.7,
      "valid": 2,
      "total": 2
     }
@@ -157,14 +158,14 @@
   },
   "bottom": {
    "name": "底部形成",
-   "score": 10.9,
+   "score": 10.3,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "panic": {
      "name": "恐慌与超卖",
      "weight": 0.25,
-     "score": 28.2,
+     "score": 25.8,
      "valid": 5,
      "total": 5
     },
@@ -203,7 +204,7 @@
   },
   "systemic": {
    "name": "系统性风险",
-   "score": 29.6,
+   "score": 29.3,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -224,7 +225,7 @@
     "banks": {
      "name": "银行与金融机构",
      "weight": 0.15,
-     "score": 53.3,
+     "score": 51.0,
      "valid": 1,
      "total": 1
     },
@@ -348,7 +349,7 @@
     {
      "cond": "中期趋势连续 20 个交易日不低于 60",
      "ok": false,
-     "value": "近 20 日最低 31.6"
+     "value": "近 20 日最低 34.3"
     },
     {
      "cond": "标普收于 200 日线之上",
@@ -363,7 +364,7 @@
     {
      "cond": "200 日线上方占比高于 55%",
      "ok": false,
-     "value": "48.8%"
+     "value": "51.0%"
     }
    ],
    "熊市": [
@@ -385,7 +386,7 @@
     {
      "cond": "200 日线上方占比低于 40%",
      "ok": false,
-     "value": "48.8%"
+     "value": "51.0%"
     },
     {
      "cond": "系统性风险规则等级至少 L3，或高收益 OAS 近 3 个月扩大",
@@ -397,7 +398,7 @@
     {
      "cond": "中期趋势连续 30 个交易日在 35–60 之间",
      "ok": false,
-     "value": "近 30 日区间 31.6–65.1"
+     "value": "近 30 日区间 34.3–65.1"
     },
     {
      "cond": "200 日线接近走平（近 20 个交易日变化绝对值小于 0.5%）",
@@ -438,7 +439,7 @@
    "sigma_pct": 1.462,
    "sigma_vix_date": "2026-12-11",
    "signal_1_short_trend": {
-    "value": 19.8,
+    "value": 21.0,
     "coverage": 100.0,
     "verdict": "偏空"
    },
@@ -560,15 +561,15 @@
   }
  },
  "breadth": {
-  "above20": 22.66,
-  "above50": 36.38,
-  "above200": 48.8,
+  "above20": 25.65,
+  "above50": 41.75,
+  "above200": 51.0,
   "new_highs": 1,
-  "new_lows": 15,
-  "adv": 142,
-  "dec": 359,
+  "new_lows": 12,
+  "adv": 242,
+  "dec": 259,
   "n": 503,
-  "adv_ratio_ema10": 0.4
+  "adv_ratio_ema10": 0.43
  },
  "extra": {
   "spx_close": 6984.58,
@@ -991,11 +992,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -2.5343,
+   "value": -2.0038,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo RSP",
-   "score": 18.3,
+   "score": 25.0,
    "status": "ok"
   },
   "st_spx20_slope5": {
@@ -1049,11 +1050,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 22.664,
+   "value": 25.6461,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 15.8,
+   "score": 19.6,
    "status": "ok"
   },
   "br_above50": {
@@ -1078,11 +1079,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 36.3817,
+   "value": 41.7495,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 30.5,
+   "score": 38.2,
    "status": "ok"
   },
   "br_nhnl": {
@@ -1107,11 +1108,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.0625,
+   "value": 0.0769,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 6.2,
+   "score": 7.7,
    "status": "ok"
   },
   "rr_xly_xlp20": {
@@ -1136,11 +1137,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -0.2271,
+   "value": -2.4007,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo XLY/XLP",
-   "score": 47.7,
+   "score": 26.0,
    "status": "ok"
   },
   "rr_iwm_spy20": {
@@ -1165,11 +1166,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 1.687,
+   "value": 1.4925,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo IWM/SPY",
-   "score": 66.9,
+   "score": 64.9,
    "status": "ok"
   },
   "rr_hyg_ief20": {
@@ -1194,11 +1195,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -3.0539,
+   "value": -2.5782,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo HYG/IEF",
-   "score": 0.0,
+   "score": 7.0,
    "status": "ok"
   },
   "fl_etf20": {
@@ -1310,11 +1311,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.4375,
+   "value": 1.2587,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo RSP",
-   "score": 52.2,
+   "score": 56.3,
    "status": "ok"
   },
   "mt_spx50_200": {
@@ -1397,11 +1398,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 48.8,
+   "value": 51.0,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 48.0,
+   "score": 51.7,
    "status": "ok"
   },
   "br_sectors200": {
@@ -1422,11 +1423,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 4.0,
+   "value": 5.0,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo 行业 SPDR",
-   "score": 36.4,
+   "score": 45.5,
    "status": "ok"
   },
   "cr_hy3m_chg": {
@@ -1480,11 +1481,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -3.7421,
+   "value": -3.4696,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo HYG/IEF",
-   "score": 12.6,
+   "score": 15.3,
    "status": "ok"
   },
   "v_fwdpe": {
@@ -1689,7 +1690,7 @@
    "source_type": "pipeline",
    "value": null,
    "fixed_score": 25,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）；距高点超过 3%，按规则记 25",
    "score": 25.0,
    "status": "ok"
@@ -1716,9 +1717,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 6.8399,
+   "value": 6.4617,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo RSP/SPY",
    "score": 0.0,
    "status": "ok"
@@ -1977,11 +1978,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 36.3817,
+   "value": 41.7495,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 12.1,
+   "score": 0.0,
    "status": "ok"
   },
   "b_vix": {
@@ -2652,11 +2653,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -9.4452,
+   "value": -8.6689,
    "fixed_score": null,
-   "data_date": "2026-12-14",
+   "data_date": "2026-12-11",
    "source": "Yahoo KRE/SPY",
-   "score": 53.3,
+   "score": 51.0,
    "status": "ok"
   },
   "s_sahm": {
@@ -2857,7 +2858,7 @@
    "spx_o2c_pct": 0.135,
    "sigma_session_pct": 2.257,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-11-24",
@@ -2894,7 +2895,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-11-25",
@@ -2931,7 +2932,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-11-27",
@@ -2968,7 +2969,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-11-30",
@@ -3005,7 +3006,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-12-01",
@@ -3042,7 +3043,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-12-02",
@@ -3079,7 +3080,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   },
   {
    "date": "2026-12-03",
@@ -3343,13 +3344,13 @@
   {
    "date": "2026-12-14",
    "live": 1,
-   "short_trend": 19.8,
-   "mid_trend": 31.6,
+   "short_trend": 21.0,
+   "mid_trend": 34.3,
    "top_fragility": 51.7,
    "top_trigger": 35.9,
    "top_risk": 42.2,
-   "bottom": 10.9,
-   "systemic": 29.6,
+   "bottom": 10.3,
+   "systemic": 29.3,
    "level_raw": "L2",
    "level_rule": "L2",
    "downgrade_days": 0,
@@ -3363,7 +3364,7 @@
    "vix": 23.25,
    "sigma_pct": 1.462,
    "hy_oas": 3.8,
-   "above200": 48.8,
+   "above200": 51.0,
    "cov_fragility": 100.0,
    "downgrade_floor": null,
    "market_state": "趋势转换",
@@ -3375,7 +3376,7 @@
    "spx_o2c_pct": -1.368,
    "sigma_session_pct": 1.462,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T00:48:20Z"
+   "run_utc": "2026-12-15T01:37:15Z"
   }
  ],
  "fetch_log": [
@@ -3515,7 +3516,7 @@
    "source": "Yahoo 标普 500 成分股",
    "ok": true,
    "detail": "503/503 成功",
-   "last_date": "2026-12-14"
+   "last_date": "2026-12-11"
   },
   {
    "source": "AAII 情绪调查",
