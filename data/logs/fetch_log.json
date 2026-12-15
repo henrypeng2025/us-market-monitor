@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-15"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-15"
  },
  {
   "source": "Cboe SKEW",
@@ -164,19 +164,19 @@
  {
   "source": "FINRA 融资余额（人工录入）",
   "ok": true,
-  "detail": "13 个月；最新 2026-10 借方余额 1,448,360 百万美元",
-  "last_date": "2026-10-31"
+  "detail": "14 个月；最新 2026-11 借方余额 1,360,714 百万美元",
+  "last_date": "2026-11-30"
  },
  {
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-15"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.764",
+  "detail": "161.774",
   "last_date": "2026-12-15"
  },
  {

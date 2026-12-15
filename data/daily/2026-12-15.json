@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-15T22:18:05Z",
+ "generated_utc": "2026-12-15T23:41:38Z",
  "asof": "2026-12-15",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-15T22:16:41Z",
-  "finished_utc": "2026-12-15T22:18:05Z",
-  "started_et": "2026-12-15 17:16",
+  "started_utc": "2026-12-15T23:40:33Z",
+  "finished_utc": "2026-12-15T23:41:38Z",
+  "started_et": "2026-12-15 18:40",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-14，不是 2026-12-15",
@@ -91,7 +91,7 @@
   },
   "top_fragility": {
    "name": "顶部脆弱度",
-   "score": 50.2,
+   "score": 47.3,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -105,7 +105,7 @@
     "sentiment": {
      "name": "情绪与拥挤",
      "weight": 0.5,
-     "score": 57.0,
+     "score": 51.3,
      "valid": 3,
      "total": 3
     }
@@ -251,8 +251,8 @@
   }
  },
  "top_risk": {
-  "score": 41.3,
-  "fragility": 50.2,
+  "score": 40.2,
+  "fragility": 47.3,
   "trigger": 35.4,
   "coverage": 91.7,
   "label": "",
@@ -636,9 +636,9 @@
    "pct_reported": null
   },
   "margin": {
-   "month": "2026-10",
-   "debit_musd": 1448360.0,
-   "year_ago_musd": 1183654.0
+   "month": "2026-11",
+   "debit_musd": 1360714.0,
+   "year_ago_musd": 1214321.0
   },
   "etf_flows": {
    "date": "2026-12-14",
@@ -884,10 +884,10 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 161.764,
+   "usd_jpy": 161.774,
    "data_date": "2026-12-15",
-   "usdjpy_chg_5d_pct": 0.89,
-   "usdjpy_chg_21d_pct": 1.24,
+   "usdjpy_chg_5d_pct": 0.9,
+   "usdjpy_chg_21d_pct": 1.25,
    "yen_chg_5d_pct": -0.89,
    "yen_chg_21d_pct": -1.23,
    "source": "Yahoo JPY=X",
@@ -1631,11 +1631,11 @@
     ]
    ],
    "source_type": "manual",
-   "value": 22.3635,
+   "value": 12.0555,
    "fixed_score": null,
-   "data_date": "2026-10-31",
-   "source": "FINRA 融资统计（2026-10 借方余额 1,448,360 百万美元，上年同月 1,183,654；人工录入）",
-   "score": 70.6,
+   "data_date": "2026-11-30",
+   "source": "FINRA 融资统计（2026-11 借方余额 1,360,714 百万美元，上年同月 1,214,321；人工录入）",
+   "score": 53.4,
    "status": "ok"
   },
   "s_pcr10": {
@@ -2859,7 +2859,7 @@
    "spx_o2c_pct": 0.401,
    "sigma_session_pct": 1.674,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-11-25",
@@ -2896,7 +2896,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-11-27",
@@ -2933,7 +2933,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-11-30",
@@ -2970,7 +2970,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-12-01",
@@ -3007,7 +3007,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-12-02",
@@ -3044,7 +3044,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   },
   {
    "date": "2026-12-03",
@@ -3347,9 +3347,9 @@
    "live": 1,
    "short_trend": 15.7,
    "mid_trend": 27.1,
-   "top_fragility": 50.2,
+   "top_fragility": 47.3,
    "top_trigger": 35.4,
-   "top_risk": 41.3,
+   "top_risk": 40.2,
    "bottom": 13.6,
    "systemic": 31.5,
    "level_raw": "L2",
@@ -3377,7 +3377,7 @@
    "spx_o2c_pct": -1.79,
    "sigma_session_pct": 1.548,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-15T22:16:41Z"
+   "run_utc": "2026-12-15T23:40:33Z"
   }
  ],
  "fetch_log": [
@@ -3487,13 +3487,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-14"
+   "last_date": "2026-12-15"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-14"
+   "last_date": "2026-12-15"
   },
   {
    "source": "Cboe SKEW",
@@ -3546,19 +3546,19 @@
   {
    "source": "FINRA 融资余额（人工录入）",
    "ok": true,
-   "detail": "13 个月；最新 2026-10 借方余额 1,448,360 百万美元",
-   "last_date": "2026-10-31"
+   "detail": "14 个月；最新 2026-11 借方余额 1,360,714 百万美元",
+   "last_date": "2026-11-30"
   },
   {
    "source": "道富 ETF 净值与份额",
    "ok": true,
    "detail": "17/17 只",
-   "last_date": "2026-12-14"
+   "last_date": "2026-12-15"
   },
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "161.764",
+   "detail": "161.774",
    "last_date": "2026-12-15"
   },
   {
