@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-16T22:22:13Z",
+ "generated_utc": "2026-12-16T23:05:50Z",
  "asof": "2026-12-16",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-16T22:20:55Z",
-  "finished_utc": "2026-12-16T22:22:13Z",
-  "started_et": "2026-12-16 17:20",
+  "started_utc": "2026-12-16T23:04:48Z",
+  "finished_utc": "2026-12-16T23:05:50Z",
+  "started_et": "2026-12-16 18:04",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-15，不是 2026-12-16",
@@ -551,7 +551,7 @@
    "change_pct": 2.037,
    "open_to_close_pct": 0.511,
    "close_location": 0.814,
-   "volume_vs_prev": 0.184,
+   "volume_vs_prev": 0.185,
    "sma20": 26554.14,
    "sma50": 28002.51,
    "sma200": 28214.27,
@@ -882,12 +882,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 162.138,
+   "usd_jpy": 162.201,
    "data_date": "2026-12-16",
-   "usdjpy_chg_5d_pct": 0.87,
-   "usdjpy_chg_21d_pct": 1.64,
-   "yen_chg_5d_pct": -0.87,
-   "yen_chg_21d_pct": -1.61,
+   "usdjpy_chg_5d_pct": 0.91,
+   "usdjpy_chg_21d_pct": 1.68,
+   "yen_chg_5d_pct": -0.9,
+   "yen_chg_21d_pct": -1.65,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -2857,7 +2857,7 @@
    "spx_o2c_pct": 1.734,
    "sigma_session_pct": 1.658,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   },
   {
    "date": "2026-11-27",
@@ -2894,7 +2894,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   },
   {
    "date": "2026-11-30",
@@ -2931,7 +2931,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   },
   {
    "date": "2026-12-01",
@@ -2968,7 +2968,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   },
   {
    "date": "2026-12-02",
@@ -3005,7 +3005,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   },
   {
    "date": "2026-12-03",
@@ -3375,7 +3375,7 @@
    "spx_o2c_pct": 0.643,
    "sigma_session_pct": 1.597,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T22:20:55Z"
+   "run_utc": "2026-12-16T23:04:48Z"
   }
  ],
  "fetch_log": [
@@ -3485,13 +3485,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-15"
+   "last_date": "2026-12-16"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-15"
+   "last_date": "2026-12-16"
   },
   {
    "source": "Cboe SKEW",
@@ -3551,12 +3551,12 @@
    "source": "道富 ETF 净值与份额",
    "ok": true,
    "detail": "17/17 只",
-   "last_date": "2026-12-15"
+   "last_date": "2026-12-16"
   },
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "162.138",
+   "detail": "162.201",
    "last_date": "2026-12-16"
   },
   {
