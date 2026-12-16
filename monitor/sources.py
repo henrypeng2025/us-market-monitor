@@ -140,8 +140,9 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
     否则缺失超过 2% 记为失败。缺失代码一律写入日志。
 
     Yahoo 还会给出"有数据但不是最新"的日线：2026-12-04 美东 20:22 和 12-07 20:14 两次，指数有当天的日线，
-    ETF 和成分股却停在前一个交易日。所以再按参考日期（ref_date；没给就用这一批里最新的日期）找出最后一根
-    落后的代码，数量不多时逐个重试，取到更新的才替换。日志里的日期是这一批里最多代码所在的那一天，
+    ETF 和成分股却停在前一个交易日；2026-12-16 06:47 反过来，成分股是新的，指数停在前一天。
+    所以再按参考日期（ref_date，最近一个已收盘的交易日；没给就用这一批里最新的日期）找出最后一根
+    落后的代码，数量不多时逐个重试，取到更新的才替换。参考日期之后的日线（当天未收盘的那根）不算数。日志里的日期是这一批里最多代码所在的那一天，
     落后的代码单独写明，不再用最新的那个日期把落后的掩盖掉。"""
     import yfinance as yf
 
@@ -184,8 +185,13 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
             return pd.Timestamp(ref_date)
         return max((d.index[-1] for d in out.values()), default=None)
 
+    def _last(t):                # 参考日期及之前的最后一根；盘中运行时当天未收盘的那根不算
+        idx = out[t].index
+        idx = idx if ref is None else idx[idx <= ref]
+        return idx[-1] if len(idx) else pd.Timestamp.min
+
     def _lagging(ref):
-        return [] if ref is None else [t for t in tickers if t in out and out[t].index[-1] < ref]
+        return [] if ref is None else [t for t in tickers if t in out and _last(t) < ref]
 
     ref = _ref()
     missing0 = [t for t in tickers if t not in out]
@@ -208,7 +214,7 @@ def fetch_yahoo(tickers: list[str], log: FetchLog, period: str = "3y", label: st
                         _take(t, df)
                 except Exception as e:  # noqa: BLE001
                     print(f"[fetch] yahoo {t} attempt {attempt} failed: {e!r}", flush=True)
-                if t in out and (ref is None or out[t].index[-1] >= ref):
+                if t in out and (ref is None or _last(t) >= ref):
                     break
                 time.sleep(3)
 

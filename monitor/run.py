@@ -5,6 +5,7 @@
   data/daily/YYYY-MM-DD.json  每个交易日一份（同一天多次运行时保留最后一次）
   data/history/readings.csv   逐日读数历史
   data/logs/fetch_log.json    本次采集结果
+  data/cache/recent_bars.json 各代码最近几根日线，Yahoo 给旧数据时用来补（monitor/recent.py）
 
 readings.csv 的 live 列：1 表示这一行由定时运行在当时写下（之后日期往前走了就不再改动）；
 0 表示事后回填，用的是当前已修订的数据。某个交易日的实时记录以"日期往前走之前的最后一次运行"为准，
@@ -22,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import external, judge, observe, position, sources, state as mstate
+from . import calendar_us, external, judge, observe, position, recent, sources, state as mstate
 from .indicators import Data, compute
 from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
@@ -31,7 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BACKFILL_DAYS = int(os.environ.get("BACKFILL_DAYS", "130"))
 ET = ZoneInfo("America/New_York")
-CLOSE_CUTOFF = dt.time(16, 30)   # 美东 16:30 之后，当天的日线才算收盘数据
+CLOSE_CUTOFF = calendar_us.CLOSE_CUTOFF   # 美东 16:30 之后，当天的日线才算收盘数据
+FILL_SOURCE = "沿用之前取到的日线"
 CORE_PREFIXES = ("FRED ", "Cboe VIX", "Cboe SKEW", "Yahoo ", "标普 500 成分股名单")
 
 
@@ -58,6 +60,27 @@ def trim_unclosed(frames: dict, cutoff: dt.date) -> int:
     return removed
 
 
+def expected_session(now: datetime) -> dt.date:
+    """这个时刻，数据应该更新到的交易日（按 NYSE 日历）。"""
+    return calendar_us.last_closed_session(now.astimezone(ET))
+
+
+def reuse_recent_bars(prices: dict, constituents: dict, cutoff: dt.date, log: sources.FetchLog) -> None:
+    """Yahoo 这次给的日线比以前取到过的旧时，用缓存补上；补完后把最新几根写回缓存。见 monitor/recent.py。"""
+    path = DATA / "cache" / "recent_bars.json"
+    groups = {"index": prices, "members": constituents}
+    try:
+        cached = recent.load(path)
+        for g, label in (("index", "指数与 ETF"), ("members", "标普 500 成分股")):
+            got = recent.fill(groups[g], cached[g], g, cutoff)
+            if got["filled"] or got["rejected"]:
+                last = max((b for _, b in got["filled"].values()), default=None)
+                log.add(f"{FILL_SOURCE}：{label}", True, recent.describe(got), last)
+        recent.save(path, groups, cached)
+    except Exception as e:  # noqa: BLE001  缓存只是补救手段，出错不能影响采集本身
+        log.add(FILL_SOURCE, False, repr(e))
+
+
 def collect() -> tuple[Data, sources.FetchLog]:
     log = sources.FetchLog()
     now = now_utc()
@@ -65,16 +88,17 @@ def collect() -> tuple[Data, sources.FetchLog]:
             for sid in sources.FRED_SERIES}
     cboe = {name: sources.fetch_cboe(name, log) for name in sources.CBOE_SERIES}
     tickers = sorted(set(sources.INDEX_TICKERS + sources.SECTOR_SPDRS))
-    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True)
+    # 参考日期用交易日历，不用标普自己的最后一根：2026-12-16 06:47 那次落后的正是标普
+    ref = pd.Timestamp(expected_session(now))
+    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True, ref_date=ref)
     members = sources.fetch_sp500_list(log)
-    # 成分股以标普指数的最后一根为参考日期：2026-12-07 20:14 那次 503 只成分股全停在前一天，同一批里比不出落后
-    ref = prices["^GSPC"].index[-1] if "^GSPC" in prices and len(prices["^GSPC"]) else None
     constituents = (sources.fetch_yahoo(members, log, period="2y", label="Yahoo 标普 500 成分股", ref_date=ref)
                     if members else {})
     cutoff = session_cutoff(now)
     removed = trim_unclosed(prices, cutoff) + trim_unclosed(constituents, cutoff)
     if removed:
         log.add("未收盘日线", True, f"美东 16:30 前运行，已剔除 {cutoff} 之后的 {removed} 根未收盘日线", str(cutoff))
+    reuse_recent_bars(prices, constituents, cutoff, log)
     start = (now - pd.Timedelta(days=BACKFILL_DAYS * 7 // 5 + 70)).date()
     aaii = external.fetch_aaii(log)
     pcr = external.fetch_cboe_pcr(log, start)
@@ -155,11 +179,20 @@ def load_seeds(old: pd.DataFrame | None, first_date: str) -> tuple[dict | None, 
     return level_seed, state_seed
 
 
-def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict, slot: str) -> tuple[list, list]:
-    """本次运行是否完整。issues 非空表示不完整（同一时段的下一次定时会重跑）；warnings 只是提示。"""
+def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict, slot: str,
+               expected: dt.date | None = None) -> tuple[list, list]:
+    """本次运行是否完整。issues 非空表示不完整（同一时段的下一次定时会重跑）；warnings 只是提示。
+
+    expected 是按交易日历应该更新到的日期。只拿各项数据和 asof 比不够：标普自己落后时 asof 跟着变旧，
+    其余数据和它一比都"对得上"，会误判成完整（2026-12-16 06:47）。
+    """
     a = str(asof.date())
     issues, warnings = [], []
+    if expected is not None and a < str(expected):
+        issues.append(f"数据只更新到 {a}，应到 {expected}")
     for e in log.entries:
+        if e["ok"] and e["source"].startswith(FILL_SOURCE):
+            warnings.append(f"{e['source'].split('：')[-1]}：Yahoo 这次给的日线偏旧，{e['detail']}")
         if e["ok"]:
             continue
         (issues if e["source"].startswith(CORE_PREFIXES) else warnings).append(f"数据源失败：{e['source']}（{e['detail'][:80]}）")
@@ -385,7 +418,7 @@ def main() -> int:
                        if sd.get("state_event")), None)
     market_state = mstate.describe(last_state, last_event)
     slot = os.environ.get("RUN_SLOT", "").strip()
-    issues, warnings = assess_run(log, asof, ind, extra, slot)
+    issues, warnings = assess_run(log, asof, ind, extra, slot, expected_session(started))
     finished = now_utc()
     out = {
         "rules_version": RULES_VERSION,
