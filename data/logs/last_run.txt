@@ -1,34 +1,34 @@
-[fetch] FRED BAMLH0A0HYM2: OK 2026-12-04 api
-[fetch] FRED BAMLC0A0CM: OK 2026-12-04 api
-[fetch] FRED BAA10Y: OK 2026-12-03 api
-[fetch] FRED DFII10: OK 2026-12-04 api
-[fetch] FRED DGS2: OK 2026-12-04 api
-[fetch] FRED T10Y3M: OK 2026-12-07 api
-[fetch] FRED SOFR: OK 2026-12-04 api
-[fetch] FRED IORB: OK 2026-12-08 api
-[fetch] FRED RRPONTSYD: OK 2026-12-07 api
-[fetch] FRED DTWEXBGS: OK 2026-12-04 api
-[fetch] FRED STLFSI4: OK 2026-11-27 api
-[fetch] FRED NFCI: OK 2026-11-27 api
-[fetch] FRED WALCL: OK 2026-12-02 api
-[fetch] FRED WTREGEN: OK 2026-12-02 api
-[fetch] FRED ICSA: OK 2026-11-28 api
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-14 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-14 api
+[fetch] FRED BAA10Y: OK 2026-12-14 api
+[fetch] FRED DFII10: OK 2026-12-14 api
+[fetch] FRED DGS2: OK 2026-12-14 api
+[fetch] FRED T10Y3M: OK 2026-12-15 api
+[fetch] FRED SOFR: OK 2026-12-14 api
+[fetch] FRED IORB: OK 2026-12-16 api
+[fetch] FRED RRPONTSYD: OK 2026-12-15 api
+[fetch] FRED DTWEXBGS: OK 2026-12-11 api
+[fetch] FRED STLFSI4: OK 2026-12-04 api
+[fetch] FRED NFCI: OK 2026-12-04 api
+[fetch] FRED WALCL: OK 2026-12-09 api
+[fetch] FRED WTREGEN: OK 2026-12-09 api
+[fetch] FRED ICSA: OK 2026-12-05 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
-[fetch] Cboe VIX: OK 2026-12-07 
-[fetch] Cboe VIX3M: OK 2026-12-07 
-[fetch] Cboe VVIX: OK 2026-12-07 
-[fetch] Cboe SKEW: OK 2026-12-07 
-[fetch] Yahoo 指数与 ETF: OK 2026-12-07 21/21 成功
+[fetch] Cboe VIX: OK 2026-12-15 
+[fetch] Cboe VIX3M: OK 2026-12-15 
+[fetch] Cboe VVIX: OK 2026-12-15 
+[fetch] Cboe SKEW: OK 2026-12-15 
+[fetch] Yahoo 指数与 ETF: OK 2026-12-14 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
-[fetch] Yahoo 标普 500 成分股: OK 2026-12-07 503/503 成功
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-15 503/503 成功
 /home/runner/work/us-market-monitor/us-market-monitor/monitor/external.py:49: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   dates = pd.to_datetime(raw[0], errors="coerce")
-[fetch] AAII 情绪调查: OK 2026-12-03 2052 周
-[fetch] Cboe 认沽/认购比: OK 2026-12-07 缓存 176 天，本次新增 1，错误 0
+[fetch] AAII 情绪调查: OK 2026-12-10 2053 周
+[fetch] Cboe 认沽/认购比: OK 2026-12-15 缓存 182 天，本次新增 0，错误 0
 [fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
-[fetch] FactSet Earnings Insight: OK 2026-12-04 缓存 32 期，本次新增 0；最新远期市盈率 17.5（对应收盘 7405.98）
-[fetch] FINRA 融资余额（人工录入）: OK 2026-10-31 13 个月；最新 2026-10 借方余额 1,448,360 百万美元
-[fetch] 道富 ETF 净值与份额: OK 2026-12-07 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-07 160.74
-[fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-01 净多头占未平仓 44.49%
-[done] asof 2026-12-07；采集 31/31 成功；完整；规则等级 L3；市场状态 趋势转换；短期 49.0 中期 47.7 系统 27.7
+[fetch] FactSet Earnings Insight: OK 2026-12-11 缓存 33 期，本次新增 0；最新远期市盈率 16.6（对应收盘 7046.57）
+[fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
+[fetch] 道富 ETF 净值与份额: OK 2026-12-15 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-15 161.762
+[fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-08 净多头占未平仓 43.12%
+[done] asof 2026-12-14；采集 31/31 成功；完整；规则等级 L2；市场状态 趋势转换；短期 20.6 中期 31.7 系统 31.7
