@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-18T03:30:04Z",
+ "generated_utc": "2026-12-18T16:13:24Z",
  "asof": "2026-12-17",
  "run": {
   "event": "schedule",
-  "slot": "evening",
-  "started_utc": "2026-12-18T03:28:57Z",
-  "finished_utc": "2026-12-18T03:30:04Z",
-  "started_et": "2026-12-17 22:28",
+  "slot": "midday",
+  "started_utc": "2026-12-18T16:12:16Z",
+  "finished_utc": "2026-12-18T16:13:24Z",
+  "started_et": "2026-12-18 11:12",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -16,7 +16,7 @@
  "readings": {
   "short_trend": {
    "name": "短期趋势",
-   "score": 39.2,
+   "score": 39.0,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -30,7 +30,7 @@
     "breadth": {
      "name": "宽度",
      "weight": 0.35,
-     "score": 40.6,
+     "score": 44.9,
      "valid": 3,
      "total": 3
     },
@@ -44,7 +44,7 @@
     "flows": {
      "name": "资金流",
      "weight": 0.15,
-     "score": 15.7,
+     "score": 3.8,
      "valid": 1,
      "total": 1
     }
@@ -55,7 +55,7 @@
   },
   "mid_trend": {
    "name": "中期趋势",
-   "score": 37.6,
+   "score": 39.0,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -69,7 +69,7 @@
     "breadth": {
      "name": "宽度",
      "weight": 0.3,
-     "score": 47.7,
+     "score": 52.4,
      "valid": 2,
      "total": 2
     },
@@ -153,14 +153,14 @@
   },
   "bottom": {
    "name": "底部形成",
-   "score": 7.4,
+   "score": 7.3,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "panic": {
      "name": "恐慌与超卖",
      "weight": 0.25,
-     "score": 22.6,
+     "score": 22.1,
      "valid": 5,
      "total": 5
     },
@@ -199,7 +199,7 @@
   },
   "systemic": {
    "name": "系统性风险",
-   "score": 29.1,
+   "score": 29.0,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -213,7 +213,7 @@
     "funding": {
      "name": "资金与流动性",
      "weight": 0.25,
-     "score": 34.4,
+     "score": 33.7,
      "valid": 6,
      "total": 6
     },
@@ -297,14 +297,14 @@
    "unit": "bp（近 10 日中位数）",
    "threshold": 10.0,
    "last3": [
-    -1.0,
     5.0,
-    3.0
+    3.0,
+    2.0
    ],
    "triggered": false,
    "min_level": null,
    "label": null,
-   "data_date": "2026-12-16"
+   "data_date": "2026-12-17"
   },
   {
    "id": "vix_term",
@@ -359,7 +359,7 @@
     {
      "cond": "200 日线上方占比高于 55%",
      "ok": false,
-     "value": "50.0%"
+     "value": "50.2%"
     }
    ],
    "熊市": [
@@ -381,7 +381,7 @@
     {
      "cond": "200 日线上方占比低于 40%",
      "ok": false,
-     "value": "50.0%"
+     "value": "50.2%"
     },
     {
      "cond": "系统性风险规则等级至少 L3，或高收益 OAS 近 3 个月扩大",
@@ -426,7 +426,7 @@
    "log_text": "上涨 +2.00%（1.3σ）",
    "close_location": 0.987,
    "close_strength": "强",
-   "volume_vs_prev": 0.617,
+   "volume_vs_prev": 0.972,
    "distribution_day": false,
    "note": "当日对账用开盘到收盘的涨跌；σ 用前一交易日 VIX 收盘"
   },
@@ -434,7 +434,7 @@
    "sigma_pct": 1.282,
    "sigma_vix_date": "2026-12-17",
    "signal_1_short_trend": {
-    "value": 39.2,
+    "value": 39.0,
     "coverage": 100.0,
     "verdict": "偏空"
    },
@@ -530,7 +530,7 @@
    "change_pct": 3.191,
    "open_to_close_pct": 2.0,
    "close_location": 0.987,
-   "volume_vs_prev": 0.617,
+   "volume_vs_prev": 0.972,
    "sma20": 7187.86,
    "sma50": 7448.3,
    "sma200": 7377.06,
@@ -547,7 +547,7 @@
    "change_pct": 4.394,
    "open_to_close_pct": 2.474,
    "close_location": 0.993,
-   "volume_vs_prev": 0.196,
+   "volume_vs_prev": 0.991,
    "sma20": 26568.64,
    "sma50": 27927.43,
    "sma200": 28225.84,
@@ -556,14 +556,14 @@
   }
  },
  "breadth": {
-  "above20": 30.56,
-  "above50": 35.65,
-  "above200": 50.0,
-  "new_highs": 2,
+  "above20": 33.4,
+  "above50": 36.38,
+  "above200": 50.2,
+  "new_highs": 3,
   "new_lows": 1,
-  "adv": 353,
-  "dec": 78,
-  "n": 432,
+  "adv": 415,
+  "dec": 87,
+  "n": 503,
   "adv_ratio_ema10": 0.48
  },
  "extra": {
@@ -584,13 +584,12 @@
   "stlfsi4_date": "2026-12-11",
   "stlfsi4_p95": 1.3616,
   "sofr_iorb_bp_last3": [
-   -1.0,
    5.0,
-   3.0
-  ],
-  "sofr_iorb_date": "2026-12-16",
-  "sofr_iorb_bp_last10": [
    3.0,
+   2.0
+  ],
+  "sofr_iorb_date": "2026-12-17",
+  "sofr_iorb_bp_last10": [
    1.0,
    1.0,
    1.0,
@@ -599,7 +598,8 @@
    -2.0,
    -1.0,
    5.0,
-   3.0
+   3.0,
+   2.0
   ],
   "sofr_iorb_median10": 1.0,
   "net_liquidity_bn": 5890.1,
@@ -635,7 +635,7 @@
    "year_ago_musd": 1214321.0
   },
   "etf_flows": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "道富（State Street）基金页面公布的净值历史文件",
    "method": "每日净流入 = 份额变化 × 净值；N 日净流入占比 = N 日净流入合计 ÷ N 日前净资产",
    "not_covered": "只含道富 SPDR 系列；贝莱德 iShares、先锋、景顺的基金（IVV、VOO、QQQ 等）和杠杆 ETF 没有采集",
@@ -644,8 +644,8 @@
      "SPY"
     ],
     "window": 20,
-    "flow_pct": -2.747,
-    "flow_bn": -21.53
+    "flow_pct": -3.696,
+    "flow_bn": -28.95
    },
    "groups": [
     {
@@ -656,13 +656,13 @@
       "MDY"
      ],
      "missing": [],
-     "aum_bn": 793.2,
-     "flow5_bn": -12.36,
-     "flow5_pct": -1.47,
-     "flow20_bn": -18.62,
-     "flow20_pct": -2.18,
-     "flow60_bn": 1.51,
-     "flow60_pct": 0.17
+     "aum_bn": 811.5,
+     "flow5_bn": -15.0,
+     "flow5_pct": -1.85,
+     "flow20_bn": -26.53,
+     "flow20_pct": -3.11,
+     "flow60_bn": -7.92,
+     "flow60_pct": -0.9
     },
     {
      "name": "行业",
@@ -680,13 +680,13 @@
       "XLY"
      ],
      "missing": [],
-     "aum_bn": 361.9,
-     "flow5_bn": -3.46,
-     "flow5_pct": -0.91,
-     "flow20_bn": -3.48,
-     "flow20_pct": -0.91,
-     "flow60_bn": 3.14,
-     "flow60_pct": 0.81
+     "aum_bn": 371.6,
+     "flow5_bn": -3.93,
+     "flow5_pct": -1.06,
+     "flow20_bn": -2.73,
+     "flow20_pct": -0.72,
+     "flow60_bn": 1.43,
+     "flow60_pct": 0.37
     },
     {
      "name": "信用债",
@@ -694,13 +694,13 @@
       "JNK"
      ],
      "missing": [],
-     "aum_bn": 5.8,
-     "flow5_bn": 0.07,
-     "flow5_pct": 1.25,
-     "flow20_bn": -0.27,
-     "flow20_pct": -4.44,
-     "flow60_bn": -0.7,
-     "flow60_pct": -10.27
+     "aum_bn": 6.0,
+     "flow5_bn": 0.18,
+     "flow5_pct": 3.14,
+     "flow20_bn": -0.07,
+     "flow20_pct": -1.2,
+     "flow60_bn": -0.59,
+     "flow60_pct": -8.7
     },
     {
      "name": "国债与现金",
@@ -710,167 +710,167 @@
      ],
      "missing": [],
      "aum_bn": 65.7,
-     "flow5_bn": 0.97,
-     "flow5_pct": 1.5,
-     "flow20_bn": 3.76,
-     "flow20_pct": 6.09,
-     "flow60_bn": 6.18,
-     "flow60_pct": 10.37
+     "flow5_bn": 1.52,
+     "flow5_pct": 2.36,
+     "flow20_bn": 3.72,
+     "flow20_pct": 6.01,
+     "flow60_bn": 6.74,
+     "flow60_pct": 11.43
     }
    ],
    "funds": {
     "SPY": {
      "group": "宽基",
-     "aum_bn": 724.47,
-     "flow5_pct": -1.74,
-     "flow20_pct": -2.75,
-     "flow20_bn": -21.53,
-     "nav_chg20_pct": -4.86,
-     "flow60_pct": -0.01
+     "aum_bn": 741.45,
+     "flow5_pct": -2.17,
+     "flow20_pct": -3.7,
+     "flow20_bn": -28.95,
+     "nav_chg20_pct": -1.61,
+     "flow60_pct": -1.24
     },
     "DIA": {
      "group": "宽基",
-     "aum_bn": 43.47,
-     "flow5_pct": 1.09,
-     "flow20_pct": 4.45,
-     "flow20_bn": 1.95,
-     "nav_chg20_pct": -5.45,
-     "flow60_pct": 1.79
+     "aum_bn": 44.65,
+     "flow5_pct": 1.63,
+     "flow20_pct": 3.86,
+     "flow20_bn": 1.7,
+     "nav_chg20_pct": -2.3,
+     "flow60_pct": 3.5
     },
     "MDY": {
      "group": "宽基",
-     "aum_bn": 25.27,
-     "flow5_pct": 1.85,
-     "flow20_pct": 3.81,
-     "flow20_bn": 0.95,
-     "nav_chg20_pct": -2.77,
-     "flow60_pct": 2.99
+     "aum_bn": 25.41,
+     "flow5_pct": 1.4,
+     "flow20_pct": 2.91,
+     "flow20_bn": 0.73,
+     "nav_chg20_pct": -1.45,
+     "flow60_pct": 1.94
     },
     "XLB": {
      "group": "行业",
-     "aum_bn": 7.46,
-     "flow5_pct": -1.09,
-     "flow20_pct": -2.65,
-     "flow20_bn": -0.22,
-     "nav_chg20_pct": -5.66,
-     "flow60_pct": -4.32
+     "aum_bn": 7.61,
+     "flow5_pct": -0.11,
+     "flow20_pct": -2.59,
+     "flow20_bn": -0.21,
+     "nav_chg20_pct": -3.92,
+     "flow60_pct": -3.1
     },
     "XLC": {
      "group": "行业",
-     "aum_bn": 22.07,
-     "flow5_pct": -1.21,
-     "flow20_pct": -1.07,
-     "flow20_bn": -0.23,
-     "nav_chg20_pct": 3.37,
-     "flow60_pct": -0.69
+     "aum_bn": 22.52,
+     "flow5_pct": -1.54,
+     "flow20_pct": -1.26,
+     "flow20_bn": -0.27,
+     "nav_chg20_pct": 5.22,
+     "flow60_pct": -0.75
     },
     "XLE": {
      "group": "行业",
-     "aum_bn": 35.52,
-     "flow5_pct": -1.71,
-     "flow20_pct": -3.78,
-     "flow20_bn": -1.55,
-     "nav_chg20_pct": -9.65,
-     "flow60_pct": -2.86
+     "aum_bn": 36.43,
+     "flow5_pct": -2.43,
+     "flow20_pct": -4.04,
+     "flow20_bn": -1.61,
+     "nav_chg20_pct": -4.24,
+     "flow60_pct": -3.23
     },
     "XLF": {
      "group": "行业",
-     "aum_bn": 48.56,
-     "flow5_pct": -0.7,
-     "flow20_pct": -1.04,
-     "flow20_bn": -0.55,
-     "nav_chg20_pct": -6.84,
-     "flow60_pct": -3.03
+     "aum_bn": 49.36,
+     "flow5_pct": -1.0,
+     "flow20_pct": -1.02,
+     "flow20_bn": -0.53,
+     "nav_chg20_pct": -3.92,
+     "flow60_pct": -3.88
     },
     "XLI": {
      "group": "行业",
-     "aum_bn": 28.8,
-     "flow5_pct": -1.27,
-     "flow20_pct": -1.66,
-     "flow20_bn": -0.5,
-     "nav_chg20_pct": -2.78,
-     "flow60_pct": 0.68
+     "aum_bn": 29.28,
+     "flow5_pct": -1.08,
+     "flow20_pct": -1.61,
+     "flow20_bn": -0.48,
+     "nav_chg20_pct": -0.66,
+     "flow60_pct": 0.42
     },
     "XLK": {
      "group": "行业",
-     "aum_bn": 107.11,
-     "flow5_pct": -0.49,
-     "flow20_pct": 1.57,
-     "flow20_bn": 1.73,
-     "nav_chg20_pct": -4.06,
-     "flow60_pct": 4.62
+     "aum_bn": 113.05,
+     "flow5_pct": -0.52,
+     "flow20_pct": 1.78,
+     "flow20_bn": 1.96,
+     "nav_chg20_pct": 0.99,
+     "flow60_pct": 4.46
     },
     "XLP": {
      "group": "行业",
-     "aum_bn": 15.0,
-     "flow5_pct": -2.65,
-     "flow20_pct": 2.53,
-     "flow20_bn": 0.39,
-     "nav_chg20_pct": -4.11,
-     "flow60_pct": 2.42
+     "aum_bn": 14.96,
+     "flow5_pct": -3.11,
+     "flow20_pct": 4.91,
+     "flow20_bn": 0.73,
+     "nav_chg20_pct": -3.5,
+     "flow60_pct": 0.59
     },
     "XLRE": {
      "group": "行业",
-     "aum_bn": 8.32,
-     "flow5_pct": -0.18,
-     "flow20_pct": 0.38,
-     "flow20_bn": 0.03,
-     "nav_chg20_pct": 0.4,
-     "flow60_pct": 3.46
+     "aum_bn": 8.41,
+     "flow5_pct": -0.23,
+     "flow20_pct": 0.43,
+     "flow20_bn": 0.04,
+     "nav_chg20_pct": 1.32,
+     "flow60_pct": 3.41
     },
     "XLU": {
      "group": "行业",
-     "aum_bn": 22.3,
-     "flow5_pct": -1.32,
-     "flow20_pct": -0.9,
-     "flow20_bn": -0.21,
-     "nav_chg20_pct": -3.35,
-     "flow60_pct": 0.82
+     "aum_bn": 22.63,
+     "flow5_pct": -0.96,
+     "flow20_pct": -1.14,
+     "flow20_bn": -0.27,
+     "nav_chg20_pct": -1.92,
+     "flow60_pct": -0.06
     },
     "XLV": {
      "group": "行业",
-     "aum_bn": 45.31,
-     "flow5_pct": -0.0,
-     "flow20_pct": -3.98,
-     "flow20_bn": -1.98,
-     "nav_chg20_pct": -4.71,
-     "flow60_pct": 0.59
+     "aum_bn": 45.54,
+     "flow5_pct": -0.24,
+     "flow20_pct": -3.79,
+     "flow20_bn": -1.83,
+     "nav_chg20_pct": -1.9,
+     "flow60_pct": -0.18
     },
     "XLY": {
      "group": "行业",
-     "aum_bn": 21.5,
-     "flow5_pct": -1.67,
-     "flow20_pct": -1.77,
-     "flow20_bn": -0.4,
-     "nav_chg20_pct": -3.2,
-     "flow60_pct": -3.6
+     "aum_bn": 21.81,
+     "flow5_pct": -1.82,
+     "flow20_pct": -1.1,
+     "flow20_bn": -0.25,
+     "nav_chg20_pct": -3.25,
+     "flow60_pct": -4.15
     },
     "JNK": {
      "group": "信用债",
-     "aum_bn": 5.84,
-     "flow5_pct": 1.25,
-     "flow20_pct": -4.44,
-     "flow20_bn": -0.27,
-     "nav_chg20_pct": -1.1,
-     "flow60_pct": -10.27
+     "aum_bn": 5.99,
+     "flow5_pct": 3.14,
+     "flow20_pct": -1.2,
+     "flow20_bn": -0.07,
+     "nav_chg20_pct": -0.81,
+     "flow60_pct": -8.7
     },
     "BIL": {
      "group": "国债与现金",
-     "aum_bn": 53.78,
-     "flow5_pct": 2.16,
-     "flow20_pct": 7.73,
-     "flow20_bn": 3.86,
+     "aum_bn": 53.95,
+     "flow5_pct": 3.0,
+     "flow20_pct": 7.67,
+     "flow20_bn": 3.84,
      "nav_chg20_pct": -0.01,
-     "flow60_pct": 11.3
+     "flow60_pct": 12.5
     },
     "SPTL": {
      "group": "国债与现金",
-     "aum_bn": 11.94,
-     "flow5_pct": -1.39,
-     "flow20_pct": -0.86,
-     "flow20_bn": -0.1,
-     "nav_chg20_pct": 2.45,
-     "flow60_pct": 6.36
+     "aum_bn": 11.78,
+     "flow5_pct": -0.44,
+     "flow20_pct": -1.0,
+     "flow20_bn": -0.12,
+     "nav_chg20_pct": 0.52,
+     "flow60_pct": 6.76
     }
    }
   }
@@ -1045,11 +1045,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 30.5556,
+   "value": 33.3996,
    "fixed_score": null,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）",
-   "score": 25.7,
+   "source": "标普 500 成分股自算（503 只）",
+   "score": 29.2,
    "status": "ok"
   },
   "br_above50": {
@@ -1074,11 +1074,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 35.6481,
+   "value": 36.3817,
    "fixed_score": null,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）",
-   "score": 29.5,
+   "source": "标普 500 成分股自算（503 只）",
+   "score": 30.5,
    "status": "ok"
   },
   "br_nhnl": {
@@ -1103,11 +1103,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.6667,
+   "value": 0.75,
    "fixed_score": null,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）",
-   "score": 66.7,
+   "source": "标普 500 成分股自算（503 只）",
+   "score": 75.0,
    "status": "ok"
   },
   "rr_xly_xlp20": {
@@ -1219,11 +1219,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -2.747,
+   "value": -3.696,
    "fixed_score": null,
-   "data_date": "2026-12-16",
-   "source": "道富净值历史文件（SPY；近 20 日净流入 -21.53 十亿美元）",
-   "score": 15.7,
+   "data_date": "2026-12-17",
+   "source": "道富净值历史文件（SPY；近 20 日净流入 -28.95 十亿美元）",
+   "score": 3.8,
    "status": "ok"
   },
   "mt_spx_200": {
@@ -1393,11 +1393,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 50.0,
+   "value": 50.2,
    "fixed_score": null,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）",
-   "score": 50.0,
+   "source": "标普 500 成分股自算（503 只）",
+   "score": 50.3,
    "status": "ok"
   },
   "br_sectors200": {
@@ -1418,11 +1418,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 5.0,
+   "value": 6.0,
    "fixed_score": null,
-   "data_date": "2026-12-16",
+   "data_date": "2026-12-17",
    "source": "Yahoo 行业 SPDR",
-   "score": 45.5,
+   "score": 54.5,
    "status": "ok"
   },
   "cr_hy3m_chg": {
@@ -1686,7 +1686,7 @@
    "value": null,
    "fixed_score": 25,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）；距高点超过 3%，按规则记 25",
+   "source": "标普 500 成分股自算（503 只）；距高点超过 3%，按规则记 25",
    "score": 25.0,
    "status": "ok"
   },
@@ -1973,11 +1973,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 35.6481,
+   "value": 36.3817,
    "fixed_score": null,
    "data_date": "2026-12-17",
-   "source": "标普 500 成分股自算（432 只）",
-   "score": 14.5,
+   "source": "标普 500 成分股自算（503 只）",
+   "score": 12.1,
    "status": "ok"
   },
   "b_vix": {
@@ -2524,11 +2524,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 3.0,
+   "value": 2.0,
    "fixed_score": null,
-   "data_date": "2026-12-16",
+   "data_date": "2026-12-17",
    "source": "FRED SOFR、IORB",
-   "score": 42.0,
+   "score": 38.0,
    "status": "ok"
   },
   "s_netliq13w": {
@@ -2586,7 +2586,7 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 87.8418,
+   "value": 87.84,
    "fixed_score": null,
    "data_date": "2026-12-17",
    "source": "Yahoo ^MOVE",
@@ -2853,7 +2853,7 @@
    "spx_o2c_pct": 0.48,
    "sigma_session_pct": 1.686,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T03:28:57Z"
+   "run_utc": "2026-12-18T16:12:16Z"
   },
   {
    "date": "2026-11-30",
@@ -2890,7 +2890,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T03:28:57Z"
+   "run_utc": "2026-12-18T16:12:16Z"
   },
   {
    "date": "2026-12-01",
@@ -2927,7 +2927,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T03:28:57Z"
+   "run_utc": "2026-12-18T16:12:16Z"
   },
   {
    "date": "2026-12-02",
@@ -2964,7 +2964,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T03:28:57Z"
+   "run_utc": "2026-12-18T16:12:16Z"
   },
   {
    "date": "2026-12-03",
@@ -3339,13 +3339,13 @@
   {
    "date": "2026-12-17",
    "live": 1,
-   "short_trend": 39.2,
-   "mid_trend": 37.6,
+   "short_trend": 39.0,
+   "mid_trend": 39.0,
    "top_fragility": 50.1,
    "top_trigger": 36.4,
    "top_risk": 41.9,
-   "bottom": 7.4,
-   "systemic": 29.1,
+   "bottom": 7.3,
+   "systemic": 29.0,
    "level_raw": "L2",
    "level_rule": "L2",
    "downgrade_days": 0,
@@ -3359,7 +3359,7 @@
    "vix": 20.38,
    "sigma_pct": 1.282,
    "hy_oas": 3.89,
-   "above200": 50.0,
+   "above200": 50.2,
    "cov_fragility": 100.0,
    "downgrade_floor": null,
    "market_state": "趋势转换",
@@ -3371,7 +3371,7 @@
    "spx_o2c_pct": 2.0,
    "sigma_session_pct": 1.495,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T03:28:57Z"
+   "run_utc": "2026-12-18T16:12:16Z"
   }
  ],
  "fetch_log": [
@@ -3415,7 +3415,7 @@
    "source": "FRED SOFR",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-16"
+   "last_date": "2026-12-17"
   },
   {
    "source": "FRED IORB",
@@ -3499,7 +3499,7 @@
    "source": "Yahoo 指数与 ETF",
    "ok": true,
    "detail": "21/21 成功",
-   "last_date": "2026-12-17"
+   "last_date": "2026-12-18"
   },
   {
    "source": "标普 500 成分股名单",
@@ -3511,6 +3511,12 @@
    "source": "Yahoo 标普 500 成分股",
    "ok": true,
    "detail": "503/503 成功",
+   "last_date": "2026-12-18"
+  },
+  {
+   "source": "未收盘日线",
+   "ok": true,
+   "detail": "美东 16:30 前运行，已剔除 2026-12-17 之后的 524 根未收盘日线",
    "last_date": "2026-12-17"
   },
   {
@@ -3522,7 +3528,7 @@
   {
    "source": "Cboe 认沽/认购比",
    "ok": true,
-   "detail": "缓存 184 天，本次新增 1，错误 0",
+   "detail": "缓存 184 天，本次新增 0，错误 0",
    "last_date": "2026-12-17"
   },
   {
