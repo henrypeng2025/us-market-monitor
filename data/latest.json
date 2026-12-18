@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-18T22:16:58Z",
+ "generated_utc": "2026-12-18T23:31:36Z",
  "asof": "2026-12-18",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-18T22:16:00Z",
-  "finished_utc": "2026-12-18T22:16:58Z",
-  "started_et": "2026-12-18 17:16",
+  "started_utc": "2026-12-18T23:30:06Z",
+  "finished_utc": "2026-12-18T23:31:36Z",
+  "started_et": "2026-12-18 18:30",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-17，不是 2026-12-18",
@@ -2857,7 +2857,7 @@
    "spx_o2c_pct": 0.225,
    "sigma_session_pct": 1.494,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T22:16:00Z"
+   "run_utc": "2026-12-18T23:30:06Z"
   },
   {
    "date": "2026-12-01",
@@ -2894,7 +2894,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T22:16:00Z"
+   "run_utc": "2026-12-18T23:30:06Z"
   },
   {
    "date": "2026-12-02",
@@ -2931,7 +2931,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T22:16:00Z"
+   "run_utc": "2026-12-18T23:30:06Z"
   },
   {
    "date": "2026-12-03",
@@ -3375,7 +3375,7 @@
    "spx_o2c_pct": 1.418,
    "sigma_session_pct": 1.282,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T22:16:00Z"
+   "run_utc": "2026-12-18T23:30:06Z"
   }
  ],
  "fetch_log": [
@@ -3485,13 +3485,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-17"
+   "last_date": "2026-12-18"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-17"
+   "last_date": "2026-12-18"
   },
   {
    "source": "Cboe SKEW",
@@ -3538,7 +3538,7 @@
   {
    "source": "FactSet Earnings Insight",
    "ok": true,
-   "detail": "缓存 34 期，本次新增 1；最新远期市盈率 16.9（对应收盘 7196.6）",
+   "detail": "缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）",
    "last_date": "2026-12-18"
   },
   {

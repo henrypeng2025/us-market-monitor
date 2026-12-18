@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-17"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-17"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Cboe SKEW",
@@ -158,7 +158,7 @@
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 34 期，本次新增 1；最新远期市盈率 16.9（对应收盘 7196.6）",
+  "detail": "缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）",
   "last_date": "2026-12-18"
  },
  {
