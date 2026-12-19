@@ -17,9 +17,9 @@
   "warnings": [],
   "last_attempt": {
    "event": "schedule",
-   "slot": "evening",
-   "started_utc": "2026-12-19T04:57:00Z",
-   "started_et": "2026-12-18 23:57",
+   "slot": "weekend",
+   "started_utc": "2026-12-19T07:43:10Z",
+   "started_et": "2026-12-19 02:43",
    "kept_previous": true,
    "reason": "这次少了 2 个指标（AAII 看空比例、AAII 多空差 4 周均值），保留上一次的结果",
    "failed_sources": [
