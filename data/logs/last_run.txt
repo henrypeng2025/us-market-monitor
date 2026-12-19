@@ -18,10 +18,6 @@
 [fetch] Cboe VIX3M: OK 2026-12-18 
 [fetch] Cboe VVIX: OK 2026-12-18 
 [fetch] Cboe SKEW: OK 2026-12-18 
-
-1 Failed download:
-['^MOVE']: OperationalError('database is locked')
-[fetch] Yahoo 指数与 ETF 批量缺 1 个，逐个重试: ['^MOVE']
 [fetch] Yahoo 指数与 ETF: OK 2026-12-18 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-18 503/503 成功
