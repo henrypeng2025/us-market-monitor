@@ -18,8 +18,8 @@
   "last_attempt": {
    "event": "schedule",
    "slot": "evening",
-   "started_utc": "2026-12-19T04:15:43Z",
-   "started_et": "2026-12-18 23:15",
+   "started_utc": "2026-12-19T04:57:00Z",
+   "started_et": "2026-12-18 23:57",
    "kept_previous": true,
    "reason": "这次少了 2 个指标（AAII 看空比例、AAII 多空差 4 周均值），保留上一次的结果",
    "failed_sources": [
