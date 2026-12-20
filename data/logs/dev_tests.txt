@@ -1,2 +1,15 @@
-..............................                                           [100%]
-30 passed in 4.19s
+ +  where 1 = CompletedProcess(args=['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-c', "import sys; sys.path[:0]=['/home/r..., in register_cjk\n    from reportlab.pdfbase import pdfmetrics\nModuleNotFoundError: No module named \'reportlab\'\n').returncode
+FAILED tests/test_pdf_fonts.py::test_missing_glyphs_are_reported - AssertionError: Traceback (most recent call last):
+    File "<string>", line 3, in <module>
+    File "/home/runner/work/us-market-monitor/us-market-monitor/tools/pdf_fonts.py", line 191, in register_cjk
+      from reportlab.pdfbase import pdfmetrics
+  ModuleNotFoundError: No module named 'reportlab'
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-c', "import sys; sys.path[:0]=['/home/r..., in register_cjk\n    from reportlab.pdfbase import pdfmetrics\nModuleNotFoundError: No module named \'reportlab\'\n').returncode
+FAILED tests/test_pdf_fonts.py::test_cli - AssertionError: 字体检查：不通过（cli.pdf）
+    文件不存在或是空的：/tmp/pdffont_g7ou3mbi/cli.pdf
+  
+assert (1 == 0)
+ +  where 1 = CompletedProcess(args=['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/us-market-monitor/us-m...t_g7ou3mbi/cli.pdf'], returncode=1, stdout='字体检查：不通过（cli.pdf）\n  文件不存在或是空的：/tmp/pdffont_g7ou3mbi/cli.pdf\n', stderr='').returncode
+5 failed, 104 passed in 27.62s

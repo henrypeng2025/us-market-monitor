@@ -99,7 +99,7 @@
   "source": "Cboe VIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-17"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Cboe VIX3M",
@@ -117,7 +117,7 @@
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-17"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Yahoo 指数与 ETF",
@@ -140,14 +140,14 @@
  {
   "source": "AAII 情绪调查",
   "ok": true,
-  "detail": "2054 周",
+  "detail": "Excel 到 2026-09-10（2040 周）；与网页重叠 8 周，最大差 0.05 个百分点；网页补 14 周到 2026-12-17",
   "last_date": "2026-12-17"
  },
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 184 天，本次新增 0，错误 0",
-  "last_date": "2026-12-17"
+  "detail": "缓存 185 天，本次新增 0，错误 0",
+  "last_date": "2026-12-18"
  },
  {
   "source": "Shiller CAPE",
