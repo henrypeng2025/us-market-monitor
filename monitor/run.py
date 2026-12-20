@@ -5,6 +5,7 @@
   data/daily/YYYY-MM-DD.json  每个交易日一份（同一天多次运行时保留最后一次）
   data/history/readings.csv   逐日读数历史
   data/logs/fetch_log.json    本次采集结果
+  data/cache/recent_bars.json 各代码最近几根日线，Yahoo 给旧数据时用来补（monitor/recent.py）
 
 readings.csv 的 live 列：1 表示这一行由定时运行在当时写下（之后日期往前走了就不再改动）；
 0 表示事后回填，用的是当前已修订的数据。某个交易日的实时记录以"日期往前走之前的最后一次运行"为准，
@@ -22,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import external, judge, observe, position, sources, state as mstate
+from . import calendar_us, external, judge, observe, position, recent, sources, state as mstate
 from .indicators import Data, compute
 from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
@@ -31,7 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BACKFILL_DAYS = int(os.environ.get("BACKFILL_DAYS", "130"))
 ET = ZoneInfo("America/New_York")
-CLOSE_CUTOFF = dt.time(16, 30)   # 美东 16:30 之后，当天的日线才算收盘数据
+CLOSE_CUTOFF = calendar_us.CLOSE_CUTOFF   # 美东 16:30 之后，当天的日线才算收盘数据
+FILL_SOURCE = "沿用之前取到的日线"
 CORE_PREFIXES = ("FRED ", "Cboe VIX", "Cboe SKEW", "Yahoo ", "标普 500 成分股名单")
 
 
@@ -58,6 +60,27 @@ def trim_unclosed(frames: dict, cutoff: dt.date) -> int:
     return removed
 
 
+def expected_session(now: datetime) -> dt.date:
+    """这个时刻，数据应该更新到的交易日（按 NYSE 日历）。"""
+    return calendar_us.last_closed_session(now.astimezone(ET))
+
+
+def reuse_recent_bars(prices: dict, constituents: dict, cutoff: dt.date, log: sources.FetchLog) -> None:
+    """Yahoo 这次给的日线比以前取到过的旧时，用缓存补上；补完后把最新几根写回缓存。见 monitor/recent.py。"""
+    path = DATA / "cache" / "recent_bars.json"
+    groups = {"index": prices, "members": constituents}
+    try:
+        cached = recent.load(path)
+        for g, label in (("index", "指数与 ETF"), ("members", "标普 500 成分股")):
+            got = recent.fill(groups[g], cached[g], g, cutoff)
+            if got["filled"] or got["rejected"]:
+                last = max((b for _, b in got["filled"].values()), default=None)
+                log.add(f"{FILL_SOURCE}：{label}", True, recent.describe(got), last)
+        recent.save(path, groups, cached)
+    except Exception as e:  # noqa: BLE001  缓存只是补救手段，出错不能影响采集本身
+        log.add(FILL_SOURCE, False, repr(e))
+
+
 def collect() -> tuple[Data, sources.FetchLog]:
     log = sources.FetchLog()
     now = now_utc()
@@ -65,13 +88,17 @@ def collect() -> tuple[Data, sources.FetchLog]:
             for sid in sources.FRED_SERIES}
     cboe = {name: sources.fetch_cboe(name, log) for name in sources.CBOE_SERIES}
     tickers = sorted(set(sources.INDEX_TICKERS + sources.SECTOR_SPDRS))
-    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True)
+    # 参考日期用交易日历，不用标普自己的最后一根：2026-12-16 06:47 那次落后的正是标普
+    ref = pd.Timestamp(expected_session(now))
+    prices = sources.fetch_yahoo(tickers, log, period="3y", label="Yahoo 指数与 ETF", strict=True, ref_date=ref)
     members = sources.fetch_sp500_list(log)
-    constituents = sources.fetch_yahoo(members, log, period="2y", label="Yahoo 标普 500 成分股") if members else {}
+    constituents = (sources.fetch_yahoo(members, log, period="2y", label="Yahoo 标普 500 成分股", ref_date=ref)
+                    if members else {})
     cutoff = session_cutoff(now)
     removed = trim_unclosed(prices, cutoff) + trim_unclosed(constituents, cutoff)
     if removed:
         log.add("未收盘日线", True, f"美东 16:30 前运行，已剔除 {cutoff} 之后的 {removed} 根未收盘日线", str(cutoff))
+    reuse_recent_bars(prices, constituents, cutoff, log)
     start = (now - pd.Timedelta(days=BACKFILL_DAYS * 7 // 5 + 70)).date()
     aaii = external.fetch_aaii(log)
     pcr = external.fetch_cboe_pcr(log, start)
@@ -152,19 +179,35 @@ def load_seeds(old: pd.DataFrame | None, first_date: str) -> tuple[dict | None, 
     return level_seed, state_seed
 
 
-def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict, slot: str) -> tuple[list, list]:
-    """本次运行是否完整。issues 非空表示不完整（同一时段的下一次定时会重跑）；warnings 只是提示。"""
+def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict, slot: str,
+               expected: dt.date | None = None) -> tuple[list, list]:
+    """本次运行是否完整。issues 非空表示不完整（同一时段的下一次定时会重跑）；warnings 只是提示。
+
+    expected 是按交易日历应该更新到的日期。只拿各项数据和 asof 比不够：标普自己落后时 asof 跟着变旧，
+    其余数据和它一比都"对得上"，会误判成完整（2026-12-16 06:47）。
+    """
     a = str(asof.date())
     issues, warnings = [], []
+    if expected is not None and a < str(expected):
+        issues.append(f"数据只更新到 {a}，应到 {expected}")
     for e in log.entries:
+        if e["ok"] and e["source"].startswith(FILL_SOURCE):
+            warnings.append(f"{e['source'].split('：')[-1]}：Yahoo 这次给的日线偏旧，{e['detail']}")
         if e["ok"]:
             continue
         (issues if e["source"].startswith(CORE_PREFIXES) else warnings).append(f"数据源失败：{e['source']}（{e['detail'][:80]}）")
-    for key, label in (("vix_date", "VIX"), ("vix_term_date", "VIX3M")):
+    # VIX 与 VIX3M 分开看：以前看的是两者比值的日期，VIX 没更新时会误报"VIX3M 只更新到……"
+    for key, label in (("vix_date", "VIX"), ("vix3m_date", "VIX3M")):
         if extra.get(key) != a:
             issues.append(f"{label} 只更新到 {extra.get(key) or '无'}，不是 {a}")
     if (ind.get("br_above200") or {}).get("data_date") != a:
         issues.append(f"成分股宽度不是 {a} 的数据")
+    # 用 Yahoo 日线的指标（指数、ETF 比值、行业 ETF）应当都是 asof 当天的；落后的逐个列出
+    lagging = [(v["name"], v["data_date"]) for v in indicator_table(ind).values()
+               if str(v.get("source") or "").startswith("Yahoo") and v.get("data_date") and v["data_date"] != a]
+    if lagging:
+        issues.append(f"{len(lagging)} 个用 Yahoo 日线的指标不是 {a} 的数据（"
+                      + "、".join(f"{nm} {d}" for nm, d in lagging[:8]) + ("等" if len(lagging) > 8 else "") + "）")
     pcr_date = next((e["last_date"] for e in log.entries if e["source"] == "Cboe 认沽/认购比"), None)
     if pcr_date != a:
         (issues if slot == "evening" else warnings).append(f"Cboe 认沽/认购比只更新到 {pcr_date or '无'}，不是 {a}")
@@ -175,13 +218,45 @@ def scored_indicators(table: dict) -> set:
     return {k for k, v in (table or {}).items() if v.get("score") is not None}
 
 
+def regressed_indicators(prev_table: dict, new_table: dict) -> list[str]:
+    """两次结果里都有分数、但这次的数据日期比上一次早的指标。"""
+    out = []
+    for k, p in (prev_table or {}).items():
+        n = (new_table or {}).get(k) or {}
+        if p.get("score") is None or n.get("score") is None:
+            continue
+        old_d, new_d = str(p.get("data_date") or ""), str(n.get("data_date") or "")
+        if old_d and new_d and new_d < old_d:
+            out.append(k)
+    return sorted(out)
+
+
+def _name_list(table: dict, keys: list[str], with_dates: dict | None = None, limit: int = 6) -> str:
+    names = []
+    for k in keys:
+        nm = (table.get(k) or {}).get("name") or k
+        if with_dates is not None:
+            nm += f"（{(table.get(k) or {}).get('data_date')}→{(with_dates.get(k) or {}).get('data_date')}）"
+        if nm not in names:              # 同名指标在不同读数里各有一个（例如 50 日线上方占比），只写一次
+            names.append(nm)
+    return "、".join(names[:limit]) + ("等" if len(names) > limit else "")
+
+
 def keep_previous_if_worse(started, log, asof, ind) -> bool:
-    """同一数据日（asof）、同一规则版本下，这次比上一次少了任何一个有分数的指标，就保留上一次的结果。
+    """同一规则版本下，这次的结果比 latest.json 里已有的差，就保留上一次的结果。"差"指以下任何一种：
+
+    1. 这次的数据日（asof）比已有结果早（例如 Yahoo 这次没给标普当天的日线）；
+    2. 同一数据日，这次少了任何一个有分数的指标；
+    3. 同一数据日，有指标这次的数据日期比上一次早（取到的是更旧的日线，但照样算了分）。
 
     2026-12-04 美东 20:22 的一次重跑，成分股宽度没取到（Yahoo 返回不全），把 19:51 那次完整得多的结果
-    覆盖掉了，短期趋势覆盖率从 100% 掉到 65%，和盘后报告已经写进日志的读数对不上。现在这种情况只把这次尝试
-    记在 latest.json 的 run.last_attempt 里（should_run.py 据此控制重跑间隔），读数、历史表和逐日文件都不动。
-    设环境变量 FORCE_WRITE=1 可以强制写入。
+    覆盖掉了，短期趋势覆盖率从 100% 掉到 65%。于是加了第 2 条。
+    2026-12-07 美东 20:14 的一次重跑，Yahoo 只给了指数当天的日线，ETF 和 503 只成分股都停在 12-04，
+    15 个指标退回 12-04 的数据但照样有分数，第 2 条拦不住，短期趋势从 48.9 变成 56.8，盘后报告用了这次结果。
+    于是加了第 1、3 条。这两次都在美东 20:00–20:30 之间（盘后交易 20:00 结束之后不久），正是盘后报告读数的时候。
+
+    保留时只把这次尝试记在 latest.json 的 run.last_attempt 里（should_run.py 据此控制重跑间隔），
+    读数、历史表和逐日文件都不动。设环境变量 FORCE_WRITE=1 可以强制写入。
     """
     import os as _os
     if _os.environ.get("FORCE_WRITE") == "1":
@@ -193,18 +268,35 @@ def keep_previous_if_worse(started, log, asof, ind) -> bool:
         prev = json.loads(path.read_text())
     except ValueError:
         return False
-    if prev.get("asof") != str(asof.date()) or prev.get("rules_version") != RULES_VERSION:
+    if prev.get("rules_version") != RULES_VERSION:
         return False
-    lost = sorted(scored_indicators(prev.get("indicators")) - scored_indicators(indicator_table(ind)))
-    if not lost:
+    prev_asof, new_asof = str(prev.get("asof") or ""), str(asof.date())
+    detail: dict = {}
+    if new_asof < prev_asof:
+        reason = f"这次的数据只到 {new_asof}，比已有结果的 {prev_asof} 早，保留上一次的结果"
+    elif new_asof == prev_asof:
+        old_table, new_table = prev.get("indicators") or {}, indicator_table(ind)
+        lost = sorted(scored_indicators(old_table) - scored_indicators(new_table))
+        stale = regressed_indicators(old_table, new_table)
+        if not lost and not stale:
+            return False
+        parts = []
+        if lost:
+            parts.append(f"少了 {len(lost)} 个指标（{_name_list(old_table, lost)}）")
+        if stale:
+            parts.append(f"有 {len(stale)} 个指标的数据日期比上一次早（{_name_list(old_table, stale, new_table)}）")
+        reason = "这次" + "，".join(parts) + "，保留上一次的结果"
+        detail = {"lost": lost, "stale": stale}
+    else:
         return False
-    names = [(prev["indicators"][k].get("name") or k) for k in lost]
     prev.setdefault("run", {})["last_attempt"] = {
         "event": _os.environ.get("RUN_EVENT", "") or "manual", "slot": _os.environ.get("RUN_SLOT", "").strip(),
         "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "started_et": started.astimezone(ET).strftime("%Y-%m-%d %H:%M"),
         "kept_previous": True,
-        "reason": f"这次少了 {len(lost)} 个指标（{'、'.join(names[:6])}{'等' if len(names) > 6 else ''}），保留上一次的结果",
+        "asof": new_asof,
+        "reason": reason,
+        **detail,
         "failed_sources": [e["source"] for e in log.entries if not e["ok"]],
     }
     path.write_text(json.dumps(json_safe(prev), ensure_ascii=False, indent=1, default=str, allow_nan=False))
@@ -326,7 +418,7 @@ def main() -> int:
                        if sd.get("state_event")), None)
     market_state = mstate.describe(last_state, last_event)
     slot = os.environ.get("RUN_SLOT", "").strip()
-    issues, warnings = assess_run(log, asof, ind, extra, slot)
+    issues, warnings = assess_run(log, asof, ind, extra, slot, expected_session(started))
     finished = now_utc()
     out = {
         "rules_version": RULES_VERSION,

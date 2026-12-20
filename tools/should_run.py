@@ -4,7 +4,7 @@ GitHub 的定时用 UTC，不随夏令时变化，而且经常延迟几十分钟
 每次启动先在这里按"实际的美东时间"判断落在哪个时段、这个时段是不是已经有完整结果。
 
 时段（美东）：
-  recheck    周一至周五 06:00–08:45   补跑时段：上一次运行不完整，或结果没有更新到上一个工作日（前一晚没跑成）时才跑，
+  recheck    周一至周五 06:00–08:45   补跑时段：上一次运行不完整，或结果没有更新到上一个交易日（前一晚没跑成）时才跑，
                                       让盘前报告（08:59）拿到完整的前一交易日结果
   midday     周一至周五 10:35–15:45   每天一次，尽量赶在睡前报告（11:45）之前；这时前一交易日的 SOFR（约 08:00 公布）
                                       和 ICE BofA 信用利差（约 10:30 公布）都已公布，前一交易日的记录到此定格
@@ -30,6 +30,9 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from monitor import calendar_us  # noqa: E402  只用标准库，装依赖之前也能用
+
 ET = ZoneInfo("America/New_York")
 T = dt.time
 WEEKDAY_SLOTS = [("recheck", T(6, 0), T(8, 45)), ("midday", T(10, 35), T(15, 45)), ("evening", T(17, 0), T(23, 59, 59))]
@@ -48,11 +51,8 @@ def slot_of(now_et: dt.datetime) -> str | None:
 
 
 def expected_asof(now_et: dt.datetime) -> dt.date:
-    """补跑时段里，管线结果至少应该更新到哪一天：上一个工作日（不识别休市日）。"""
-    d = now_et.date() - dt.timedelta(days=1)
-    while d.weekday() >= 5:
-        d -= dt.timedelta(days=1)
-    return d
+    """补跑时段里，管线结果至少应该更新到哪一天：上一个交易日（按 NYSE 日历，识别休市日）。"""
+    return calendar_us.previous_session(now_et.date())
 
 
 def minutes_since(started_et, now_et: dt.datetime) -> float | None:
@@ -85,7 +85,7 @@ def decide(event: str, now_et: dt.datetime, latest: dict | None) -> dict:
         asof, want = str((latest or {}).get("asof") or "")[:10], expected_asof(now_et).isoformat()
         if asof and asof < want:
             if same_slot_today:
-                return {"run": False, "slot": slot, "reason": f"今天已在本时段补跑过，结果仍只到 {asof}（{want} 可能是休市日）"}
+                return {"run": False, "slot": slot, "reason": f"今天已在本时段补跑过，结果仍只到 {asof}（{want} 可能临时休市）"}
             return {"run": True, "slot": slot, "reason": f"管线只更新到 {asof}，应到 {want}，{RETRY_ONLY[slot]}前补跑"}
         return {"run": False, "slot": slot, "reason": "上一次运行完整，不需要补跑"}
     if same_slot_today and prev_complete:

@@ -89,6 +89,10 @@ def cmd_brief(a):
     p("运行完整" if run.get("complete") else "运行不完整：" + "；".join(run.get("issues", [])))
     for w in run.get("warnings", []):
         p("  提示：" + w)
+    att = run.get("last_attempt") or {}
+    if att.get("kept_previous"):
+        p(f"  提示：美东 {att.get('started_et', '?')} 那次重跑的结果比现有的差，没有采用（{att.get('reason', '')}）；"
+          "以上读数仍是上面这次运行的")
     p("\n== 读数 ==")
     R = L["readings"]
     for k in ("short_trend", "mid_trend", "top_fragility", "top_trigger", "bottom", "systemic"):
