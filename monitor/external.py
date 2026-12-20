@@ -23,10 +23,16 @@ CACHE = Path(__file__).resolve().parent.parent / "data" / "cache"
 ET = ZoneInfo("America/New_York")
 
 AAII_URL = "https://www.aaii.com/files/surveys/sentiment.xls"
-# 2026-12-18 美东晚上起，同一地址返回的内容 pandas 认不出是 Excel（"Excel file format cannot be determined"）。
-# 加上浏览器常带的请求头，并按文件开头的字节判断格式；不是 Excel 时把状态码、类型和开头几十个字记进日志，便于判断原因。
+AAII_PAGE = "https://www.aaii.com/sentimentsurvey/sent_results"
+# 2026-12-18 美东晚上起，同一地址返回的内容 pandas 认不出是 Excel（"Excel file format cannot be determined"）；
+# 12-20 再查，地址又能下载到 Excel，但文件停在 2026-09-10（Last-Modified 同一天），不再更新。
+# 所以历史仍从 Excel 取，最近约 20 周从 AAII 结果网页的表格补上（网页没有年份，按顺序推算）。
+# 网页上的日期是调查截止的周三，Excel 用的是公布的周四：同一周的数值相同（12-16 网页 = 12-17 Excel，看空 40.2%），
+# 所以网页日期加 1 天对齐 Excel，指标的数据日期口径不变。
 AAII_HEADERS = {**UA, "Accept": "application/vnd.ms-excel,application/octet-stream,*/*;q=0.8",
                 "Referer": "https://www.aaii.com/sentimentsurvey", "Accept-Language": "en-US,en;q=0.9"}
+AAII_PAGE_HEADERS = {**UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
+AAII_PAGE_SHIFT = pd.Timedelta(days=1)
 
 
 def _excel_engine(r: requests.Response) -> str:
@@ -54,30 +60,106 @@ def _read_misses(path: Path) -> set[str]:
 
 
 # ---------------------------------------------------------------- AAII
+def _aaii_clean(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.dropna()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    total = df.sum(axis=1)
+    return df[(total > 98) & (total < 102)]
+
+
+def _aaii_excel() -> pd.DataFrame:
+    r = _get(AAII_URL, timeout=90, headers=AAII_HEADERS)
+    raw = pd.read_excel(io.BytesIO(r.content), sheet_name="SENTIMENT", header=None, engine=_excel_engine(r))
+    head = raw.iloc[:8].astype(str)
+    if not (head[1].str.contains("Bullish").any() and head[3].str.contains("Bearish").any()):
+        raise ValueError("表头不是预期的 Bullish / Neutral / Bearish 结构")
+    dates = pd.to_datetime(raw[0], errors="coerce")
+    body = raw[dates.notna()].copy()
+    body.index = dates[dates.notna()]
+    return _aaii_clean(pd.DataFrame({
+        "bull": pd.to_numeric(body[1], errors="coerce") * 100,
+        "neutral": pd.to_numeric(body[2], errors="coerce") * 100,
+        "bear": pd.to_numeric(body[3], errors="coerce") * 100,
+    }))
+
+
+_AAII_ROW = re.compile(
+    r"<tr[^>]*>\s*<td[^>]*>\s*([A-Z][a-z]{2,8})\.?\s+(\d{1,2})\s*</td>"
+    r"\s*<td[^>]*>\s*([\d.]+)\s*%\s*</td>\s*<td[^>]*>\s*([\d.]+)\s*%\s*</td>\s*<td[^>]*>\s*([\d.]+)\s*%\s*</td>",
+    re.S)
+
+
+def parse_aaii_page(html: str, today: dt.date) -> pd.DataFrame:
+    """解析结果网页的"Reported Date / Bullish / Neutral / Bearish"表（新的在上），返回对齐到 Excel 日期（周四）的数据。
+
+    网页只写月和日：第一行取不晚于今天的最近一个该月日，往下每行必须正好早 7 天，否则视为格式变了、整张表不用。
+    """
+    rows = _AAII_ROW.findall(html)
+    if not rows:
+        raise ValueError("网页里没找到 Reported Date / Bullish / Neutral / Bearish 表")
+    out, prev = [], None
+    for mon, day, bull, neu, bear in rows:
+        month = dt.datetime.strptime(mon[:3], "%b").month
+        if prev is None:
+            year = today.year
+            d = dt.date(year, month, int(day))
+            if d > today:
+                d = dt.date(year - 1, month, int(day))
+            if (today - d).days > 21:
+                raise ValueError(f"网页最新一行是 {d}，离今天 {today} 超过 3 周，可能不是最新的表")
+        else:
+            want = prev - dt.timedelta(days=7)
+            d = dt.date(want.year, month, int(day))
+            if d != want:
+                raise ValueError(f"网页日期不连续：{prev} 下一行是 {mon} {day}（应为 {want}）")
+        out.append((pd.Timestamp(d) + AAII_PAGE_SHIFT, float(bull), float(neu), float(bear)))
+        prev = d
+    df = pd.DataFrame(out, columns=["date", "bull", "neutral", "bear"]).set_index("date")
+    return _aaii_clean(df)
+
+
+def _aaii_page() -> pd.DataFrame:
+    r = _get(AAII_PAGE, timeout=60, headers=AAII_PAGE_HEADERS)
+    return parse_aaii_page(r.text, _today_et())
+
+
+def merge_aaii(hist: pd.DataFrame | None, page: pd.DataFrame | None) -> tuple[pd.DataFrame, str]:
+    """Excel 历史为主；网页上比 Excel 新的周补在后面。重叠的周比一下（网页四舍五入到 0.1%），差得多就在日志里写明。"""
+    parts = []
+    if hist is not None and len(hist):
+        parts.append(f"Excel 到 {hist.index[-1].date()}（{len(hist)} 周）")
+    if page is None or not len(page):
+        return hist, "；".join(parts)
+    if hist is None or not len(hist):
+        return page, f"只有网页 {len(page)} 周（{page.index[0].date()} 至 {page.index[-1].date()}）"
+    both = hist.index.intersection(page.index)
+    if len(both):
+        diff = (hist.loc[both] - page.loc[both]).abs().max().max()
+        parts.append(f"与网页重叠 {len(both)} 周，最大差 {diff:.2f} 个百分点" + ("（偏大，请核对）" if diff > 0.2 else ""))
+    newer = page[page.index > hist.index[-1]]
+    if len(newer):
+        parts.append(f"网页补 {len(newer)} 周到 {newer.index[-1].date()}")
+    return pd.concat([hist, newer]).sort_index(), "；".join(parts)
+
+
 def fetch_aaii(log: FetchLog) -> pd.DataFrame | None:
-    """AAII 每周情绪调查：返回以调查日期为索引的 bull、neutral、bear（单位：%）。"""
+    """AAII 每周情绪调查：返回以调查日期（公布的周四）为索引的 bull、neutral、bear（单位：%）。"""
+    hist = page = None
+    errors = []
     try:
-        r = _get(AAII_URL, timeout=90, headers=AAII_HEADERS)
-        raw = pd.read_excel(io.BytesIO(r.content), sheet_name="SENTIMENT", header=None, engine=_excel_engine(r))
-        head = raw.iloc[:8].astype(str)
-        if not (head[1].str.contains("Bullish").any() and head[3].str.contains("Bearish").any()):
-            raise ValueError("表头不是预期的 Bullish / Neutral / Bearish 结构")
-        dates = pd.to_datetime(raw[0], errors="coerce")
-        body = raw[dates.notna()].copy()
-        body.index = dates[dates.notna()]
-        df = pd.DataFrame({
-            "bull": pd.to_numeric(body[1], errors="coerce") * 100,
-            "neutral": pd.to_numeric(body[2], errors="coerce") * 100,
-            "bear": pd.to_numeric(body[3], errors="coerce") * 100,
-        }).dropna()
-        df = df[~df.index.duplicated(keep="last")].sort_index()
-        total = df.sum(axis=1)
-        df = df[(total > 98) & (total < 102)]
-        log.add("AAII 情绪调查", True, f"{len(df)} 周", str(df.index[-1].date()))
-        return df
+        hist = _aaii_excel()
     except Exception as e:  # noqa: BLE001
-        log.add("AAII 情绪调查", False, repr(e))
+        errors.append(f"Excel：{e!r}")
+    try:
+        page = _aaii_page()
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"网页：{e!r}")
+    df, detail = merge_aaii(hist, page)
+    if df is None or not len(df):
+        log.add("AAII 情绪调查", False, "；".join(errors))
         return None
+    log.add("AAII 情绪调查", True, "；".join([detail] + errors), str(df.index[-1].date()))
+    return df
 
 
 # ---------------------------------------------------------------- Shiller CAPE
