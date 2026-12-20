@@ -3,55 +3,55 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-14"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "FRED SOFR",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-17"
  },
  {
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-16"
+  "last_date": "2026-12-21"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -63,7 +63,7 @@
   "source": "FRED STLFSI4",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-04"
+  "last_date": "2026-12-11"
  },
  {
   "source": "FRED NFCI",
@@ -75,19 +75,19 @@
   "source": "FRED WALCL",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-16"
  },
  {
   "source": "FRED WTREGEN",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-09"
+  "last_date": "2026-12-16"
  },
  {
   "source": "FRED ICSA",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-05"
+  "last_date": "2026-12-12"
  },
  {
   "source": "FRED SAHMREALTIME",
@@ -99,31 +99,31 @@
   "source": "Cboe VIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-17"
  },
  {
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-17"
  },
  {
   "source": "Yahoo 指数与 ETF",
   "ok": true,
   "detail": "21/21 成功",
-  "last_date": "2026-12-16"
+  "last_date": "2026-12-18"
  },
  {
   "source": "标普 500 成分股名单",
@@ -135,25 +135,19 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
-  "last_date": "2026-12-16"
- },
- {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-15 之后的 524 根未收盘日线",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "AAII 情绪调查",
   "ok": true,
-  "detail": "2053 周",
-  "last_date": "2026-12-10"
+  "detail": "2054 周",
+  "last_date": "2026-12-17"
  },
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 182 天，本次新增 0，错误 0",
-  "last_date": "2026-12-15"
+  "detail": "缓存 184 天，本次新增 0，错误 0",
+  "last_date": "2026-12-17"
  },
  {
   "source": "Shiller CAPE",
@@ -164,8 +158,8 @@
  {
   "source": "FactSet Earnings Insight",
   "ok": true,
-  "detail": "缓存 33 期，本次新增 0；最新远期市盈率 16.6（对应收盘 7046.57）",
-  "last_date": "2026-12-11"
+  "detail": "缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）",
+  "last_date": "2026-12-18"
  },
  {
   "source": "FINRA 融资余额（人工录入）",
@@ -177,18 +171,18 @@
   "source": "道富 ETF 净值与份额",
   "ok": true,
   "detail": "17/17 只",
-  "last_date": "2026-12-15"
+  "last_date": "2026-12-18"
  },
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.762",
-  "last_date": "2026-12-15"
+  "detail": "161.496",
+  "last_date": "2026-12-18"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
   "ok": true,
-  "detail": "净多头占未平仓 43.12%",
-  "last_date": "2026-12-08"
+  "detail": "净多头占未平仓 33.64%",
+  "last_date": "2026-12-16"
  }
 ]

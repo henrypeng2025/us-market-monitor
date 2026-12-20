@@ -122,19 +122,27 @@ def cftc_frame(rows: list[dict]) -> tuple[pd.DataFrame, dict]:
 
 
 def cftc_summary(rows: list[dict]) -> dict:
+    """4 周变化和 3 年分位都按日期取窗口，不按报告份数：CFTC 从 2026-12-16 起每周发两次（持仓日期周日、周二），
+    按份数数会把"4 周"变成 2 周、"3 年"变成 1 年半。3 年分位用每周最后一份，免得改版后的半周数据权重翻倍。"""
     df, fields = cftc_frame(rows)
-    pct = (df["long"] - df["short"]) / df["oi"] * 100
+    pct = pd.Series(((df["long"] - df["short"]) / df["oi"] * 100).values, index=df["date"])
     last = df.iloc[-1]
-    window = pct.tail(156)                       # 约 3 年
-    rank = float((window <= pct.iloc[-1]).mean() * 100)
+    last_d = pct.index[-1]
+    earlier = pct[pct.index <= last_d - pd.Timedelta(days=28)]
+    chg = round(float(pct.iloc[-1] - earlier.iloc[-1]), 2) if len(earlier) else None
+    window = pct[pct.index > last_d - pd.Timedelta(days=3 * 365)]
+    weekly = window.groupby(window.index.to_period("W-SAT")).last()   # 每周最后一份
+    rank = float((weekly <= pct.iloc[-1]).mean() * 100)
+    span_days = (window.index[-1] - window.index[0]).days
     return {
         "data_date": str(last["date"].date()),
         "net_long_pct_oi": round(float(pct.iloc[-1]), 2),
         "net_long_contracts": int(last["long"] - last["short"]),
         "open_interest": int(last["oi"]),
-        "chg_4w_pct_points": round(float(pct.iloc[-1] - pct.iloc[-5]), 2) if len(pct) >= 5 else None,
-        "pct_rank_3y": round(rank, 1) if len(window) >= 52 else None,
-        "weeks_in_window": int(len(window)),
+        "chg_4w_pct_points": chg,
+        "chg_4w_from": str(earlier.index[-1].date()) if len(earlier) else None,
+        "pct_rank_3y": round(rank, 1) if span_days >= 364 else None,
+        "weeks_in_window": int(len(weekly)),
         "contract": CFTC_NAME,
         "source": "CFTC TFF（仅期货）",
         "fields": fields,

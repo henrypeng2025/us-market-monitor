@@ -45,8 +45,28 @@ def test_cftc_summary_math_and_order():
     assert out["net_long_contracts"] == last_long - 200_000
     assert out["net_long_pct_oi"] == round((last_long - 200_000) / 2_000_000 * 100, 2)
     assert out["chg_4w_pct_points"] == round(4 * 1000 / 2_000_000 * 100, 2)
-    assert out["pct_rank_3y"] == 100.0 and out["weeks_in_window"] == 156     # 单调上升，最新一周最高
+    assert out["pct_rank_3y"] == 100.0 and out["weeks_in_window"] == 157     # 单调上升，最新一周最高；3 年按日期取
     assert out["fields"]["long"] == "asset_mgr_positions_long"               # 没有误取 _pct / change / spread
+
+
+def test_cftc_twice_weekly_windows_by_date():
+    """2026-12-16 起 CFTC 每周两份：4 周变化取 28 天前那份，3 年分位按周取最后一份，不因份数翻倍而失真。"""
+    rows = []
+    d0 = pd.Timestamp("2023-12-05")
+    dates = [d0 + pd.Timedelta(weeks=i) for i in range(150)]          # 先每周一份（周二）
+    last = dates[-1]
+    for k in range(1, 9):                                              # 再每周两份（周日、周二）
+        dates += [last + pd.Timedelta(weeks=k) - pd.Timedelta(days=2), last + pd.Timedelta(weeks=k)]
+    for i, d in enumerate(dates):
+        rows.append({"report_date_as_yyyy_mm_dd": d.strftime("%Y-%m-%d"), "asset_mgr_positions_long": str(1000 + i),
+                     "asset_mgr_positions_short": "0", "open_interest_all": "10000"})
+    out = observe.cftc_summary(rows)
+    n = len(dates) - 1
+    four_weeks_ago = max(i for i, d in enumerate(dates) if d <= dates[-1] - pd.Timedelta(days=28))
+    assert out["chg_4w_from"] == str(dates[four_weeks_ago].date())
+    assert out["chg_4w_pct_points"] == round((n - four_weeks_ago) / 10000 * 100, 2)
+    assert (n - four_weeks_ago) == 8                                    # 按份数数是 4 份、只有 2 周
+    assert out["weeks_in_window"] <= 157                                # 每周只算一份
 
 
 def test_cftc_field_variants():

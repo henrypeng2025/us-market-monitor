@@ -25,7 +25,8 @@ import pandas as pd
 
 from . import calendar_us, external, judge, observe, position, recent, sources, state as mstate
 from .indicators import Data, compute
-from .rules import DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MIN_COVERAGE, READINGS, RULES_VERSION, TOP_WEIGHTS
+from .rules import (DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE, READINGS, RULES_VERSION,
+                    TOP_WEIGHTS)
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -193,6 +194,8 @@ def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict
     for e in log.entries:
         if e["ok"] and e["source"].startswith(FILL_SOURCE):
             warnings.append(f"{e['source'].split('：')[-1]}：Yahoo 这次给的日线偏旧，{e['detail']}")
+        if e["ok"] and e["source"] == CARRY_SOURCE:
+            warnings.append(f"{CARRY_SOURCE}：{e['detail']}")
         if e["ok"]:
             continue
         (issues if e["source"].startswith(CORE_PREFIXES) else warnings).append(f"数据源失败：{e['source']}（{e['detail'][:80]}）")
@@ -240,6 +243,68 @@ def _name_list(table: dict, keys: list[str], with_dates: dict | None = None, lim
         if nm not in names:              # 同名指标在不同读数里各有一个（例如 50 日线上方占比），只写一次
             names.append(nm)
     return "、".join(names[:limit]) + ("等" if len(names) > limit else "")
+
+
+CARRY_SOURCE = "沿用上一次取到的值"
+# 可以沿用的只限非核心数据源（不在 CORE_PREFIXES 里、取不到也不算不完整的那些）。核心数据（Yahoo 日线、成分股、
+# FRED、Cboe VIX/SKEW）这次没取到时仍按 keep_previous_if_worse 保留上一次的完整结果，不拿旧值拼进不完整的新结果。
+CARRY_SOURCES = ("AAII", "FINRA", "FactSet", "Shiller", "Cboe 每日期权统计", "道富")
+# 跨数据日也可以沿用的指标：周度数据，上一次取到的那期调查在新的数据日仍是最新一期（数据日期照旧，过期照样作废）
+CARRY_ACROSS_DAYS = {"s_aaii_spread": "weekly", "b_aaii_bear": "weekly"}
+
+
+def carry_over_previous(asof: pd.Timestamp, ind: dict, extra: dict, log: sources.FetchLog) -> list[str]:
+    """这次没算出来、但 latest.json 里上一次有分数的指标，在两种情况下沿用上一次的值：
+
+    1. 同一数据日：只限 CARRY_SOURCES 里的非核心数据源（例如这次 AAII 没取到），上一次的值就是这一天能用的数据；
+    2. 换了数据日：只限 CARRY_ACROSS_DAYS 里的周度指标，且那期数据离新的数据日不超过 MAX_AGE_DAYS。
+
+    沿用时数据日期保持上一次的原样，不冒充新数据，过期规则照常生效；来源注明"沿用上一次取到的值"，
+    并在采集日志里记一条提示。起因：2026-12-18 美东晚上的几次重跑已经拿到当天的 VIX，只因 AAII 没取到、
+    少了 2 个指标，被"少了指标就保留上一次"挡掉，最后留下的是 VIX 停在前一天、标着不完整的那次结果。
+    """
+    import os as _os
+    path = DATA / "latest.json"
+    if _os.environ.get("NO_CARRY") == "1" or not path.exists():
+        return []
+    try:
+        prev = json.loads(path.read_text())
+    except ValueError:
+        return []
+    if prev.get("rules_version") != RULES_VERSION:
+        return []
+    same_day = str(prev.get("asof") or "") == str(asof.date())
+    carried = []
+    for iid, p in (prev.get("indicators") or {}).items():
+        if p.get("score") is None or (ind.get(iid) or {}).get("value") is not None or "fixed_score" in (ind.get(iid) or {}):
+            continue
+        d = str(p.get("data_date") or "")
+        if not d:
+            continue
+        if not str(p.get("source") or "").startswith(CARRY_SOURCES):
+            continue
+        if not same_day:
+            freq = CARRY_ACROSS_DAYS.get(iid)
+            if freq is None or str(prev.get("asof") or "") > str(asof.date()):
+                continue
+            if (asof - pd.Timestamp(d)).days > MAX_AGE_DAYS[freq]:
+                continue
+        src = str(p.get("source") or "")
+        e = {"value": p.get("value"), "data_date": d,
+             "source": src if CARRY_SOURCE in src else f"{src}（{CARRY_SOURCE}）"}
+        if p.get("fixed_score") is not None:
+            e["fixed_score"] = p["fixed_score"]
+        ind[iid] = e
+        carried.append(iid)
+    if carried:
+        if any(i.startswith(("s_aaii", "b_aaii")) for i in carried) and "aaii" not in extra:
+            pa = (prev.get("extra") or {}).get("aaii")
+            if pa:
+                extra["aaii"] = pa
+        names = _name_list(prev.get("indicators") or {}, carried, limit=8)
+        log.add(CARRY_SOURCE, True, f"{len(carried)} 个指标（{names}）这次没算出来，沿用上一次的值，数据日期不变",
+                str(asof.date()))
+    return carried
 
 
 def keep_previous_if_worse(started, log, asof, ind) -> bool:
@@ -327,6 +392,8 @@ def main() -> int:
     rows, daily = [], {}
     for asof in dates:
         ind, extra = compute(data, asof)
+        if asof == dates[-1]:
+            carry_over_previous(asof, ind, extra, log)
         readings = {k: compute_reading(k, ind) for k in READINGS}
         top, top_cov = top_risk_of(readings)
         trg = hard_triggers(extra)
