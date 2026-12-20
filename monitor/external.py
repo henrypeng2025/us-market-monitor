@@ -23,6 +23,22 @@ CACHE = Path(__file__).resolve().parent.parent / "data" / "cache"
 ET = ZoneInfo("America/New_York")
 
 AAII_URL = "https://www.aaii.com/files/surveys/sentiment.xls"
+# 2026-12-18 美东晚上起，同一地址返回的内容 pandas 认不出是 Excel（"Excel file format cannot be determined"）。
+# 加上浏览器常带的请求头，并按文件开头的字节判断格式；不是 Excel 时把状态码、类型和开头几十个字记进日志，便于判断原因。
+AAII_HEADERS = {**UA, "Accept": "application/vnd.ms-excel,application/octet-stream,*/*;q=0.8",
+                "Referer": "https://www.aaii.com/sentimentsurvey", "Accept-Language": "en-US,en;q=0.9"}
+
+
+def _excel_engine(r: requests.Response) -> str:
+    """按文件开头判断：OLE2（老 .xls）用 xlrd，ZIP（.xlsx）用 openpyxl；其他内容（多半是网页）直接报出来。"""
+    head = r.content[:8]
+    if head.startswith(b"\xd0\xcf\x11\xe0"):
+        return "xlrd"
+    if head.startswith(b"PK"):
+        return "openpyxl"
+    snippet = re.sub(r"\s+", " ", r.content[:120].decode("utf-8", "replace")).strip()
+    raise ValueError(f"返回的不是 Excel 文件：HTTP {r.status_code}，{r.headers.get('Content-Type', '?')}，"
+                     f"{len(r.content)} 字节，开头：{snippet[:80]!r}")
 SHILLER_PAGE = "https://shillerdata.com/"
 CBOE_OPT_URL = "https://cdn.cboe.com/data/us/options/market_statistics/daily/{d}_daily_options"
 FACTSET_URL = ("https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/"
@@ -41,8 +57,8 @@ def _read_misses(path: Path) -> set[str]:
 def fetch_aaii(log: FetchLog) -> pd.DataFrame | None:
     """AAII 每周情绪调查：返回以调查日期为索引的 bull、neutral、bear（单位：%）。"""
     try:
-        r = _get(AAII_URL, timeout=90)
-        raw = pd.read_excel(io.BytesIO(r.content), sheet_name="SENTIMENT", header=None)
+        r = _get(AAII_URL, timeout=90, headers=AAII_HEADERS)
+        raw = pd.read_excel(io.BytesIO(r.content), sheet_name="SENTIMENT", header=None, engine=_excel_engine(r))
         head = raw.iloc[:8].astype(str)
         if not (head[1].str.contains("Bullish").any() and head[3].str.contains("Bearish").any()):
             raise ValueError("表头不是预期的 Bullish / Neutral / Bearish 结构")
