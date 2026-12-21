@@ -1,13 +1,13 @@
 [fetch] FRED BAMLH0A0HYM2: OK 2026-12-18 api
 [fetch] FRED BAMLC0A0CM: OK 2026-12-18 api
-[fetch] FRED BAA10Y: OK 2026-12-17 api
-[fetch] FRED DFII10: OK 2026-12-17 api
-[fetch] FRED DGS2: OK 2026-12-17 api
-[fetch] FRED T10Y3M: OK 2026-12-18 api
+[fetch] FRED BAA10Y: OK 2026-12-18 api
+[fetch] FRED DFII10: OK 2026-12-18 api
+[fetch] FRED DGS2: OK 2026-12-18 api
+[fetch] FRED T10Y3M: OK 2026-12-21 api
 [fetch] FRED SOFR: OK 2026-12-18 api
-[fetch] FRED IORB: OK 2026-12-21 api
-[fetch] FRED RRPONTSYD: OK 2026-12-18 api
-[fetch] FRED DTWEXBGS: OK 2026-12-11 api
+[fetch] FRED IORB: OK 2026-12-22 api
+[fetch] FRED RRPONTSYD: OK 2026-12-21 api
+[fetch] FRED DTWEXBGS: OK 2026-12-18 api
 [fetch] FRED STLFSI4: OK 2026-12-11 api
 [fetch] FRED NFCI: OK 2026-12-11 api
 [fetch] FRED WALCL: OK 2026-12-16 api
@@ -18,10 +18,13 @@
 [fetch] Cboe VIX3M: OK 2026-12-18 
 [fetch] Cboe VVIX: OK 2026-12-18 
 [fetch] Cboe SKEW: OK 2026-12-18 
+
+1 Failed download:
+['XLF']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF 批量缺 1 个 ['XLF']，逐个重试
 [fetch] Yahoo 指数与 ETF: OK 2026-12-21 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-21 503/503 成功
-[fetch] 未收盘日线: OK 2026-12-20 美东 16:30 前运行，已剔除 2026-12-20 之后的 524 根未收盘日线
 /home/runner/work/us-market-monitor/us-market-monitor/monitor/external.py:76: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   dates = pd.to_datetime(raw[0], errors="coerce")
 [fetch] AAII 情绪调查: OK 2026-12-17 Excel 到 2026-09-10（2040 周）；与网页重叠 8 周，最大差 0.05 个百分点；网页补 14 周到 2026-12-17
@@ -29,7 +32,7 @@
 [fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
 [fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
-[fetch] 道富 ETF 净值与份额: OK 2026-12-18 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-18 161.496
+[fetch] 道富 ETF 净值与份额: OK 2026-12-21 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-21 161.578
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-16 净多头占未平仓 33.64%
-[done] asof 2026-12-18；采集 32/32 成功；完整；规则等级 L2；市场状态 趋势转换；短期 49.9 中期 43.3 系统 24.6
+[done] asof 2026-12-21；采集 31/31 成功；不完整：VIX 只更新到 2026-12-18，不是 2026-12-21；VIX3M 只更新到 2026-12-18，不是 2026-12-21；Cboe 认沽/认购比只更新到 2026-12-18，不是 2026-12-21；规则等级 L2；市场状态 趋势转换；短期 55.0 中期 44.5 系统 24.4
