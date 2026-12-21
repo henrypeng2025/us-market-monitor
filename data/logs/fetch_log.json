@@ -105,13 +105,13 @@
   "source": "Cboe VIX3M",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-18"
+  "last_date": "2026-12-21"
  },
  {
   "source": "Cboe VVIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-18"
+  "last_date": "2026-12-21"
  },
  {
   "source": "Cboe SKEW",
@@ -176,7 +176,7 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.578",
+  "detail": "161.677",
   "last_date": "2026-12-21"
  },
  {
