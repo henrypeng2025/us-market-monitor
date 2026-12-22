@@ -122,8 +122,8 @@
  {
   "source": "Yahoo 指数与 ETF",
   "ok": true,
-  "detail": "21/21 成功",
-  "last_date": "2026-12-21"
+  "detail": "21/21 成功；18 个最后一根早于 2026-12-21：['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']",
+  "last_date": "2026-12-18"
  },
  {
   "source": "标普 500 成分股名单",
@@ -134,7 +134,19 @@
  {
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
-  "detail": "503/503 成功",
+  "detail": "503/503 成功；503 个最后一根早于 2026-12-21：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']",
+  "last_date": "2026-12-18"
+ },
+ {
+  "source": "沿用之前取到的日线：指数与 ETF",
+  "ok": true,
+  "detail": "18 个停在 2026-12-18，用之前取到的补到 2026-12-21（HYG、IEF、IWM、KRE、QQQ等）",
+  "last_date": "2026-12-21"
+ },
+ {
+  "source": "沿用之前取到的日线：标普 500 成分股",
+  "ok": true,
+  "detail": "503 个停在 2026-12-18，用之前取到的补到 2026-12-21（A、AAPL、ABBV、ABNB、ABT等）",
   "last_date": "2026-12-21"
  },
  {
