@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-21T23:13:12Z",
+ "generated_utc": "2026-12-22T00:59:11Z",
  "asof": "2026-12-21",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-21T23:12:06Z",
-  "finished_utc": "2026-12-21T23:13:12Z",
-  "started_et": "2026-12-21 18:12",
+  "started_utc": "2026-12-22T00:58:14Z",
+  "finished_utc": "2026-12-22T00:59:11Z",
+  "started_et": "2026-12-21 19:58",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-18，不是 2026-12-21",
@@ -875,12 +875,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 161.677,
+   "usd_jpy": 161.691,
    "data_date": "2026-12-21",
    "usdjpy_chg_5d_pct": 0.17,
-   "usdjpy_chg_21d_pct": 1.23,
+   "usdjpy_chg_21d_pct": 1.24,
    "yen_chg_5d_pct": -0.17,
-   "yen_chg_21d_pct": -1.22,
+   "yen_chg_21d_pct": -1.23,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -2851,7 +2851,7 @@
    "spx_o2c_pct": 0.485,
    "sigma_session_pct": 1.374,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-21T23:12:06Z"
+   "run_utc": "2026-12-22T00:58:14Z"
   },
   {
    "date": "2026-12-02",
@@ -2888,7 +2888,7 @@
    "spx_o2c_pct": 0.143,
    "sigma_session_pct": 1.2,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-21T23:12:06Z"
+   "run_utc": "2026-12-22T00:58:14Z"
   },
   {
    "date": "2026-12-03",
@@ -3369,7 +3369,7 @@
    "spx_o2c_pct": 0.053,
    "sigma_session_pct": 1.094,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-21T23:12:06Z"
+   "run_utc": "2026-12-22T00:58:14Z"
   }
  ],
  "fetch_log": [
@@ -3550,7 +3550,7 @@
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "161.677",
+   "detail": "161.691",
    "last_date": "2026-12-21"
   },
   {
