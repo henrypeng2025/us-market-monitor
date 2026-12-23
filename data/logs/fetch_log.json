@@ -3,37 +3,37 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "FRED BAA10Y",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "FRED DFII10",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "FRED DGS2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "FRED T10Y3M",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-22"
+  "last_date": "2026-12-23"
  },
  {
   "source": "FRED SOFR",
@@ -45,13 +45,13 @@
   "source": "FRED IORB",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-23"
+  "last_date": "2026-12-28"
  },
  {
   "source": "FRED RRPONTSYD",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-22"
+  "last_date": "2026-12-23"
  },
  {
   "source": "FRED DTWEXBGS",
@@ -63,7 +63,7 @@
   "source": "FRED STLFSI4",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-11"
+  "last_date": "2026-12-18"
  },
  {
   "source": "FRED NFCI",
@@ -122,7 +122,7 @@
  {
   "source": "Yahoo 指数与 ETF",
   "ok": true,
-  "detail": "21/21 成功；21 个最后一根早于 2026-12-22：['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']",
+  "detail": "21/21 成功",
   "last_date": "2026-12-23"
  },
  {
@@ -134,26 +134,8 @@
  {
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
-  "detail": "503/503 成功；502 个最后一根早于 2026-12-22：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']",
+  "detail": "503/503 成功",
   "last_date": "2026-12-23"
- },
- {
-  "source": "未收盘日线",
-  "ok": true,
-  "detail": "美东 16:30 前运行，已剔除 2026-12-22 之后的 524 根未收盘日线",
-  "last_date": "2026-12-22"
- },
- {
-  "source": "沿用之前取到的日线：指数与 ETF",
-  "ok": true,
-  "detail": "21 个停在 2026-12-21，用之前取到的补到 2026-12-22（HYG、IEF、IWM、KRE、QQQ等）",
-  "last_date": "2026-12-22"
- },
- {
-  "source": "沿用之前取到的日线：标普 500 成分股",
-  "ok": true,
-  "detail": "500 个停在 2026-12-21，用之前取到的补到 2026-12-22（A、AAPL、ABBV、ABNB、ABT等）",
-  "last_date": "2026-12-22"
  },
  {
   "source": "AAII 情绪调查",
@@ -194,13 +176,13 @@
  {
   "source": "观察 美元兑日元（Yahoo JPY=X）",
   "ok": true,
-  "detail": "161.692",
-  "last_date": "2026-12-22"
+  "detail": "161.749",
+  "last_date": "2026-12-23"
  },
  {
   "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
   "ok": true,
-  "detail": "净多头占未平仓 33.64%",
-  "last_date": "2026-12-16"
+  "detail": "净多头占未平仓 48.02%",
+  "last_date": "2026-12-21"
  }
 ]
