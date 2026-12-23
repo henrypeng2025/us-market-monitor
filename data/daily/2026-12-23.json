@@ -1,17 +1,16 @@
 {
  "rules_version": "v0.4",
- "generated_utc": "2026-12-23T22:26:03Z",
+ "generated_utc": "2026-12-23T23:16:16Z",
  "asof": "2026-12-23",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-23T22:25:07Z",
-  "finished_utc": "2026-12-23T22:26:03Z",
-  "started_et": "2026-12-23 17:25",
+  "started_utc": "2026-12-23T23:14:50Z",
+  "finished_utc": "2026-12-23T23:16:16Z",
+  "started_et": "2026-12-23 18:14",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-22，不是 2026-12-23",
-   "VIX3M 只更新到 2026-12-22，不是 2026-12-23",
    "Cboe 认沽/认购比只更新到 2026-12-22，不是 2026-12-23"
   ],
   "warnings": []
@@ -544,7 +543,7 @@
    "change_pct": -0.118,
    "open_to_close_pct": 1.369,
    "close_location": 0.968,
-   "volume_vs_prev": 0.134,
+   "volume_vs_prev": 0.136,
    "sma20": 26833.52,
    "sma50": 27753.75,
    "sma200": 28270.63,
@@ -570,7 +569,7 @@
   "vix_close": 17.35,
   "vix_date": "2026-12-22",
   "sigma_pct": 1.091,
-  "vix3m_date": "2026-12-22",
+  "vix3m_date": "2026-12-23",
   "sigma_session_pct": 1.091,
   "sigma_session_vix_date": "2026-12-22",
   "vix_term_ratio": 0.8619,
@@ -876,12 +875,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 161.749,
+   "usd_jpy": 161.821,
    "data_date": "2026-12-23",
-   "usdjpy_chg_5d_pct": -0.03,
-   "usdjpy_chg_21d_pct": 1.72,
-   "yen_chg_5d_pct": 0.03,
-   "yen_chg_21d_pct": -1.69,
+   "usdjpy_chg_5d_pct": 0.02,
+   "usdjpy_chg_21d_pct": 1.77,
+   "yen_chg_5d_pct": -0.02,
+   "yen_chg_21d_pct": -1.74,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -3370,7 +3369,7 @@
    "spx_o2c_pct": 0.841,
    "sigma_session_pct": 1.091,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-23T22:25:07Z"
+   "run_utc": "2026-12-23T23:14:50Z"
   }
  ],
  "fetch_log": [
@@ -3480,13 +3479,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-22"
+   "last_date": "2026-12-23"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-22"
+   "last_date": "2026-12-23"
   },
   {
    "source": "Cboe SKEW",
@@ -3551,7 +3550,7 @@
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "161.749",
+   "detail": "161.821",
    "last_date": "2026-12-23"
   },
   {
