@@ -99,7 +99,7 @@
   "source": "Cboe VIX",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "Cboe VIX3M",
@@ -117,7 +117,7 @@
   "source": "Cboe SKEW",
   "ok": true,
   "detail": "",
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-22"
  },
  {
   "source": "Yahoo 指数与 ETF",
@@ -134,7 +134,7 @@
  {
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
-  "detail": "503/503 成功；503 个最后一根早于 2026-12-22：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']",
+  "detail": "503/503 成功；502 个最后一根早于 2026-12-22：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']",
   "last_date": "2026-12-21"
  },
  {
@@ -146,7 +146,7 @@
  {
   "source": "沿用之前取到的日线：标普 500 成分股",
   "ok": true,
-  "detail": "503 个停在 2026-12-21，用之前取到的补到 2026-12-22（A、AAPL、ABBV、ABNB、ABT等）",
+  "detail": "502 个停在 2026-12-21，用之前取到的补到 2026-12-22（A、AAPL、ABBV、ABNB、ABT等）",
   "last_date": "2026-12-22"
  },
  {
@@ -158,8 +158,8 @@
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 186 天，本次新增 0，错误 0",
-  "last_date": "2026-12-21"
+  "detail": "缓存 187 天，本次新增 1，错误 0",
+  "last_date": "2026-12-22"
  },
  {
   "source": "Shiller CAPE",
