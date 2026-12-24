@@ -18,9 +18,12 @@
 [fetch] Cboe VIX3M: OK 2026-12-23 
 [fetch] Cboe VVIX: OK 2026-12-23 
 [fetch] Cboe SKEW: OK 2026-12-22 
-[fetch] Yahoo 指数与 ETF: OK 2026-12-23 21/21 成功
+[fetch] Yahoo 指数与 ETF 批量18 个最后一根早于 2026-12-23 ['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']，逐个重试
+[fetch] Yahoo 指数与 ETF: OK 2026-12-22 21/21 成功；18 个最后一根早于 2026-12-23：['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']
 [fetch] 标普 500 成分股名单: OK  503 只
-[fetch] Yahoo 标普 500 成分股: OK 2026-12-23 503/503 成功
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-22 503/503 成功；503 个最后一根早于 2026-12-23：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']
+[fetch] 沿用之前取到的日线：指数与 ETF: OK 2026-12-23 18 个停在 2026-12-22，用之前取到的补到 2026-12-23（HYG、IEF、IWM、KRE、QQQ等）
+[fetch] 沿用之前取到的日线：标普 500 成分股: OK 2026-12-23 503 个停在 2026-12-22，用之前取到的补到 2026-12-23（A、AAPL、ABBV、ABNB、ABT等）
 /home/runner/work/us-market-monitor/us-market-monitor/monitor/external.py:76: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   dates = pd.to_datetime(raw[0], errors="coerce")
 [fetch] AAII 情绪调查: OK 2026-12-17 Excel 到 2026-09-10（2040 周）；与网页重叠 7 周，最大差 0.05 个百分点；网页补 14 周到 2026-12-17
