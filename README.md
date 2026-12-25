@@ -11,7 +11,7 @@
 | 评分规则的数字（锚点、权重、阈值） | `monitor/rules.py`（程序执行的就是它） | 说明书"评分规则"标签页是给人看的说明，数字必须与之一致；`docs/design/评分规则_程序版.md` 由程序生成，用来逐项核对 |
 | 每天的读数、风险等级、市场状态、报告判定 | `data/latest.json`、`data/history/readings.csv`（管线计算） | 报告和说明书"评分日志"原样抄录，不另算 |
 | 每份报告写什么、怎么交付 | 四个定时任务各自的指令 | `docs/tasks/` 是指令的备份；说明书第 15 节只有分工和时间表 |
-| 仓位档位表（用户自己定的仓位纪律） | `monitor/rules.py` 的 `POSITION_TIERS`，由 `monitor/position.py` 查表 | 说明书"评分规则"页"仓位档位"一节；报告照 `brief` 的输出转述 |
+| 仓位档位表和上限表（用户自己定的仓位纪律） | `monitor/rules.py` 的 `POSITION_TIERS`、`POSITION`，由 `monitor/position.py` 查表 | 说明书"评分规则"页"仓位档位"一节；报告照 `brief` 的输出转述 |
 | 设计思路、指标含义、局限 | 说明书主标签页 | `docs/design/` 是备份 |
 
 改规则的顺序：改 `monitor/rules.py` 并升级 `RULES_VERSION` → `python tools/render_rules.py` → 改说明书"评分规则"标签页并写变更记录 → 跑测试 → 备份标签页。
@@ -43,7 +43,8 @@ monitor/
   scoring.py      计分、覆盖率、风险等级与硬触发
   state.py        市场状态（逐日推算）
   judge.py        报告判定（涨跌、倾向、盘中验证、错误复盘、标签）
-  position.py     仓位档位：按风险等级和市场状态查用户确认的档位表（不读持仓）
+  position.py     仓位档位：按市场状态 × 风险等级查用户确认的上限表（不读持仓）
+  r5.py           R5 下跌确认提示：从历史表逐日推算，只作提示，不改变档位
   observe.py      观察数据，只记录、不计分（latest.json 的 observations）：美元兑日元、CFTC 资管机构标普 500 期货净多头
   run.py          主程序
 tools/

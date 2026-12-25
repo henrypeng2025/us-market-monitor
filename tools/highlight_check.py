@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
+from monitor.judge import OLD_LABELS  # noqa: E402
 from monitor.position import tier_of  # noqa: E402
 from monitor.rules import POSITION_TIERS  # noqa: E402
 import r5_check  # noqa: E402
@@ -71,27 +72,8 @@ def load_daily(date: str) -> dict | None:
 
 
 def r5_by_day() -> dict[str, dict]:
-    """借用 r5_check 的算法，拿到每一天的 R5 状态（成立与否、当天是否解除及原因）。"""
-    captured: list = []
-    orig = r5_check.load_days
-
-    def grab(root=r5_check.ROOT):
-        days = orig(root)
-        captured.extend(days)
-        return days
-
-    r5_check.load_days = grab
-    try:
-        r5_check.compute()
-    finally:
-        r5_check.load_days = orig
-    out, prev_on = {}, False
-    for d in captured:
-        on = bool(d.get("on"))
-        out[d["date"]] = {"on": on, "new": on and not prev_on, "released": d.get("released"),
-                          "depth": d.get("depth"), "close": d.get("close")}
-        prev_on = on
-    return out
+    """每一天的 R5 状态（成立与否、当天是否解除及原因）。"""
+    return r5_check.by_day(ROOT)
 
 
 def cap_of(tier):
@@ -115,7 +97,7 @@ def day_events(prev: dict, cur: dict, r5: dict, dprev: dict | None, dcur: dict |
         ev.append(item("重大", f"仓位档位{'放宽' if loosen else '收紧'}：第 {t0} 档 → 第 {t1} 档",
                        f"美东 {d} 收盘后，风险等级 {lv1}、市场状态 {st1}（{p}：{lv0}、{st0}）",
                        f"总敞口上限 {cap_of(t0)}% → {cap_of(t1)}%",
-                       "按你确认的仓位档位表（取风险等级和市场状态里较严的一档）；系统不读持仓，加不加、减不减由你决定",
+                       "按你确认的仓位上限表（市场状态 × 风险等级）；系统不读持仓，加不加、减不减由你决定",
                        "等级和状态任何一个再变，档位跟着变", tag="解除" if loosen else None))
     # 2 市场状态
     if st0 and st1 and st0 != st1:
@@ -123,7 +105,7 @@ def day_events(prev: dict, cur: dict, r5: dict, dprev: dict | None, dcur: dict |
         ev.append(item("重大", f"市场状态变化：{st0} → {st1}",
                        f"美东 {d}" + (f"，原因：{why}" if why else ""),
                        f"市场状态 {st0} → {st1}",
-                       "状态决定仓位档位的一半（另一半是风险等级）",
+                       "仓位上限按市场状态和风险等级查表，状态变了上限可能跟着变",
                        "看报告\"市场状态\"一节里各状态进入条件还差多少",
                        tag="解除" if st1 in ("牛市",) else None))
     # 3 风险等级
@@ -189,6 +171,7 @@ def day_events(prev: dict, cur: dict, r5: dict, dprev: dict | None, dcur: dict |
     # 9 顶部标签
     lab0 = (((dprev or {}).get("top_risk") or {}).get("label"))
     lab1 = (((dcur or {}).get("top_risk") or {}).get("label"))
+    lab0, lab1 = OLD_LABELS.get(lab0, lab0), OLD_LABELS.get(lab1, lab1)      # 只是改名，不算变化
     if dprev and dcur and (lab0 or "无") != (lab1 or "无"):
         ev.append(item("关注", f"顶部标签变化：{lab0 or '无'} → {lab1 or '无'}", f"美东 {d}",
                        f"顶部标签 {lab0 or '无'} → {lab1 or '无'}", "顶部风险只作背景，不是择时信号",

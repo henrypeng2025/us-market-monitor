@@ -73,7 +73,7 @@ def _aaii_excel() -> pd.DataFrame:
     head = raw.iloc[:8].astype(str)
     if not (head[1].str.contains("Bullish").any() and head[3].str.contains("Bearish").any()):
         raise ValueError("表头不是预期的 Bullish / Neutral / Bearish 结构")
-    dates = pd.to_datetime(raw[0], errors="coerce")
+    dates = pd.to_datetime(raw[0], errors="coerce", format="mixed")     # 这一列混着表头文字和日期，逐格解析
     body = raw[dates.notna()].copy()
     body.index = dates[dates.notna()]
     return _aaii_clean(pd.DataFrame({

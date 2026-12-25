@@ -41,8 +41,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from monitor import judge, position  # noqa: E402
-from monitor.rules import (DOWNGRADE_DAYS, JUDGE, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE, POSITION_TIERS,  # noqa: E402
-                           READINGS, RULES_VERSION, TOP_WEIGHTS)
+from monitor.rules import (DOWNGRADE_DAYS, JUDGE, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE,  # noqa: E402
+                           READINGS, RULES_VERSION, SAME_SCORING, TOP_WEIGHTS)
 from monitor.scoring import compute_reading, level_of  # noqa: E402
 
 DATA = Path(os.environ.get("MONITOR_DATA_DIR") or ROOT / "data")     # 测试时可指到别的目录
@@ -157,6 +157,11 @@ def cmd_brief(a):
         if wk:
             p(wk)
 
+    r5 = L.get("r5")
+    if r5:
+        p("\n== R5 下跌确认提示（只作提示，不改变仓位档位）==")
+        p(r5.get("text") or f"无法判断：{r5.get('reason')}")
+
     fl = (L.get("extra") or {}).get("etf_flows")
     p("\n== ETF 资金流（道富 SPDR 系列，按每日份额 × 净值计算）==")
     if not fl:
@@ -215,10 +220,9 @@ def last_week_tier(asof: str) -> str | None:
     if not rows:
         return None
     r = rows[-1]
-    tier, _, _ = position.tier_of(r.get("level_rule") or None, r.get("market_state") or None)
+    tier, cap = position.tier_of(r.get("level_rule") or None, r.get("market_state") or None)
     if tier is None:
         return None
-    cap = next(x["exposure_cap"] for x in POSITION_TIERS if x["tier"] == tier)
     return f"上周最后一个交易日（{r['date']}，{r.get('level_rule')}、{r.get('market_state') or '状态缺失'}）：第 {tier} 档，上限 {cap}%"
 
 
@@ -297,7 +301,10 @@ def cmd_changes(a):
     P = json.loads((DATA / "daily" / f"{days[-1]}.json").read_text(encoding="utf-8"))
     print(f"比较 {asof}（规则 {L['rules_version']}）与 {P['asof']}（规则 {P.get('rules_version')}）")
     if L["rules_version"] != P.get("rules_version"):
-        print("注意：两天的规则版本不同，下面的变化里含规则改动的影响，报告里要写明")
+        if {L["rules_version"], P.get("rules_version")} <= set(SAME_SCORING):
+            print("两天的规则版本不同，但六个读数的算法没变，读数可以直接比较；变的是熊市的进出条件、仓位上限表和顶部标签的名字")
+        else:
+            print("注意：两天的规则版本不同，下面的变化里含规则改动的影响，报告里要写明")
     print("\n读数变化：")
     for k, r in L["readings"].items():
         o = (P.get("readings") or {}).get(k) or {}
