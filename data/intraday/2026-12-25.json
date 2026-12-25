@@ -1,0 +1,129 @@
+{
+ "kind": "intraday_snapshot",
+ "version": 1,
+ "generated_utc": "2026-12-25T16:16:02Z",
+ "generated_et": "2026-12-25 11:16",
+ "et_date": "2026-12-25",
+ "source": "Yahoo，经 GitHub Actions 取数",
+ "notes": [],
+ "opening_range": {
+  "ok": false,
+  "reason": "今天还没有分钟线（未开盘或非交易日）"
+ },
+ "quotes": {
+  "^GSPC": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "RSP": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "SPY": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "HYG": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "IWM": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "QQQ": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "^VIX": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "^VIX3M": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "^TNX": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "DX-Y.NYB": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLK": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLF": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLV": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLY": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLP": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLE": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLI": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLB": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLU": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLRE": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  },
+  "XLC": {
+   "ok": false,
+   "reason": "没有今天的日线"
+  }
+ },
+ "breadth": {
+  "n_list": 503,
+  "n_used": 0,
+  "advancers": 0,
+  "decliners": 0,
+  "unchanged": 0,
+  "up_volume_share": null,
+  "eq_weight_avg_pct": null,
+  "median_pct": null,
+  "missing_sample": [
+   "MMM",
+   "AOS",
+   "ABT",
+   "ABBV",
+   "ACN",
+   "ADBE",
+   "AMD",
+   "AFL",
+   "A",
+   "APD",
+   "ABNB",
+   "AKAM",
+   "ALB",
+   "ALGN",
+   "ALLE"
+  ],
+  "warning": "只取到 0/503 只成分股的今日数据，宽度读数可信度低"
+ },
+ "confirmations": [],
+ "sectors": []
+}
