@@ -546,8 +546,9 @@ def main() -> int:
     (DATA / "daily" / f"{asof.date()}.json").write_text(text)
     (DATA / "logs").mkdir(parents=True, exist_ok=True)
     (DATA / "logs" / "fetch_log.json").write_text(json.dumps(json_safe(log.entries), ensure_ascii=False, indent=1))
-    ok = sum(1 for e in log.entries if e["ok"])
-    print(f"[done] asof {asof.date()}；采集 {ok}/{len(log.entries)} 成功；{'完整' if not issues else '不完整：' + '；'.join(issues)}；"
+    fetched = [e for e in log.entries if e["source"] != CARRY_SOURCE and not e["source"].startswith(FILL_SOURCE)]
+    ok = sum(1 for e in fetched if e["ok"])
+    print(f"[done] asof {asof.date()}；采集 {ok}/{len(fetched)} 成功；{'完整' if not issues else '不完整：' + '；'.join(issues)}；"
           f"规则等级 {last['level_rule']}；市场状态 {market_state['state']}；"
           f"短期 {readings['short_trend']['score']} 中期 {readings['mid_trend']['score']} 系统 {readings['systemic']['score']}",
           flush=True)
