@@ -18,6 +18,11 @@
 [fetch] Cboe VIX3M: OK 2026-12-24 
 [fetch] Cboe VVIX: OK 2026-12-24 
 [fetch] Cboe SKEW: OK 2026-12-23 
+$XLE: possibly delisted; no price data found  (period=3y)
+
+1 Failed download:
+['XLE']: possibly delisted; no price data found  (period=3y)
+[fetch] Yahoo 指数与 ETF 批量缺 1 个 ['XLE']，逐个重试
 [fetch] Yahoo 指数与 ETF: OK 2026-12-24 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-24 503/503 成功
@@ -29,6 +34,6 @@
 [fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
 [fetch] 道富 ETF 净值与份额: OK 2026-12-24 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-24 161.939
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-24 161.809
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-21 净多头占未平仓 48.02%
 [done] asof 2026-12-24；采集 31/31 成功；不完整：VIX 只更新到 2026-12-23，不是 2026-12-24；Cboe 认沽/认购比只更新到 2026-12-23，不是 2026-12-24；规则等级 L2；市场状态 趋势转换；短期 70.3 中期 49.3 系统 22.1
