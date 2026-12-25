@@ -1,8 +1,8 @@
 {
  "kind": "intraday_snapshot",
  "version": 1,
- "generated_utc": "2026-12-25T16:30:01Z",
- "generated_et": "2026-12-25 11:30",
+ "generated_utc": "2026-12-25T16:40:01Z",
+ "generated_et": "2026-12-25 11:40",
  "et_date": "2026-12-25",
  "source": "Yahoo，经 GitHub Actions 取数",
  "notes": [],
