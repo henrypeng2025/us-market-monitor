@@ -127,9 +127,13 @@ def review_day(tend: str, o2c_pct: float | None, sigma: float | None, next2_pct:
     return {"result": res, "move": v, "text": fmt_move(o2c_pct, sigma), "note": note}
 
 
+TOP_LABEL_TRIGGER = "触发信号偏高"      # v0.4 及以前叫"顶部预警"；它只说明触发信号偏高，不能预告顶部，v0.5 改名
+OLD_LABELS = {"顶部预警": TOP_LABEL_TRIGGER}
+
+
 def top_label(fragility: float | None, trigger: float | None) -> str:
     if trigger is not None and trigger >= JUDGE["top_warning_trigger"]:
-        return "顶部预警"
+        return TOP_LABEL_TRIGGER
     if fragility is not None and fragility >= JUDGE["top_fragile"]:
         return "高脆弱、未触发"
     return ""

@@ -10,6 +10,7 @@
 readings.csv 的 live 列：1 表示这一行由定时运行在当时写下（之后日期往前走了就不再改动）；
 0 表示事后回填，用的是当前已修订的数据。某个交易日的实时记录以"日期往前走之前的最后一次运行"为准，
 通常是下一个交易日上午那次——那时该日的信用利差和 SOFR 才公布。
+r5_on 列（v0.5 起）：当天收盘后 R5 下跌确认提示是否成立（1/0）；之前已写定的行没有这个值，留空。
 """
 from __future__ import annotations
 
@@ -23,10 +24,10 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from . import calendar_us, external, judge, observe, position, recent, sources, state as mstate
+from . import calendar_us, external, judge, observe, position, r5, recent, sources, state as mstate
 from .indicators import Data, compute
 from .rules import (DOWNGRADE_DAYS, ETF_FLOWS, LEVEL_NAMES, MAX_AGE_DAYS, MIN_COVERAGE, READINGS, RULES_VERSION,
-                    TOP_WEIGHTS)
+                    SAME_SCORING, TOP_WEIGHTS)
 from .scoring import compute_reading, hard_trigger_checks, hard_triggers, run_level_state
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,7 +177,7 @@ def load_seeds(old: pd.DataFrame | None, first_date: str) -> tuple[dict | None, 
     mids = pd.to_numeric(valid["mid_trend"], errors="coerce").dropna().tolist()[-60:]
     state_seed = {"state": _clean(last.get("market_state")), "since": _clean(last.get("state_since")),
                   "days": int(_clean(last.get("state_days")) or 0), "prev": _clean(last.get("state_prev")),
-                  "mids": mids}
+                  "mids": mids, "bear_low": _clean(last.get("bear_low")), "bear_lock": _clean(last.get("bear_lock"))}
     return level_seed, state_seed
 
 
@@ -271,7 +272,7 @@ def carry_over_previous(asof: pd.Timestamp, ind: dict, extra: dict, log: sources
         prev = json.loads(path.read_text())
     except ValueError:
         return []
-    if prev.get("rules_version") != RULES_VERSION:
+    if prev.get("rules_version") not in SAME_SCORING:
         return []
     same_day = str(prev.get("asof") or "") == str(asof.date())
     carried = []
@@ -308,7 +309,7 @@ def carry_over_previous(asof: pd.Timestamp, ind: dict, extra: dict, log: sources
 
 
 def keep_previous_if_worse(started, log, asof, ind) -> bool:
-    """同一规则版本下，这次的结果比 latest.json 里已有的差，就保留上一次的结果。"差"指以下任何一种：
+    """计分口径相同的规则版本下（SAME_SCORING），这次的结果比 latest.json 里已有的差，就保留上一次的结果。"差"指以下任何一种：
 
     1. 这次的数据日（asof）比已有结果早（例如 Yahoo 这次没给标普当天的日线）；
     2. 同一数据日，这次少了任何一个有分数的指标；
@@ -333,7 +334,7 @@ def keep_previous_if_worse(started, log, asof, ind) -> bool:
         prev = json.loads(path.read_text())
     except ValueError:
         return False
-    if prev.get("rules_version") != RULES_VERSION:
+    if prev.get("rules_version") not in SAME_SCORING:
         return False
     prev_asof, new_asof = str(prev.get("asof") or ""), str(asof.date())
     detail: dict = {}
@@ -424,6 +425,7 @@ def main() -> int:
             "slope": (ind.get("mt_spx200_slope20") or {}).get("value"),
             "above200": (ind.get("br_above200") or {}).get("value"),
             "hy3m_chg": (ind.get("cr_hy3m_chg") or {}).get("value"),
+            "spx_dd": extra.get("spx_drawdown_pct"),
         })
     state_days = mstate.run_market_state(state_days, state_seed)
 
@@ -453,6 +455,8 @@ def main() -> int:
             "spx_open": lv.get("open"), "spx_o2c_pct": lv.get("open_to_close_pct"),
             "sigma_session_pct": extra.get("sigma_session_pct"),
             "rules_version": RULES_VERSION, "run_utc": run_utc,
+            # v0.5 起新增的列：修断要记住的两个收盘价；R5 当天是否成立（1/0，下面算完再填）
+            "bear_low": sd["bear_low"], "bear_lock": sd["bear_lock"], "r5_on": None,
         })
     hist_new = pd.DataFrame(hist_rows)
     last_date = hist_new["date"].iloc[-1]
@@ -540,6 +544,16 @@ def main() -> int:
         "history_tail": json.loads(merged.tail(15).to_json(orient="records", force_ascii=False)),
         "fetch_log": log.entries,
     }
+    # ---- R5 下跌确认提示：从刚写好的历史表推算，只作提示，不改变上面的任何结果 ----
+    out["r5"], r5_on = r5.section(DATA, out)
+    frozen_dates = set(frozen["date"]) if old is not None else set()
+    fill = merged["date"].isin(r5_on) & ~merged["date"].isin(frozen_dates) & merged["date"].isin(hist_new["date"])
+    merged["r5_on"] = pd.Series([None if pd.isna(v) else int(float(v)) for v in merged["r5_on"]],
+                                index=merged.index, dtype=object)
+    merged.loc[fill, "r5_on"] = [int(r5_on[d]) for d in merged.loc[fill, "date"]]
+    merged.to_csv(hpath, index=False)
+    out["history_tail"] = json.loads(merged.tail(15).to_json(orient="records", force_ascii=False))
+
     (DATA / "daily").mkdir(parents=True, exist_ok=True)
     text = json.dumps(json_safe(out), ensure_ascii=False, indent=1, default=str, allow_nan=False)
     (DATA / "latest.json").write_text(text)
@@ -549,7 +563,8 @@ def main() -> int:
     fetched = [e for e in log.entries if e["source"] != CARRY_SOURCE and not e["source"].startswith(FILL_SOURCE)]
     ok = sum(1 for e in fetched if e["ok"])
     print(f"[done] asof {asof.date()}；采集 {ok}/{len(fetched)} 成功；{'完整' if not issues else '不完整：' + '；'.join(issues)}；"
-          f"规则等级 {last['level_rule']}；市场状态 {market_state['state']}；"
+          f"规则等级 {last['level_rule']}；市场状态 {market_state['state']}；仓位上限 {out['position'].get('exposure_cap_pct')}%；"
+          f"R5 {out['r5']['status']}；"
           f"短期 {readings['short_trend']['score']} 中期 {readings['mid_trend']['score']} 系统 {readings['systemic']['score']}",
           flush=True)
     return 0

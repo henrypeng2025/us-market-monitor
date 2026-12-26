@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from monitor.rules import POSITION_TIERS, READINGS, RULES_VERSION  # noqa: E402
+from monitor.rules import POSITION, POSITION_TIERS, READINGS, RULES_VERSION  # noqa: E402
 
 PAIR = re.compile(r"([+\-]?\d+(?:\.\d+)?)\s*(%|bp|亿美元)?\s*→\s*(\d+(?:\.\d+)?)")
 TEXT_ONLY = {"b_div_breadth", "b_div_vix", "b_div_hy", "b_thrust50", "b_zweig", "b_repair"}   # 说明书里用文字写分数
@@ -62,6 +62,28 @@ def tier_rows(pdf: Path) -> list[list[str]]:
     return rows
 
 
+def cap_rows(pdf: Path) -> list[list[str]]:
+    """取出仓位上限表的行：六格，第一格是市场状态，后五格是百分数。"""
+    import logging
+    import pdfplumber
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
+    rows = []
+    with pdfplumber.open(str(pdf)) as doc:
+        for page in doc.pages:
+            for table in page.extract_tables():
+                for r in table:
+                    cells = [c for c in (norm(x) for x in r) if c]
+                    if len(cells) == 6 and all(c.endswith("%") for c in cells[1:]):
+                        rows.append(cells)
+    return rows
+
+
+def check_caps(pdf: Path) -> list[str]:
+    want = [[st] + [f"{c}%" for c in row] for st, row in POSITION["cap_table"].items()]
+    got = [[re.split(r"[（(]", squash(r[0]))[0]] + [squash(c) for c in r[1:]] for r in cap_rows(pdf)]
+    return [] if got == want else [f"仓位上限表不同\n    说明书：{got}\n    程序：  {want}"]
+
+
 def squash(s: str) -> str:
     return re.sub(r"\s+", "", norm(s))
 
@@ -107,15 +129,15 @@ def main() -> int:
         if got != want:
             problems.append(f"{rname}·{iid} {iname}：锚点不同\n    说明书：{anc}\n    程序：  {anchors}")
         checked += 1
-    problems += check_tiers(pdf)
+    problems += check_tiers(pdf) + check_caps(pdf)
     print(f"规则 {RULES_VERSION}：核对了 {checked} 个指标（说明书 {len(rows)} 行，程序 {len(expected)} 个）和仓位档位表 "
-          f"{len(POSITION_TIERS)} 档")
+          f"{len(POSITION_TIERS)} 档、仓位上限表 {len(POSITION['cap_table'])} 行")
     if problems:
         print("不一致：")
         for p in problems:
             print("  - " + p)
         return 1
-    print("全部一致：指标个数、维度权重、每个指标的锚点、仓位档位表都相同")
+    print("全部一致：指标个数、维度权重、每个指标的锚点、仓位档位表和上限表都相同")
     return 0
 
 

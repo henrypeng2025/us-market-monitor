@@ -140,11 +140,11 @@ def test_market_state_other_paths():
     # 顶部风险覆盖率不足时不触发
     days = [_day(i, 80) for i in range(25)] + [_day(25, 68, top=72.0, top_cov=50)]
     assert run_market_state(days)[25]["market_state"] == "牛市"
-    # 熊市：全部条件满足才进入；底部形成达到 60 → 趋势转换
+    # 熊市：全部条件满足才进入；满 20 个交易日以后，底部形成达到 60 → 趋势转换
     bear = dict(close=90.0, sma=100.0, slope=-1.0, a200=30.0, level_rule="L3")
-    days = [_day(i, 30, **bear) for i in range(20)] + [_day(20, 30, bottom=65.0, **bear)]
+    days = [_day(i, 30, **bear) for i in range(39)] + [_day(39, 30, bottom=65.0, **bear)]
     out = run_market_state(days)
-    assert out[19]["market_state"] == "熊市" and out[20]["market_state"] == "趋势转换"
+    assert out[19]["market_state"] == "熊市" and out[38]["state_days"] == 20 and out[39]["market_state"] == "趋势转换"
     # 熊市缺一条（风险等级 L2 且信用利差在收窄）不进入
     weak = dict(bear, level_rule="L2")
     assert run_market_state([_day(i, 30, **weak) for i in range(25)])[-1]["market_state"] == "未定"
@@ -199,7 +199,7 @@ def test_judge_rules():
     assert judge.review_day("中性", 1.2, 1.0, None)["result"] == "漏报"
     assert judge.review_day("中性", 0.6, 1.0, None)["result"] == "未兑现"
     assert judge.review_day("偏多", 0.1, 1.0, None)["result"] == "未兑现"
-    assert judge.top_label(80, 61) == "顶部预警" and judge.top_label(75, 40) == "高脆弱、未触发"
+    assert judge.top_label(80, 61) == "触发信号偏高" and judge.top_label(75, 40) == "高脆弱、未触发"
     assert judge.top_label(50, 40) == ""
     assert judge.band("trend", 70) == "强上升趋势" and judge.band("trend", 29.9) == "下降趋势"
     assert judge.band("top", 50) == "风险在积累" and judge.band("bottom", 10) == "未见底部特征"
@@ -367,10 +367,12 @@ def test_full_run(tmp_path, monkeypatch):
     pos = out["position"]
     assert pos["tier"] in (1, 2, 3, 4, 5) and pos["exposure_cap_pct"] in (110, 100, 80, 60, 40)
     assert pos["level"] == out["systemic_level"]["rule_level"] and pos["state"] == out["market_state"]["state"]
-    assert "prev_tier" in pos and len(pos["table"]) == 5
+    assert "prev_tier" in pos and len(pos["table"]) == 5 and set(pos["cap_table"]) == {"牛市", "震荡", "趋势转换", "熊市"}
+    assert out["r5"]["status"] in ("成立", "未成立") and "R5" in out["r5"]["text"]
     hist = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
     assert len(hist) == 60 and hist["live"].tolist()[-1] == 1 and hist["live"].sum() == 1
-    for c in ("market_state", "state_days", "spx_o2c_pct", "sigma_session_pct", "rules_version", "downgrade_floor"):
+    for c in ("market_state", "state_days", "spx_o2c_pct", "sigma_session_pct", "rules_version", "downgrade_floor",
+              "bear_low", "bear_lock", "r5_on"):
         assert c in hist.columns
     first = hist.copy()
 
@@ -386,7 +388,8 @@ def test_full_run(tmp_path, monkeypatch):
     assert run.main() == 0
     hist3 = pd.read_csv(tmp_path / "history" / "readings.csv", dtype={"date": str})
     assert len(hist3) == 60
-    for c in ("level_rule", "downgrade_days", "market_state", "state_days"):
+    assert set(hist["r5_on"].dropna().astype(int)) <= {0, 1} and hist["r5_on"].notna().all()
+    for c in ("level_rule", "downgrade_days", "market_state", "state_days", "bear_low", "bear_lock"):
         assert hist3[c].fillna("").astype(str).tolist() == first[c].fillna("").astype(str).tolist(), c
 
 
@@ -410,7 +413,7 @@ def test_report_tool_commands(tmp_path, monkeypatch):
         return r.stdout
 
     out = call("brief")
-    for word in ("== 读数 ==", "硬触发逐条检查", "== 市场状态 ==", "信号一", "== 关键价位 ==", "== 仓位档位", "总敞口上限",
+    for word in ("== 读数 ==", "硬触发逐条检查", "== 市场状态 ==", "信号一", "== 关键价位 ==", "== 仓位档位", "总敞口上限", "== R5 下跌确认提示",
                  "== ETF 资金流", "未获取（道富的净值历史文件没有取到"):
         assert word in out
     assert "倾向：" in call("premarket", "--signal3", "中性")
@@ -445,11 +448,11 @@ def test_json_safe():
 def test_position_tiers():
     from monitor.position import build, tier_of
     assert [tier_of("L1", st)[0] for st in ("牛市", "震荡", "未定", "趋势转换", "熊市", None)] == [1, 2, 2, 3, 4, 2]
-    assert [tier_of(lv, "牛市")[0] for lv in ("L1", "L2", "L3", "L4", "L5")] == [1, 2, 3, 4, 5]
+    assert [tier_of(lv, "牛市")[0] for lv in ("L1", "L2", "L3", "L4", "L5")] == [1, 1, 2, 4, 5]
     assert tier_of("L2", "熊市")[0] == 4 and tier_of("L5", "牛市")[0] == 5 and tier_of(None, "牛市")[0] is None
     p = build("L3", "趋势转换", {"score": 6.1, "coverage": 100}, "L2", "牛市")
     assert (p["tier"], p["exposure_cap_pct"], p["margin"]) == (3, 80, "不允许，逐步还清")
-    assert p["changed"] and p["prev_tier"] == 2 and "收紧" in p["change_text"]
+    assert p["changed"] and p["prev_tier"] == 1 and "收紧" in p["change_text"]
     assert "未到 60" in build("L4", "震荡", {"score": 30, "coverage": 100})["value_add_now"]
     assert "例外条件成立" in build("L3", "熊市", {"score": 60, "coverage": 100})["value_add_now"]
     assert "无法判断" in build("L4", "熊市", {"score": 80, "coverage": 50})["value_add_now"]      # 覆盖率不足不算
