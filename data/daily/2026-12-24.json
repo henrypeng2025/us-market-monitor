@@ -1,13 +1,13 @@
 {
- "rules_version": "v0.4",
- "generated_utc": "2026-12-25T22:25:05Z",
+ "rules_version": "v0.5",
+ "generated_utc": "2026-12-26T11:19:07Z",
  "asof": "2026-12-24",
  "run": {
-  "event": "schedule",
-  "slot": "evening",
-  "started_utc": "2026-12-25T22:24:01Z",
-  "finished_utc": "2026-12-25T22:25:05Z",
-  "started_et": "2026-12-25 17:24",
+  "event": "push",
+  "slot": "push",
+  "started_utc": "2026-12-26T11:18:02Z",
+  "finished_utc": "2026-12-26T11:19:07Z",
+  "started_et": "2026-12-26 06:18",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -389,6 +389,18 @@
      "value": "L2；OAS 3 个月变化 +82bp"
     }
    ],
+   "熊市（另一条入口）": [
+    {
+     "cond": "标普距 52 周最高收盘跌 20% 以上",
+     "ok": false,
+     "value": "跌 4.96%"
+    },
+    {
+     "cond": "标普收于 200 日线之下",
+     "ok": false,
+     "value": "7430.93 对 7391.33"
+    }
+   ],
    "震荡": [
     {
      "cond": "中期趋势连续 30 个交易日在 35–60 之间",
@@ -403,6 +415,8 @@
    ]
   },
   "valid_today": true,
+  "bear_low": null,
+  "bear_lock": null,
   "observation_days_left": 35,
   "explain": "观察状态：牛市、熊市、震荡哪个的进入条件先全部满足就进入哪个；满 60 个交易日仍都不满足则记为震荡。"
  },
@@ -466,38 +480,36 @@
   "low_confidence": []
  },
  "position": {
-  "confirmed": "2026-12-05",
+  "confirmed": "2026-12-22",
   "note": "用户自己确认的仓位纪律；系统不读持仓，只给出当前落在哪一档，不评价实际仓位，也不是买卖建议",
   "tier": 3,
   "level": "L2",
   "state": "趋势转换",
-  "level_tier": 2,
-  "state_tier": 3,
   "table": [
    {
     "tier": 1,
-    "when": "L1 且牛市",
+    "when": "牛市且 L1 或 L2",
     "exposure_cap": 110,
     "margin": "允许",
     "value_add": "按七档估值正常执行"
    },
    {
     "tier": 2,
-    "when": "L2，或 L1 但不是牛市",
+    "when": "牛市且 L3，或震荡且 L1 或 L2",
     "exposure_cap": 100,
     "margin": "不新增",
     "value_add": "正常执行"
    },
    {
     "tier": 3,
-    "when": "L3，或趋势转换",
+    "when": "震荡且 L3，或趋势转换且 L1 至 L3",
     "exposure_cap": 80,
     "margin": "不允许，逐步还清",
     "value_add": "只用现金，每次减半"
    },
    {
     "tier": 4,
-    "when": "L4，或熊市",
+    "when": "L4，或熊市且 L1 至 L3",
     "exposure_cap": 60,
     "margin": "不允许",
     "value_add": "暂停，除非底部形成不低于 60"
@@ -510,11 +522,41 @@
     "value_add": "暂停"
    }
   ],
-  "when": "L3，或趋势转换",
+  "cap_table": {
+   "牛市": [
+    110,
+    110,
+    100,
+    60,
+    40
+   ],
+   "震荡": [
+    100,
+    100,
+    80,
+    60,
+    40
+   ],
+   "趋势转换": [
+    80,
+    80,
+    80,
+    60,
+    40
+   ],
+   "熊市": [
+    60,
+    60,
+    60,
+    60,
+    40
+   ]
+  },
+  "when": "震荡且 L3，或趋势转换且 L1 至 L3",
   "exposure_cap_pct": 80,
   "margin": "不允许，逐步还清",
   "value_add": "只用现金，每次减半",
-  "basis": "风险等级 L2 对应第 2 档；市场状态 趋势转换 对应第 3 档；取较严的一档 → 第 3 档",
+  "basis": "市场状态 趋势转换 × 风险等级 L2，查表上限 80% → 第 3 档",
   "value_add_now": "只用现金，每次减半",
   "prev_tier": 3,
   "changed": false
@@ -879,12 +921,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 161.8,
-   "data_date": "2026-12-25",
-   "usdjpy_chg_5d_pct": 0.19,
-   "usdjpy_chg_21d_pct": 1.62,
-   "yen_chg_5d_pct": -0.19,
-   "yen_chg_21d_pct": -1.6,
+   "usd_jpy": 161.809,
+   "data_date": "2026-12-24",
+   "usdjpy_chg_5d_pct": -0.21,
+   "usdjpy_chg_21d_pct": 1.6,
+   "yen_chg_5d_pct": 0.21,
+   "yen_chg_21d_pct": -1.57,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -2855,7 +2897,10 @@
    "spx_o2c_pct": -0.743,
    "sigma_session_pct": 1.161,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-07T16:29:07Z"
+   "run_utc": "2026-12-07T16:29:07Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-07",
@@ -2892,7 +2937,10 @@
    "spx_o2c_pct": -0.504,
    "sigma_session_pct": 1.363,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-08T16:12:49Z"
+   "run_utc": "2026-12-08T16:12:49Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-08",
@@ -2929,7 +2977,10 @@
    "spx_o2c_pct": 0.301,
    "sigma_session_pct": 1.463,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-09T15:40:54Z"
+   "run_utc": "2026-12-09T15:40:54Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-09",
@@ -2966,7 +3017,10 @@
    "spx_o2c_pct": 0.258,
    "sigma_session_pct": 1.373,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-10T15:45:06Z"
+   "run_utc": "2026-12-10T15:45:06Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-10",
@@ -3003,7 +3057,10 @@
    "spx_o2c_pct": -2.214,
    "sigma_session_pct": 1.304,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-11T15:37:03Z"
+   "run_utc": "2026-12-11T15:37:03Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-11",
@@ -3040,7 +3097,10 @@
    "spx_o2c_pct": 0.433,
    "sigma_session_pct": 1.65,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-14T15:55:56Z"
+   "run_utc": "2026-12-14T15:55:56Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-14",
@@ -3077,7 +3137,10 @@
    "spx_o2c_pct": -1.368,
    "sigma_session_pct": 1.462,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-16T11:47:32Z"
+   "run_utc": "2026-12-16T11:47:32Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-15",
@@ -3114,7 +3177,10 @@
    "spx_o2c_pct": -1.79,
    "sigma_session_pct": 1.548,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-17T00:18:33Z"
+   "run_utc": "2026-12-17T00:18:33Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-16",
@@ -3151,7 +3217,10 @@
    "spx_o2c_pct": 0.643,
    "sigma_session_pct": 1.597,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-17T16:14:22Z"
+   "run_utc": "2026-12-17T16:14:22Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-17",
@@ -3188,7 +3257,10 @@
    "spx_o2c_pct": 2.0,
    "sigma_session_pct": 1.495,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-18T16:12:16Z"
+   "run_utc": "2026-12-18T16:12:16Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-18",
@@ -3225,7 +3297,10 @@
    "spx_o2c_pct": 1.418,
    "sigma_session_pct": 1.282,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-21T15:50:04Z"
+   "run_utc": "2026-12-21T15:50:04Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-21",
@@ -3262,7 +3337,10 @@
    "spx_o2c_pct": 0.053,
    "sigma_session_pct": 1.094,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-22T15:48:16Z"
+   "run_utc": "2026-12-22T15:48:16Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-22",
@@ -3299,7 +3377,10 @@
    "spx_o2c_pct": 0.06,
    "sigma_session_pct": 1.069,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-23T15:49:04Z"
+   "run_utc": "2026-12-23T15:49:04Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-23",
@@ -3336,7 +3417,10 @@
    "spx_o2c_pct": 0.841,
    "sigma_session_pct": 1.091,
    "rules_version": "v0.4",
-   "run_utc": "2026-12-24T15:48:50Z"
+   "run_utc": "2026-12-24T15:48:50Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": null
   },
   {
    "date": "2026-12-24",
@@ -3372,8 +3456,11 @@
    "spx_open": 7396.35,
    "spx_o2c_pct": 0.468,
    "sigma_session_pct": 0.986,
-   "rules_version": "v0.4",
-   "run_utc": "2026-12-25T22:24:01Z"
+   "rules_version": "v0.5",
+   "run_utc": "2026-12-26T11:18:02Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": 1
   }
  ],
  "fetch_log": [
@@ -3554,8 +3641,8 @@
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "161.8",
-   "last_date": "2026-12-25"
+   "detail": "161.809",
+   "last_date": "2026-12-24"
   },
   {
    "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
@@ -3563,5 +3650,74 @@
    "detail": "净多头占未平仓 48.02%",
    "last_date": "2026-12-21"
   }
- ]
+ ],
+ "r5": {
+  "asof": "2026-12-24",
+  "status": "成立",
+  "since": "2026-11-20",
+  "days_on": 24,
+  "trigger": {
+   "date": "2026-11-20",
+   "depth_pct": 11.62,
+   "conf": {
+    "R2": {
+     "ok": null,
+     "dims": {},
+     "lit": 0,
+     "have": 0
+    },
+    "R3": {
+     "ok": null,
+     "above200": 48.8,
+     "spx_vs_200_pct": null,
+     "sma200_slope20_pct": null
+    },
+    "R4": {
+     "ok": true,
+     "drop15_pct": 10.12,
+     "vix": 35.89
+    },
+    "R5": true
+   },
+   "backfilled": true
+  },
+  "last_release": null,
+  "close": 7430.93,
+  "peak": [
+   "2026-10-06",
+   7818.93
+  ],
+  "depth_pct": 4.96,
+  "high_52w": 7818.93,
+  "sma50": 7405.69,
+  "below_sma50": false,
+  "streak_above_sma50": 1,
+  "bottom": 26.2,
+  "today": {
+   "R2": {
+    "ok": false,
+    "dims": {
+     "credit": 11.8,
+     "funding": 33.1,
+     "recession": 8.2
+    },
+    "lit": 0,
+    "have": 3
+   },
+   "R3": {
+    "ok": false,
+    "above200": 60.0,
+    "spx_vs_200_pct": 0.5358,
+    "sma200_slope20_pct": 0.5283
+   },
+   "R4": {
+    "ok": false,
+    "drop15_pct": 0.0,
+    "vix": 14.82
+   },
+   "R5": false
+  },
+  "warnings": [],
+  "text": "【下跌确认提示 R5：成立】自美东 2026-11-20 起，已持续 24 个交易日。\n触发当天距前高 −11.6%，确认来自 R4 急跌冲击：15 日内跌 10.1%，VIX 35.89。（触发那天的读数是事后回填的，live=0；标普收盘和 VIX 不会被修订。）\n现在：标普收盘 7430.93（2026-12-24），距前高 7818.93（2026-10-06）−5.0%；50 日线 7405.69，在上方。\n解除条件（任一）：底部形成 ≥ 60（现 26.2）；连续 10 个交易日收在 50 日线之上（现连续 1 天）；标普收盘创 52 周新高（需 ≥ 7818.93）。\n按历史，这种情况下把仓位降到 4–6 成，大跌里一般少亏 10 多个百分点，中等回调里会少赚一些（例如 2025 年关税那段，降到 4 成收益 0.5%，不动 5.7%）。R5 没有通过重抽样检验，优势可能有运气成分，所以它只是提示，不改变仓位档位；降不降由你决定。\n按 1990 年以来的回测：10 次最终跌到 15% 以上的回调，R5 每次都在跌到 15% 之前报了警，报警时一般已跌约 12%，之后还会再跌约 10%；5 次只跌 10%–15% 的回调里误报 3 次，误报之后市场一般反弹约 12%。\n今天三种确认的读数（报警成立后不需要它们继续成立）：\n  R2 宏观与信用确认：不成立（信用 11.8、资金与流动性 33.1、衰退 8.2；需至少两个 ≥ 50）\n  R3 内部走坏：不成立（200 日线上方占比 60.0%，需 < 40%；标普相对 200 日线 0.54%，需 < 0；200 日线近 20 日变化 0.53%，需 < 0）\n  R4 急跌冲击：不成立（距 15 日内最高收盘 −0.0%，需 ≥ 5%；VIX 14.82，需 ≥ 30）\n摘要用一句：R5 下跌确认提示成立（美东 2026-11-20 起，第 24 个交易日），按历史可考虑降到 4–6 成，只是提示，降不降由你决定。"
+ }
 }
