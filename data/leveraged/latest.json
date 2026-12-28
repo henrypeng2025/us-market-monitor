@@ -1,11 +1,11 @@
 {
  "kind": "leveraged_etf_flows",
  "version": 1,
- "generated_utc": "2026-12-25T02:10:19Z",
- "generated_et": "2026-12-24 21:10",
+ "generated_utc": "2026-12-28T13:08:44Z",
+ "generated_et": "2026-12-28 08:08",
  "refs": {
   "TQQQ": "2026-12-24",
-  "SOXL": "2026-12-24"
+  "SOXL": "2026-12-28"
  },
  "source": "ProShares 净值历史 CSV、Direxion 每日持仓 CSV（发行商官网），经 GitHub Actions 取数",
  "direxion_first": {
@@ -1868,7 +1868,7 @@
   }
  ],
  "notes": [
-  "Direxion 基金截至 2026-12-23：它当天收盘的份额要下一个交易日的文件才公布，所以比 ProShares（截至 2026-12-24）少最后一个交易日；分组合计把两者加在一起"
+  "Direxion 已有 2026-12-25 的份额，ProShares 还没发布那天的净值，统一截至 2026-12-24"
  ],
  "errors": []
 }
