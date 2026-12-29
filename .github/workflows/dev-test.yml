@@ -41,6 +41,11 @@ jobs:
           python -m monitor.run 2>&1 | grep -v "^\[compute\]" | tee data/logs/last_run.txt
           python tools/report_tool.py brief > data/logs/dev_brief.txt 2>&1 || true
           python tools/report_tool.py logrow >> data/logs/dev_brief.txt 2>&1 || true
+      - name: Missing-day check (real data)
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python tools/devcheck_gap.py 2>&1 | grep -v "^\[compute\]" > data/logs/dev_gap.txt || true
       - name: Commit to dev
         if: always()
         run: |
