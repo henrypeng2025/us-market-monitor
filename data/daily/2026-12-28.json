@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2026-12-29T03:31:48Z",
+ "generated_utc": "2026-12-29T05:39:39Z",
  "asof": "2026-12-28",
  "run": {
-  "event": "schedule",
-  "slot": "evening",
-  "started_utc": "2026-12-29T03:30:31Z",
-  "finished_utc": "2026-12-29T03:31:48Z",
-  "started_et": "2026-12-28 22:30",
+  "event": "push",
+  "slot": "push",
+  "started_utc": "2026-12-29T05:38:38Z",
+  "finished_utc": "2026-12-29T05:39:39Z",
+  "started_et": "2026-12-29 00:38",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -440,7 +440,7 @@
    "log_text": "上涨 +0.32%（0.3σ）",
    "close_location": 0.918,
    "close_strength": "强",
-   "volume_vs_prev": 0.904,
+   "volume_vs_prev": 1.897,
    "distribution_day": false,
    "note": "当日对账用开盘到收盘的涨跌；σ 用前一交易日 VIX 收盘"
   },
@@ -572,7 +572,7 @@
    "change_pct": -0.161,
    "open_to_close_pct": 0.324,
    "close_location": 0.918,
-   "volume_vs_prev": 0.904,
+   "volume_vs_prev": 1.897,
    "sma20": 7247.46,
    "sma50": 7399.19,
    "sma200": 7395.06,
@@ -589,7 +589,7 @@
    "change_pct": -0.282,
    "open_to_close_pct": 0.398,
    "close_location": 0.917,
-   "volume_vs_prev": 0.156,
+   "volume_vs_prev": 1.252,
    "sma20": 27056.97,
    "sma50": 27613.76,
    "sma200": 28315.64,
@@ -2630,7 +2630,7 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 88.688,
+   "value": 88.69,
    "fixed_score": null,
    "data_date": "2026-12-28",
    "source": "Yahoo ^MOVE",
@@ -3457,7 +3457,7 @@
    "spx_o2c_pct": 0.324,
    "sigma_session_pct": 0.932,
    "rules_version": "v0.5",
-   "run_utc": "2026-12-29T03:30:31Z",
+   "run_utc": "2026-12-29T05:38:38Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3611,7 +3611,7 @@
   {
    "source": "Cboe 认沽/认购比",
    "ok": true,
-   "detail": "缓存 190 天，本次新增 1，错误 0",
+   "detail": "缓存 190 天，本次新增 0，错误 0",
    "last_date": "2026-12-28"
   },
   {

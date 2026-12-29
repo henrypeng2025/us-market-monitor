@@ -1,0 +1,179 @@
+最新交易日 2026-12-28，故意去掉 2026-12-24
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-24 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-24 api
+[fetch] FRED BAA10Y: OK 2026-12-23 api
+[fetch] FRED DFII10: OK 2026-12-24 api
+[fetch] FRED DGS2: OK 2026-12-24 api
+[fetch] FRED T10Y3M: OK 2026-12-28 api
+[fetch] FRED SOFR: OK 2026-12-24 api
+[fetch] FRED IORB: OK 2026-12-29 api
+[fetch] FRED RRPONTSYD: OK 2026-12-28 api
+[fetch] FRED DTWEXBGS: OK 2026-12-24 api
+[fetch] FRED STLFSI4: OK 2026-12-18 api
+[fetch] FRED NFCI: OK 2026-12-18 api
+[fetch] FRED WALCL: OK 2026-12-23 api
+[fetch] FRED WTREGEN: OK 2026-12-23 api
+[fetch] FRED ICSA: OK 2026-12-19 api
+[fetch] FRED SAHMREALTIME: OK 2026-11-01 api
+[fetch] Cboe VIX: OK 2026-12-28 
+[fetch] Cboe VIX3M: OK 2026-12-28 
+[fetch] Cboe VVIX: OK 2026-12-28 
+[fetch] Cboe SKEW: OK 2026-12-28 
+[fetch] Yahoo 指数与 ETF: OK 2026-12-28 21/21 成功
+[fetch] 标普 500 成分股名单: OK  503 只
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-28 503/503 成功
+[fetch] AAII 情绪调查: OK 2026-12-24 Excel 到 2026-09-10（2040 周）；与网页重叠 7 周，最大差 0.05 个百分点；网页补 15 周到 2026-12-24
+[fetch] Cboe 认沽/认购比: OK 2026-12-28 缓存 190 天，本次新增 0，错误 0
+[fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
+[fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
+[fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
+[fetch] 道富 ETF 净值与份额: OK 2026-12-28 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-28 161.907
+[fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-21 净多头占未平仓 48.02%
+[done] asof 2026-12-28；采集 31/31 成功；完整；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 69.3 中期 49.6 系统 20.6
+
+== 正常数据：asof 2026-12-28 完整 True []
+   提示 []
+    {'short_trend': 69.3, 'mid_trend': 49.6, 'top_fragility': 55.8, 'top_trigger': 41.4, 'bottom': 26.4, 'systemic': 20.6} L2 趋势转换 80 {'above20': 66.8, 'above50': 53.88, 'above200': 61.0, 'n': 503}
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-24 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-24 api
+[fetch] FRED BAA10Y: OK 2026-12-23 api
+[fetch] FRED DFII10: OK 2026-12-24 api
+[fetch] FRED DGS2: OK 2026-12-24 api
+[fetch] FRED T10Y3M: OK 2026-12-28 api
+[fetch] FRED SOFR: OK 2026-12-24 api
+[fetch] FRED IORB: OK 2026-12-29 api
+[fetch] FRED RRPONTSYD: OK 2026-12-28 api
+[fetch] FRED DTWEXBGS: OK 2026-12-24 api
+[fetch] FRED STLFSI4: OK 2026-12-18 api
+[fetch] FRED NFCI: OK 2026-12-18 api
+[fetch] FRED WALCL: OK 2026-12-23 api
+[fetch] FRED WTREGEN: OK 2026-12-23 api
+[fetch] FRED ICSA: OK 2026-12-19 api
+[fetch] FRED SAHMREALTIME: OK 2026-11-01 api
+[fetch] Cboe VIX: OK 2026-12-28 
+[fetch] Cboe VIX3M: OK 2026-12-28 
+[fetch] Cboe VVIX: OK 2026-12-28 
+[fetch] Cboe SKEW: OK 2026-12-28 
+[fetch] Yahoo 指数与 ETF: OK 2026-12-28 重用
+[fetch] 标普 500 成分股名单: OK  503 只
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-28 重用
+[fetch] 沿用之前取到的日线：指数与 ETF: OK  21 个中间缺 2026-12-24，用之前取到的补上（HYG、IEF、IWM、KRE、QQQ等）
+[fetch] 沿用之前取到的日线：标普 500 成分股: OK  500 个中间缺 2026-12-24，用之前取到的补上（A、ABBV、ABNB、ABT、ACGL等）
+[fetch] AAII 情绪调查: OK 2026-09-10 Excel 到 2026-09-10（2040 周）；网页：ValueError('网页里没找到 Reported Date / Bullish / Neutral / Bearish 表')
+[fetch] Cboe 认沽/认购比: OK 2026-12-28 缓存 190 天，本次新增 0，错误 0
+[fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
+[fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
+[fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
+[fetch] 道富 ETF 净值与份额: OK 2026-12-28 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-28 161.907
+[fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-21 净多头占未平仓 48.02%
+[fetch] 沿用上一次取到的值: OK 2026-12-28 2 个指标（AAII 多空差 4 周均值、AAII 看空比例）这次没算出来，沿用上一次的值，数据日期不变
+[done] asof 2026-12-28；采集 31/31 成功；完整；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 69.3 中期 49.6 系统 20.6
+
+== 漏一天，有缓存：asof 2026-12-28 完整 True []
+   提示 ['指数与 ETF：Yahoo 这次给的日线偏旧或缺天，21 个中间缺 2026-12-24，用之前取到的补上（HYG、IEF、IWM、KRE、QQQ等）', '标普 500 成分股：Yahoo 这次给的日线偏旧或缺天，500 个中间缺 2026-12-24，用之前取到的补上（A、ABBV、ABNB、ABT、ACGL等）']
+    {'short_trend': 69.3, 'mid_trend': 49.6, 'top_fragility': 55.8, 'top_trigger': 41.4, 'bottom': 26.4, 'systemic': 20.6} L2 趋势转换 80 {'above20': 66.8, 'above50': 53.88, 'above200': 61.0, 'n': 503}
+[fetch] FRED BAMLH0A0HYM2: OK 2026-12-24 api
+[fetch] FRED BAMLC0A0CM: OK 2026-12-24 api
+[fetch] FRED BAA10Y: OK 2026-12-23 api
+[fetch] FRED DFII10: OK 2026-12-24 api
+[fetch] FRED DGS2: OK 2026-12-24 api
+[fetch] FRED T10Y3M: OK 2026-12-28 api
+[fetch] FRED SOFR: OK 2026-12-24 api
+[fetch] FRED IORB: OK 2026-12-29 api
+[fetch] FRED RRPONTSYD: OK 2026-12-28 api
+[fetch] FRED DTWEXBGS: OK 2026-12-24 api
+[fetch] FRED STLFSI4: OK 2026-12-18 api
+[fetch] FRED NFCI: OK 2026-12-18 api
+[fetch] FRED WALCL: OK 2026-12-23 api
+[fetch] FRED WTREGEN: OK 2026-12-23 api
+[fetch] FRED ICSA: OK 2026-12-19 api
+[fetch] FRED SAHMREALTIME: OK 2026-11-01 api
+[fetch] Cboe VIX: OK 2026-12-28 
+[fetch] Cboe VIX3M: OK 2026-12-28 
+[fetch] Cboe VVIX: OK 2026-12-28 
+[fetch] Cboe SKEW: OK 2026-12-28 
+[fetch] Yahoo 指数与 ETF: OK 2026-12-28 重用
+[fetch] 标普 500 成分股名单: OK  503 只
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-28 重用
+[fetch] AAII 情绪调查: FAIL  Excel：ValueError("返回的不是 Excel 文件：HTTP 200，text/html; charset=UTF-8，5871 字节，开头：'<!DOCTYPE html> <html> <head> <noscript> <title>Pardon Our Interruption</title> '")；网页：ValueError('网页里没找到 Reported Date /
+[fetch] Cboe 认沽/认购比: OK 2026-12-28 缓存 190 天，本次新增 0，错误 0
+[fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
+[fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
+[fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
+[fetch] 道富 ETF 净值与份额: OK 2026-12-28 17/17 只
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-28 161.907
+[fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-21 净多头占未平仓 48.02%
+[done] asof 2026-12-28；采集 30/31 成功；不完整：成分股宽度不是 2026-12-28 的数据；Yahoo 日线缺 2026-12-24：21 个指数与 ETF（HYG、IEF、IWM、KRE等）、500 只成分股；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 68.7 中期 50.6 系统 20.9
+
+== 漏一天，没有缓存：asof 2026-12-28 完整 False ['成分股宽度不是 2026-12-28 的数据', 'Yahoo 日线缺 2026-12-24：21 个指数与 ETF（HYG、IEF、IWM、KRE等）、500 只成分股']
+   提示 []
+    {'short_trend': 68.7, 'mid_trend': 50.6, 'top_fragility': 57.8, 'top_trigger': 37.2, 'bottom': 26.8, 'systemic': 20.9} L2 趋势转换 80 宽度未给
+
+管线：正常与补上之后，指标不同的有 0 {}
+管线结论： 一致
+盘中快照（Yahoo，经 GitHub Actions 取数）：生成于美东 2026-12-28 15:59（UTC 2026-12-29T05:41:34Z）
+
+一、开盘区间（标普 500，1 分钟线）
+  开盘 7,395.00（09:30 第一根分钟线）；最新 7,419.22（15:59 这一分钟），较前收 -0.16%、较开盘 +0.33%
+  开盘后 30 分钟（09:30–10:00）：高 7,404.06（09:32）、低 7,379.10（09:45）；现价在区间上方
+  开盘后 60 分钟（09:30–10:30）：高 7,408.61（10:15）、低 7,379.10（09:45）；现价在区间上方
+  10:30 以后：高 7,422.55、低 7,387.40；向上突破过 60 分钟区间
+  当日到目前：高 7,422.55（15:23）、低 7,379.10（09:45）
+
+二、内部确认（与标普同向 / 背离）
+  涨跌家数：上涨 248 / 下跌 254 / 持平 1（标普 500 成分股，取到 503/503 只） → 同向
+  上涨成交量占比：49.6%（成分股） → 同向
+  等权标普 RSP 相对标普：RSP -0.06%，15:59，相对标普 +0.10 个百分点；成分股等权平均 -0.04% → 同向
+  VIX：15.43（+0.61，16:14）；VIX/VIX3M 0.844（VIX3M 为 15:59） → 同向
+  高收益债 ETF HYG：76.29（-0.10%，15:59） → 同向
+  10 年美债收益率：5.036%（+0.8bp，14:59） → 只列数值
+  没取到今天数据：美元指数
+
+三、其他
+  罗素 2000 ETF IWM：267.22（-0.32%，15:59）
+  纳指 100 ETF QQQ：678.70（-0.31%，15:59）
+  标普 500 ETF SPY：738.65（-0.21%，15:59）
+  领涨行业：能源 XLE +0.39%、材料 XLB +0.30%、必需消费 XLP +0.29%
+  领跌行业：通信服务 XLC -0.89%、可选消费 XLY -0.40%、金融 XLF -0.18%
+
+各项最后一根分钟线的美东时间：14:59–16:14；成分股用 Yahoo 当天未完成的日线（截至快照时间）。
+盘中快照（Yahoo，经 GitHub Actions 取数）：生成于美东 2026-12-28 15:59（UTC 2026-12-29T05:41:50Z）
+【说明】Yahoo 漏了 2026-12-24 的日线，521 个代码的前收改用每日管线存下的收盘。
+【说明】Yahoo 漏了 2026-12-24 的日线，管线也没有存：VIX3M、10 年美债收益率 只有现价，没有涨跌。
+
+一、开盘区间（标普 500，1 分钟线）
+  开盘 7,395.00（09:30 第一根分钟线）；最新 7,419.22（15:59 这一分钟），较前收 -0.16%、较开盘 +0.33%
+  开盘后 30 分钟（09:30–10:00）：高 7,404.06（09:32）、低 7,379.10（09:45）；现价在区间上方
+  开盘后 60 分钟（09:30–10:30）：高 7,408.61（10:15）、低 7,379.10（09:45）；现价在区间上方
+  10:30 以后：高 7,422.55、低 7,387.40；向上突破过 60 分钟区间
+  当日到目前：高 7,422.55（15:23）、低 7,379.10（09:45）
+
+二、内部确认（与标普同向 / 背离）
+  涨跌家数：上涨 248 / 下跌 255 / 持平 0（标普 500 成分股，取到 503/503 只） → 同向
+  上涨成交量占比：49.6%（成分股） → 同向
+  等权标普 RSP 相对标普：RSP -0.06%，15:59，相对标普 +0.10 个百分点；成分股等权平均 -0.04% → 同向
+  VIX：15.43（+0.61，16:14）；VIX/VIX3M 0.844（VIX3M 为 15:59） → 同向
+  高收益债 ETF HYG：76.29（-0.10%，15:59） → 同向
+  10 年美债收益率：5.036%（较前收未获取，14:59） → 只列数值
+  没取到今天数据：美元指数
+
+三、其他
+  罗素 2000 ETF IWM：267.22（-0.32%，15:59）
+  纳指 100 ETF QQQ：678.70（-0.31%，15:59）
+  标普 500 ETF SPY：738.65（-0.21%，15:59）
+  领涨行业：能源 XLE +0.39%、材料 XLB +0.30%、必需消费 XLP +0.29%
+  领跌行业：通信服务 XLC -0.89%、可选消费 XLY -0.40%、金融 XLF -0.18%
+
+各项最后一根分钟线的美东时间：15:59–16:14；成分股用 Yahoo 当天未完成的日线（截至快照时间）。
+
+快照说明： ['Yahoo 漏了 2026-12-24 的日线，521 个代码的前收改用每日管线存下的收盘', 'Yahoo 漏了 2026-12-24 的日线，管线也没有存：VIX3M、10 年美债收益率 只有现价，没有涨跌']
+   不同 上涨 248 / 下跌 254 / 持平 1（标普 500 成分股，取到 503/503 只） | 上涨 248 / 下跌 255 / 持平 0（标普 500 成分股，取到 503/503 只） 同向 同向
+   同 49.6%（成分股） | 49.6%（成分股） 同向 同向
+   同 RSP -0.06%，15:59，相对标普 +0.10 个百分点；成分股等权平均 -0.04% | RSP -0.06%，15:59，相对标普 +0.10 个百分点；成分股等权平均 -0.04% 同向 同向
+   同 15.43（+0.61，16:14）；VIX/VIX3M 0.844（VIX3M 为 15:59） | 15.43（+0.61，16:14）；VIX/VIX3M 0.844（VIX3M 为 15:59） 同向 同向
+   同 76.29（-0.10%，15:59） | 76.29（-0.10%，15:59） 同向 同向
+   不同 5.036%（+0.8bp，14:59） | 5.036%（较前收未获取，14:59） 只列数值 只列数值
+  宽度 {'n_used': (503, 503), 'advancers': (248, 248), 'decliners': (254, 255), 'up_volume_share': (49.64584236824223, 49.586683738990345)}
+  行业 3.7166901778462602e-06
