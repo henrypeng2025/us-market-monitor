@@ -1,22 +1,16 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2026-12-29T01:48:57Z",
+ "generated_utc": "2026-12-29T03:31:48Z",
  "asof": "2026-12-28",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-29T01:45:58Z",
-  "finished_utc": "2026-12-29T01:48:57Z",
-  "started_et": "2026-12-28 20:45",
-  "complete": false,
-  "issues": [
-   "VIX 只更新到 2026-12-24，不是 2026-12-28",
-   "Cboe 认沽/认购比只更新到 2026-12-24，不是 2026-12-28"
-  ],
-  "warnings": [
-   "指数与 ETF：Yahoo 这次给的日线偏旧，18 个停在 2026-12-24，用之前取到的补到 2026-12-28（HYG、IEF、IWM、KRE、QQQ等）",
-   "标普 500 成分股：Yahoo 这次给的日线偏旧，502 个停在 2026-12-24，用之前取到的补到 2026-12-28（A、AAPL、ABBV、ABNB、ABT等）"
-  ]
+  "started_utc": "2026-12-29T03:30:31Z",
+  "finished_utc": "2026-12-29T03:31:48Z",
+  "started_et": "2026-12-28 22:30",
+  "complete": true,
+  "issues": [],
+  "warnings": []
  },
  "note": "所有读数、风险等级、市场状态和报告判定都由数据管线按评分规则计算，报告直接采用，不要手算。status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入。ETF 资金流只含道富 SPDR 系列（见 extra.etf_flows），数据日通常比 asof 晚一个交易日更新。position 是用户确认的仓位档位表查表结果，不是买卖建议。回填历史（live=0）用的是当前已修订数据，非时点数据。observations 是观察数据（日元、CFTC 资管机构持仓），只记录、不计分。",
  "readings": {
@@ -93,7 +87,7 @@
   },
   "top_fragility": {
    "name": "顶部脆弱度",
-   "score": 55.9,
+   "score": 55.8,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -107,7 +101,7 @@
     "sentiment": {
      "name": "情绪与拥挤",
      "weight": 0.5,
-     "score": 56.1,
+     "score": 55.8,
      "valid": 3,
      "total": 3
     }
@@ -118,7 +112,7 @@
   },
   "top_trigger": {
    "name": "顶部触发信号",
-   "score": 43.3,
+   "score": 41.4,
    "coverage": 91.7,
    "low_confidence": false,
    "dims": {
@@ -139,7 +133,7 @@
     "volatility": {
      "name": "波动率结构",
      "weight": 0.1667,
-     "score": 87.3,
+     "score": 75.8,
      "valid": 3,
      "total": 3
     },
@@ -205,7 +199,7 @@
   },
   "systemic": {
    "name": "系统性风险",
-   "score": 20.5,
+   "score": 20.6,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
@@ -240,7 +234,7 @@
     "contagion": {
      "name": "市场传染",
      "weight": 0.15,
-     "score": 5.3,
+     "score": 6.4,
      "valid": 2,
      "total": 2
     }
@@ -251,9 +245,9 @@
   }
  },
  "top_risk": {
-  "score": 48.3,
-  "fragility": 55.9,
-  "trigger": 43.3,
+  "score": 47.2,
+  "fragility": 55.8,
+  "trigger": 41.4,
   "coverage": 91.7,
   "label": "",
   "note": ""
@@ -315,14 +309,14 @@
   {
    "id": "vix_term",
    "rule": "VIX ÷ VIX3M 连续 5 天大于 1（至少 L3）",
-   "value": 0.7921,
+   "value": 0.8455,
    "unit": "比值",
    "threshold": 1.0,
    "streak_days": 0,
    "triggered": false,
    "min_level": null,
    "label": null,
-   "data_date": "2026-12-24"
+   "data_date": "2026-12-28"
   },
   {
    "id": "sahm",
@@ -451,8 +445,8 @@
    "note": "当日对账用开盘到收盘的涨跌；σ 用前一交易日 VIX 收盘"
   },
   "next_session": {
-   "sigma_pct": 0.932,
-   "sigma_vix_date": "2026-12-24",
+   "sigma_pct": 0.97,
+   "sigma_vix_date": "2026-12-28",
    "signal_1_short_trend": {
     "value": 69.3,
     "coverage": 100.0,
@@ -477,8 +471,8 @@
    {
     "reading": "顶部触发信号",
     "dimension": "波动率结构",
-    "dimension_score": 87.3,
-    "reading_score": 43.3
+    "dimension_score": 75.8,
+    "reading_score": 41.4
    }
   ],
   "bottom_expand": true,
@@ -567,7 +561,7 @@
   "prev_tier": 3,
   "changed": false
  },
- "sigma_pct": 0.932,
+ "sigma_pct": 0.97,
  "key_levels": {
   "^GSPC": {
    "date": "2026-12-28",
@@ -609,8 +603,8 @@
   "above200": 61.0,
   "new_highs": 11,
   "new_lows": 0,
-  "adv": 247,
-  "dec": 256,
+  "adv": 248,
+  "dec": 254,
   "n": 503,
   "adv_ratio_ema10": 0.63
  },
@@ -618,14 +612,14 @@
   "spx_close": 7418.97,
   "spx_52w_high": 7818.93,
   "spx_drawdown_pct": 5.12,
-  "vix_close": 14.82,
-  "vix_date": "2026-12-24",
-  "sigma_pct": 0.932,
+  "vix_close": 15.43,
+  "vix_date": "2026-12-28",
+  "sigma_pct": 0.97,
   "vix3m_date": "2026-12-28",
   "sigma_session_pct": 0.932,
   "sigma_session_vix_date": "2026-12-24",
-  "vix_term_ratio": 0.7921,
-  "vix_term_date": "2026-12-24",
+  "vix_term_ratio": 0.8455,
+  "vix_term_date": "2026-12-28",
   "vix_term_above1_streak": 0,
   "hy_oas": 3.53,
   "hy_oas_date": "2026-12-24",
@@ -661,7 +655,7 @@
    "neutral": 25.4,
    "bear": 33.2
   },
-  "pcr_equity_last": 0.44,
+  "pcr_equity_last": 0.62,
   "cape": {
    "month": "2026-12",
    "monthly": 38.33,
@@ -1211,7 +1205,7 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -3.6827,
+   "value": -3.6828,
    "fixed_score": null,
    "data_date": "2026-12-28",
    "source": "Yahoo IWM/SPY",
@@ -1704,11 +1698,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.581,
+   "value": 0.585,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe 每日期权统计（股票认沽/认购比，10 日均值）",
-   "score": 67.3,
+   "score": 66.3,
    "status": "ok"
   },
   "d_breadth_div": {
@@ -1849,11 +1843,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 14.82,
+   "value": 15.43,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX",
-   "score": 61.8,
+   "score": 55.7,
    "status": "ok"
   },
   "t_vix_term": {
@@ -1878,11 +1872,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.7921,
+   "value": 0.8455,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX/VIX3M",
-   "score": 100.0,
+   "score": 71.6,
    "status": "ok"
   },
   "t_skew": {
@@ -1907,9 +1901,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 152.37,
+   "value": 153.73,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe SKEW",
    "score": 100.0,
    "status": "ok"
@@ -2052,9 +2046,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 14.82,
+   "value": 15.43,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX",
    "score": 0.0,
    "status": "ok"
@@ -2081,9 +2075,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.7921,
+   "value": 0.8455,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX/VIX3M",
    "score": 0.0,
    "status": "ok"
@@ -2826,9 +2820,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.7921,
+   "value": 0.8455,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX/VIX3M",
    "score": 0.0,
    "status": "ok"
@@ -2859,11 +2853,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 14.82,
+   "value": 15.43,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-28",
    "source": "Cboe VIX",
-   "score": 10.6,
+   "score": 12.9,
    "status": "ok"
   }
  },
@@ -3433,11 +3427,11 @@
    "live": 1,
    "short_trend": 69.3,
    "mid_trend": 49.6,
-   "top_fragility": 55.9,
-   "top_trigger": 43.3,
-   "top_risk": 48.3,
+   "top_fragility": 55.8,
+   "top_trigger": 41.4,
+   "top_risk": 47.2,
    "bottom": 26.4,
-   "systemic": 20.5,
+   "systemic": 20.6,
    "level_raw": "L2",
    "level_rule": "L2",
    "downgrade_days": 0,
@@ -3448,8 +3442,8 @@
    "cov_bottom": 100.0,
    "cov_systemic": 100.0,
    "spx_close": 7418.97,
-   "vix": 14.82,
-   "sigma_pct": 0.932,
+   "vix": 15.43,
+   "sigma_pct": 0.97,
    "hy_oas": 3.53,
    "above200": 61.0,
    "cov_fragility": 100.0,
@@ -3463,7 +3457,7 @@
    "spx_o2c_pct": 0.324,
    "sigma_session_pct": 0.932,
    "rules_version": "v0.5",
-   "run_utc": "2026-12-29T01:45:58Z",
+   "run_utc": "2026-12-29T03:30:31Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3570,7 +3564,7 @@
    "source": "Cboe VIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-24"
+   "last_date": "2026-12-28"
   },
   {
    "source": "Cboe VIX3M",
@@ -3588,13 +3582,13 @@
    "source": "Cboe SKEW",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-24"
+   "last_date": "2026-12-28"
   },
   {
    "source": "Yahoo 指数与 ETF",
    "ok": true,
-   "detail": "21/21 成功；18 个最后一根早于 2026-12-28：['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']",
-   "last_date": "2026-12-24"
+   "detail": "21/21 成功",
+   "last_date": "2026-12-28"
   },
   {
    "source": "标普 500 成分股名单",
@@ -3605,19 +3599,7 @@
   {
    "source": "Yahoo 标普 500 成分股",
    "ok": true,
-   "detail": "503/503 成功；502 个最后一根早于 2026-12-28：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']",
-   "last_date": "2026-12-24"
-  },
-  {
-   "source": "沿用之前取到的日线：指数与 ETF",
-   "ok": true,
-   "detail": "18 个停在 2026-12-24，用之前取到的补到 2026-12-28（HYG、IEF、IWM、KRE、QQQ等）",
-   "last_date": "2026-12-28"
-  },
-  {
-   "source": "沿用之前取到的日线：标普 500 成分股",
-   "ok": true,
-   "detail": "502 个停在 2026-12-24，用之前取到的补到 2026-12-28（A、AAPL、ABBV、ABNB、ABT等）",
+   "detail": "503/503 成功",
    "last_date": "2026-12-28"
   },
   {
@@ -3629,8 +3611,8 @@
   {
    "source": "Cboe 认沽/认购比",
    "ok": true,
-   "detail": "缓存 189 天，本次新增 0，错误 0",
-   "last_date": "2026-12-24"
+   "detail": "缓存 190 天，本次新增 1，错误 0",
+   "last_date": "2026-12-28"
   },
   {
    "source": "Shiller CAPE",
@@ -3731,11 +3713,11 @@
    "R4": {
     "ok": false,
     "drop15_pct": 0.16,
-    "vix": 14.82
+    "vix": 15.43
    },
    "R5": false
   },
   "warnings": [],
-  "text": "【下跌确认提示 R5：成立】自美东 2026-11-20 起，已持续 25 个交易日。\n触发当天距前高 −11.6%，确认来自 R4 急跌冲击：15 日内跌 10.1%，VIX 35.89。（触发那天的读数是事后回填的，live=0；标普收盘和 VIX 不会被修订。）\n现在：标普收盘 7418.97（2026-12-28），距前高 7818.93（2026-10-06）−5.1%；50 日线 7399.19，在上方。\n解除条件（任一）：底部形成 ≥ 60（现 26.4）；连续 10 个交易日收在 50 日线之上（现连续 2 天）；标普收盘创 52 周新高（需 ≥ 7818.93）。\n按历史，这种情况下把仓位降到 4–6 成，大跌里一般少亏 10 多个百分点，中等回调里会少赚一些（例如 2025 年关税那段，降到 4 成收益 0.5%，不动 5.7%）。R5 没有通过重抽样检验，优势可能有运气成分，所以它只是提示，不改变仓位档位；降不降由你决定。\n按 1990 年以来的回测：10 次最终跌到 15% 以上的回调，R5 每次都在跌到 15% 之前报了警，报警时一般已跌约 12%，之后还会再跌约 10%；5 次只跌 10%–15% 的回调里误报 3 次，误报之后市场一般反弹约 12%。\n今天三种确认的读数（报警成立后不需要它们继续成立）：\n  R2 宏观与信用确认：不成立（信用 8.4、资金与流动性 31.8、衰退 8.5；需至少两个 ≥ 50）\n  R3 内部走坏：不成立（200 日线上方占比 61.0%，需 < 40%；标普相对 200 日线 0.32%，需 < 0；200 日线近 20 日变化 0.55%，需 < 0）\n  R4 急跌冲击：不成立（距 15 日内最高收盘 −0.2%，需 ≥ 5%；VIX 14.82，需 ≥ 30）\n摘要用一句：R5 下跌确认提示成立（美东 2026-11-20 起，第 25 个交易日），按历史可考虑降到 4–6 成，只是提示，降不降由你决定。"
+  "text": "【下跌确认提示 R5：成立】自美东 2026-11-20 起，已持续 25 个交易日。\n触发当天距前高 −11.6%，确认来自 R4 急跌冲击：15 日内跌 10.1%，VIX 35.89。（触发那天的读数是事后回填的，live=0；标普收盘和 VIX 不会被修订。）\n现在：标普收盘 7418.97（2026-12-28），距前高 7818.93（2026-10-06）−5.1%；50 日线 7399.19，在上方。\n解除条件（任一）：底部形成 ≥ 60（现 26.4）；连续 10 个交易日收在 50 日线之上（现连续 2 天）；标普收盘创 52 周新高（需 ≥ 7818.93）。\n按历史，这种情况下把仓位降到 4–6 成，大跌里一般少亏 10 多个百分点，中等回调里会少赚一些（例如 2025 年关税那段，降到 4 成收益 0.5%，不动 5.7%）。R5 没有通过重抽样检验，优势可能有运气成分，所以它只是提示，不改变仓位档位；降不降由你决定。\n按 1990 年以来的回测：10 次最终跌到 15% 以上的回调，R5 每次都在跌到 15% 之前报了警，报警时一般已跌约 12%，之后还会再跌约 10%；5 次只跌 10%–15% 的回调里误报 3 次，误报之后市场一般反弹约 12%。\n今天三种确认的读数（报警成立后不需要它们继续成立）：\n  R2 宏观与信用确认：不成立（信用 8.4、资金与流动性 31.8、衰退 8.5；需至少两个 ≥ 50）\n  R3 内部走坏：不成立（200 日线上方占比 61.0%，需 < 40%；标普相对 200 日线 0.32%，需 < 0；200 日线近 20 日变化 0.55%，需 < 0）\n  R4 急跌冲击：不成立（距 15 日内最高收盘 −0.2%，需 ≥ 5%；VIX 15.43，需 ≥ 30）\n摘要用一句：R5 下跌确认提示成立（美东 2026-11-20 起，第 25 个交易日），按历史可考虑降到 4–6 成，只是提示，降不降由你决定。"
  }
 }
