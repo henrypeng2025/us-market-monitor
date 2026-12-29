@@ -10,6 +10,8 @@ import pandas as pd
 from .rules import ETF_FLOWS, HARD_TRIGGERS, JUDGE, MAX_AGE_DAYS
 from .sources import FRED_SERIES
 
+BREADTH_MIN_SHARE = 0.8     # 有收盘价的成分股里，至少这么多只算得出均线，宽度才给数
+
 
 class Data:
     """一次运行采集到的全部数据。"""
@@ -53,7 +55,10 @@ class Data:
             sma = closes.rolling(n, min_periods=n).mean()
             valid = sma.notna() & closes.notna()
             above = (closes > sma) & valid
-            out[f"above{n}"] = above.sum(axis=1) / valid.sum(axis=1).replace(0, np.nan) * 100
+            # 能算出均线的不到有收盘价的八成时不给数：2026-12-23 缺一天日线，只剩 3 只算得出，得到 100% 和 0%
+            count = valid.sum(axis=1)
+            count = count.where(count >= BREADTH_MIN_SHARE * closes.notna().sum(axis=1))
+            out[f"above{n}"] = above.sum(axis=1) / count.replace(0, np.nan) * 100
         hi = closes.rolling(252, min_periods=200).max()
         lo = closes.rolling(252, min_periods=200).min()
         valid = hi.notna() & closes.notna()
@@ -245,7 +250,8 @@ def compute(data: Data, asof: pd.Timestamp) -> tuple[dict, dict]:
     bnow = None
     if b is not None:
         b = b[b.index <= asof]
-        if len(b) and (asof - b.index[-1]).days <= MAX_AGE_DAYS["daily"] and b["n"].iloc[-1] >= 400:
+        if (len(b) and (asof - b.index[-1]).days <= MAX_AGE_DAYS["daily"] and b["n"].iloc[-1] >= 400
+                and b[["above20", "above50", "above200"]].iloc[-1].notna().all()):
             bnow = b.iloc[-1]
             d = b.index[-1]
             src = f"标普 500 成分股自算（{int(bnow['n'])} 只）"

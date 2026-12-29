@@ -34,6 +34,7 @@ GitHub Actions 能连上 Yahoo，所以由这里在报告前取一次数，报�
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import io
 import json
@@ -131,8 +132,26 @@ def daily_dates(df):
     return [d.date() for d in idx]
 
 
-def day_change(daily, et_date: dt.date) -> dict | None:
-    """日线（含今天这根未完成的）→ 今天的现价、前收、涨跌幅、成交量。今天没有这根日线就返回 None。"""
+def prev_close_from(known: dict | None, daily, got: dt.date, want: dt.date) -> float | None:
+    """Yahoo 漏掉上一个交易日时，用每日管线存下的那天收盘（known: {日期: 收盘}）换算成这次的口径。
+
+    两边在 Yahoo 给到的那一天（got）都有收盘价时才换算；差一成以上说明对不上（拆股等），不用。
+    """
+    try:
+        ref, close = float(known[str(got)]), float(known[str(want)])
+        here = float(daily["Close"].iloc[daily_dates(daily).index(got)])
+    except (KeyError, TypeError, ValueError):
+        return None
+    f = ref / here if here else 0
+    return close / f if 0.9 < f < 1.1 else None
+
+
+def day_change(daily, et_date: dt.date, want_prev: dt.date | None = None, known: dict | None = None) -> dict | None:
+    """日线（含今天这根未完成的）→ 今天的现价、前收、涨跌幅、成交量。今天没有这根日线就返回 None。
+
+    want_prev 是按交易日历应该用的前收日期。2026-12-23 Yahoo 漏了 12-22，前收取成 12-21，涨跌幅变成两天合计；
+    所以日期对不上时改用管线存下的收盘，没有就返回 {"ok": False, "reason": ...}，不拿更早的收盘充数。
+    """
     dates = daily_dates(daily)
     if not dates or dates[-1] != et_date:
         return None
@@ -140,10 +159,17 @@ def day_change(daily, et_date: dt.date) -> dict | None:
     if not prev:
         return None
     p = float(daily["Close"].iloc[prev[-1]])
+    prev_date, filled = dates[prev[-1]], False
+    if want_prev is not None and prev_date != want_prev:
+        p = prev_close_from(known, daily, prev_date, want_prev)
+        if p is None:
+            return {"ok": False, "reason": f"Yahoo 缺 {want_prev} 的收盘（只给到 {prev_date}），没有可用的前收",
+                    "last": float(daily["Close"].iloc[-1])}
+        prev_date, filled = want_prev, True
     c = float(daily["Close"].iloc[-1])
     v = float(daily["Volume"].iloc[-1]) if "Volume" in daily and daily["Volume"].iloc[-1] == daily["Volume"].iloc[-1] else 0.0
     return {"prev_close": p, "last": c, "pct": (c / p - 1) * 100 if p else None, "volume": v,
-            "prev_date": str(dates[prev[-1]])}
+            "prev_date": str(prev_date), **({"prev_filled": True} if filled else {})}
 
 
 def opening_range(minute, et_date: dt.date) -> dict:
@@ -245,19 +271,57 @@ def confirmations(spx_pct: float | None, br: dict, q: dict) -> list[dict]:
                      "verdict": verdict((hyg["pct"] > 0) == up)})
     tnx = q.get("^TNX")
     if tnx and tnx.get("last") is not None:
-        rows.append({"item": "10 年美债收益率", "reading": f"{tnx['last']:.3f}%（{(tnx['last'] - tnx['prev_close']) * 100:+.1f}bp{at('^TNX')}）",
+        chg = f"{(tnx['last'] - tnx['prev_close']) * 100:+.1f}bp" if tnx.get("prev_close") else "较前收未获取"
+        rows.append({"item": "10 年美债收益率", "reading": f"{tnx['last']:.3f}%（{chg}{at('^TNX')}）",
                      "verdict": "只列数值"})
     dxy = q.get("DX-Y.NYB")
-    if dxy and dxy.get("pct") is not None:
-        rows.append({"item": "美元指数", "reading": f"{dxy['last']:.2f}（{dxy['pct']:+.2f}%{at('DX-Y.NYB')}）", "verdict": "只列数值"})
+    if dxy and dxy.get("last") is not None:
+        chg = f"{dxy['pct']:+.2f}%" if dxy.get("pct") is not None else "较前收未获取"
+        rows.append({"item": "美元指数", "reading": f"{dxy['last']:.2f}（{chg}{at('DX-Y.NYB')}）", "verdict": "只列数值"})
     return rows
 
 
 # ---------------------------------------------------------------- run
 
-def run(out_dir: Path) -> int:
-    now_et = dt.datetime.now(ET)
+def previous_session(et_date: dt.date) -> dt.date:
+    sys.path.insert(0, str(ROOT))
+    from monitor import calendar_us
+    return calendar_us.previous_session(et_date)
+
+
+def known_closes() -> dict[str, dict[str, float]]:
+    """每日管线存下的最近几天收盘：{代码: {日期: 收盘}}。读 main 上最新的，读不到用本地文件；都没有就是空的。
+
+    指数、ETF、成分股来自 data/cache/recent_bars.json；VIX 来自 data/history/readings.csv。
+    """
+    _sh("git", "fetch", "-q", "--depth", "1", "origin", "main")
+
+    def text(rel):
+        r = _sh("git", "show", f"FETCH_HEAD:{rel}")
+        if r.returncode == 0:
+            return r.stdout
+        f = ROOT / rel
+        return f.read_text(encoding="utf-8") if f.exists() else ""
+
+    out: dict = {}
+    try:
+        for group in json.loads(text("data/cache/recent_bars.json") or "{}").values():
+            for t, rows in group.items():
+                out[t] = {d: (v[3] if len(v) > 3 else v[0]) for d, v in rows.items()}
+    except (ValueError, AttributeError, TypeError, IndexError) as e:
+        print(f"[intraday] 管线缓存读不出来：{e!r}", flush=True)
+    try:
+        rows = list(csv.DictReader(io.StringIO(text("data/history/readings.csv"))))[-6:]
+        out["^VIX"] = {r["date"]: float(r["vix"]) for r in rows if r.get("vix")}
+    except (KeyError, ValueError) as e:
+        print(f"[intraday] 管线历史读不出来：{e!r}", flush=True)
+    return out
+
+
+def run(out_dir: Path, now_et: dt.datetime | None = None) -> int:
+    now_et = now_et or dt.datetime.now(ET)
     et_date = now_et.date()
+    want_prev, known = previous_session(et_date), known_closes()
     snap = {
         "kind": "intraday_snapshot", "version": 1,
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -280,7 +344,7 @@ def run(out_dir: Path) -> int:
     quotes = {}
     for s in syms:
         d = ddf.get(s)
-        ch = day_change(d, et_date) if d is not None else None
+        ch = day_change(d, et_date, want_prev, known.get(s)) if d is not None else None
         if ch is None:
             quotes[s] = {"ok": False, "reason": "没有今天的日线" if d is not None else "下载失败"}
             continue
@@ -290,11 +354,12 @@ def run(out_dir: Path) -> int:
             m = m[[x.date() == et_date for x in m.index]]
         if m is not None and not m.empty:
             ch["last"] = float(m["Close"].iloc[-1])
-            ch["pct"] = (ch["last"] / ch["prev_close"] - 1) * 100
+            if ch.get("prev_close"):
+                ch["pct"] = (ch["last"] / ch["prev_close"] - 1) * 100
             ch["last_bar"] = m.index[-1].strftime("%H:%M")
         else:
             ch["last_bar"] = None
-        ch["ok"] = True
+        ch.setdefault("ok", True)       # 没有可用前收的，只留现价，不给涨跌
         quotes[s] = ch
     snap["quotes"] = quotes
     spx = quotes.get(INDEX, {})
@@ -315,8 +380,8 @@ def run(out_dir: Path) -> int:
         part = tickers[i:i + 100]
         got = _split(_download(part, period="5d", interval="1d", auto_adjust=True), part)
         for t in part:
-            c = day_change(got[t], et_date) if t in got else None
-            if c is None:
+            c = day_change(got[t], et_date, want_prev, known.get(t)) if t in got else None
+            if c is None or c.get("ok") is False:
                 stale.append(t)
             else:
                 changes[t] = c
@@ -325,6 +390,13 @@ def run(out_dir: Path) -> int:
     if tickers and br["n_used"] < 0.9 * len(tickers):
         br["warning"] = f"只取到 {br['n_used']}/{len(tickers)} 只成分股的今日数据，宽度读数可信度低"
     snap["breadth"] = br
+
+    fixed = sum(bool(c.get("prev_filled")) for c in [*quotes.values(), *changes.values()])
+    if fixed:
+        snap["notes"].append(f"Yahoo 漏了 {want_prev} 的日线，{fixed} 个代码的前收改用每日管线存下的收盘")
+    lost = [OTHERS.get(k, k) for k, v in quotes.items() if "前收" in str(v.get("reason"))]
+    if lost:
+        snap["notes"].append(f"Yahoo 漏了 {want_prev} 的日线，管线也没有存：" + "、".join(lost) + " 只有现价，没有涨跌")
 
     # 4. 内部确认与行业
     snap["confirmations"] = confirmations(spx_pct, br, quotes)
@@ -358,6 +430,7 @@ def render(s: dict, now_et: dt.datetime | None = None, max_age: int | None = Non
         else:
             L.append(f"距现在 {age:.0f} 分钟。")
     o = s.get("opening_range", {})
+    L += [f"【说明】{n}。" for n in s.get("notes") or []]
     L.append("\n一、开盘区间（标普 500，1 分钟线）")
     if not o.get("ok"):
         L.append(f"  未获取：{o.get('reason')}")
@@ -391,7 +464,7 @@ def render(s: dict, now_et: dt.datetime | None = None, max_age: int | None = Non
     if br.get("warning"):
         L.append(f"  【注意】{br['warning']}")
     q = s.get("quotes", {})
-    missing = [OTHERS.get(k, k) for k in OTHERS if not q.get(k, {}).get("ok")]
+    missing = [OTHERS.get(k, k) for k in OTHERS if not q.get(k, {}).get("ok") and q.get(k, {}).get("last") is None]
     if missing:
         L.append("  没取到今天数据：" + "、".join(missing))
     L.append("\n三、其他")

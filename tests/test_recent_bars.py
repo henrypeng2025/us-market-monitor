@@ -91,7 +91,25 @@ def test_fill_rejects_what_it_cannot_verify(tmp_path):
     assert "对不上" in got["rejected"]["A"] and now["A"] is broken
     now = {"A": _df(range(1, 60), start="2026-08-03")}             # 停得太早，接不上
     assert "接不上" in recent.fill(now, c, "members", CUT)["rejected"]["A"]
-    assert recent.fill({}, c, "members", CUT) == {"filled": {}, "rejected": {}}     # 整个代码没取到：不补
+    assert recent.fill({}, c, "members", CUT) == {"filled": {}, "gaps": {}, "rejected": {}}     # 整个代码没取到：不补
+
+
+def test_fill_middle_gap(tmp_path):
+    """中间缺一天（2026-12-23 那晚）：按缺口前的比例换算后补上，复权口径变了也一样。"""
+    full = _df([10, 11, 12, 13, 14])
+    for f in (1.0, 0.99):
+        now_basis = full.copy()
+        now_basis.iloc[:-1, :4] *= f                               # 最后一天除息：之前的历史按 f 缩小
+        c = _cache(tmp_path, {"A": full.iloc[:-1]})                # 缓存是前一晚存的，还是旧口径
+        now = {"A": now_basis.drop(now_basis.index[-2])}
+        got = recent.fill(now, c, "members", CUT)
+        assert got["gaps"] == {"A": ["2026-12-03"]} and not got["filled"] and not got["rejected"]
+        assert (now["A"]["Close"] / now_basis["Close"] - 1).abs().max() < 1e-4 and len(now["A"]) == 5
+        assert "中间缺 2026-12-03" in recent.describe(got)
+    broken = full.drop(full.index[-2]).copy()
+    broken.iloc[1, 3] *= 1.05
+    now = {"A": broken}
+    assert "对不上" in recent.fill(now, _cache(tmp_path, {"A": full}), "members", CUT)["rejected"]["A"] and now["A"] is broken
 
 
 def test_cache_is_never_replaced_by_older_bars(tmp_path):
@@ -119,6 +137,9 @@ def night(tmp_path, monkeypatch):
         src = data.prices if idx else data.constituents
         out = {}
         for t in tickers:
+            if "gap" in state["stale"] and t not in KEEP_GAP:
+                out[t] = src[t].drop(src[t].index[-2]).copy()
+                continue
             on = ("spx" if t in ("^GSPC", "^NDX", "^MOVE") else "etf") in state["stale"] if idx else "members" in state["stale"]
             out[t] = cut(src[t], on).copy()
         log.add(label, True, "", str(max(d.index[-1] for d in out.values()).date()))
@@ -149,6 +170,9 @@ def night(tmp_path, monkeypatch):
     return go
 
 
+KEEP_GAP = ("S000", "S001", "S002")            # 2026-12-23 那晚也有 3 只成分股没缺
+
+
 def _score(x):
     return {k: v["score"] for k, v in x["readings"].items()}
 
@@ -172,6 +196,24 @@ def test_replay_of_the_night(night):
     assert truth["asof"] == D and _score(truth) == _score(c) and truth["sigma_pct"] == c["sigma_pct"]
     assert not truth["run"]["warnings"] or not any("偏旧" in w for w in truth["run"]["warnings"])
     assert not (night.dir / "daily" / f"{P}.json").exists()        # 前一天的记录没有被碰
+
+
+def test_missing_day_in_the_middle(night):
+    """重演 12-23 晚上：Yahoo 漏掉前一个交易日。有缓存就补上，读数不变；没有缓存就不给宽度、标不完整。"""
+    before = night("2026-12-02 21:59")
+    assert before["asof"] == "2026-12-02"
+    a = night("2026-12-03 18:16", {"gap"})
+    assert a["asof"] == "2026-12-03" and a["run"]["complete"], a["run"]["issues"]
+    assert any("中间缺 2026-12-02" in w for w in a["run"]["warnings"])
+    truth = night("2026-12-03 20:00")
+    assert _score(a) == _score(truth) and a["breadth"] == truth["breadth"]
+    # 没有缓存
+    (night.dir / "cache" / "recent_bars.json").unlink()
+    for f in ("latest.json", "history/readings.csv"):
+        (night.dir / f).unlink()
+    b = night("2026-12-03 18:16", {"gap"})
+    assert not b["run"]["complete"] and any("Yahoo 日线缺 2026-12-02" in x and "只成分股" in x for x in b["run"]["issues"])
+    assert b["indicators"]["br_above200"]["value"] is None and b["indicators"]["br_above20"]["value"] is None
 
 
 def test_behind_calendar_is_incomplete_and_retried(night, tmp_path_factory):

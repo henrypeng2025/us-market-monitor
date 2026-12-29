@@ -51,6 +51,25 @@ def test_day_change_requires_today_bar():
     assert abs(c["pct"] - 1.0) < 1e-9 and c["prev_date"] == "2026-12-07"
 
 
+def test_missing_previous_day():
+    """2026-12-23 Yahoo 漏了 12-22：前收改用管线存下的收盘，没有就不给涨跌，不拿更早的收盘充数。"""
+    want = dt.date(2026, 12, 7)
+    assert S.previous_session(D) == want and S.previous_session(dt.date(2026, 12, 28)) == dt.date(2026, 12, 24)
+    full = daily(100, 101)
+    gap = full.drop(full.index[1])                                 # 只剩 12-04 和今天
+    assert S.day_change(full, D, want) == S.day_change(full, D)    # 没缺时和以前一样
+    c = S.day_change(gap, D, want, {"2026-12-04": 99.0, "2026-12-07": 100.0})
+    assert abs(c["pct"] - 1.0) < 1e-9 and c["prev_date"] == "2026-12-07" and c["prev_filled"]
+    c = S.day_change(gap, D, want, {"2026-12-04": 198.0 / 2 * 1.01, "2026-12-07": 101.0})   # 期间除息，口径差 1%
+    assert abs(c["prev_close"] - 100.0) < 1e-9
+    for known in (None, {}, {"2026-12-07": 100.0}, {"2026-12-04": 198.0, "2026-12-07": 200.0}):
+        c = S.day_change(gap, D, want, known)
+        assert c["ok"] is False and "2026-12-07" in c["reason"] and "pct" not in c and c["last"] == 101
+    rows = {r["item"]: r["reading"] for r in S.confirmations(0.5, {}, {"^TNX": {"ok": False, "last": 4.9}, "DX-Y.NYB": {"ok": False, "last": 101.0},
+                                                                       "^VIX": {"ok": False, "last": 15.0}})}
+    assert rows == {"10 年美债收益率": "4.900%（较前收未获取）", "美元指数": "101.00（较前收未获取）"}
+
+
 def test_breadth_and_confirmations():
     ch = {"A": S.day_change(daily(100, 101, 300), D), "B": S.day_change(daily(100, 99, 100), D),
           "C": S.day_change(daily(100, 98, 100), D), "D": S.day_change(daily(100, 100, 50), D)}

@@ -75,7 +75,7 @@ def reuse_recent_bars(prices: dict, constituents: dict, cutoff: dt.date, log: so
         cached = recent.load(path)
         for g, label in (("index", "指数与 ETF"), ("members", "标普 500 成分股")):
             got = recent.fill(groups[g], cached[g], g, cutoff)
-            if got["filled"] or got["rejected"]:
+            if got["filled"] or got["gaps"] or got["rejected"]:
                 last = max((b for _, b in got["filled"].values()), default=None)
                 log.add(f"{FILL_SOURCE}：{label}", True, recent.describe(got), last)
         recent.save(path, groups, cached)
@@ -181,6 +181,28 @@ def load_seeds(old: pd.DataFrame | None, first_date: str) -> tuple[dict | None, 
     return level_seed, state_seed
 
 
+def missing_sessions(data: Data, asof: pd.Timestamp, days: int = 6) -> list[str]:
+    """最近几个交易日里，Yahoo 日线有没有漏掉整天。哪些是交易日以 Cboe 的 VIX 历史为准（临时休市也不会误报）。
+
+    标普或任一指数、ETF 缺，或一成以上的成分股缺，就写一条。均线和近 20 日变化会跟着错，所以算"不完整"。
+    """
+    vix = data.cboe.get("VIX")
+    if vix is None or not len(vix):
+        return []
+    out = []
+    for d in [d for d in vix.index[vix.index <= asof][-days:] if d < asof]:
+        idx = sorted(t for t, df in data.prices.items() if len(df) and df.index[0] < d and d not in df.index)
+        mem = [t for t, df in data.constituents.items() if len(df) and df.index[0] < d and d not in df.index]
+        parts = []
+        if idx:
+            parts.append(f"{len(idx)} 个指数与 ETF（{'、'.join(idx[:4])}{'等' if len(idx) > 4 else ''}）")
+        if len(mem) > 0.1 * max(len(data.constituents), 1):
+            parts.append(f"{len(mem)} 只成分股")
+        if parts:
+            out.append(f"Yahoo 日线缺 {d.date()}：" + "、".join(parts))
+    return out
+
+
 def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict, slot: str,
                expected: dt.date | None = None) -> tuple[list, list]:
     """本次运行是否完整。issues 非空表示不完整（同一时段的下一次定时会重跑）；warnings 只是提示。
@@ -194,7 +216,7 @@ def assess_run(log: sources.FetchLog, asof: pd.Timestamp, ind: dict, extra: dict
         issues.append(f"数据只更新到 {a}，应到 {expected}")
     for e in log.entries:
         if e["ok"] and e["source"].startswith(FILL_SOURCE):
-            warnings.append(f"{e['source'].split('：')[-1]}：Yahoo 这次给的日线偏旧，{e['detail']}")
+            warnings.append(f"{e['source'].split('：')[-1]}：Yahoo 这次给的日线偏旧或缺天，{e['detail']}")
         if e["ok"] and e["source"] == CARRY_SOURCE:
             warnings.append(f"{CARRY_SOURCE}：{e['detail']}")
         if e["ok"]:
@@ -490,6 +512,7 @@ def main() -> int:
     market_state = mstate.describe(last_state, last_event)
     slot = os.environ.get("RUN_SLOT", "").strip()
     issues, warnings = assess_run(log, asof, ind, extra, slot, expected_session(started))
+    issues += missing_sessions(data, asof)
     finished = now_utc()
     out = {
         "rules_version": RULES_VERSION,
