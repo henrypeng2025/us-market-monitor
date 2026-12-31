@@ -1,0 +1,1874 @@
+{
+ "kind": "leveraged_etf_flows",
+ "version": 1,
+ "generated_utc": "2026-12-31T02:05:20Z",
+ "generated_et": "2026-12-30 21:05",
+ "refs": {
+  "TQQQ": "2026-12-30",
+  "SOXL": "2026-12-30"
+ },
+ "source": "ProShares 净值历史 CSV、Direxion 每日持仓 CSV（发行商官网），经 GitHub Actions 取数",
+ "direxion_first": {
+  "SOXL": "2026-12-11",
+  "SOXS": "2026-12-11",
+  "SPXL": "2026-12-11",
+  "SPXS": "2026-12-11",
+  "TECL": "2026-12-11",
+  "TECS": "2026-12-11",
+  "TNA": "2026-12-11",
+  "TZA": "2026-12-11"
+ },
+ "end_date": "2026-12-30",
+ "windows": {
+  "week": {
+   "start": "2026-12-24",
+   "first": "2026-12-28",
+   "days": 3
+  },
+  "5": {
+   "start": "2026-12-22",
+   "first": "2026-12-23",
+   "days": 5
+  },
+  "20": {
+   "start": "2026-12-01",
+   "first": "2026-12-02",
+   "days": 20
+  },
+  "60": {
+   "start": "2026-10-05",
+   "first": "2026-10-06",
+   "days": 60
+  }
+ },
+ "groups": [
+  {
+   "group": "ndx",
+   "side": "long",
+   "name": "纳指 100 多头",
+   "funds": [
+    "TQQQ",
+    "QLD"
+   ],
+   "aum_bn": 45.67043257,
+   "windows": {
+    "week": {
+     "flow_bn": -0.443473725,
+     "pct": -0.9194647573373149,
+     "included": [
+      "TQQQ",
+      "QLD"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": -1.013882565,
+     "pct": -2.1659710133465007,
+     "included": [
+      "TQQQ",
+      "QLD"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 1.688098715,
+     "pct": 3.777178582084173,
+     "included": [
+      "TQQQ",
+      "QLD"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": 9.1261864,
+     "pct": 16.343697827644508,
+     "included": [
+      "TQQQ",
+      "QLD"
+     ],
+     "missing": [],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "ndx",
+   "side": "short",
+   "name": "纳指 100 空头",
+   "funds": [
+    "SQQQ",
+    "QID"
+   ],
+   "aum_bn": 1.7292616010393,
+   "windows": {
+    "week": {
+     "flow_bn": 0.03663731499999999,
+     "pct": 2.2704781424879297,
+     "included": [
+      "SQQQ",
+      "QID"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.08769761,
+     "pct": 5.259416007831649,
+     "included": [
+      "SQQQ",
+      "QID"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 0.222799615,
+     "pct": 14.15494395516129,
+     "included": [
+      "SQQQ",
+      "QID"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": -1.190117426968,
+     "pct": -51.84843812497344,
+     "included": [
+      "SQQQ",
+      "QID"
+     ],
+     "missing": [],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "spx",
+   "side": "long",
+   "name": "标普 500 多头",
+   "funds": [
+    "UPRO",
+    "SSO",
+    "SPXL"
+   ],
+   "aum_bn": 18.323237881673606,
+   "windows": {
+    "week": {
+     "flow_bn": 0.14677595580977656,
+     "pct": 0.7852936827413084,
+     "included": [
+      "UPRO",
+      "SSO",
+      "SPXL"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.271468633020279,
+     "pct": 1.5169967511294473,
+     "included": [
+      "UPRO",
+      "SSO",
+      "SPXL"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 0.5456185,
+     "pct": 4.724080442912651,
+     "included": [
+      "UPRO",
+      "SSO"
+     ],
+     "missing": [
+      "SPXL"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": -0.475017735,
+     "pct": -3.301346663129497,
+     "included": [
+      "UPRO",
+      "SSO"
+     ],
+     "missing": [
+      "SPXL"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "spx",
+   "side": "short",
+   "name": "标普 500 空头",
+   "funds": [
+    "SPXU",
+    "SDS",
+    "SPXS"
+   ],
+   "aum_bn": 0.9442298357286394,
+   "windows": {
+    "week": {
+     "flow_bn": -0.0028102756493329994,
+     "pct": -0.3053922138758982,
+     "included": [
+      "SPXU",
+      "SDS",
+      "SPXS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": -0.06446067784267369,
+     "pct": -6.254921471224352,
+     "included": [
+      "SPXU",
+      "SDS",
+      "SPXS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": -0.015514385,
+     "pct": -2.185628138984115,
+     "included": [
+      "SPXU",
+      "SDS"
+     ],
+     "missing": [
+      "SPXS"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": -0.177418145,
+     "pct": -22.772714253145384,
+     "included": [
+      "SPXU",
+      "SDS"
+     ],
+     "missing": [
+      "SPXS"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "semi",
+   "side": "long",
+   "name": "半导体 多头",
+   "funds": [
+    "SOXL",
+    "USD"
+   ],
+   "aum_bn": 16.621592637303106,
+   "windows": {
+    "week": {
+     "flow_bn": 0.3997849789685559,
+     "pct": 2.350848790597387,
+     "included": [
+      "SOXL",
+      "USD"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.6482833830940352,
+     "pct": 3.937050112858994,
+     "included": [
+      "SOXL",
+      "USD"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 0.055116009,
+     "pct": 3.476493924432373,
+     "included": [
+      "USD"
+     ],
+     "missing": [
+      "SOXL"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": 0.202485263,
+     "pct": 6.399176457509281,
+     "included": [
+      "USD"
+     ],
+     "missing": [
+      "SOXL"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "semi",
+   "side": "short",
+   "name": "半导体 空头",
+   "funds": [
+    "SOXS"
+   ],
+   "aum_bn": 1.3294029433799428,
+   "windows": {
+    "week": {
+     "flow_bn": -0.06931150441118802,
+     "pct": -5.107883892870454,
+     "included": [
+      "SOXS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": -0.08873682921917754,
+     "pct": -6.323505693063291,
+     "included": [
+      "SOXS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": null,
+     "pct": null,
+     "included": [],
+     "missing": [
+      "SOXS"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": null,
+     "pct": null,
+     "included": [],
+     "missing": [
+      "SOXS"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "rut",
+   "side": "long",
+   "name": "罗素 2000 多头",
+   "funds": [
+    "TNA",
+    "URTY"
+   ],
+   "aum_bn": 1.240250124709552,
+   "windows": {
+    "week": {
+     "flow_bn": -0.009999097481576185,
+     "pct": -0.7779452205494022,
+     "included": [
+      "TNA",
+      "URTY"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": -0.009999097481576185,
+     "pct": -0.7976565898166463,
+     "included": [
+      "TNA",
+      "URTY"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 0.00897476,
+     "pct": 3.65094264978469,
+     "included": [
+      "URTY"
+     ],
+     "missing": [
+      "TNA"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": 6.4435e-05,
+     "pct": 0.02255360462587784,
+     "included": [
+      "URTY"
+     ],
+     "missing": [
+      "TNA"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "rut",
+   "side": "short",
+   "name": "罗素 2000 空头",
+   "funds": [
+    "TZA",
+    "SRTY"
+   ],
+   "aum_bn": 0.2169067603260942,
+   "windows": {
+    "week": {
+     "flow_bn": 0.0077276860274666515,
+     "pct": 3.8054597666344656,
+     "included": [
+      "TZA",
+      "SRTY"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.00658960135188194,
+     "pct": 3.135043376187683,
+     "included": [
+      "TZA",
+      "SRTY"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": -0.00543753,
+     "pct": -9.510868637865284,
+     "included": [
+      "SRTY"
+     ],
+     "missing": [
+      "TZA"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": -0.02033495,
+     "pct": -32.157382178268676,
+     "included": [
+      "SRTY"
+     ],
+     "missing": [
+      "TZA"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "tech",
+   "side": "long",
+   "name": "科技行业 多头",
+   "funds": [
+    "TECL",
+    "ROM"
+   ],
+   "aum_bn": 4.473000279099724,
+   "windows": {
+    "week": {
+     "flow_bn": 0.004816846216075918,
+     "pct": 0.1053301972061373,
+     "included": [
+      "TECL",
+      "ROM"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.019488220582661763,
+     "pct": 0.4466235024677768,
+     "included": [
+      "TECL",
+      "ROM"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": 0.008366553,
+     "pct": 0.887692240385659,
+     "included": [
+      "ROM"
+     ],
+     "missing": [
+      "TECL"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": 0.005030375,
+     "pct": 0.3450694368471661,
+     "included": [
+      "ROM"
+     ],
+     "missing": [
+      "TECL"
+     ],
+     "approx": []
+    }
+   }
+  },
+  {
+   "group": "tech",
+   "side": "short",
+   "name": "科技行业 空头",
+   "funds": [
+    "TECS"
+   ],
+   "aum_bn": 0.08088570311003063,
+   "windows": {
+    "week": {
+     "flow_bn": 0.0,
+     "pct": 0.0,
+     "included": [
+      "TECS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "5": {
+     "flow_bn": 0.0,
+     "pct": 0.0,
+     "included": [
+      "TECS"
+     ],
+     "missing": [],
+     "approx": []
+    },
+    "20": {
+     "flow_bn": null,
+     "pct": null,
+     "included": [],
+     "missing": [
+      "TECS"
+     ],
+     "approx": []
+    },
+    "60": {
+     "flow_bn": null,
+     "pct": null,
+     "included": [],
+     "missing": [
+      "TECS"
+     ],
+     "approx": []
+    }
+   }
+  }
+ ],
+ "totals": {
+  "long": {
+   "week": {
+    "flow_bn": 0.09790495851283222,
+    "included": [
+     "TQQQ",
+     "QLD",
+     "UPRO",
+     "SSO",
+     "SPXL",
+     "SOXL",
+     "USD",
+     "TNA",
+     "URTY",
+     "TECL",
+     "ROM"
+    ],
+    "missing": []
+   },
+   "5": {
+    "flow_bn": -0.08464142578460017,
+    "included": [
+     "TQQQ",
+     "QLD",
+     "UPRO",
+     "SSO",
+     "SPXL",
+     "SOXL",
+     "USD",
+     "TNA",
+     "URTY",
+     "TECL",
+     "ROM"
+    ],
+    "missing": []
+   },
+   "20": {
+    "flow_bn": 2.306174537,
+    "included": [
+     "TQQQ",
+     "QLD",
+     "UPRO",
+     "SSO",
+     "USD",
+     "URTY",
+     "ROM"
+    ],
+    "missing": [
+     "SPXL",
+     "SOXL",
+     "TNA",
+     "TECL"
+    ]
+   },
+   "60": {
+    "flow_bn": 8.858748738,
+    "included": [
+     "TQQQ",
+     "QLD",
+     "UPRO",
+     "SSO",
+     "USD",
+     "URTY",
+     "ROM"
+    ],
+    "missing": [
+     "SPXL",
+     "SOXL",
+     "TNA",
+     "TECL"
+    ]
+   }
+  },
+  "short": {
+   "week": {
+    "flow_bn": -0.027756779033054377,
+    "included": [
+     "SQQQ",
+     "QID",
+     "SPXU",
+     "SDS",
+     "SPXS",
+     "SOXS",
+     "TZA",
+     "SRTY",
+     "TECS"
+    ],
+    "missing": []
+   },
+   "5": {
+    "flow_bn": -0.058910295709969286,
+    "included": [
+     "SQQQ",
+     "QID",
+     "SPXU",
+     "SDS",
+     "SPXS",
+     "SOXS",
+     "TZA",
+     "SRTY",
+     "TECS"
+    ],
+    "missing": []
+   },
+   "20": {
+    "flow_bn": 0.2018477,
+    "included": [
+     "SQQQ",
+     "QID",
+     "SPXU",
+     "SDS",
+     "SRTY"
+    ],
+    "missing": [
+     "SPXS",
+     "SOXS",
+     "TZA",
+     "TECS"
+    ]
+   },
+   "60": {
+    "flow_bn": -1.3878705219679999,
+    "included": [
+     "SQQQ",
+     "QID",
+     "SPXU",
+     "SDS",
+     "SRTY"
+    ],
+    "missing": [
+     "SPXS",
+     "SOXS",
+     "TZA",
+     "TECS"
+    ]
+   }
+  },
+  "net": {
+   "week": 0.1256617375458866,
+   "5": -0.025731130074630883,
+   "20": 2.104326837,
+   "60": 10.246619259968
+  }
+ },
+ "funds": {
+  "TQQQ": {
+   "issuer": "ProShares",
+   "group": "ndx",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -605917390.0,
+     "base": 35018551260.0,
+     "pct": -1.7302754345868963,
+     "nav_chg_pct": -4.844288752566738,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": -1191739790.0,
+     "base": 34020577800.0,
+     "pct": -3.5029969126509073,
+     "nav_chg_pct": -0.4067835673267073,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 963660915.0,
+     "base": 32341511460.0,
+     "pct": 2.979640936670064,
+     "nav_chg_pct": -2.427312344294552,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 8035919020.0,
+     "base": 40105376190.0,
+     "pct": 20.037011950541686,
+     "nav_chg_pct": -37.56229598403876,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 51.8552,
+   "aum_bn": 32.72840948,
+   "first_date": "2010-02-09"
+  },
+  "QLD": {
+   "issuer": "ProShares",
+   "group": "ndx",
+   "side": "long",
+   "lev": 2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 162443665.0,
+     "base": 13213175020.0,
+     "pct": 1.2294067455711337,
+     "nav_chg_pct": -3.2483558974306215,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 177857225.0,
+     "base": 12789031320.0,
+     "pct": 1.390701301371119,
+     "nav_chg_pct": -0.1573261453237218,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 724437800.0,
+     "base": 12350543160.0,
+     "pct": 5.865635143450646,
+     "nav_chg_pct": -0.9089401052706281,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 1090267380.0,
+     "base": 15733801065.0,
+     "pct": 6.9294595469705715,
+     "nav_chg_pct": -24.584552830050654,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 75.2662,
+   "aum_bn": 12.94202309,
+   "first_date": "2006-06-19"
+  },
+  "SQQQ": {
+   "issuer": "ProShares",
+   "group": "ndx",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 48644919.99999999,
+     "base": 1406186762.4804,
+     "pct": 3.45934987427945,
+     "nav_chg_pct": 5.026137067400027,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 120192290.0,
+     "base": 1428984969.5055,
+     "pct": 8.411025487664332,
+     "nav_chg_pct": -1.8308252695095728,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 224290335.0,
+     "base": 1366668343.4898,
+     "pct": 16.411467790881336,
+     "nav_chg_pct": -4.3828213471710615,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -1149190645.0,
+     "base": 2099421854.7346,
+     "pct": -54.73843393638844,
+     "nav_chg_pct": 23.914335783418416,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 40.0221,
+   "aum_bn": 1.5268912615863,
+   "first_date": "2010-08-30"
+  },
+  "QID": {
+   "issuer": "ProShares",
+   "group": "ndx",
+   "side": "short",
+   "lev": -2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -12007605.0,
+     "base": 207451982.346,
+     "pct": -5.7881370253541595,
+     "nav_chg_pct": 3.3320467844318413,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": -32494680.0,
+     "base": 238455101.206,
+     "pct": -13.627169154971455,
+     "nav_chg_pct": -1.300518100604986,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": -1490720.0000000075,
+     "base": 207337288.0815,
+     "pct": -0.7189830704325776,
+     "nav_chg_pct": -2.395588692443751,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -40926781.96800001,
+     "base": 195955730.4096,
+     "pct": -20.885728568617036,
+     "nav_chg_pct": 18.581925461908444,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 59.9702,
+   "aum_bn": 0.202370339453,
+   "first_date": "2006-07-11"
+  },
+  "UPRO": {
+   "issuer": "ProShares",
+   "group": "spx",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 62798150.0,
+     "base": 5081496060.0,
+     "pct": 1.2358201060968648,
+     "nav_chg_pct": -4.067531245906353,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 81427250.0,
+     "base": 4862294525.0,
+     "pct": 1.6746671675550133,
+     "nav_chg_pct": -0.1177393712076702,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 259578525.0,
+     "base": 4909434420.0,
+     "pct": 5.287340715715274,
+     "nav_chg_pct": -4.791061655529793,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 606537055.0,
+     "base": 5518321830.0,
+     "pct": 10.991331670846026,
+     "nav_chg_pct": -20.913880805679685,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 121.5662,
+   "aum_bn": 4.93558772,
+   "first_date": "2009-06-23"
+  },
+  "SSO": {
+   "issuer": "ProShares",
+   "group": "spx",
+   "side": "long",
+   "lev": 2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 72580090.0,
+     "base": 6836079680.0,
+     "pct": 1.0617209482262793,
+     "nav_chg_pct": -2.741597066931789,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 167046055.0,
+     "base": 6564361090.0,
+     "pct": 2.5447420199731883,
+     "nav_chg_pct": -0.1330033476266368,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 286039975.0,
+     "base": 6640294815.0,
+     "pct": 4.3076396902416745,
+     "nav_chg_pct": -2.909531510010255,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -1081554790.0,
+     "base": 8870283290.0,
+     "pct": -12.193012947165975,
+     "nav_chg_pct": -13.229169144157115,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 62.0211,
+   "aum_bn": 6.719986185,
+   "first_date": "2006-06-19"
+  },
+  "SPXL": {
+   "issuer": "Direxion",
+   "group": "spx",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 11397715.809776563,
+     "base": 6773005762.88566,
+     "pct": 0.16828150172605982,
+     "nav_chg_pct": -1.7235996263510467,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": 22995328.02027899,
+     "base": 6468480470.041899,
+     "pct": 0.35549814406612934,
+     "nav_chg_pct": 2.7268857937977398,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 227.95431619553125,
+   "aum_bn": 6.667663976673605,
+   "first_date": "2026-12-10"
+  },
+  "SPXU": {
+   "issuer": "ProShares",
+   "group": "spx",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -1698405.0,
+     "base": 322263792.05,
+     "pct": -0.5270232157314428,
+     "nav_chg_pct": 4.192082520211904,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 3861570.0,
+     "base": 336869820.066,
+     "pct": 1.1463092773473849,
+     "nav_chg_pct": -1.9896465997419455,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 4298930.0,
+     "base": 328863371.0115,
+     "pct": 1.3072085184730626,
+     "nav_chg_pct": 0.39649600683391295,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -149365780.0,
+     "base": 418651664.62,
+     "pct": -35.67781824911068,
+     "nav_chg_pct": 12.3412889262956,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 37.3737,
+   "aum_bn": 0.3339046711455,
+   "first_date": "2009-06-23"
+  },
+  "SDS": {
+   "issuer": "ProShares",
+   "group": "spx",
+   "side": "short",
+   "lev": -2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 109050.0,
+     "base": 346854658.0377,
+     "pct": 0.03143968157064428,
+     "nav_chg_pct": 2.7895848394367873,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": -51152900.0,
+     "base": 414880766.9499,
+     "pct": -12.329542382999186,
+     "nav_chg_pct": -1.510801284615093,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": -19813315.0,
+     "base": 380973070.2054,
+     "pct": -5.200712740487861,
+     "nav_chg_pct": 0.4195920690505117,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -28052365.0,
+     "base": 360430455.4461,
+     "pct": -7.783017382723655,
+     "nav_chg_pct": 9.354089544228827,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 57.8692,
+   "aum_bn": 0.3565304629932,
+   "first_date": "2006-07-11"
+  },
+  "SPXS": {
+   "issuer": "Direxion",
+   "group": "spx",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -1220920.6493329993,
+     "base": 251100049.8099454,
+     "pct": -0.4862287563292398,
+     "nav_chg_pct": 1.5986169570523234,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": -17169347.842673685,
+     "base": 278808759.5598137,
+     "pct": -6.158109189173554,
+     "nav_chg_pct": -2.819447796989538,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 26.389523908694432,
+   "aum_bn": 0.25379470158993933,
+   "first_date": "2026-12-10"
+  },
+  "SOXL": {
+   "issuer": "Direxion",
+   "group": "semi",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 392850962.9685559,
+     "base": 15469538123.823034,
+     "pct": 2.5395132021657894,
+     "nav_chg_pct": -4.337237283634298,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": 641349367.0940353,
+     "base": 14990556525.99717,
+     "pct": 4.278355950172923,
+     "nav_chg_pct": -2.852879561550703,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 37.117093859254894,
+   "aum_bn": 15.169758487303106,
+   "first_date": "2026-12-10"
+  },
+  "USD": {
+   "issuer": "ProShares",
+   "group": "semi",
+   "side": "long",
+   "lev": 2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 6934016.0,
+     "base": 1536446292.0,
+     "pct": 0.4513022053620863,
+     "nav_chg_pct": -5.94207857934027,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 6934016.0,
+     "base": 1475664744.0,
+     "pct": 0.46989101204683925,
+     "nav_chg_pct": -2.0679018133403226,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 55116009.0,
+     "base": 1585390632.0,
+     "pct": 3.476493924432373,
+     "nav_chg_pct": -12.087232265164493,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 202485263.0,
+     "base": 3164239404.0,
+     "pct": 6.399176457509281,
+     "nav_chg_pct": -59.35927191936325,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 41.7794,
+   "aum_bn": 1.45183415,
+   "first_date": "2007-01-29"
+  },
+  "SOXS": {
+   "issuer": "Direxion",
+   "group": "semi",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -69311504.41118802,
+     "base": 1356951447.309374,
+     "pct": -5.107883892870454,
+     "nav_chg_pct": 3.034569305359236,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": -88736829.21917754,
+     "base": 1403285353.5107806,
+     "pct": -6.323505693063291,
+     "nav_chg_pct": 1.1290204480468136,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 38.18118668783858,
+   "aum_bn": 1.3294029433799428,
+   "first_date": "2026-12-10"
+  },
+  "TNA": {
+   "issuer": "Direxion",
+   "group": "rut",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -7328252.481576185,
+     "base": 1048892719.0300362,
+     "pct": -0.6986655878737521,
+     "nav_chg_pct": -1.9441338814386255,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": -7328252.481576185,
+     "base": 1021942294.4093964,
+     "pct": -0.7170906343406941,
+     "nav_chg_pct": 0.6417726251191525,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 48.40003726585379,
+   "aum_bn": 1.021240834709552,
+   "first_date": "2026-12-10"
+  },
+  "URTY": {
+   "issuer": "ProShares",
+   "group": "rut",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": -2670845.0,
+     "base": 236428820.0,
+     "pct": -1.1296613500841395,
+     "nav_chg_pct": -6.238107943016413,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": -2670845.0,
+     "base": 231616895.0,
+     "pct": -1.1531304743550768,
+     "nav_chg_pct": -4.290170628528623,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 8974760.0,
+     "base": 245820350.0,
+     "pct": 3.65094264978469,
+     "nav_chg_pct": -14.166278341073058,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 64435.0,
+     "base": 285697125.0,
+     "pct": 0.02255360462587784,
+     "nav_chg_pct": -24.2769961370805,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 53.4169,
+   "aum_bn": 0.21900929,
+   "first_date": "2010-02-09"
+  },
+  "TZA": {
+   "issuer": "Direxion",
+   "group": "rut",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 7727686.027466651,
+     "base": 148458259.50011584,
+     "pct": 5.205292082425782,
+     "nav_chg_pct": 1.7434718898275303,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": 5164096.35188194,
+     "base": 154891116.24980235,
+     "pct": 3.3340171321081367,
+     "nav_chg_pct": -0.8190485131761238,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 51.517906849777674,
+   "aum_bn": 0.1587742735500942,
+   "first_date": "2026-12-10"
+  },
+  "SRTY": {
+   "issuer": "ProShares",
+   "group": "rut",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 0.0,
+     "base": 54610134.3697,
+     "pct": 0.0,
+     "nav_chg_pct": 6.449997691736775,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 1425505.0,
+     "base": 55300595.9904,
+     "pct": 2.577738945611839,
+     "nav_chg_pct": 2.4106264348966677,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": -5437530.0,
+     "base": 57171749.5745,
+     "pct": -9.510868637865284,
+     "nav_chg_pct": 12.166738386125097,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": -20334950.0,
+     "base": 63235713.303,
+     "pct": -32.157382178268676,
+     "nav_chg_pct": 18.0018108097469,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 29.976,
+   "aum_bn": 0.058132486776,
+   "first_date": "2010-02-09"
+  },
+  "TECL": {
+   "issuer": "Direxion",
+   "group": "tech",
+   "side": "long",
+   "lev": 3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 4816846.216075918,
+     "base": 3610023902.221317,
+     "pct": 0.1334297596509547,
+     "nav_chg_pct": -2.1959861758502286,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": 19488220.582661763,
+     "base": 3429652309.9125795,
+     "pct": 0.5682272959954506,
+     "nav_chg_pct": 2.5263618580930958,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 96.33692432151835,
+   "aum_bn": 3.5355651225997233,
+   "first_date": "2026-12-10"
+  },
+  "ROM": {
+   "issuer": "ProShares",
+   "group": "tech",
+   "side": "long",
+   "lev": 2,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 0.0,
+     "base": 963067522.5,
+     "pct": 0.0,
+     "nav_chg_pct": -2.6615336309401827,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "5": {
+     "ok": true,
+     "flow": 0.0,
+     "base": 933803817.0,
+     "pct": 0.0,
+     "nav_chg_pct": 0.38887606089108573,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "20": {
+     "ok": true,
+     "flow": 8366553.0,
+     "base": 942506042.0,
+     "pct": 0.887692240385659,
+     "nav_chg_pct": -1.483657385402759,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    },
+    "60": {
+     "ok": true,
+     "flow": 5030375.0,
+     "base": 1457786307.0,
+     "pct": 0.3450694368471661,
+     "nav_chg_pct": -36.13480754830552,
+     "approx_start": null,
+     "split": false,
+     "end": null
+    }
+   },
+   "date": "2026-12-30",
+   "nav": 35.6507,
+   "aum_bn": 0.9374351565,
+   "first_date": "2007-01-29"
+  },
+  "TECS": {
+   "issuer": "Direxion",
+   "group": "tech",
+   "side": "short",
+   "lev": -3,
+   "windows": {
+    "week": {
+     "ok": true,
+     "flow": 0.0,
+     "base": 79686213.98002143,
+     "pct": 0.0,
+     "nav_chg_pct": 1.5052655535999326,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "5": {
+     "ok": true,
+     "flow": 0.0,
+     "base": 83600322.61999136,
+     "pct": 0.0,
+     "nav_chg_pct": -3.2471399928683753,
+     "approx_start": null,
+     "split": false,
+     "end": "2026-12-29"
+    },
+    "20": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    },
+    "60": {
+     "ok": false,
+     "why": "份额记录从 2026-12-10 起，不够这个窗口"
+    }
+   },
+   "date": "2026-12-29",
+   "nav": 66.09351238392216,
+   "aum_bn": 0.08088570311003063,
+   "first_date": "2026-12-10"
+  }
+ },
+ "percentiles": [
+  {
+   "group": "ndx",
+   "side": "long",
+   "funds": [
+    "TQQQ",
+    "QLD"
+   ],
+   "window": 5,
+   "value_pct": -2.1659710133465007,
+   "pctile": 17.565123010130247,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "ndx",
+   "side": "long",
+   "funds": [
+    "TQQQ",
+    "QLD"
+   ],
+   "window": 20,
+   "value_pct": 3.777178582084172,
+   "pctile": 77.87626628075253,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "ndx",
+   "side": "short",
+   "funds": [
+    "SQQQ",
+    "QID"
+   ],
+   "window": 5,
+   "value_pct": 5.259416007831651,
+   "pctile": 74.18596237337192,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "ndx",
+   "side": "short",
+   "funds": [
+    "SQQQ",
+    "QID"
+   ],
+   "window": 20,
+   "value_pct": 14.154943955161277,
+   "pctile": 74.47539797395079,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "spx",
+   "side": "long",
+   "funds": [
+    "UPRO",
+    "SSO"
+   ],
+   "window": 5,
+   "value_pct": 2.1745059391990784,
+   "pctile": 87.57235890014472,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "spx",
+   "side": "long",
+   "funds": [
+    "UPRO",
+    "SSO"
+   ],
+   "window": 20,
+   "value_pct": 4.724080442912651,
+   "pctile": 90.5028943560058,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "spx",
+   "side": "short",
+   "funds": [
+    "SPXU",
+    "SDS"
+   ],
+   "window": 5,
+   "value_pct": -6.290827146238033,
+   "pctile": 6.675108538350218,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "spx",
+   "side": "short",
+   "funds": [
+    "SPXU",
+    "SDS"
+   ],
+   "window": 20,
+   "value_pct": -2.185628138984115,
+   "pctile": 32.398697539797396,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "semi",
+   "side": "long",
+   "funds": [
+    "USD"
+   ],
+   "window": 5,
+   "value_pct": 0.46989101204683925,
+   "pctile": 75.34370477568741,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "semi",
+   "side": "long",
+   "funds": [
+    "USD"
+   ],
+   "window": 20,
+   "value_pct": 3.476493924432372,
+   "pctile": 79.82995658465991,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "rut",
+   "side": "long",
+   "funds": [
+    "URTY"
+   ],
+   "window": 5,
+   "value_pct": -1.1531304743550768,
+   "pctile": 37.46382054992764,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "rut",
+   "side": "long",
+   "funds": [
+    "URTY"
+   ],
+   "window": 20,
+   "value_pct": 3.65094264978469,
+   "pctile": 69.0123010130246,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "rut",
+   "side": "short",
+   "funds": [
+    "SRTY"
+   ],
+   "window": 5,
+   "value_pct": 2.577738945611839,
+   "pctile": 64.85166425470334,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "rut",
+   "side": "short",
+   "funds": [
+    "SRTY"
+   ],
+   "window": 20,
+   "value_pct": -9.51086863786528,
+   "pctile": 14.887843704775689,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "tech",
+   "side": "long",
+   "funds": [
+    "ROM"
+   ],
+   "window": 5,
+   "value_pct": 0.0,
+   "pctile": 61.77641099855282,
+   "since": "2016-01-04",
+   "n": 2764
+  },
+  {
+   "group": "tech",
+   "side": "long",
+   "funds": [
+    "ROM"
+   ],
+   "window": 20,
+   "value_pct": 0.887692240385659,
+   "pctile": 76.57380607814761,
+   "since": "2016-01-04",
+   "n": 2764
+  }
+ ],
+ "notes": [
+  "Direxion 基金截至 2026-12-29：它当天收盘的份额要下一个交易日的文件才公布，所以比 ProShares（截至 2026-12-30）少最后一个交易日；分组合计把两者加在一起"
+ ],
+ "errors": []
+}
