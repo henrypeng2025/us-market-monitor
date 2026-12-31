@@ -837,6 +837,116 @@
       "l5": null
      }
     ],
+    "table_unseen": [
+     {
+      "peak": "1929-09-16",
+      "depth_pct": 86.2,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1929-10-23",
+       "at_pct": 16.5,
+       "further_pct": 83.5
+      },
+      "l5": {
+       "date": "1929-11-13",
+       "at_pct": 44.6,
+       "further_pct": 75.1
+      }
+     },
+     {
+      "peak": "1933-07-18",
+      "depth_pct": 33.9,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1933-10-19",
+       "at_pct": 29.4,
+       "further_pct": 6.4
+      },
+      "l5": {
+       "date": "1934-05-01",
+       "at_pct": 14.3,
+       "further_pct": 22.9
+      }
+     },
+     {
+      "peak": "1937-03-10",
+      "depth_pct": 54.5,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1937-04-23",
+       "at_pct": 9.7,
+       "further_pct": 49.6
+      },
+      "l5": {
+       "date": "1937-06-22",
+       "at_pct": 17.6,
+       "further_pct": 44.7
+      }
+     },
+     {
+      "peak": "1938-10-10",
+      "depth_pct": 46.3,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1939-01-26",
+       "at_pct": 17.1,
+       "further_pct": 35.2
+      },
+      "l5": {
+       "date": "1939-04-28",
+       "at_pct": 21.4,
+       "further_pct": 31.7
+      }
+     },
+     {
+      "peak": "1943-07-14",
+      "depth_pct": 13.1,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "1943-11-05",
+       "at_pct": 8.3,
+       "further_pct": 5.2
+      },
+      "l5": null
+     },
+     {
+      "peak": "1946-05-29",
+      "depth_pct": 28.5,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1946-07-23",
+       "at_pct": 9.7,
+       "further_pct": 20.8
+      },
+      "l5": {
+       "date": "1946-09-11",
+       "at_pct": 21.8,
+       "further_pct": 8.5
+      }
+     },
+     {
+      "peak": "1948-06-15",
+      "depth_pct": 20.6,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1948-09-20",
+       "at_pct": 9.5,
+       "further_pct": 12.2
+      },
+      "l5": {
+       "date": "1949-02-08",
+       "at_pct": 13.8,
+       "further_pct": 7.8
+      }
+     }
+    ],
     "current": {
      "date": "2026-12-30",
      "level": "L4",
@@ -854,13 +964,13 @@
      "c2": true,
      "c3": true,
      "c3_testable": true,
-     "c4": true,
-     "c5": true,
+     "c4": false,
+     "c5": false,
      "c5_robust": true,
      "c5_loo": true,
      "c5_random": true
     },
-    "passed": true
+    "passed": false
    },
    {
     "code": "乙",
@@ -1385,7 +1495,7 @@
      "c2": true,
      "c3": true,
      "c3_testable": true,
-     "c4": true,
+     "c4": false,
      "c5": false,
      "c5_robust": true,
      "c5_loo": true,
@@ -1916,17 +2026,17 @@
      "c2": true,
      "c3": true,
      "c3_testable": true,
-     "c4": true,
-     "c5": true,
+     "c4": false,
+     "c5": false,
      "c5_robust": true,
      "c5_loo": true,
      "c5_random": true
     },
-    "passed": true
+    "passed": false
    }
   ],
-  "chosen": "甲",
-  "passed": true,
+  "chosen": null,
+  "passed": false,
   "current_rule": {
    "from": "2009-09-18",
    "events": {
@@ -3163,7 +3273,7 @@
    },
    "same": false
   },
-  "seconds": 14.3
+  "seconds": 13.9
  },
  "group13": {
   "definition": {
@@ -4642,6 +4752,6 @@
    ]
   }
  },
- "generated_utc": "2026-12-31 11:52 UTC",
- "total_seconds": 21
+ "generated_utc": "2026-12-31 12:11 UTC",
+ "total_seconds": 20
 }
