@@ -3,13 +3,13 @@
   "source": "FRED BAMLH0A0HYM2",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-29"
+  "last_date": "2026-12-30"
  },
  {
   "source": "FRED BAMLC0A0CM",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-29"
+  "last_date": "2026-12-30"
  },
  {
   "source": "FRED BAA10Y",
@@ -39,7 +39,7 @@
   "source": "FRED SOFR",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-29"
+  "last_date": "2026-12-30"
  },
  {
   "source": "FRED IORB",
@@ -87,7 +87,7 @@
   "source": "FRED ICSA",
   "ok": true,
   "detail": "api",
-  "last_date": "2026-12-19"
+  "last_date": "2026-12-26"
  },
  {
   "source": "FRED SAHMREALTIME",
@@ -123,7 +123,7 @@
   "source": "Yahoo 指数与 ETF",
   "ok": true,
   "detail": "21/21 成功",
-  "last_date": "2026-12-30"
+  "last_date": "2026-12-31"
  },
  {
   "source": "标普 500 成分股名单",
@@ -135,18 +135,24 @@
   "source": "Yahoo 标普 500 成分股",
   "ok": true,
   "detail": "503/503 成功",
+  "last_date": "2026-12-31"
+ },
+ {
+  "source": "未收盘日线",
+  "ok": true,
+  "detail": "美东 16:30 前运行，已剔除 2026-12-30 之后的 524 根未收盘日线",
   "last_date": "2026-12-30"
  },
  {
   "source": "AAII 情绪调查",
   "ok": true,
-  "detail": "Excel 到 2026-09-10（2040 周）；与网页重叠 6 周，最大差 0.05 个百分点；网页补 15 周到 2026-12-24",
-  "last_date": "2026-12-24"
+  "detail": "Excel 到 2026-09-10（2040 周）；与网页重叠 6 周，最大差 0.05 个百分点；网页补 16 周到 2026-12-31",
+  "last_date": "2026-12-31"
  },
  {
   "source": "Cboe 认沽/认购比",
   "ok": true,
-  "detail": "缓存 192 天，本次新增 1，错误 0",
+  "detail": "缓存 192 天，本次新增 0，错误 0",
   "last_date": "2026-12-30"
  },
  {
