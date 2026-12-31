@@ -1,17 +1,16 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2026-12-31T22:24:56Z",
+ "generated_utc": "2026-12-31T23:11:37Z",
  "asof": "2026-12-31",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2026-12-31T22:24:03Z",
-  "finished_utc": "2026-12-31T22:24:56Z",
-  "started_et": "2026-12-31 17:24",
+  "started_utc": "2026-12-31T23:10:22Z",
+  "finished_utc": "2026-12-31T23:11:37Z",
+  "started_et": "2026-12-31 18:10",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-30，不是 2026-12-31",
-   "VIX3M 只更新到 2026-12-30，不是 2026-12-31",
    "Cboe 认沽/认购比只更新到 2026-12-30，不是 2026-12-31"
   ],
   "warnings": []
@@ -612,7 +611,7 @@
   "vix_close": 16.82,
   "vix_date": "2026-12-30",
   "sigma_pct": 1.058,
-  "vix3m_date": "2026-12-30",
+  "vix3m_date": "2026-12-31",
   "sigma_session_pct": 1.058,
   "sigma_session_vix_date": "2026-12-30",
   "vix_term_ratio": 0.8797,
@@ -3454,7 +3453,7 @@
    "spx_o2c_pct": -0.667,
    "sigma_session_pct": 1.058,
    "rules_version": "v0.5",
-   "run_utc": "2026-12-31T22:24:03Z",
+   "run_utc": "2026-12-31T23:10:22Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3567,13 +3566,13 @@
    "source": "Cboe VIX3M",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-30"
+   "last_date": "2026-12-31"
   },
   {
    "source": "Cboe VVIX",
    "ok": true,
    "detail": "",
-   "last_date": "2026-12-30"
+   "last_date": "2026-12-31"
   },
   {
    "source": "Cboe SKEW",
@@ -3633,7 +3632,7 @@
    "source": "道富 ETF 净值与份额",
    "ok": true,
    "detail": "17/17 只",
-   "last_date": "2026-12-30"
+   "last_date": "2026-12-31"
   },
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
