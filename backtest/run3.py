@@ -1,4 +1,4 @@
-"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断），第 5 次运行加第九组（确认后降仓、底部确认后加仓），第 6 次运行加第十组（市场状态改法和新仓位表），第 7 次运行把第十组换成第十一组（修正后复核），第 8 次运行加第十二组（确认天数）。
+"""第 3、4 次运行（设计说明书第 12.1 节）：第二到七组 + 代理版 + 第一组还差的几项检查；第 4 次运行加第八组（两种判断），第 5 次运行加第九组（确认后降仓、底部确认后加仓），第 6 次运行加第十组（市场状态改法和新仓位表），第 7 次运行把第十组换成第十一组（修正后复核），第 8 次运行加第十二组（确认天数），第 9 次运行加第十三组（底部确认为什么漏）、第十四组（L4、L5 换成价格确认）和 CFTC 新算法。
 
 在用户电脑上由 local.py 调用。最耗时的是两次逐日计分（正式版、代理版各一次），结果缓存在本机
 backtest/.cache/ 里；各组检验都在缓存的分数上重新组合，只输出汇总统计。
@@ -16,6 +16,7 @@ from monitor.rules import RULES_VERSION
 
 from . import candidates as cands
 from . import capture as bcap
+from . import cftc as bcftc
 from . import consistency
 from . import data as bdata
 from . import engine
@@ -23,13 +24,15 @@ from . import group8 as G8
 from . import group9 as G9
 from . import group11 as G11
 from . import group12 as G12
+from . import group13 as G13
+from . import group14 as G14
 from . import groups as G
 from . import metrics as M
 from . import proxy as bproxy
 from . import recombine as rc
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN3_VERSION = "run8-1"
+RUN3_VERSION = "run9-1"
 
 
 def code_hash() -> str:
@@ -61,6 +64,22 @@ def cached_capture(raw: dict, name: str, key: dict, start: str, say) -> bcap.Cap
     return cap
 
 
+def previous_bottom(name: str = "norgate") -> pd.Series | None:
+    """上一次运行留在本机的逐日计分缓存里的底部形成（只在内存里用来核对第十三组，不写出）。
+    要在 cached_capture 覆盖旧缓存之前读。没有缓存、或缓存就是这一版的，返回 None。"""
+    pkl = bdata.CACHE / f"capture_{name}.pkl"
+    if not pkl.exists():
+        return None
+    try:
+        with pkl.open("rb") as f:
+            saved = pickle.load(f)
+        if (saved.get("key") or {}).get("v") == RUN3_VERSION:
+            return None
+        return rc.apply(saved["cap"])["bottom"]
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", say=print,
         boot: int = 1000, quick: bool = False) -> dict:
     """返回第 3 次运行的全部汇总结果（只有汇总统计）。"""
@@ -68,6 +87,7 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
     key = {"v": RUN3_VERSION, "code": code_hash(), "raw": merged.get("_created"), "norgate": ngd.get("created"),
            "start": start}
     say("\n[3/6] 正式版逐日计分（1990 年至今，只算一次，之后的方案都在这份结果上比较）。")
+    prev_bottom = previous_bottom()
     cap = cached_capture(merged, "norgate", key, start, say)
     base = rc.apply(cap)
     selfcheck = bcap.sample_mismatch(cap, base)
@@ -81,12 +101,18 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
     say("\n[4/6] 第二到九组检验（几十个方案，每个一两秒；第九组是本次新增的确认后降仓、底部确认后加仓）。")
     cand, cand_info = cands.build(extra, base.index)
     res["candidates_info"] = cand_info
+    raw_cftc = (extra or {}).get("cftc")
+    try:
+        res["cftc"] = bcftc.summary(raw_cftc if isinstance(raw_cftc, pd.DataFrame) else None)
+    except Exception as e:  # noqa: BLE001
+        res["cftc"] = {"note": f"出错：{type(e).__name__}: {e}"[:200]}
+    long = bdata.spx_long(log)
     steps = [("group2", lambda: G.group2(base, ctx)), ("group3", lambda: G.group3(cap, ctx, base)),
              ("group4", lambda: G.group4(base, ctx)), ("group5", lambda: G.group5(cap, ctx, base)),
              ("group6", lambda: G.group6(cap, ctx, base, cand, n_boot=200 if quick else 500)),
              ("group7", lambda: G.group7(base, ctx, n_boot=200 if quick else boot, n_rand=200 if quick else boot)),
              ("group8", lambda: G8.run(cap, base, ctx, boot=200 if quick else boot, n_perm=1000 if quick else G8.N_PERM,
-                                       spx_long=bdata.spx_long(log))),
+                                       spx_long=long)),
              ("group9", lambda: G9.run(cap, base, ctx, boot=200 if quick else boot))]
     for name, f in steps:
         t1 = time.time()
@@ -97,7 +123,7 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
         say(f"      {name} 完成（{time.time() - t1:.0f} 秒）")
     res["coverage"] = _coverage(base)
 
-    say("\n[5/6] 代理版：2007 年以前缺数据的指标换成代理，再计分一次；然后跑第十一、十二组。")
+    say("\n[5/6] 代理版：2007 年以前缺数据的指标换成代理，再计分一次；然后跑第十一到十四组。")
     pcap = pbase = None
     try:
         praw, prow, cut = bproxy.build(merged, extra, ngd.get("extras", {}))
@@ -128,6 +154,23 @@ def run(merged: dict, log, extra: dict, ngd: dict, start: str = "1990-01-02", sa
     except Exception as e:  # noqa: BLE001
         res["group12"] = {"error": f"{type(e).__name__}: {e}"[:300]}
     say(f"      group12 完成（{time.time() - t1:.0f} 秒）")
+
+    say("      第十三组：底部确认为什么漏掉一半以上，三种改法比一比（第 9 次运行新增）。")
+    t1 = time.time()
+    try:
+        res["group13"] = G13.run(cap, base, ctx, merged["breadth"], pcap, pbase, prev_bottom=prev_bottom)
+    except Exception as e:  # noqa: BLE001
+        res["group13"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+    say(f"      group13 完成（{time.time() - t1:.0f} 秒）")
+
+    say("      第十四组：L4、L5 换成价格确认，三个候选对 v0.5（第 9 次运行新增，要随机挪动几千次，约几分钟）。")
+    t1 = time.time()
+    try:
+        res["group14"] = G14.run(cap, base, ctx, pcap, pbase, spx_long=long, n_random=100 if quick else G14.N_RANDOM,
+                                 boot=200 if quick else boot)
+    except Exception as e:  # noqa: BLE001
+        res["group14"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+    say(f"      group14 完成（{time.time() - t1:.0f} 秒）")
 
     say("\n[6/6] 和每日管线对数（从公开仓库下载管线记录）。")
     live, daily = consistency.fetch_live(log)

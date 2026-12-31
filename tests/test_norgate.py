@@ -194,6 +194,12 @@ def _local_env(monkeypatch, tmp_path, ng, d):
     _no_network(monkeypatch, d)
 
 
+def _fake_cftc(idx, rng):
+    d = pd.date_range(idx[0], idx[-1], freq="W-TUE")
+    net = 800_000 + np.cumsum(rng.normal(0, 8_000, len(d)))
+    return pd.DataFrame({"date": d, "long": net + 300_000, "short": 300_000.0, "oi": rng.normal(2_000_000, 60_000, len(d))})
+
+
 def _no_network(monkeypatch, d):
     """第 3 次运行另外要的免费数据和管线记录：换成假数据，不上网。"""
     from backtest import consistency
@@ -208,7 +214,7 @@ def _no_network(monkeypatch, d):
                       "DFF": pd.Series(4.0, index=idx), "DFEDTAR": pd.Series(4.0, index=idx[idx < "2024-06-01"]),
                       "IOER": pd.Series(4.1, index=idx), "DTWEXM": walk(100, 0.003),
                       "REAINTRATREARAT10Y": walk(1.5, 0.02).resample("MS").last()},
-             "VWEHX": walk(5, 0.003), "cftc": walk(20, 0.02).resample("W-FRI").last()}
+             "VWEHX": walk(5, 0.003), "cftc": _fake_cftc(idx, rng)}
     monkeypatch.setattr(bdata, "collect_extra", lambda log, refresh=False: extra)
     live = None
     monkeypatch.setattr(consistency, "fetch_live", lambda log=None: (live, {}))
@@ -237,7 +243,7 @@ def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "短期" not in out and "[year]" not in out                    # 屏幕上不打印任何读数
     res = json.loads((tmp_path / "回测结果" / "summary.json").read_text(encoding="utf-8"))
-    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "group11", "group12", "proxy", "proxy_checks", "selfcheck"):
+    for k in ("group2", "group3", "group4", "group5", "group6", "group7", "group8", "group9", "group11", "group12", "group13", "group14", "cftc", "proxy", "proxy_checks", "selfcheck"):
         assert k in res and "error" not in (res[k] if isinstance(res[k], dict) else {}), k
     assert res["selfcheck"]["mismatch"] == 0 and res["selfcheck"]["cond_mismatch"] == 0
     assert res["norgate_breadth"]["used"] == 510
@@ -253,9 +259,18 @@ def test_local_run_end_to_end(monkeypatch, tmp_path, capsys):
     assert g12["selfcheck"]["ok"] and g12["selfcheck"]["vs_run7_official"] == 0 and g12["selfcheck"]["explicit20_proxy"] == 0
     assert all("binding" in r and "proxy" in r["binding"] for r in g12["rows"])
     assert len(g12["positions"]["proxy"]["rows"]) == 6
+    g13 = res["group13"]
+    assert [r["code"] for r in g13["rows"]] == ["现行", "甲", "乙", "丙"] and g13["definition"]["has_proxy"]
+    assert g13["selfcheck"]["bottom_diff"] == 0 and g13["selfcheck"]["thrust_diff"] == 0 and g13["selfcheck"]["ok"]
+    assert "run8_days" not in g13["selfcheck"]                        # 第一次运行没有上次的缓存
+    g14 = res["group14"]
+    assert [r["code"] for r in g14["rows"]] == ["甲", "乙", "丙"] and g14["definition"]["has_proxy"]
+    assert all(len(r["robust"]) == 8 and "checks" in r for r in g14["rows"])
+    assert {x["name"] for x in g14["positions"]["proxy"]["rows"]} >= {"v0.5 现行做法", "v0.5 + 甲", "v0.5 + R5 降到 40%"}
+    assert res["cftc"]["weeks"] > 100
     text = (tmp_path / "回测结果" / "报告.md").read_text(encoding="utf-8")
     assert "state_checks" not in json.dumps(res, ensure_ascii=False)           # 逐日条件只在内存里用，不写出
-    for h in ("第十二组：确认天数", "12.2 五种写法比一比", "12.3 卡点", "12.6 新仓位表配每种写法的代价", "第十一组：修正后复核", "11.2 三种规则比一比", "11.3 修断有没有生效", "11.5 仓位的代价", "第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
+    for h in ("第十四组：L4、L5 换成价格确认", "14.2 五条标准逐条看", "14.4 1990 年以来每次亮的时候", "14.6 第 ⑤ 条的明细", "第十三组：底部确认为什么漏掉一半以上", "13.2 先查原因", "13.4 初步确认", "CFTC 资管机构持仓：新算法", "第十二组：确认天数", "12.2 五种写法比一比", "12.3 卡点", "12.6 新仓位表配每种写法的代价", "第十一组：修正后复核", "11.2 三种规则比一比", "11.3 修断有没有生效", "11.5 仓位的代价", "第九组：确认后降仓", "第八组：两种判断", "一、要点", "二、第二组", "三、第三组", "四、第四组", "五、第五组", "六、第六组", "七、第七组", "八、代理版", "九、第一组补充"):
         assert h in text, h
     chk = (tmp_path / "回测结果" / "数据检查.md").read_text(encoding="utf-8")
     assert "著名退市股" in chk and "安然" in chk and "幸存者偏差" in chk and "自检" in chk

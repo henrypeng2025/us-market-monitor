@@ -85,3 +85,18 @@ def test_reading_frame_matches_pipeline_rounding_exactly():
                 assert r["coverage"] == fr.at[d, "coverage"], (key, d)
     finally:
         ms.score_entry = orig
+
+
+def test_previous_bottom_only_from_older_version(monkeypatch, tmp_path):
+    """第 9 次运行核对第十三组用：只认上一版留下的逐日计分，这一版自己的缓存不算。"""
+    import pickle
+    from backtest import data as bdata
+    from backtest import run3
+    monkeypatch.setattr(bdata, "CACHE", tmp_path)
+    assert run3.previous_bottom() is None
+    want = pd.DataFrame({"bottom": [1.0, 2.0]})
+    monkeypatch.setattr(run3.rc, "apply", lambda cap: want)
+    (tmp_path / "capture_norgate.pkl").write_bytes(pickle.dumps({"key": {"v": "run8-1"}, "cap": 1}))
+    assert run3.previous_bottom().tolist() == [1.0, 2.0]
+    (tmp_path / "capture_norgate.pkl").write_bytes(pickle.dumps({"key": {"v": run3.RUN3_VERSION}, "cap": 1}))
+    assert run3.previous_bottom() is None

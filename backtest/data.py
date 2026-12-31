@@ -308,21 +308,16 @@ def collect(refresh: bool = False, pcr: bool = True, cache_name: str = "raw.pkl"
     return raw, log
 
 
-CFTC_AVAIL_DAYS = 3        # 周二的报告日，周五公布
-
-
-def fetch_cftc_history(log: sources.FetchLog) -> pd.Series | None:
-    """CFTC 金融期货持仓（TFF，仅期货）里资管机构在 E-mini 标普 500 上的净多头占未平仓比例，全部历史。
-    按公布日（报告日 + 3 天）索引。"""
+def fetch_cftc_history(log: sources.FetchLog) -> pd.DataFrame | None:
+    """CFTC 金融期货持仓（TFF，仅期货）里资管机构在 E-mini 标普 500 上的持仓，全部历史：date、long、short、oi。
+    占比怎么算、按哪天入账在 cftc.py。"""
     from monitor import observe
     try:
         r = sources._get(observe.CFTC_DATASET + "?" + "&".join(
             [f"$where=cftc_contract_market_code='{observe.CFTC_CODE}'", "$limit=50000"]), timeout=90)
         df, _f = observe.cftc_frame(r.json())
-        s = pd.Series(((df["long"] - df["short"]) / df["oi"] * 100).values,
-                      index=pd.DatetimeIndex(df["date"]) + pd.Timedelta(days=CFTC_AVAIL_DAYS))
-        log.add("CFTC 资管机构持仓（全部历史）", True, f"{len(s)} 周", str(df["date"].iloc[-1].date()))
-        return s.sort_index()
+        log.add("CFTC 资管机构持仓（全部历史）", True, f"{len(df)} 份报告", str(df["date"].iloc[-1].date()))
+        return df
     except Exception as e:  # noqa: BLE001
         log.add("CFTC 资管机构持仓（全部历史）", False, repr(e)[:200])
         return None
@@ -364,7 +359,15 @@ def collect_extra(log: sources.FetchLog, refresh: bool = False, cache_name: str 
     if pkl.exists() and not refresh:
         with pkl.open("rb") as f:
             ex = pickle.load(f)
-        log.entries += ex.pop("_log", [])
+        entries = ex.pop("_log", [])
+        if not isinstance(ex.get("cftc"), pd.DataFrame):      # 第 9 次运行前的缓存只存了旧占比，新算法要整张周表
+            sub = sources.FetchLog()
+            ex["cftc"] = fetch_cftc_history(sub)
+            entries = [e for e in entries if not e["source"].startswith("CFTC")] + sub.entries
+            if ex["cftc"] is not None:
+                with pkl.open("wb") as f:
+                    pickle.dump({**ex, "_log": entries}, f)
+        log.entries += entries
         return ex
     sub = sources.FetchLog()
     ex = {"fred": {}, "fred_info": {}}

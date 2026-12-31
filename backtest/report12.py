@@ -21,7 +21,7 @@ def _counts(b: dict, state: str) -> str:
 
 
 def render(g: dict) -> list:
-    L = ["## 第十二组：确认天数（第 8 次运行新增，先看这一节）\n",
+    L = ["## 第十二组：确认天数（第 8 次运行新增）\n",
          "> 方案和采用条件在跑之前写进了设计说明书第 12.1 节第十二组，你确认后才改程序，跑完没有改。"
          "这几段慢的回调是第 7 次运行看到以后才拿来测的，所以就算有写法过了，可信度也比事先写定的低。\n"]
     if not g or "error" in g:
@@ -43,7 +43,7 @@ def render(g: dict) -> list:
         if others:
             L.append(f"- 也过了的：{'、'.join(others)}（判熊后还跌的中位数没有 {ch} 深，或一样深但切换更多）。")
     else:
-        L.append("- **没有写法四条都过，保持连续 20 个交易日。** XC+E2 加修断照原样，12 月 20 日第一期过关后经你同意写进管线。")
+        L.append("- **没有写法四条都过，保持连续 20 个交易日。** XC+E2 加修断照原样，已随规则 v0.5 上线。")
     for r in rows:
         if r["code"] == BASE:
             continue
@@ -158,5 +158,5 @@ def render(g: dict) -> list:
                      + [_pc((x.get("1993 年起") or {}).get("avg_exposure_pct")),
                         _pc((x.get("1993 年起") or {}).get("margin_days_pct"))] for x in pr]))
         L.append("")
-    L.append("怎么用：规则改不改，都等 12 月 20 日第一期过关后、经你同意再动；在那之前每日报告照现行规则。\n")
+    L.append("怎么用：这一节留作对照；现行做法（连续 20 个交易日）已随规则 v0.5 上线。\n")
     return L

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from monitor.rules import READINGS
 
-from . import report8, report9, report10, report11, report12
+from . import report8, report9, report10, report11, report12, report13, report14
 from .groups import PERIODS3
 
 DIRS = {"trigger": "顶部触发信号有用（倍数 > 1）", "bottom": "底部形成好于回撤期间随便哪天",
@@ -60,11 +60,19 @@ def _pc(v):
 
 
 def render(res: dict) -> str:
-    L = [f"# 美股监控系统回测：第二到九组、第十一、十二组 + 代理版（程序版本 {res.get('version')}）\n",
+    L = [f"# 美股监控系统回测：第二到九组、第十一到十四组 + 代理版（程序版本 {res.get('version')}）\n",
          f"规则版本 {res.get('rules_version')}；回测区间 {res['date_range'][0]} 至 {res['date_range'][1]}，"
          f"{res['days']} 个交易日；运行用时 {round(res.get('seconds', 0) / 60)} 分钟。\n",
+         "> 计分从 v0.4 的程序出发，和前几次运行可以直接比；现在每日管线用的 v0.5（熊市的新入口、新出口、修断、新仓位表）"
+         "在第十一、十二、十四组里叠加，写作“v0.5 现行做法”。其余各组说的“现行”是 v0.4。\n",
          "> 按设计说明书第 12.1 节进行。所有方案都只在回测里比较，每日管线的规则一条没改；规则改不改，"
-         "等第一期过关、你看过证据并同意后再定。本报告只含汇总统计，不含任何逐日数据。\n"]
+         "等你看过证据并同意后再定。本报告只含汇总统计，不含任何逐日数据。\n"]
+    if "group14" in res:
+        L += report14.render(res.get("group14") or {})
+    if "group13" in res:
+        L += report13.render(res.get("group13") or {})
+    if "cftc" in res:
+        L += report13.render_cftc(res.get("cftc") or {}, res.get("group6") or {}, res.get("candidates_info") or {})
     if "group12" in res:
         L += report12.render(res.get("group12") or {})
     if "group11" in res:

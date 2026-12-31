@@ -30,7 +30,7 @@ def render(g: dict) -> list:
 
     L.append("### 11.1 结论\n")
     if g.get("passed"):
-        L.append("- **XC+E2 加修断四条都过。** 按写定的用法：12 月 20 日第一期过关后，经你同意，和新仓位表一起写进每日管线。")
+        L.append("- **XC+E2 加修断四条都过。** 已随规则 v0.5 写进每日管线（2026-12-26）。")
     else:
         ck = new.get("checks") or {}
         miss = [n for k, n in (("c1", "第 1 条"), ("c2", "第 2 条"), ("c3", "第 3 条"), ("c4", "第 4 条")) if not ck.get(k)]
@@ -151,5 +151,5 @@ def render(g: dict) -> list:
         L.append(_t(["大跌"] + [x["name"].split(" ")[0] if x["name"][:1].isdigit() else "买入持有" for x in keep], trs))
         L.append("\n列名的数字对应上面表里的做法编号。\n")
     L.append("怎么用：新表是你按自己的风险偏好定的，回测不推翻它，只把代价摆清楚。R5 要不要叠加（第 5、6 种），你看完再定。"
-             "规则要改进每日管线，都等 12 月 20 日第一期过关后、经你同意再动。\n")
+             "XC+E2 加修断和新仓位表已随规则 v0.5 上线，这一节留作对照。\n")
     return L

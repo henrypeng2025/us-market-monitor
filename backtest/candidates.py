@@ -2,6 +2,9 @@
 
 只在回测里比较"加进去"和"不加"，不进每日管线的评分。锚点只按"选"的那段（2008–2016 年）定，
 用分位数：日元按日频（50% 分位记 0 分、90% 记 50 分、99% 记 100 分），CFTC 按周频（50%、80%、95%）。
+
+第 9 次运行起 CFTC 改用新算法（cftc.py，2026-12-25 用户同意）：净多头 ÷ 近 13 周总持仓的中位数，避开季度换月时
+总持仓冲高造成的失真。锚点的定法和采用条件照第六组原来写定的，不放宽。
 """
 from __future__ import annotations
 
@@ -9,6 +12,8 @@ import numpy as np
 import pandas as pd
 
 from monitor.scoring import interp
+
+from . import cftc as bcftc
 
 SELECT = ("2008-01-01", "2016-12-31")
 MAX_STALE = {"jpy": 10, "cftc": 16}       # 自然日：超过就算拿不到
@@ -73,7 +78,8 @@ def build(extra: dict, idx: pd.DatetimeIndex) -> tuple[dict, dict]:
     """返回 group6 用的候选方案 {名称: {(读数, 维度): {指标: 分数序列}}} 和说明。"""
     fx = (extra or {}).get("fred", {})
     j, ji = jpy_items(fx.get("DEXJPUS"), idx)
-    c, ci = cftc_items((extra or {}).get("cftc"), idx)
+    raw = (extra or {}).get("cftc")
+    c, ci = cftc_items(bcftc.series(raw) if isinstance(raw, pd.DataFrame) else None, idx)
     cands, info = {}, {"jpy": ji, "cftc": ci}
     if j:
         cands["日元汇率加进系统性风险的市场传染维度"] = {("systemic", "contagion"): j}
