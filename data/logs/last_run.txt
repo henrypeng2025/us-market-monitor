@@ -14,22 +14,23 @@
 [fetch] FRED WTREGEN: OK 2026-12-23 api
 [fetch] FRED ICSA: OK 2026-12-19 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
-[fetch] Cboe VIX: OK 2026-12-29 
+[fetch] Cboe VIX: OK 2026-12-30 
 [fetch] Cboe VIX3M: OK 2026-12-30 
 [fetch] Cboe VVIX: OK 2026-12-30 
-[fetch] Cboe SKEW: OK 2026-12-29 
-[fetch] Yahoo 指数与 ETF 批量18 个最后一根早于 2026-12-30 ['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']，逐个重试
-[fetch] Yahoo 指数与 ETF: OK 2026-12-29 21/21 成功；18 个最后一根早于 2026-12-30：['HYG', 'IEF', 'IWM', 'KRE', 'QQQ', 'RSP', 'SPY', 'XLB', 'XLC', 'XLE']
+[fetch] Cboe SKEW: OK 2026-12-30 
+
+1 Failed download:
+['XLI']: OperationalError('database is locked')
+[fetch] Yahoo 指数与 ETF 批量缺 1 个 ['XLI']，逐个重试
+[fetch] Yahoo 指数与 ETF: OK 2026-12-30 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
-[fetch] Yahoo 标普 500 成分股: OK 2026-12-29 503/503 成功；503 个最后一根早于 2026-12-30：['MMM', 'AOS', 'ABT', 'ABBV', 'ACN', 'ADBE', 'AMD', 'AFL', 'A', 'APD']
-[fetch] 沿用之前取到的日线：指数与 ETF: OK 2026-12-30 18 个停在 2026-12-29，用之前取到的补到 2026-12-30（HYG、IEF、IWM、KRE、QQQ等）
-[fetch] 沿用之前取到的日线：标普 500 成分股: OK 2026-12-30 503 个停在 2026-12-29，用之前取到的补到 2026-12-30（A、AAPL、ABBV、ABNB、ABT等）
+[fetch] Yahoo 标普 500 成分股: OK 2026-12-30 503/503 成功
 [fetch] AAII 情绪调查: OK 2026-12-24 Excel 到 2026-09-10（2040 周）；与网页重叠 6 周，最大差 0.05 个百分点；网页补 15 周到 2026-12-24
-[fetch] Cboe 认沽/认购比: OK 2026-12-29 缓存 191 天，本次新增 0，错误 0
+[fetch] Cboe 认沽/认购比: OK 2026-12-30 缓存 192 天，本次新增 1，错误 0
 [fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
 [fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
 [fetch] 道富 ETF 净值与份额: OK 2026-12-30 17/17 只
 [fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-30 162.736
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-28 净多头占未平仓 50.1%
-[done] asof 2026-12-30；采集 31/31 成功；不完整：VIX 只更新到 2026-12-29，不是 2026-12-30；Cboe 认沽/认购比只更新到 2026-12-29，不是 2026-12-30；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 55.2 中期 47.8 系统 19.9
+[done] asof 2026-12-30；采集 31/31 成功；完整；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 55.2 中期 47.8 系统 20.9
