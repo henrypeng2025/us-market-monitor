@@ -1,43 +1,47 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2026-12-31T15:48:31Z",
- "asof": "2026-12-30",
+ "generated_utc": "2026-12-31T22:24:56Z",
+ "asof": "2026-12-31",
  "run": {
   "event": "schedule",
-  "slot": "midday",
-  "started_utc": "2026-12-31T15:47:27Z",
-  "finished_utc": "2026-12-31T15:48:31Z",
-  "started_et": "2026-12-31 10:47",
-  "complete": true,
-  "issues": [],
+  "slot": "evening",
+  "started_utc": "2026-12-31T22:24:03Z",
+  "finished_utc": "2026-12-31T22:24:56Z",
+  "started_et": "2026-12-31 17:24",
+  "complete": false,
+  "issues": [
+   "VIX 只更新到 2026-12-30，不是 2026-12-31",
+   "VIX3M 只更新到 2026-12-30，不是 2026-12-31",
+   "Cboe 认沽/认购比只更新到 2026-12-30，不是 2026-12-31"
+  ],
   "warnings": []
  },
  "note": "所有读数、风险等级、市场状态和报告判定都由数据管线按评分规则计算，报告直接采用，不要手算。status=manual 的指标（FINRA 融资余额）来自 data/manual/ 的人工录入。ETF 资金流只含道富 SPDR 系列（见 extra.etf_flows），数据日通常比 asof 晚一个交易日更新。position 是用户确认的仓位档位表查表结果，不是买卖建议。回填历史（live=0）用的是当前已修订数据，非时点数据。observations 是观察数据（日元、CFTC 资管机构持仓），只记录、不计分。",
  "readings": {
   "short_trend": {
    "name": "短期趋势",
-   "score": 56.1,
+   "score": 40.7,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "price": {
      "name": "价格",
      "weight": 0.35,
-     "score": 63.0,
+     "score": 52.7,
      "valid": 4,
      "total": 4
     },
     "breadth": {
      "name": "宽度",
      "weight": 0.35,
-     "score": 57.6,
+     "score": 23.0,
      "valid": 3,
      "total": 3
     },
     "risk": {
      "name": "风险偏好",
      "weight": 0.15,
-     "score": 34.4,
+     "score": 35.7,
      "valid": 3,
      "total": 3
     },
@@ -55,28 +59,28 @@
   },
   "mid_trend": {
    "name": "中期趋势",
-   "score": 47.7,
+   "score": 46.4,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "price": {
      "name": "价格",
      "weight": 0.4,
-     "score": 51.5,
+     "score": 48.1,
      "valid": 5,
      "total": 5
     },
     "breadth": {
      "name": "宽度",
      "weight": 0.3,
-     "score": 62.2,
+     "score": 59.0,
      "valid": 2,
      "total": 2
     },
     "credit": {
      "name": "信用确认",
      "weight": 0.3,
-     "score": 28.1,
+     "score": 31.4,
      "valid": 2,
      "total": 2
     }
@@ -87,21 +91,21 @@
   },
   "top_fragility": {
    "name": "顶部脆弱度",
-   "score": 55.3,
+   "score": 54.5,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "valuation": {
      "name": "估值",
      "weight": 0.5,
-     "score": 54.1,
+     "score": 52.7,
      "valid": 3,
      "total": 3
     },
     "sentiment": {
      "name": "情绪与拥挤",
      "weight": 0.5,
-     "score": 56.6,
+     "score": 56.3,
      "valid": 3,
      "total": 3
     }
@@ -112,7 +116,7 @@
   },
   "top_trigger": {
    "name": "顶部触发信号",
-   "score": 39.0,
+   "score": 38.8,
    "coverage": 91.7,
    "low_confidence": false,
    "dims": {
@@ -126,7 +130,7 @@
     "credit_rates": {
      "name": "信用与利率",
      "weight": 0.25,
-     "score": 60.5,
+     "score": 60.0,
      "valid": 2,
      "total": 2
     },
@@ -140,7 +144,7 @@
     "earnings_policy": {
      "name": "盈利与政策",
      "weight": 0.25,
-     "score": 36.0,
+     "score": 35.5,
      "valid": 2,
      "total": 3
     }
@@ -153,14 +157,14 @@
   },
   "bottom": {
    "name": "底部形成",
-   "score": 37.2,
+   "score": 37.8,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "panic": {
      "name": "恐慌与超卖",
      "weight": 0.25,
-     "score": 8.4,
+     "score": 10.6,
      "valid": 5,
      "total": 5
     },
@@ -199,35 +203,35 @@
   },
   "systemic": {
    "name": "系统性风险",
-   "score": 22.0,
+   "score": 22.5,
    "coverage": 100.0,
    "low_confidence": false,
    "dims": {
     "credit": {
      "name": "信用",
      "weight": 0.25,
-     "score": 13.0,
+     "score": 13.2,
      "valid": 4,
      "total": 4
     },
     "funding": {
      "name": "资金与流动性",
      "weight": 0.25,
-     "score": 28.2,
+     "score": 31.2,
      "valid": 6,
      "total": 6
     },
     "banks": {
      "name": "银行与金融机构",
      "weight": 0.15,
-     "score": 52.4,
+     "score": 52.7,
      "valid": 1,
      "total": 1
     },
     "recession": {
      "name": "衰退",
      "weight": 0.2,
-     "score": 8.9,
+     "score": 7.6,
      "valid": 3,
      "total": 3
     },
@@ -245,9 +249,9 @@
   }
  },
  "top_risk": {
-  "score": 45.5,
-  "fragility": 55.3,
-  "trigger": 39.0,
+  "score": 45.1,
+  "fragility": 54.5,
+  "trigger": 38.8,
   "coverage": 91.7,
   "label": "",
   "note": ""
@@ -264,7 +268,7 @@
   "last_trigger_dates_in_window": {
    "VIX ÷ VIX3M 连续 5 天大于 1": "2026-11-25"
   },
-  "window_start": "2026-06-26",
+  "window_start": "2026-06-29",
   "level_note": ""
  },
  "hard_trigger_checks": [
@@ -333,7 +337,7 @@
  "market_state": {
   "state": "趋势转换",
   "since": "2026-11-19",
-  "trading_days_in_state": 28,
+  "trading_days_in_state": 29,
   "previous_state": "牛市",
   "last_change": {
    "date": "2026-11-19",
@@ -349,17 +353,17 @@
     {
      "cond": "标普收于 200 日线之上",
      "ok": false,
-     "value": "7331.44 对 7402.03"
+     "value": "7265.61 对 7404.78"
     },
     {
      "cond": "200 日线上升（近 20 个交易日变化大于 0）",
      "ok": true,
-     "value": "+0.58%"
+     "value": "+0.57%"
     },
     {
      "cond": "200 日线上方占比高于 55%",
-     "ok": true,
-     "value": "56.4%"
+     "ok": false,
+     "value": "52.6%"
     }
    ],
    "熊市": [
@@ -371,17 +375,17 @@
     {
      "cond": "标普收于 200 日线之下",
      "ok": true,
-     "value": "7331.44 对 7402.03"
+     "value": "7265.61 对 7404.78"
     },
     {
      "cond": "200 日线下降（近 20 个交易日变化小于 0）",
      "ok": false,
-     "value": "+0.58%"
+     "value": "+0.57%"
     },
     {
      "cond": "200 日线上方占比低于 40%",
      "ok": false,
-     "value": "56.4%"
+     "value": "52.6%"
     },
     {
      "cond": "系统性风险规则等级至少 L3，或高收益 OAS 近 3 个月扩大",
@@ -393,12 +397,12 @@
     {
      "cond": "标普距 52 周最高收盘跌 20% 以上",
      "ok": false,
-     "value": "跌 6.23%"
+     "value": "跌 7.08%"
     },
     {
      "cond": "标普收于 200 日线之下",
      "ok": true,
-     "value": "7331.44 对 7402.03"
+     "value": "7265.61 对 7404.78"
     }
    ],
    "震荡": [
@@ -410,14 +414,14 @@
     {
      "cond": "200 日线接近走平（近 20 个交易日变化绝对值小于 0.5%）",
      "ok": false,
-     "value": "+0.58%"
+     "value": "+0.57%"
     }
    ]
   },
   "valid_today": true,
   "bear_low": null,
   "bear_lock": null,
-  "observation_days_left": 32,
+  "observation_days_left": 31,
   "explain": "观察状态：牛市、熊市、震荡哪个的进入条件先全部满足就进入哪个；满 60 个交易日仍都不满足则记为震荡。"
  },
  "provisional_state": {
@@ -430,36 +434,36 @@
  },
  "judgement": {
   "session": {
-   "date": "2026-12-30",
-   "open_to_close_pct": -0.891,
-   "close_to_close_pct": -0.838,
-   "sigma_pct": 0.978,
-   "sigma_vix_date": "2026-12-29",
-   "sigma_multiple": 0.91,
+   "date": "2026-12-31",
+   "open_to_close_pct": -0.667,
+   "close_to_close_pct": -0.898,
+   "sigma_pct": 1.058,
+   "sigma_vix_date": "2026-12-30",
+   "sigma_multiple": 0.63,
    "result": "下跌",
-   "log_text": "下跌 −0.89%（0.9σ）",
-   "close_location": 0.305,
-   "close_strength": "弱",
-   "volume_vs_prev": 1.026,
-   "distribution_day": true,
+   "log_text": "下跌 −0.67%（0.6σ）",
+   "close_location": 0.456,
+   "close_strength": "中",
+   "volume_vs_prev": 0.519,
+   "distribution_day": false,
    "note": "当日对账用开盘到收盘的涨跌；σ 用前一交易日 VIX 收盘"
   },
   "next_session": {
    "sigma_pct": 1.058,
    "sigma_vix_date": "2026-12-30",
    "signal_1_short_trend": {
-    "value": 56.1,
+    "value": 40.7,
     "coverage": 100.0,
-    "verdict": "偏多"
+    "verdict": "偏空"
    },
    "signal_2_close_location": {
-    "value": 0.305,
-    "verdict": "偏空"
+    "value": 0.456,
+    "verdict": "中性"
    },
    "signal_3_events": "由盘前报告按当天事件与美东 8:30 已公布数据判定，然后运行 python tools/report_tool.py premarket --signal3 偏多|偏空|中性"
   },
   "bands": {
-   "short_trend": "偏强",
+   "short_trend": "偏弱",
    "mid_trend": "无明确方向",
    "top_risk": "正常",
    "bottom": "超卖但未确认"
@@ -469,7 +473,7 @@
   "narrow_rally": [],
   "single_dimension": [],
   "bottom_expand": true,
-  "spx_drawdown_pct": 6.23,
+  "spx_drawdown_pct": 7.08,
   "low_confidence": []
  },
  "position": {
@@ -557,60 +561,60 @@
  "sigma_pct": 1.058,
  "key_levels": {
   "^GSPC": {
-   "date": "2026-12-30",
-   "open": 7397.32,
-   "high": 7401.7,
-   "low": 7300.64,
-   "close": 7331.44,
-   "change_pct": -0.838,
-   "open_to_close_pct": -0.891,
-   "close_location": 0.305,
-   "volume_vs_prev": 1.026,
-   "sma20": 7246.26,
-   "sma50": 7386.68,
-   "sma200": 7402.03,
+   "date": "2026-12-31",
+   "open": 7314.37,
+   "high": 7322.6,
+   "low": 7217.92,
+   "close": 7265.61,
+   "change_pct": -0.898,
+   "open_to_close_pct": -0.667,
+   "close_location": 0.456,
+   "volume_vs_prev": 0.519,
+   "sma20": 7239.48,
+   "sma50": 7377.74,
+   "sma200": 7404.78,
    "high_52w": 7818.93,
-   "prev_close": 7393.4,
-   "distribution_day": true
+   "prev_close": 7331.44,
+   "distribution_day": false
   },
   "^NDX": {
-   "date": "2026-12-30",
-   "open": 27832.73,
-   "high": 27887.64,
-   "low": 27374.35,
-   "close": 27555.18,
-   "change_pct": -0.723,
-   "open_to_close_pct": -0.997,
-   "close_location": 0.352,
-   "volume_vs_prev": 1.062,
-   "sma20": 27093.05,
-   "sma50": 27545.64,
-   "sma200": 28347.01,
+   "date": "2026-12-31",
+   "open": 27521.29,
+   "high": 27536.72,
+   "low": 27027.94,
+   "close": 27264.36,
+   "change_pct": -1.055,
+   "open_to_close_pct": -0.934,
+   "close_location": 0.465,
+   "volume_vs_prev": 0.133,
+   "sma20": 27087.89,
+   "sma50": 27501.12,
+   "sma200": 28359.43,
    "high_52w": 31224.47,
-   "prev_close": 27755.77
+   "prev_close": 27555.18
   }
  },
  "breadth": {
-  "above20": 50.89,
-  "above50": 44.14,
-  "above200": 56.4,
-  "new_highs": 12,
-  "new_lows": 3,
-  "adv": 68,
-  "dec": 435,
+  "above20": 39.36,
+  "above50": 37.57,
+  "above200": 52.6,
+  "new_highs": 0,
+  "new_lows": 6,
+  "adv": 58,
+  "dec": 443,
   "n": 503,
-  "adv_ratio_ema10": 0.51
+  "adv_ratio_ema10": 0.44
  },
  "extra": {
-  "spx_close": 7331.44,
+  "spx_close": 7265.61,
   "spx_52w_high": 7818.93,
-  "spx_drawdown_pct": 6.23,
+  "spx_drawdown_pct": 7.08,
   "vix_close": 16.82,
   "vix_date": "2026-12-30",
   "sigma_pct": 1.058,
   "vix3m_date": "2026-12-30",
-  "sigma_session_pct": 0.978,
-  "sigma_session_vix_date": "2026-12-29",
+  "sigma_session_pct": 1.058,
+  "sigma_session_vix_date": "2026-12-30",
   "vix_term_ratio": 0.8797,
   "vix_term_date": "2026-12-30",
   "vix_term_above1_streak": 0,
@@ -638,28 +642,28 @@
    5.0
   ],
   "sofr_iorb_median10": 3.5,
-  "net_liquidity_bn": 5856.3,
+  "net_liquidity_bn": 5850.6,
   "sahm": -0.03,
   "sahm_date": "2026-11-01",
   "bottom_conditional_active": true,
   "aaii": {
-   "date": "2026-12-24",
-   "bull": 41.5,
-   "neutral": 25.4,
-   "bear": 33.2
+   "date": "2026-12-31",
+   "bull": 38.7,
+   "neutral": 28.5,
+   "bear": 32.8
   },
   "pcr_equity_last": 0.63,
   "cape": {
    "month": "2026-12",
    "monthly": 38.33,
    "price_ref": 7405.98,
-   "scaled": 37.95
+   "scaled": 37.6
   },
   "factset": {
    "date": "2026-12-18",
    "fwd_pe": 16.9,
    "ref_close": 7196.6,
-   "fwd_pe_scaled": 17.22,
+   "fwd_pe_scaled": 17.06,
    "eps_chg_since": "September 30",
    "eps_chg": 5.4,
    "beat_quarter": null,
@@ -914,12 +918,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 162.736,
-   "data_date": "2026-12-30",
-   "usdjpy_chg_5d_pct": 0.65,
-   "usdjpy_chg_21d_pct": 1.99,
-   "yen_chg_5d_pct": -0.64,
-   "yen_chg_21d_pct": -1.95,
+   "usd_jpy": 162.75,
+   "data_date": "2026-12-31",
+   "usdjpy_chg_5d_pct": 0.71,
+   "usdjpy_chg_21d_pct": 1.97,
+   "yen_chg_5d_pct": -0.7,
+   "yen_chg_21d_pct": -1.93,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -966,11 +970,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 1.1755,
+   "value": 0.361,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
-   "score": 64.7,
+   "score": 54.5,
    "status": "ok"
   },
   "st_ndx_20": {
@@ -995,11 +999,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 1.7057,
+   "value": 0.6515,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^NDX",
-   "score": 71.3,
+   "score": 58.1,
    "status": "ok"
   },
   "st_rsp_20": {
@@ -1024,11 +1028,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.2984,
+   "value": -0.5341,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo RSP",
-   "score": 53.7,
+   "score": 43.3,
    "status": "ok"
   },
   "st_spx20_slope5": {
@@ -1053,11 +1057,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.3621,
+   "value": 0.1452,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
-   "score": 62.1,
+   "score": 54.8,
    "status": "ok"
   },
   "br_above20": {
@@ -1082,11 +1086,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 50.8946,
+   "value": 39.3638,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 51.1,
+   "score": 36.7,
    "status": "ok"
   },
   "br_above50": {
@@ -1111,11 +1115,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 44.1352,
+   "value": 37.5746,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 41.6,
+   "score": 32.2,
    "status": "ok"
   },
   "br_nhnl": {
@@ -1140,11 +1144,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.8,
+   "value": 0.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 80.0,
+   "score": 0.0,
    "status": "ok"
   },
   "rr_xly_xlp20": {
@@ -1169,11 +1173,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -1.1768,
+   "value": -0.3544,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo XLY/XLP",
-   "score": 38.2,
+   "score": 46.5,
    "status": "ok"
   },
   "rr_iwm_spy20": {
@@ -1198,11 +1202,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -3.4348,
+   "value": -4.0683,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo IWM/SPY",
-   "score": 15.7,
+   "score": 9.3,
    "status": "ok"
   },
   "rr_hyg_ief20": {
@@ -1227,11 +1231,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -0.0456,
+   "value": 0.0768,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo HYG/IEF",
-   "score": 49.2,
+   "score": 51.3,
    "status": "ok"
   },
   "fl_etf20": {
@@ -1285,11 +1289,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -0.9536,
+   "value": -1.8794,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
-   "score": 45.2,
+   "score": 40.6,
    "status": "ok"
   },
   "mt_ndx_200": {
@@ -1314,11 +1318,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -2.7934,
+   "value": -3.8614,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^NDX",
-   "score": 36.0,
+   "score": 30.7,
    "status": "ok"
   },
   "mt_rsp_200": {
@@ -1343,11 +1347,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 2.7787,
+   "value": 1.7463,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo RSP",
-   "score": 63.9,
+   "score": 58.7,
    "status": "ok"
   },
   "mt_spx50_200": {
@@ -1372,11 +1376,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -0.2073,
+   "value": -0.3651,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
-   "score": 47.9,
+   "score": 46.3,
    "status": "ok"
   },
   "mt_spx200_slope20": {
@@ -1401,9 +1405,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.5755,
+   "value": 0.5747,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
    "score": 64.4,
    "status": "ok"
@@ -1430,11 +1434,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 56.4,
+   "value": 52.6,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 60.7,
+   "score": 54.3,
    "status": "ok"
   },
   "br_sectors200": {
@@ -1457,7 +1461,7 @@
    "source_type": "pipeline",
    "value": 7.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo 行业 SPDR",
    "score": 63.6,
    "status": "ok"
@@ -1513,11 +1517,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -2.1701,
+   "value": -1.5287,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo HYG/IEF",
-   "score": 28.3,
+   "score": 34.7,
    "status": "ok"
   },
   "v_fwdpe": {
@@ -1542,11 +1546,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 17.2166,
+   "value": 17.0621,
    "fixed_score": null,
    "data_date": "2026-12-18",
    "source": "FactSet Earnings Insight 2026-12-18（公布值 16.9，对应收盘 7196.60，按当日收盘折算）",
-   "score": 40.2,
+   "score": 38.3,
    "status": "ok"
   },
   "v_erp": {
@@ -1571,11 +1575,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 2.9183,
+   "value": 2.961,
    "fixed_score": null,
    "data_date": "2026-12-18",
-   "source": "FactSet Earnings Insight 2026-12-18（公布值 16.9，对应收盘 7196.60，按当日收盘折算）；FRED DFII10 2026-12-29",
-   "score": 36.1,
+   "source": "FactSet Earnings Insight 2026-12-18（公布值 16.9，对应收盘 7196.60，按当日收盘折算）；FRED DFII10 2026-12-30",
+   "score": 34.6,
    "status": "ok"
   },
   "v_cape": {
@@ -1604,11 +1608,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 37.9456,
+   "value": 37.6049,
    "fixed_score": null,
    "data_date": "2026-12-01",
    "source": "Shiller ie_data.xls（2026-12 月度值 38.33，表内价格 7405.98，按当日收盘折算）",
-   "score": 85.9,
+   "score": 85.2,
    "status": "ok"
   },
   "s_aaii_spread": {
@@ -1633,11 +1637,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 5.25,
+   "value": 4.725,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-31",
    "source": "AAII 情绪调查（4 周均值）",
-   "score": 47.6,
+   "score": 46.7,
    "status": "ok"
   },
   "s_margin_yoy": {
@@ -1722,7 +1726,7 @@
    "source_type": "pipeline",
    "value": null,
    "fixed_score": 25,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）；距高点超过 3%，按规则记 25",
    "score": 25.0,
    "status": "ok"
@@ -1749,9 +1753,9 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 8.2786,
+   "value": 7.8469,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo RSP/SPY",
    "score": 0.0,
    "status": "ok"
@@ -1807,11 +1811,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -2.0,
+   "value": -3.0,
    "fixed_score": null,
-   "data_date": "2026-12-29",
+   "data_date": "2026-12-30",
    "source": "FRED DFII10",
-   "score": 48.0,
+   "score": 47.0,
    "status": "ok"
   },
   "t_vix": {
@@ -1981,11 +1985,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -4.0,
+   "value": -5.0,
    "fixed_score": null,
-   "data_date": "2026-12-29",
+   "data_date": "2026-12-30",
    "source": "FRED DGS2",
-   "score": 46.0,
+   "score": 45.0,
    "status": "ok"
   },
   "b_above50": {
@@ -2010,11 +2014,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 44.1352,
+   "value": 37.5746,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "标普 500 成分股自算（503 只）",
-   "score": 0.0,
+   "score": 8.1,
    "status": "ok"
   },
   "b_vix": {
@@ -2097,11 +2101,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 33.2,
+   "value": 32.8,
    "fixed_score": null,
-   "data_date": "2026-12-24",
+   "data_date": "2026-12-31",
    "source": "AAII 情绪调查",
-   "score": 10.7,
+   "score": 9.3,
    "status": "ok"
   },
   "b_drawdown": {
@@ -2126,11 +2130,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 6.2347,
+   "value": 7.0767,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
-   "score": 31.2,
+   "score": 35.4,
    "status": "ok"
   },
   "b_div_breadth": {
@@ -2153,7 +2157,7 @@
    "source_type": "pipeline",
    "value": 0.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC + 成分股自算",
    "score": 0.0,
    "status": "ok"
@@ -2178,7 +2182,7 @@
    "source_type": "pipeline",
    "value": 1.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC + Cboe VIX",
    "score": 100.0,
    "status": "ok"
@@ -2203,7 +2207,7 @@
    "source_type": "pipeline",
    "value": 1.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "FRED BAMLH0A0HYM2",
    "score": 100.0,
    "status": "ok"
@@ -2228,7 +2232,7 @@
    "source_type": "pipeline",
    "value": 0.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "成分股自算",
    "score": 0.0,
    "status": "ok"
@@ -2253,7 +2257,7 @@
    "source_type": "pipeline",
    "value": 1.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "成分股自算",
    "score": 100.0,
    "status": "ok"
@@ -2336,7 +2340,7 @@
    "source_type": "pipeline",
    "value": 0.0,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^GSPC",
    "score": 0.0,
    "status": "ok"
@@ -2462,11 +2466,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 1.57,
+   "value": 1.59,
    "fixed_score": null,
-   "data_date": "2026-12-29",
+   "data_date": "2026-12-30",
    "source": "FRED BAA10Y",
-   "score": 2.8,
+   "score": 3.6,
    "status": "ok"
   },
   "s_stlfsi": {
@@ -2590,11 +2594,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 86.115,
+   "value": 67.789,
    "fixed_score": null,
-   "data_date": "2026-12-23",
+   "data_date": "2026-12-30",
    "source": "FRED WALCL−WTREGEN−RRPONTSYD",
-   "score": 28.5,
+   "score": 31.0,
    "status": "ok"
   },
   "s_move": {
@@ -2623,11 +2627,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 88.64,
+   "value": 100.2939,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo ^MOVE",
-   "score": 24.9,
+   "score": 40.2,
    "status": "ok"
   },
   "s_dxy1m": {
@@ -2685,11 +2689,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": -9.1265,
+   "value": -9.2176,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "Yahoo KRE/SPY",
-   "score": 52.4,
+   "score": 52.7,
    "status": "ok"
   },
   "s_sahm": {
@@ -2780,11 +2784,11 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 0.6,
+   "value": 0.75,
    "fixed_score": null,
-   "data_date": "2026-12-30",
+   "data_date": "2026-12-31",
    "source": "FRED T10Y3M",
-   "score": 24.0,
+   "score": 20.0,
    "status": "ok"
   },
   "s_vix_term": {
@@ -2855,46 +2859,6 @@
   }
  },
  "history_tail": [
-  {
-   "date": "2026-12-09",
-   "live": 1,
-   "short_trend": 47.2,
-   "mid_trend": 46.9,
-   "top_fragility": 53.4,
-   "top_trigger": 40.4,
-   "top_risk": 45.6,
-   "bottom": 9.8,
-   "systemic": 25.8,
-   "level_raw": "L2",
-   "level_rule": "L3",
-   "downgrade_days": 9,
-   "hard_triggers": null,
-   "cov_short": 100.0,
-   "cov_mid": 100.0,
-   "cov_trigger": 91.7,
-   "cov_bottom": 100.0,
-   "cov_systemic": 100.0,
-   "spx_close": 7258.07,
-   "vix": 20.73,
-   "sigma_pct": 1.304,
-   "hy_oas": 3.6,
-   "above200": 58.8,
-   "cov_fragility": 100.0,
-   "downgrade_floor": "L2",
-   "market_state": "趋势转换",
-   "state_since": "2026-11-19",
-   "state_days": 14.0,
-   "state_prev": "牛市",
-   "state_event": null,
-   "spx_open": 7239.39,
-   "spx_o2c_pct": 0.258,
-   "sigma_session_pct": 1.373,
-   "rules_version": "v0.4",
-   "run_utc": "2026-12-10T15:45:06Z",
-   "bear_low": null,
-   "bear_lock": null,
-   "r5_on": null
-  },
   {
    "date": "2026-12-10",
    "live": 1,
@@ -3428,7 +3392,7 @@
    "level_raw": "L2",
    "level_rule": "L2",
    "downgrade_days": 0,
-   "hard_triggers": "",
+   "hard_triggers": null,
    "cov_short": 100.0,
    "cov_mid": 100.0,
    "cov_trigger": 91.7,
@@ -3445,12 +3409,52 @@
    "state_since": "2026-11-19",
    "state_days": 28.0,
    "state_prev": "牛市",
-   "state_event": "",
+   "state_event": null,
    "spx_open": 7397.32,
    "spx_o2c_pct": -0.891,
    "sigma_session_pct": 0.978,
    "rules_version": "v0.5",
    "run_utc": "2026-12-31T15:47:27Z",
+   "bear_low": null,
+   "bear_lock": null,
+   "r5_on": 1
+  },
+  {
+   "date": "2026-12-31",
+   "live": 1,
+   "short_trend": 40.7,
+   "mid_trend": 46.4,
+   "top_fragility": 54.5,
+   "top_trigger": 38.8,
+   "top_risk": 45.1,
+   "bottom": 37.8,
+   "systemic": 22.5,
+   "level_raw": "L2",
+   "level_rule": "L2",
+   "downgrade_days": 0,
+   "hard_triggers": "",
+   "cov_short": 100.0,
+   "cov_mid": 100.0,
+   "cov_trigger": 91.7,
+   "cov_bottom": 100.0,
+   "cov_systemic": 100.0,
+   "spx_close": 7265.61,
+   "vix": 16.82,
+   "sigma_pct": 1.058,
+   "hy_oas": 3.56,
+   "above200": 52.6,
+   "cov_fragility": 100.0,
+   "downgrade_floor": null,
+   "market_state": "趋势转换",
+   "state_since": "2026-11-19",
+   "state_days": 29.0,
+   "state_prev": "牛市",
+   "state_event": "",
+   "spx_open": 7314.37,
+   "spx_o2c_pct": -0.667,
+   "sigma_session_pct": 1.058,
+   "rules_version": "v0.5",
+   "run_utc": "2026-12-31T22:24:03Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3473,25 +3477,25 @@
    "source": "FRED BAA10Y",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-29"
+   "last_date": "2026-12-30"
   },
   {
    "source": "FRED DFII10",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-29"
+   "last_date": "2026-12-30"
   },
   {
    "source": "FRED DGS2",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-29"
+   "last_date": "2026-12-30"
   },
   {
    "source": "FRED T10Y3M",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-30"
+   "last_date": "2026-12-31"
   },
   {
    "source": "FRED SOFR",
@@ -3503,13 +3507,13 @@
    "source": "FRED IORB",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-31"
+   "last_date": "2027-01-04"
   },
   {
    "source": "FRED RRPONTSYD",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-30"
+   "last_date": "2026-12-31"
   },
   {
    "source": "FRED DTWEXBGS",
@@ -3533,13 +3537,13 @@
    "source": "FRED WALCL",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-23"
+   "last_date": "2026-12-30"
   },
   {
    "source": "FRED WTREGEN",
    "ok": true,
    "detail": "api",
-   "last_date": "2026-12-23"
+   "last_date": "2026-12-30"
   },
   {
    "source": "FRED ICSA",
@@ -3596,12 +3600,6 @@
    "last_date": "2026-12-31"
   },
   {
-   "source": "未收盘日线",
-   "ok": true,
-   "detail": "美东 16:30 前运行，已剔除 2026-12-30 之后的 524 根未收盘日线",
-   "last_date": "2026-12-30"
-  },
-  {
    "source": "AAII 情绪调查",
    "ok": true,
    "detail": "Excel 到 2026-09-10（2040 周）；与网页重叠 6 周，最大差 0.05 个百分点；网页补 16 周到 2026-12-31",
@@ -3640,8 +3638,8 @@
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "162.736",
-   "last_date": "2026-12-30"
+   "detail": "162.75",
+   "last_date": "2026-12-31"
   },
   {
    "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
@@ -3651,10 +3649,10 @@
   }
  ],
  "r5": {
-  "asof": "2026-12-30",
+  "asof": "2026-12-31",
   "status": "成立",
   "since": "2026-11-20",
-  "days_on": 27,
+  "days_on": 28,
   "trigger": {
    "date": "2026-11-20",
    "depth_pct": 11.62,
@@ -3681,42 +3679,42 @@
    "backfilled": true
   },
   "last_release": null,
-  "close": 7331.44,
+  "close": 7265.61,
   "peak": [
    "2026-10-06",
    7818.93
   ],
-  "depth_pct": 6.23,
+  "depth_pct": 7.08,
   "high_52w": 7818.93,
-  "sma50": 7386.68,
+  "sma50": 7377.74,
   "below_sma50": true,
   "streak_above_sma50": 0,
-  "bottom": 37.2,
+  "bottom": 37.8,
   "today": {
    "R2": {
     "ok": false,
     "dims": {
-     "credit": 13.0,
-     "funding": 28.2,
-     "recession": 8.9
+     "credit": 13.2,
+     "funding": 31.2,
+     "recession": 7.6
     },
     "lit": 0,
     "have": 3
    },
    "R3": {
     "ok": false,
-    "above200": 56.4,
-    "spx_vs_200_pct": -0.9536,
-    "sma200_slope20_pct": 0.5755
+    "above200": 52.6,
+    "spx_vs_200_pct": -1.8794,
+    "sma200_slope20_pct": 0.5747
    },
    "R4": {
     "ok": false,
-    "drop15_pct": 1.34,
+    "drop15_pct": 2.22,
     "vix": 16.82
    },
    "R5": false
   },
   "warnings": [],
-  "text": "【下跌确认提示 R5：成立】自美东 2026-11-20 起，已持续 27 个交易日。\n触发当天距前高 −11.6%，确认来自 R4 急跌冲击：15 日内跌 10.1%，VIX 35.89。（触发那天的读数是事后回填的，live=0；标普收盘和 VIX 不会被修订。）\n现在：标普收盘 7331.44（2026-12-30），距前高 7818.93（2026-10-06）−6.2%；50 日线 7386.68，在下方。\n解除条件（任一）：底部形成 ≥ 60（现 37.2）；连续 10 个交易日收在 50 日线之上（现连续 0 天）；标普收盘创 52 周新高（需 ≥ 7818.93）。\n按历史，这种情况下把仓位降到 4–6 成，大跌里一般少亏 10 多个百分点，中等回调里会少赚一些（例如 2025 年关税那段，降到 4 成收益 0.5%，不动 5.7%）。R5 没有通过重抽样检验，优势可能有运气成分，所以它只是提示，不改变仓位档位；降不降由你决定。\n按 1990 年以来的回测：10 次最终跌到 15% 以上的回调，R5 每次都在跌到 15% 之前报了警，报警时一般已跌约 12%，之后还会再跌约 10%；5 次只跌 10%–15% 的回调里误报 3 次，误报之后市场一般反弹约 12%。\n今天三种确认的读数（报警成立后不需要它们继续成立）：\n  R2 宏观与信用确认：不成立（信用 13.0、资金与流动性 28.2、衰退 8.9；需至少两个 ≥ 50）\n  R3 内部走坏：不成立（200 日线上方占比 56.4%，需 < 40%；标普相对 200 日线 -0.95%，需 < 0；200 日线近 20 日变化 0.58%，需 < 0）\n  R4 急跌冲击：不成立（距 15 日内最高收盘 −1.3%，需 ≥ 5%；VIX 16.82，需 ≥ 30）\n摘要用一句：R5 下跌确认提示成立（美东 2026-11-20 起，第 27 个交易日），按历史可考虑降到 4–6 成，只是提示，降不降由你决定。"
+  "text": "【下跌确认提示 R5：成立】自美东 2026-11-20 起，已持续 28 个交易日。\n触发当天距前高 −11.6%，确认来自 R4 急跌冲击：15 日内跌 10.1%，VIX 35.89。（触发那天的读数是事后回填的，live=0；标普收盘和 VIX 不会被修订。）\n现在：标普收盘 7265.61（2026-12-31），距前高 7818.93（2026-10-06）−7.1%；50 日线 7377.74，在下方。\n解除条件（任一）：底部形成 ≥ 60（现 37.8）；连续 10 个交易日收在 50 日线之上（现连续 0 天）；标普收盘创 52 周新高（需 ≥ 7818.93）。\n按历史，这种情况下把仓位降到 4–6 成，大跌里一般少亏 10 多个百分点，中等回调里会少赚一些（例如 2025 年关税那段，降到 4 成收益 0.5%，不动 5.7%）。R5 没有通过重抽样检验，优势可能有运气成分，所以它只是提示，不改变仓位档位；降不降由你决定。\n按 1990 年以来的回测：10 次最终跌到 15% 以上的回调，R5 每次都在跌到 15% 之前报了警，报警时一般已跌约 12%，之后还会再跌约 10%；5 次只跌 10%–15% 的回调里误报 3 次，误报之后市场一般反弹约 12%。\n今天三种确认的读数（报警成立后不需要它们继续成立）：\n  R2 宏观与信用确认：不成立（信用 13.2、资金与流动性 31.2、衰退 7.6；需至少两个 ≥ 50）\n  R3 内部走坏：不成立（200 日线上方占比 52.6%，需 < 40%；标普相对 200 日线 -1.88%，需 < 0；200 日线近 20 日变化 0.57%，需 < 0）\n  R4 急跌冲击：不成立（距 15 日内最高收盘 −2.2%，需 ≥ 5%；VIX 16.82，需 ≥ 30）\n摘要用一句：R5 下跌确认提示成立（美东 2026-11-20 起，第 28 个交易日），按历史可考虑降到 4–6 成，只是提示，降不降由你决定。"
  }
 }

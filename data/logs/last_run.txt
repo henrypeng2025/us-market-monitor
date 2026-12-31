@@ -1,17 +1,17 @@
 [fetch] FRED BAMLH0A0HYM2: OK 2026-12-30 api
 [fetch] FRED BAMLC0A0CM: OK 2026-12-30 api
-[fetch] FRED BAA10Y: OK 2026-12-29 api
-[fetch] FRED DFII10: OK 2026-12-29 api
-[fetch] FRED DGS2: OK 2026-12-29 api
-[fetch] FRED T10Y3M: OK 2026-12-30 api
+[fetch] FRED BAA10Y: OK 2026-12-30 api
+[fetch] FRED DFII10: OK 2026-12-30 api
+[fetch] FRED DGS2: OK 2026-12-30 api
+[fetch] FRED T10Y3M: OK 2026-12-31 api
 [fetch] FRED SOFR: OK 2026-12-30 api
-[fetch] FRED IORB: OK 2026-12-31 api
-[fetch] FRED RRPONTSYD: OK 2026-12-30 api
+[fetch] FRED IORB: OK 2027-01-04 api
+[fetch] FRED RRPONTSYD: OK 2026-12-31 api
 [fetch] FRED DTWEXBGS: OK 2026-12-24 api
 [fetch] FRED STLFSI4: OK 2026-12-25 api
 [fetch] FRED NFCI: OK 2026-12-25 api
-[fetch] FRED WALCL: OK 2026-12-23 api
-[fetch] FRED WTREGEN: OK 2026-12-23 api
+[fetch] FRED WALCL: OK 2026-12-30 api
+[fetch] FRED WTREGEN: OK 2026-12-30 api
 [fetch] FRED ICSA: OK 2026-12-26 api
 [fetch] FRED SAHMREALTIME: OK 2026-11-01 api
 [fetch] Cboe VIX: OK 2026-12-30 
@@ -21,13 +21,12 @@
 [fetch] Yahoo 指数与 ETF: OK 2026-12-31 21/21 成功
 [fetch] 标普 500 成分股名单: OK  503 只
 [fetch] Yahoo 标普 500 成分股: OK 2026-12-31 503/503 成功
-[fetch] 未收盘日线: OK 2026-12-30 美东 16:30 前运行，已剔除 2026-12-30 之后的 524 根未收盘日线
 [fetch] AAII 情绪调查: OK 2026-12-31 Excel 到 2026-09-10（2040 周）；与网页重叠 6 周，最大差 0.05 个百分点；网页补 16 周到 2026-12-31
 [fetch] Cboe 认沽/认购比: OK 2026-12-30 缓存 192 天，本次新增 0，错误 0
 [fetch] Shiller CAPE: OK 2026-12-01 1751 个月；最新 38.33，表内价格 7405.98
 [fetch] FactSet Earnings Insight: OK 2026-12-18 缓存 34 期，本次新增 0；最新远期市盈率 16.9（对应收盘 7196.6）
 [fetch] FINRA 融资余额（人工录入）: OK 2026-11-30 14 个月；最新 2026-11 借方余额 1,360,714 百万美元
 [fetch] 道富 ETF 净值与份额: OK 2026-12-30 17/17 只
-[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-30 162.736
+[fetch] 观察 美元兑日元（Yahoo JPY=X）: OK 2026-12-31 162.75
 [fetch] 观察 CFTC 资管机构标普 500 期货持仓（TFF）: OK 2026-12-28 净多头占未平仓 50.1%
-[done] asof 2026-12-30；采集 32/32 成功；完整；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 56.1 中期 47.7 系统 22.0
+[done] asof 2026-12-31；采集 31/31 成功；不完整：VIX 只更新到 2026-12-30，不是 2026-12-31；VIX3M 只更新到 2026-12-30，不是 2026-12-31；Cboe 认沽/认购比只更新到 2026-12-30，不是 2026-12-31；规则等级 L2；市场状态 趋势转换；仓位上限 80%；R5 成立；短期 40.7 中期 46.4 系统 22.5
