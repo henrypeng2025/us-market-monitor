@@ -192,7 +192,7 @@ def test_no_proxy_never_passes():
     full = {"episodes": 40, "deep": 9, "base_pct": 20.0, "deep_early_l4_pct": 90.0}
     lv = {"fired": 8, "fired_early": 7, "deep_early": 6, "p_deep_early_pct": 85.0, "median_at_pct": 9.0, "median_further_pct": 5.0,
           "p_further5_pct": 70.0, "p_further10_pct": 40.0}
-    ev = {k: {**full, "l4": lv, "l5": lv} for k in ("1990 年以来", "1990–2007", "2008 年以后", "1928–1949")}
+    ev = {k: {**full, "l4": lv, "l5": lv} for k in ("1990 年以来", "1990–2007", "2008 年以后", "2023 年以后", "1928–1949")}
     rows = [{**r, "code": c, "name": G14.NAMES[c], "events": ev, "robust": []} for c in G14.CODES]
     q = {"date": "1937-09-07", "at_pct": 14.0, "further_pct": 40.0}
     rows[0]["table"] = [{"peak": "1990-07-16", "depth_pct": 19.9, "ended": True, "deep": True, "l4": q, "l5": None}]
@@ -202,6 +202,7 @@ def test_no_proxy_never_passes():
         t = "\n".join(report14.render({"rows": rows, "chosen": None, "definition": {**d, "has_proxy": px}}))
         assert ("不下结论" in t) is (not px) and ("没法检验 | 没法检验" in t) is (not px)
         assert ("按写定的规矩不改" in t) is px and "1937-09-07" in t and "五条都过。" not in t
+        assert "2023 年以后" in t and "Yahoo 的错数" not in t
 
 
 def test_table_rows_deep_but_never_fired():

@@ -398,7 +398,7 @@ def run(cap, base: pd.DataFrame, c: M.Ctx, pcap=None, pbase=None, spx_long: pd.S
         lv_o, lv_p = _levels(code, long, off), _levels(code, long, pro)
         er = episode_rows(eps, lv_p, long)
         ev = {"1990 年以来": event_stats(er, "1990-01-02"), "1990–2007": event_stats(er, "1990-01-02", "2007-12-31"),
-              "2008 年以后": event_stats(er, SPLIT)}
+              "2008 年以后": event_stats(er, SPLIT), "2023 年以后": event_stats(er, "2023-01-01")}      # 最后一段只列出：定门槛时没看过
         if long.index[0] < pd.Timestamp("1950-01-01"):
             ev["1928–1949"] = event_stats(er, *UNSEEN)
         if long.index[0] < pd.Timestamp("1985-01-01"):
