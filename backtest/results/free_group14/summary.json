@@ -1,0 +1,4647 @@
+{
+ "group14": {
+  "definition": {
+   "d4": 0.08,
+   "d5": 0.1,
+   "slope_win": 20,
+   "release": 10,
+   "names": {
+    "甲": "价格确认（主方案）",
+    "乙": "甲，另外底部形成到 60 也解除",
+    "丙": "甲，L4 亮着时原来的等级到 L4 就升 L5"
+   },
+   "early_min": 80.0,
+   "p5_min": 60.0,
+   "further_min": 60.0,
+   "unseen": [
+    "1928-01-01",
+    "1949-12-31"
+   ],
+   "unseen_min_l5": 5,
+   "unseen_further_min": 50.0,
+   "dd_margin": 3.0,
+   "cagr_gap": 1.0,
+   "robust_slack": 0.02,
+   "random_max_pct": 1.67,
+   "n_random": 1000,
+   "has_proxy": false,
+   "long_from": "1928-01-25",
+   "to": "2026-12-30"
+  },
+  "rows": [
+   {
+    "code": "甲",
+    "name": "价格确认（主方案）",
+    "events": {
+     "1990 年以来": {
+      "episodes": 50,
+      "deep": 10,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 20,
+       "fired_early": 20,
+       "deep_fired": 10,
+       "deep_early": 10,
+       "p_deep_early_pct": 50.0,
+       "p_deep_all_pct": 50.0,
+       "median_at_pct": 9.1,
+       "median_further_pct": 4.0,
+       "p_further5_pct": 45.0,
+       "p_further10_pct": 40.0,
+       "p_further10_3m_pct": 25.0
+      },
+      "l5": {
+       "fired": 9,
+       "fired_early": 7,
+       "deep_fired": 8,
+       "deep_early": 6,
+       "p_deep_early_pct": 85.7,
+       "p_deep_all_pct": 88.9,
+       "median_at_pct": 13.5,
+       "median_further_pct": 9.9,
+       "p_further5_pct": 66.7,
+       "p_further10_pct": 44.4,
+       "p_further10_3m_pct": 22.2
+      },
+      "l4_only": {
+       "n": 11,
+       "deep": 2
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1990–2007": {
+      "episodes": 25,
+      "deep": 4,
+      "base_pct": 16.0,
+      "l4": {
+       "fired": 9,
+       "fired_early": 9,
+       "deep_fired": 4,
+       "deep_early": 4,
+       "p_deep_early_pct": 44.4,
+       "p_deep_all_pct": 44.4,
+       "median_at_pct": 8.9,
+       "median_further_pct": 2.6,
+       "p_further5_pct": 44.4,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 11.1
+      },
+      "l5": {
+       "fired": 3,
+       "fired_early": 3,
+       "deep_fired": 3,
+       "deep_early": 3,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 11.1,
+       "median_further_pct": 43.5,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 0.0
+      },
+      "l4_only": {
+       "n": 6,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "2008 年以后": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 11,
+       "fired_early": 11,
+       "deep_fired": 6,
+       "deep_early": 6,
+       "p_deep_early_pct": 54.5,
+       "p_deep_all_pct": 54.5,
+       "median_at_pct": 9.4,
+       "median_further_pct": 4.6,
+       "p_further5_pct": 45.5,
+       "p_further10_pct": 45.5,
+       "p_further10_3m_pct": 36.4
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 4,
+       "deep_fired": 5,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 83.3,
+       "median_at_pct": 14.3,
+       "median_further_pct": 4.1,
+       "p_further5_pct": 50.0,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 33.3
+      },
+      "l4_only": {
+       "n": 5,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1928–1949": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 7,
+       "fired_early": 4,
+       "deep_fired": 6,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 85.7,
+       "median_at_pct": 9.7,
+       "median_further_pct": 20.8,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 71.4,
+       "p_further10_3m_pct": 42.9
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 2,
+       "deep_fired": 6,
+       "deep_early": 2,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 19.5,
+       "median_further_pct": 27.3,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 16.7
+      },
+      "l4_only": {
+       "n": 1,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 50.0
+     },
+     "1950–1989": {
+      "episodes": 45,
+      "deep": 9,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 22,
+       "fired_early": 22,
+       "deep_fired": 9,
+       "deep_early": 9,
+       "p_deep_early_pct": 40.9,
+       "p_deep_all_pct": 40.9,
+       "median_at_pct": 8.7,
+       "median_further_pct": 6.1,
+       "p_further5_pct": 59.1,
+       "p_further10_pct": 36.4,
+       "p_further10_3m_pct": 13.6
+      },
+      "l5": {
+       "fired": 14,
+       "fired_early": 13,
+       "deep_fired": 9,
+       "deep_early": 8,
+       "p_deep_early_pct": 61.5,
+       "p_deep_all_pct": 64.3,
+       "median_at_pct": 10.9,
+       "median_further_pct": 9.1,
+       "p_further5_pct": 57.1,
+       "p_further10_pct": 50.0,
+       "p_further10_3m_pct": 14.3
+      },
+      "l4_only": {
+       "n": 8,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 100.0
+     }
+    },
+    "official": {
+     "1993 年起": {
+      "cagr_pct": 9.92,
+      "max_dd_pct": -31.27,
+      "sharpe": 0.57,
+      "vol_pct": 13.86,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.13,
+      "changes_per_year": 3.9
+     },
+     "1993–2007": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.53,
+      "vol_pct": 13.7,
+      "calmar": 0.35,
+      "avg_exposure_pct": 88.92,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.35,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.36,
+      "avg_exposure_pct": 89.3,
+      "changes_per_year": 5.3
+     },
+     "2008–2016": {
+      "cagr_pct": 7.9,
+      "max_dd_pct": -24.72,
+      "sharpe": 0.59,
+      "vol_pct": 14.02,
+      "calmar": 0.32,
+      "avg_exposure_pct": 86.97,
+      "changes_per_year": 5.0
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.68,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.62,
+      "vol_pct": 13.96,
+      "calmar": 0.41,
+      "avg_exposure_pct": 91.39,
+      "changes_per_year": 5.5
+     }
+    },
+    "proxy": {
+     "1993 年起": {
+      "cagr_pct": 9.92,
+      "max_dd_pct": -31.27,
+      "sharpe": 0.57,
+      "vol_pct": 13.86,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.13,
+      "changes_per_year": 3.9
+     },
+     "1993–2007": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.53,
+      "vol_pct": 13.7,
+      "calmar": 0.35,
+      "avg_exposure_pct": 88.92,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.35,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.36,
+      "avg_exposure_pct": 89.3,
+      "changes_per_year": 5.3
+     },
+     "2008–2016": {
+      "cagr_pct": 7.9,
+      "max_dd_pct": -24.72,
+      "sharpe": 0.59,
+      "vol_pct": 14.02,
+      "calmar": 0.32,
+      "avg_exposure_pct": 86.97,
+      "changes_per_year": 5.0
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.68,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.62,
+      "vol_pct": 13.96,
+      "calmar": 0.41,
+      "avg_exposure_pct": 91.39,
+      "changes_per_year": 5.5
+     }
+    },
+    "segments": {
+     "1990 年以来": {
+      "days": 9317,
+      "l4_or_5_pct": 21.9,
+      "l5_pct": 13.7,
+      "segments": 42,
+      "per_year": 1.14,
+      "l5_segments": 24,
+      "avg_days": 48.5
+     },
+     "2008 年以后": {
+      "days": 4779,
+      "l4_or_5_pct": 22.8,
+      "l5_pct": 14.7,
+      "segments": 23,
+      "per_year": 1.21,
+      "l5_segments": 15,
+      "avg_days": 47.5
+     }
+    },
+    "diffs": {
+     "deep": {
+      "n": 9,
+      "sum_pp": 19.8,
+      "mean_pp": 2.2
+     },
+     "shallow": {
+      "n": 10,
+      "sum_pp": -25.8,
+      "mean_pp": -2.6
+     }
+    },
+    "crit4": {
+     "dd_proxy": true,
+     "dd_official": true,
+     "sharpe": true,
+     "sharpe_halves": true,
+     "cagr": true,
+     "ok": true
+    },
+    "robust": [
+     {
+      "name": "L4 跌幅 6%",
+      "base_pct": 20.0,
+      "p4_pct": 37.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -31.21,
+      "cagr_pct": 9.67,
+      "ok": true
+     },
+     {
+      "name": "L4 跌幅 10%",
+      "base_pct": 20.0,
+      "p4_pct": 71.4,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.58,
+      "max_dd_pct": -30.83,
+      "cagr_pct": 10.18,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 8%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 75.0,
+      "further5_pct": 60.0,
+      "sharpe": 0.57,
+      "max_dd_pct": -31.27,
+      "cagr_pct": 9.94,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 12%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.57,
+      "max_dd_pct": -31.28,
+      "cagr_pct": 9.96,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 10 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 88.9,
+      "further5_pct": 80.0,
+      "sharpe": 0.58,
+      "max_dd_pct": -30.83,
+      "cagr_pct": 9.96,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 40 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 80.0,
+      "further5_pct": 62.5,
+      "sharpe": 0.58,
+      "max_dd_pct": -30.88,
+      "cagr_pct": 10.06,
+      "ok": true
+     },
+     {
+      "name": "连续 5 天就解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -33.78,
+      "cagr_pct": 9.86,
+      "ok": true
+     },
+     {
+      "name": "连续 15 天才解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -32.1,
+      "cagr_pct": 9.69,
+      "ok": true
+     }
+    ],
+    "loo": {
+     "n": 11,
+     "ok_n": 11,
+     "rows": [
+      {
+       "excluded": "俄罗斯违约、LTCM",
+       "sharpe": 0.57,
+       "sharpe_base": 0.5,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "互联网泡沫破裂",
+       "sharpe": 0.7,
+       "sharpe_base": 0.67,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -44.12,
+       "ok": true
+      },
+      {
+       "excluded": "金融危机",
+       "sharpe": 0.65,
+       "sharpe_base": 0.61,
+       "max_dd_pct": -30.11,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "欧债危机、闪崩",
+       "sharpe": 0.58,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "美债降级",
+       "sharpe": 0.59,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "油价暴跌、人民币贬值",
+       "sharpe": 0.59,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息与贸易摩擦",
+       "sharpe": 0.59,
+       "sharpe_base": 0.52,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "新冠疫情",
+       "sharpe": 0.61,
+       "sharpe_base": 0.53,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息熊市",
+       "sharpe": 0.62,
+       "sharpe_base": 0.55,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "日元套息交易平仓",
+       "sharpe": 0.56,
+       "sharpe_base": 0.49,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "关税冲击",
+       "sharpe": 0.59,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      }
+     ]
+    },
+    "random": {
+     "n": 1000,
+     "real_sharpe": 0.57,
+     "real_max_dd_pct": -31.27,
+     "median_sharpe": 0.483,
+     "median_max_dd_pct": -44.77,
+     "share_as_good_pct": 0.4,
+     "share_dd_as_good_pct": 0.0
+    },
+    "boot": {
+     "diff": 0.068,
+     "p5": -0.011,
+     "p95": 0.142,
+     "share_pos": 0.907
+    },
+    "table": [
+     {
+      "peak": "1990-07-16",
+      "depth_pct": 19.9,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1990-08-06",
+       "at_pct": 9.4,
+       "further_pct": 11.7
+      },
+      "l5": {
+       "date": "1990-08-17",
+       "at_pct": 11.1,
+       "further_pct": 9.9
+      }
+     },
+     {
+      "peak": "1994-02-02",
+      "depth_pct": 8.9,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "1994-04-04",
+       "at_pct": 8.9,
+       "further_pct": 0.0
+      },
+      "l5": null
+     },
+     {
+      "peak": "1998-07-17",
+      "depth_pct": 19.3,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "1998-08-27",
+       "at_pct": 12.1,
+       "further_pct": 8.2
+      },
+      "l5": null
+     },
+     {
+      "peak": "1999-07-16",
+      "depth_pct": 12.1,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "1999-09-23",
+       "at_pct": 9.8,
+       "further_pct": 2.6
+      },
+      "l5": null
+     },
+     {
+      "peak": "1999-12-31",
+      "depth_pct": 9.2,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2000-02-18",
+       "at_pct": 8.4,
+       "further_pct": 0.9
+      },
+      "l5": null
+     },
+     {
+      "peak": "2000-03-24",
+      "depth_pct": 49.1,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2000-04-14",
+       "at_pct": 11.2,
+       "further_pct": 42.7
+      },
+      "l5": {
+       "date": "2000-10-13",
+       "at_pct": 10.0,
+       "further_pct": 43.5
+      }
+     },
+     {
+      "peak": "2004-02-11",
+      "depth_pct": 8.2,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2004-08-06",
+       "at_pct": 8.1,
+       "further_pct": 0.1
+      },
+      "l5": null
+     },
+     {
+      "peak": "2007-07-19",
+      "depth_pct": 9.4,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2007-08-14",
+       "at_pct": 8.1,
+       "further_pct": 1.4
+      },
+      "l5": null
+     },
+     {
+      "peak": "2007-10-09",
+      "depth_pct": 56.8,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2007-11-12",
+       "at_pct": 8.0,
+       "further_pct": 53.0
+      },
+      "l5": {
+       "date": "2008-01-23",
+       "at_pct": 14.5,
+       "further_pct": 49.5
+      }
+     },
+     {
+      "peak": "2010-04-23",
+      "depth_pct": 16.0,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2010-05-20",
+       "at_pct": 12.0,
+       "further_pct": 4.6
+      },
+      "l5": null
+     },
+     {
+      "peak": "2011-04-29",
+      "depth_pct": 19.4,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2011-08-02",
+       "at_pct": 8.0,
+       "further_pct": 12.3
+      },
+      "l5": {
+       "date": "2011-08-25",
+       "at_pct": 15.0,
+       "further_pct": 5.2
+      }
+     },
+     {
+      "peak": "2012-04-02",
+      "depth_pct": 9.9,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2012-06-01",
+       "at_pct": 9.9,
+       "further_pct": 0.0
+      },
+      "l5": null
+     },
+     {
+      "peak": "2015-05-21",
+      "depth_pct": 14.2,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2015-08-24",
+       "at_pct": 11.2,
+       "further_pct": 3.4
+      },
+      "l5": {
+       "date": "2015-09-28",
+       "at_pct": 11.7,
+       "further_pct": 2.8
+      }
+     },
+     {
+      "peak": "2018-01-26",
+      "depth_pct": 10.2,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2018-04-02",
+       "at_pct": 10.1,
+       "further_pct": 0.0
+      },
+      "l5": null
+     },
+     {
+      "peak": "2018-09-20",
+      "depth_pct": 19.8,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2018-10-24",
+       "at_pct": 9.4,
+       "further_pct": 11.5
+      },
+      "l5": {
+       "date": "2018-11-23",
+       "at_pct": 10.2,
+       "further_pct": 10.7
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "depth_pct": 33.9,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2020-02-27",
+       "at_pct": 12.0,
+       "further_pct": 24.9
+      },
+      "l5": {
+       "date": "2020-03-20",
+       "at_pct": 31.9,
+       "further_pct": 2.9
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "depth_pct": 25.4,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2022-01-21",
+       "at_pct": 8.3,
+       "further_pct": 18.7
+      },
+      "l5": {
+       "date": "2022-05-05",
+       "at_pct": 13.5,
+       "further_pct": 13.7
+      }
+     },
+     {
+      "peak": "2023-07-31",
+      "depth_pct": 10.3,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2023-10-23",
+       "at_pct": 8.1,
+       "further_pct": 2.4
+      },
+      "l5": null
+     },
+     {
+      "peak": "2025-02-19",
+      "depth_pct": 18.9,
+      "ended": true,
+      "deep": true,
+      "l4": {
+       "date": "2025-03-10",
+       "at_pct": 8.6,
+       "further_pct": 11.3
+      },
+      "l5": {
+       "date": "2025-04-21",
+       "at_pct": 16.0,
+       "further_pct": 0.0
+      }
+     },
+     {
+      "peak": "2026-01-27",
+      "depth_pct": 9.1,
+      "ended": true,
+      "deep": false,
+      "l4": {
+       "date": "2026-03-27",
+       "at_pct": 8.7,
+       "further_pct": 0.4
+      },
+      "l5": null
+     },
+     {
+      "peak": "2026-10-06",
+      "depth_pct": 11.8,
+      "ended": false,
+      "deep": null,
+      "l4": {
+       "date": "2026-11-19",
+       "at_pct": 8.2,
+       "further_pct": 3.9
+      },
+      "l5": null
+     }
+    ],
+    "current": {
+     "date": "2026-12-30",
+     "level": "L4",
+     "since": "2026-11-19"
+    },
+    "r5_overlap": {
+     "r5_days": 892,
+     "l4_days": 1092,
+     "both": 857,
+     "r5_covered_pct": 96.1,
+     "l4_covered_pct": 78.5
+    },
+    "checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c3_testable": true,
+     "c4": true,
+     "c5": true,
+     "c5_robust": true,
+     "c5_loo": true,
+     "c5_random": true
+    },
+    "passed": true
+   },
+   {
+    "code": "乙",
+    "name": "甲，另外底部形成到 60 也解除",
+    "events": {
+     "1990 年以来": {
+      "episodes": 50,
+      "deep": 10,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 20,
+       "fired_early": 20,
+       "deep_fired": 10,
+       "deep_early": 10,
+       "p_deep_early_pct": 50.0,
+       "p_deep_all_pct": 50.0,
+       "median_at_pct": 9.1,
+       "median_further_pct": 4.0,
+       "p_further5_pct": 45.0,
+       "p_further10_pct": 40.0,
+       "p_further10_3m_pct": 25.0
+      },
+      "l5": {
+       "fired": 9,
+       "fired_early": 7,
+       "deep_fired": 8,
+       "deep_early": 6,
+       "p_deep_early_pct": 85.7,
+       "p_deep_all_pct": 88.9,
+       "median_at_pct": 13.5,
+       "median_further_pct": 9.9,
+       "p_further5_pct": 66.7,
+       "p_further10_pct": 44.4,
+       "p_further10_3m_pct": 22.2
+      },
+      "l4_only": {
+       "n": 11,
+       "deep": 2
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1990–2007": {
+      "episodes": 25,
+      "deep": 4,
+      "base_pct": 16.0,
+      "l4": {
+       "fired": 9,
+       "fired_early": 9,
+       "deep_fired": 4,
+       "deep_early": 4,
+       "p_deep_early_pct": 44.4,
+       "p_deep_all_pct": 44.4,
+       "median_at_pct": 8.9,
+       "median_further_pct": 2.6,
+       "p_further5_pct": 44.4,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 11.1
+      },
+      "l5": {
+       "fired": 3,
+       "fired_early": 3,
+       "deep_fired": 3,
+       "deep_early": 3,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 11.1,
+       "median_further_pct": 43.5,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 0.0
+      },
+      "l4_only": {
+       "n": 6,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "2008 年以后": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 11,
+       "fired_early": 11,
+       "deep_fired": 6,
+       "deep_early": 6,
+       "p_deep_early_pct": 54.5,
+       "p_deep_all_pct": 54.5,
+       "median_at_pct": 9.4,
+       "median_further_pct": 4.6,
+       "p_further5_pct": 45.5,
+       "p_further10_pct": 45.5,
+       "p_further10_3m_pct": 36.4
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 4,
+       "deep_fired": 5,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 83.3,
+       "median_at_pct": 14.3,
+       "median_further_pct": 4.1,
+       "p_further5_pct": 50.0,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 33.3
+      },
+      "l4_only": {
+       "n": 5,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1928–1949": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 7,
+       "fired_early": 4,
+       "deep_fired": 6,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 85.7,
+       "median_at_pct": 9.7,
+       "median_further_pct": 20.8,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 71.4,
+       "p_further10_3m_pct": 42.9
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 2,
+       "deep_fired": 6,
+       "deep_early": 2,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 19.5,
+       "median_further_pct": 27.3,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 16.7
+      },
+      "l4_only": {
+       "n": 1,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 50.0
+     },
+     "1950–1989": {
+      "episodes": 45,
+      "deep": 9,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 22,
+       "fired_early": 22,
+       "deep_fired": 9,
+       "deep_early": 9,
+       "p_deep_early_pct": 40.9,
+       "p_deep_all_pct": 40.9,
+       "median_at_pct": 8.7,
+       "median_further_pct": 6.1,
+       "p_further5_pct": 59.1,
+       "p_further10_pct": 36.4,
+       "p_further10_3m_pct": 13.6
+      },
+      "l5": {
+       "fired": 14,
+       "fired_early": 13,
+       "deep_fired": 9,
+       "deep_early": 8,
+       "p_deep_early_pct": 61.5,
+       "p_deep_all_pct": 64.3,
+       "median_at_pct": 10.9,
+       "median_further_pct": 9.1,
+       "p_further5_pct": 57.1,
+       "p_further10_pct": 50.0,
+       "p_further10_3m_pct": 14.3
+      },
+      "l4_only": {
+       "n": 8,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 100.0
+     }
+    },
+    "official": {
+     "1993 年起": {
+      "cagr_pct": 9.8,
+      "max_dd_pct": -35.18,
+      "sharpe": 0.56,
+      "vol_pct": 13.97,
+      "calmar": 0.28,
+      "avg_exposure_pct": 89.38,
+      "changes_per_year": 4.3
+     },
+     "1993–2007": {
+      "cagr_pct": 10.63,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.52,
+      "vol_pct": 13.74,
+      "calmar": 0.35,
+      "avg_exposure_pct": 89.05,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.15,
+      "max_dd_pct": -28.99,
+      "sharpe": 0.59,
+      "vol_pct": 14.15,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.65,
+      "changes_per_year": 6.0
+     },
+     "2008–2016": {
+      "cagr_pct": 7.51,
+      "max_dd_pct": -28.99,
+      "sharpe": 0.56,
+      "vol_pct": 14.33,
+      "calmar": 0.26,
+      "avg_exposure_pct": 87.64,
+      "changes_per_year": 6.2
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.41,
+      "avg_exposure_pct": 91.46,
+      "changes_per_year": 5.7
+     }
+    },
+    "proxy": {
+     "1993 年起": {
+      "cagr_pct": 9.8,
+      "max_dd_pct": -35.18,
+      "sharpe": 0.56,
+      "vol_pct": 13.97,
+      "calmar": 0.28,
+      "avg_exposure_pct": 89.38,
+      "changes_per_year": 4.3
+     },
+     "1993–2007": {
+      "cagr_pct": 10.63,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.52,
+      "vol_pct": 13.74,
+      "calmar": 0.35,
+      "avg_exposure_pct": 89.05,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.15,
+      "max_dd_pct": -28.99,
+      "sharpe": 0.59,
+      "vol_pct": 14.15,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.65,
+      "changes_per_year": 6.0
+     },
+     "2008–2016": {
+      "cagr_pct": 7.51,
+      "max_dd_pct": -28.99,
+      "sharpe": 0.56,
+      "vol_pct": 14.33,
+      "calmar": 0.26,
+      "avg_exposure_pct": 87.64,
+      "changes_per_year": 6.2
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -25.9,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.41,
+      "avg_exposure_pct": 91.46,
+      "changes_per_year": 5.7
+     }
+    },
+    "segments": {
+     "1990 年以来": {
+      "days": 9317,
+      "l4_or_5_pct": 21.3,
+      "l5_pct": 13.1,
+      "segments": 48,
+      "per_year": 1.3,
+      "l5_segments": 30,
+      "avg_days": 41.3
+     },
+     "2008 年以后": {
+      "days": 4779,
+      "l4_or_5_pct": 21.8,
+      "l5_pct": 13.7,
+      "segments": 29,
+      "per_year": 1.53,
+      "l5_segments": 21,
+      "avg_days": 36.0
+     }
+    },
+    "diffs": {
+     "deep": {
+      "n": 9,
+      "sum_pp": 16.6,
+      "mean_pp": 1.8
+     },
+     "shallow": {
+      "n": 10,
+      "sum_pp": -25.8,
+      "mean_pp": -2.6
+     }
+    },
+    "crit4": {
+     "dd_proxy": true,
+     "dd_official": true,
+     "sharpe": true,
+     "sharpe_halves": true,
+     "cagr": true,
+     "ok": true
+    },
+    "robust": [
+     {
+      "name": "L4 跌幅 6%",
+      "base_pct": 20.0,
+      "p4_pct": 37.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.55,
+      "max_dd_pct": -34.72,
+      "cagr_pct": 9.55,
+      "ok": true
+     },
+     {
+      "name": "L4 跌幅 10%",
+      "base_pct": 20.0,
+      "p4_pct": 71.4,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.57,
+      "max_dd_pct": -34.59,
+      "cagr_pct": 10.06,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 8%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 75.0,
+      "further5_pct": 60.0,
+      "sharpe": 0.56,
+      "max_dd_pct": -35.18,
+      "cagr_pct": 9.82,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 12%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -35.19,
+      "cagr_pct": 9.83,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 10 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 88.9,
+      "further5_pct": 80.0,
+      "sharpe": 0.56,
+      "max_dd_pct": -34.76,
+      "cagr_pct": 9.84,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 40 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 80.0,
+      "further5_pct": 62.5,
+      "sharpe": 0.56,
+      "max_dd_pct": -34.81,
+      "cagr_pct": 9.91,
+      "ok": true
+     },
+     {
+      "name": "连续 5 天就解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -35.68,
+      "cagr_pct": 9.89,
+      "ok": true
+     },
+     {
+      "name": "连续 15 天才解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 66.7,
+      "sharpe": 0.56,
+      "max_dd_pct": -35.95,
+      "cagr_pct": 9.69,
+      "ok": true
+     }
+    ],
+    "loo": {
+     "n": 11,
+     "ok_n": 11,
+     "rows": [
+      {
+       "excluded": "俄罗斯违约、LTCM",
+       "sharpe": 0.55,
+       "sharpe_base": 0.5,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "互联网泡沫破裂",
+       "sharpe": 0.68,
+       "sharpe_base": 0.67,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -44.12,
+       "ok": true
+      },
+      {
+       "excluded": "金融危机",
+       "sharpe": 0.65,
+       "sharpe_base": 0.61,
+       "max_dd_pct": -30.11,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "欧债危机、闪崩",
+       "sharpe": 0.57,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "美债降级",
+       "sharpe": 0.58,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "油价暴跌、人民币贬值",
+       "sharpe": 0.58,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息与贸易摩擦",
+       "sharpe": 0.58,
+       "sharpe_base": 0.52,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "新冠疫情",
+       "sharpe": 0.59,
+       "sharpe_base": 0.53,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息熊市",
+       "sharpe": 0.61,
+       "sharpe_base": 0.55,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "日元套息交易平仓",
+       "sharpe": 0.55,
+       "sharpe_base": 0.49,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "关税冲击",
+       "sharpe": 0.57,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -35.18,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      }
+     ]
+    },
+    "random": {
+     "n": 1000,
+     "real_sharpe": 0.559,
+     "real_max_dd_pct": -35.18,
+     "median_sharpe": 0.482,
+     "median_max_dd_pct": -45.53,
+     "share_as_good_pct": 2.3,
+     "share_dd_as_good_pct": 0.0
+    },
+    "boot": {
+     "diff": 0.057,
+     "p5": -0.026,
+     "p95": 0.136,
+     "share_pos": 0.859
+    },
+    "checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c3_testable": true,
+     "c4": true,
+     "c5": false,
+     "c5_robust": true,
+     "c5_loo": true,
+     "c5_random": false
+    },
+    "passed": false
+   },
+   {
+    "code": "丙",
+    "name": "甲，L4 亮着时原来的等级到 L4 就升 L5",
+    "events": {
+     "1990 年以来": {
+      "episodes": 50,
+      "deep": 10,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 20,
+       "fired_early": 20,
+       "deep_fired": 10,
+       "deep_early": 10,
+       "p_deep_early_pct": 50.0,
+       "p_deep_all_pct": 50.0,
+       "median_at_pct": 9.1,
+       "median_further_pct": 4.0,
+       "p_further5_pct": 45.0,
+       "p_further10_pct": 40.0,
+       "p_further10_3m_pct": 25.0
+      },
+      "l5": {
+       "fired": 9,
+       "fired_early": 7,
+       "deep_fired": 8,
+       "deep_early": 6,
+       "p_deep_early_pct": 85.7,
+       "p_deep_all_pct": 88.9,
+       "median_at_pct": 13.5,
+       "median_further_pct": 9.9,
+       "p_further5_pct": 77.8,
+       "p_further10_pct": 44.4,
+       "p_further10_3m_pct": 22.2
+      },
+      "l4_only": {
+       "n": 11,
+       "deep": 2
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1990–2007": {
+      "episodes": 25,
+      "deep": 4,
+      "base_pct": 16.0,
+      "l4": {
+       "fired": 9,
+       "fired_early": 9,
+       "deep_fired": 4,
+       "deep_early": 4,
+       "p_deep_early_pct": 44.4,
+       "p_deep_all_pct": 44.4,
+       "median_at_pct": 8.9,
+       "median_further_pct": 2.6,
+       "p_further5_pct": 44.4,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 11.1
+      },
+      "l5": {
+       "fired": 3,
+       "fired_early": 3,
+       "deep_fired": 3,
+       "deep_early": 3,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 11.1,
+       "median_further_pct": 43.5,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 0.0
+      },
+      "l4_only": {
+       "n": 6,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "2008 年以后": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 11,
+       "fired_early": 11,
+       "deep_fired": 6,
+       "deep_early": 6,
+       "p_deep_early_pct": 54.5,
+       "p_deep_all_pct": 54.5,
+       "median_at_pct": 9.4,
+       "median_further_pct": 4.6,
+       "p_further5_pct": 45.5,
+       "p_further10_pct": 45.5,
+       "p_further10_3m_pct": 36.4
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 4,
+       "deep_fired": 5,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 83.3,
+       "median_at_pct": 14.3,
+       "median_further_pct": 5.9,
+       "p_further5_pct": 66.7,
+       "p_further10_pct": 33.3,
+       "p_further10_3m_pct": 33.3
+      },
+      "l4_only": {
+       "n": 5,
+       "deep": 1
+      },
+      "deep_early_l4_pct": 100.0
+     },
+     "1928–1949": {
+      "episodes": 25,
+      "deep": 6,
+      "base_pct": 24.0,
+      "l4": {
+       "fired": 7,
+       "fired_early": 4,
+       "deep_fired": 6,
+       "deep_early": 3,
+       "p_deep_early_pct": 75.0,
+       "p_deep_all_pct": 85.7,
+       "median_at_pct": 9.7,
+       "median_further_pct": 20.8,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 71.4,
+       "p_further10_3m_pct": 42.9
+      },
+      "l5": {
+       "fired": 6,
+       "fired_early": 2,
+       "deep_fired": 6,
+       "deep_early": 2,
+       "p_deep_early_pct": 100.0,
+       "p_deep_all_pct": 100.0,
+       "median_at_pct": 19.5,
+       "median_further_pct": 27.3,
+       "p_further5_pct": 100.0,
+       "p_further10_pct": 66.7,
+       "p_further10_3m_pct": 16.7
+      },
+      "l4_only": {
+       "n": 1,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 50.0
+     },
+     "1950–1989": {
+      "episodes": 45,
+      "deep": 9,
+      "base_pct": 20.0,
+      "l4": {
+       "fired": 22,
+       "fired_early": 22,
+       "deep_fired": 9,
+       "deep_early": 9,
+       "p_deep_early_pct": 40.9,
+       "p_deep_all_pct": 40.9,
+       "median_at_pct": 8.7,
+       "median_further_pct": 6.1,
+       "p_further5_pct": 59.1,
+       "p_further10_pct": 36.4,
+       "p_further10_3m_pct": 13.6
+      },
+      "l5": {
+       "fired": 14,
+       "fired_early": 13,
+       "deep_fired": 9,
+       "deep_early": 8,
+       "p_deep_early_pct": 61.5,
+       "p_deep_all_pct": 64.3,
+       "median_at_pct": 10.9,
+       "median_further_pct": 9.1,
+       "p_further5_pct": 57.1,
+       "p_further10_pct": 50.0,
+       "p_further10_3m_pct": 14.3
+      },
+      "l4_only": {
+       "n": 8,
+       "deep": 0
+      },
+      "deep_early_l4_pct": 100.0
+     }
+    },
+    "official": {
+     "1993 年起": {
+      "cagr_pct": 9.95,
+      "max_dd_pct": -31.27,
+      "sharpe": 0.57,
+      "vol_pct": 13.86,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.13,
+      "changes_per_year": 3.9
+     },
+     "1993–2007": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.53,
+      "vol_pct": 13.7,
+      "calmar": 0.35,
+      "avg_exposure_pct": 88.92,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.4,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.37,
+      "avg_exposure_pct": 89.29,
+      "changes_per_year": 5.3
+     },
+     "2008–2016": {
+      "cagr_pct": 7.9,
+      "max_dd_pct": -24.72,
+      "sharpe": 0.59,
+      "vol_pct": 14.02,
+      "calmar": 0.32,
+      "avg_exposure_pct": 86.97,
+      "changes_per_year": 5.0
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.78,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.62,
+      "vol_pct": 13.94,
+      "calmar": 0.43,
+      "avg_exposure_pct": 91.38,
+      "changes_per_year": 5.5
+     }
+    },
+    "proxy": {
+     "1993 年起": {
+      "cagr_pct": 9.95,
+      "max_dd_pct": -31.27,
+      "sharpe": 0.57,
+      "vol_pct": 13.86,
+      "calmar": 0.32,
+      "avg_exposure_pct": 89.13,
+      "changes_per_year": 3.9
+     },
+     "1993–2007": {
+      "cagr_pct": 10.65,
+      "max_dd_pct": -30.11,
+      "sharpe": 0.53,
+      "vol_pct": 13.7,
+      "calmar": 0.35,
+      "avg_exposure_pct": 88.92,
+      "changes_per_year": 2.1
+     },
+     "2008 年起": {
+      "cagr_pct": 9.4,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.61,
+      "vol_pct": 13.98,
+      "calmar": 0.37,
+      "avg_exposure_pct": 89.29,
+      "changes_per_year": 5.3
+     },
+     "2008–2016": {
+      "cagr_pct": 7.9,
+      "max_dd_pct": -24.72,
+      "sharpe": 0.59,
+      "vol_pct": 14.02,
+      "calmar": 0.32,
+      "avg_exposure_pct": 86.97,
+      "changes_per_year": 5.0
+     },
+     "2017 年以后": {
+      "cagr_pct": 10.78,
+      "max_dd_pct": -25.27,
+      "sharpe": 0.62,
+      "vol_pct": 13.94,
+      "calmar": 0.43,
+      "avg_exposure_pct": 91.38,
+      "changes_per_year": 5.5
+     }
+    },
+    "segments": {
+     "1990 年以来": {
+      "days": 9317,
+      "l4_or_5_pct": 21.9,
+      "l5_pct": 13.7,
+      "segments": 42,
+      "per_year": 1.14,
+      "l5_segments": 24,
+      "avg_days": 48.5
+     },
+     "2008 年以后": {
+      "days": 4779,
+      "l4_or_5_pct": 22.8,
+      "l5_pct": 14.8,
+      "segments": 23,
+      "per_year": 1.21,
+      "l5_segments": 15,
+      "avg_days": 47.5
+     }
+    },
+    "diffs": {
+     "deep": {
+      "n": 9,
+      "sum_pp": 20.6,
+      "mean_pp": 2.3
+     },
+     "shallow": {
+      "n": 10,
+      "sum_pp": -25.8,
+      "mean_pp": -2.6
+     }
+    },
+    "crit4": {
+     "dd_proxy": true,
+     "dd_official": true,
+     "sharpe": true,
+     "sharpe_halves": true,
+     "cagr": true,
+     "ok": true
+    },
+    "robust": [
+     {
+      "name": "L4 跌幅 6%",
+      "base_pct": 20.0,
+      "p4_pct": 37.0,
+      "p5_pct": 85.7,
+      "further5_pct": 77.8,
+      "sharpe": 0.56,
+      "max_dd_pct": -31.21,
+      "cagr_pct": 9.7,
+      "ok": true
+     },
+     {
+      "name": "L4 跌幅 10%",
+      "base_pct": 20.0,
+      "p4_pct": 71.4,
+      "p5_pct": 85.7,
+      "further5_pct": 77.8,
+      "sharpe": 0.59,
+      "max_dd_pct": -30.83,
+      "cagr_pct": 10.21,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 8%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 75.0,
+      "further5_pct": 70.0,
+      "sharpe": 0.57,
+      "max_dd_pct": -31.27,
+      "cagr_pct": 9.97,
+      "ok": true
+     },
+     {
+      "name": "L5 跌幅 12%",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 77.8,
+      "sharpe": 0.58,
+      "max_dd_pct": -31.28,
+      "cagr_pct": 9.98,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 10 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 88.9,
+      "further5_pct": 80.0,
+      "sharpe": 0.58,
+      "max_dd_pct": -30.83,
+      "cagr_pct": 9.96,
+      "ok": true
+     },
+     {
+      "name": "200 日线和 40 天前比",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 80.0,
+      "further5_pct": 75.0,
+      "sharpe": 0.57,
+      "max_dd_pct": -30.88,
+      "cagr_pct": 9.99,
+      "ok": true
+     },
+     {
+      "name": "连续 5 天就解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 77.8,
+      "sharpe": 0.56,
+      "max_dd_pct": -33.78,
+      "cagr_pct": 9.89,
+      "ok": true
+     },
+     {
+      "name": "连续 15 天才解除",
+      "base_pct": 20.0,
+      "p4_pct": 50.0,
+      "p5_pct": 85.7,
+      "further5_pct": 77.8,
+      "sharpe": 0.56,
+      "max_dd_pct": -32.1,
+      "cagr_pct": 9.72,
+      "ok": true
+     }
+    ],
+    "loo": {
+     "n": 11,
+     "ok_n": 11,
+     "rows": [
+      {
+       "excluded": "俄罗斯违约、LTCM",
+       "sharpe": 0.57,
+       "sharpe_base": 0.5,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "互联网泡沫破裂",
+       "sharpe": 0.7,
+       "sharpe_base": 0.67,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -44.12,
+       "ok": true
+      },
+      {
+       "excluded": "金融危机",
+       "sharpe": 0.66,
+       "sharpe_base": 0.61,
+       "max_dd_pct": -30.11,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "欧债危机、闪崩",
+       "sharpe": 0.59,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "美债降级",
+       "sharpe": 0.6,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "油价暴跌、人民币贬值",
+       "sharpe": 0.6,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息与贸易摩擦",
+       "sharpe": 0.59,
+       "sharpe_base": 0.52,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "新冠疫情",
+       "sharpe": 0.61,
+       "sharpe_base": 0.53,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "加息熊市",
+       "sharpe": 0.62,
+       "sharpe_base": 0.55,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "日元套息交易平仓",
+       "sharpe": 0.56,
+       "sharpe_base": 0.49,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      },
+      {
+       "excluded": "关税冲击",
+       "sharpe": 0.59,
+       "sharpe_base": 0.51,
+       "max_dd_pct": -31.27,
+       "max_dd_base_pct": -47.52,
+       "ok": true
+      }
+     ]
+    },
+    "random": {
+     "n": 1000,
+     "real_sharpe": 0.572,
+     "real_max_dd_pct": -31.27,
+     "median_sharpe": 0.484,
+     "median_max_dd_pct": -45.3,
+     "share_as_good_pct": 0.5,
+     "share_dd_as_good_pct": 0.0
+    },
+    "boot": {
+     "diff": 0.07,
+     "p5": -0.014,
+     "p95": 0.15,
+     "share_pos": 0.909
+    },
+    "checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c3_testable": true,
+     "c4": true,
+     "c5": true,
+     "c5_robust": true,
+     "c5_loo": true,
+     "c5_random": true
+    },
+    "passed": true
+   }
+  ],
+  "chosen": "甲",
+  "passed": true,
+  "current_rule": {
+   "from": "2009-09-18",
+   "events": {
+    "episodes": 25,
+    "deep": 6,
+    "base_pct": 24.0,
+    "l4": {
+     "fired": 2,
+     "fired_early": 0,
+     "deep_fired": 2,
+     "deep_early": 0,
+     "p_deep_early_pct": null,
+     "p_deep_all_pct": 100.0,
+     "median_at_pct": 23.4,
+     "median_further_pct": 3.4,
+     "p_further5_pct": 50.0,
+     "p_further10_pct": 0.0,
+     "p_further10_3m_pct": 0.0
+    },
+    "l5": {
+     "fired": 0,
+     "fired_early": 0,
+     "deep_fired": 0,
+     "deep_early": 0,
+     "p_deep_early_pct": null,
+     "p_deep_all_pct": null,
+     "median_at_pct": null,
+     "median_further_pct": null,
+     "p_further5_pct": null,
+     "p_further10_pct": null,
+     "p_further10_3m_pct": null
+    },
+    "l4_only": {
+     "n": 2,
+     "deep": 2
+    },
+    "deep_early_l4_pct": 0.0
+   },
+   "segments": {
+    "days": 4347,
+    "l4_or_5_pct": 1.5,
+    "l5_pct": 0.0,
+    "segments": 2,
+    "per_year": 0.12,
+    "l5_segments": 0,
+    "avg_days": 33.5
+   },
+   "table": [
+    {
+     "peak": "2020-02-19",
+     "depth_pct": 33.9,
+     "ended": true,
+     "deep": true,
+     "l4": {
+      "date": "2020-03-18",
+      "at_pct": 29.2,
+      "further_pct": 6.7
+     },
+     "l5": null
+    },
+    {
+     "peak": "2022-01-03",
+     "depth_pct": 25.4,
+     "ended": true,
+     "deep": true,
+     "l4": {
+      "date": "2023-03-23",
+      "at_pct": 17.7,
+      "further_pct": 0.0
+     },
+     "l5": null
+    }
+   ]
+  },
+  "positions": {
+   "official": {
+    "rows": [
+     {
+      "name": "v0.5 现行做法",
+      "1993 年起": {
+       "cagr_pct": 9.92,
+       "max_dd_pct": -47.52,
+       "sharpe": 0.5,
+       "vol_pct": 16.55,
+       "calmar": 0.21,
+       "avg_exposure_pct": 97.66,
+       "changes_per_year": 2.5
+      },
+      "1993–2007": {
+       "cagr_pct": 10.26,
+       "max_dd_pct": -47.52,
+       "sharpe": 0.44,
+       "vol_pct": 16.88,
+       "calmar": 0.22,
+       "avg_exposure_pct": 99.86,
+       "changes_per_year": 0.1
+      },
+      "2008 年起": {
+       "cagr_pct": 9.66,
+       "max_dd_pct": -39.7,
+       "sharpe": 0.56,
+       "vol_pct": 16.28,
+       "calmar": 0.24,
+       "avg_exposure_pct": 95.93,
+       "changes_per_year": 4.3
+      },
+      "2008–2016": {
+       "cagr_pct": 7.62,
+       "max_dd_pct": -39.7,
+       "sharpe": 0.5,
+       "vol_pct": 16.89,
+       "calmar": 0.19,
+       "avg_exposure_pct": 94.89,
+       "changes_per_year": 4.1
+      },
+      "2017 年以后": {
+       "cagr_pct": 11.53,
+       "max_dd_pct": -28.98,
+       "sharpe": 0.61,
+       "vol_pct": 15.72,
+       "calmar": 0.4,
+       "avg_exposure_pct": 96.87,
+       "changes_per_year": 4.5
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -19.0,
+        "dd_bh": -19.0,
+        "ret": 13.4,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -47.5,
+        "dd_bh": -47.5,
+        "ret": -34.9,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -44.1,
+        "dd_bh": -55.2,
+        "ret": -28.6,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.9,
+        "dd_bh": -15.7,
+        "ret": 0.3,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -15.5,
+        "dd_bh": -18.6,
+        "ret": 0.6,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -10.6,
+        "dd_bh": -13.0,
+        "ret": 1.3,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -17.5,
+        "dd_bh": -19.3,
+        "ret": -4.3,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -29.0,
+        "dd_bh": -33.7,
+        "ret": -7.8,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -22.9,
+        "dd_bh": -24.5,
+        "ret": -14.2,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -17.4,
+        "dd_bh": -18.8,
+        "ret": 1.7,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5，原来的 L4、L5 不参与",
+      "1993 年起": {
+       "cagr_pct": 9.95,
+       "max_dd_pct": -47.52,
+       "sharpe": 0.51,
+       "vol_pct": 16.55,
+       "calmar": 0.21,
+       "avg_exposure_pct": 97.69,
+       "changes_per_year": 2.4
+      },
+      "1993–2007": {
+       "cagr_pct": 10.26,
+       "max_dd_pct": -47.52,
+       "sharpe": 0.44,
+       "vol_pct": 16.88,
+       "calmar": 0.22,
+       "avg_exposure_pct": 99.86,
+       "changes_per_year": 0.1
+      },
+      "2008 年起": {
+       "cagr_pct": 9.71,
+       "max_dd_pct": -39.7,
+       "sharpe": 0.56,
+       "vol_pct": 16.28,
+       "calmar": 0.24,
+       "avg_exposure_pct": 95.99,
+       "changes_per_year": 4.2
+      },
+      "2008–2016": {
+       "cagr_pct": 7.62,
+       "max_dd_pct": -39.7,
+       "sharpe": 0.5,
+       "vol_pct": 16.89,
+       "calmar": 0.19,
+       "avg_exposure_pct": 94.89,
+       "changes_per_year": 4.1
+      },
+      "2017 年以后": {
+       "cagr_pct": 11.64,
+       "max_dd_pct": -28.98,
+       "sharpe": 0.62,
+       "vol_pct": 15.72,
+       "calmar": 0.4,
+       "avg_exposure_pct": 96.98,
+       "changes_per_year": 4.3
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -19.0,
+        "dd_bh": -19.0,
+        "ret": 13.4,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -47.5,
+        "dd_bh": -47.5,
+        "ret": -34.9,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -44.1,
+        "dd_bh": -55.2,
+        "ret": -28.6,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.9,
+        "dd_bh": -15.7,
+        "ret": 0.3,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -15.5,
+        "dd_bh": -18.6,
+        "ret": 0.6,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -10.6,
+        "dd_bh": -13.0,
+        "ret": 1.3,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -17.5,
+        "dd_bh": -19.3,
+        "ret": -4.3,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -29.0,
+        "dd_bh": -33.7,
+        "ret": -7.8,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -22.9,
+        "dd_bh": -24.5,
+        "ret": -14.2,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -17.4,
+        "dd_bh": -18.8,
+        "ret": 1.7,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5 + 甲",
+      "1993 年起": {
+       "cagr_pct": 9.92,
+       "max_dd_pct": -31.27,
+       "sharpe": 0.57,
+       "vol_pct": 13.86,
+       "calmar": 0.32,
+       "avg_exposure_pct": 89.13,
+       "changes_per_year": 3.9
+      },
+      "1993–2007": {
+       "cagr_pct": 10.65,
+       "max_dd_pct": -30.11,
+       "sharpe": 0.53,
+       "vol_pct": 13.7,
+       "calmar": 0.35,
+       "avg_exposure_pct": 88.92,
+       "changes_per_year": 2.1
+      },
+      "2008 年起": {
+       "cagr_pct": 9.35,
+       "max_dd_pct": -25.9,
+       "sharpe": 0.61,
+       "vol_pct": 13.98,
+       "calmar": 0.36,
+       "avg_exposure_pct": 89.3,
+       "changes_per_year": 5.3
+      },
+      "2008–2016": {
+       "cagr_pct": 7.9,
+       "max_dd_pct": -24.72,
+       "sharpe": 0.59,
+       "vol_pct": 14.02,
+       "calmar": 0.32,
+       "avg_exposure_pct": 86.97,
+       "changes_per_year": 5.0
+      },
+      "2017 年以后": {
+       "cagr_pct": 10.68,
+       "max_dd_pct": -25.9,
+       "sharpe": 0.62,
+       "vol_pct": 13.96,
+       "calmar": 0.41,
+       "avg_exposure_pct": 91.39,
+       "changes_per_year": 5.5
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -16.4,
+        "dd_bh": -19.0,
+        "ret": 12.6,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -30.1,
+        "dd_bh": -47.5,
+        "ret": -21.6,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -30.1,
+        "dd_bh": -55.2,
+        "ret": -17.1,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.1,
+        "dd_bh": -15.7,
+        "ret": -1.0,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -13.6,
+        "dd_bh": -18.6,
+        "ret": -3.8,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -12.3,
+        "dd_bh": -13.0,
+        "ret": -3.3,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -13.5,
+        "dd_bh": -19.3,
+        "ret": -3.2,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -25.9,
+        "dd_bh": -33.7,
+        "ret": -8.6,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -16.9,
+        "dd_bh": -24.5,
+        "ret": -12.6,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -15.2,
+        "dd_bh": -18.8,
+        "ret": -0.6,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5 + 乙",
+      "1993 年起": {
+       "cagr_pct": 9.8,
+       "max_dd_pct": -35.18,
+       "sharpe": 0.56,
+       "vol_pct": 13.97,
+       "calmar": 0.28,
+       "avg_exposure_pct": 89.38,
+       "changes_per_year": 4.3
+      },
+      "1993–2007": {
+       "cagr_pct": 10.63,
+       "max_dd_pct": -30.11,
+       "sharpe": 0.52,
+       "vol_pct": 13.74,
+       "calmar": 0.35,
+       "avg_exposure_pct": 89.05,
+       "changes_per_year": 2.1
+      },
+      "2008 年起": {
+       "cagr_pct": 9.15,
+       "max_dd_pct": -28.99,
+       "sharpe": 0.59,
+       "vol_pct": 14.15,
+       "calmar": 0.32,
+       "avg_exposure_pct": 89.65,
+       "changes_per_year": 6.0
+      },
+      "2008–2016": {
+       "cagr_pct": 7.51,
+       "max_dd_pct": -28.99,
+       "sharpe": 0.56,
+       "vol_pct": 14.33,
+       "calmar": 0.26,
+       "avg_exposure_pct": 87.64,
+       "changes_per_year": 6.2
+      },
+      "2017 年以后": {
+       "cagr_pct": 10.65,
+       "max_dd_pct": -25.9,
+       "sharpe": 0.61,
+       "vol_pct": 13.98,
+       "calmar": 0.41,
+       "avg_exposure_pct": 91.46,
+       "changes_per_year": 5.7
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -16.4,
+        "dd_bh": -19.0,
+        "ret": 12.6,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -30.1,
+        "dd_bh": -47.5,
+        "ret": -21.6,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -34.1,
+        "dd_bh": -55.2,
+        "ret": -20.6,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.1,
+        "dd_bh": -15.7,
+        "ret": -1.0,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -13.6,
+        "dd_bh": -18.6,
+        "ret": -2.8,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -12.3,
+        "dd_bh": -13.0,
+        "ret": -3.3,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -13.5,
+        "dd_bh": -19.3,
+        "ret": -3.2,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -25.9,
+        "dd_bh": -33.7,
+        "ret": -8.6,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -16.9,
+        "dd_bh": -24.5,
+        "ret": -13.5,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -15.2,
+        "dd_bh": -18.8,
+        "ret": 0.2,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5 + 丙",
+      "1993 年起": {
+       "cagr_pct": 9.95,
+       "max_dd_pct": -31.27,
+       "sharpe": 0.57,
+       "vol_pct": 13.86,
+       "calmar": 0.32,
+       "avg_exposure_pct": 89.13,
+       "changes_per_year": 3.9
+      },
+      "1993–2007": {
+       "cagr_pct": 10.65,
+       "max_dd_pct": -30.11,
+       "sharpe": 0.53,
+       "vol_pct": 13.7,
+       "calmar": 0.35,
+       "avg_exposure_pct": 88.92,
+       "changes_per_year": 2.1
+      },
+      "2008 年起": {
+       "cagr_pct": 9.4,
+       "max_dd_pct": -25.27,
+       "sharpe": 0.61,
+       "vol_pct": 13.98,
+       "calmar": 0.37,
+       "avg_exposure_pct": 89.29,
+       "changes_per_year": 5.3
+      },
+      "2008–2016": {
+       "cagr_pct": 7.9,
+       "max_dd_pct": -24.72,
+       "sharpe": 0.59,
+       "vol_pct": 14.02,
+       "calmar": 0.32,
+       "avg_exposure_pct": 86.97,
+       "changes_per_year": 5.0
+      },
+      "2017 年以后": {
+       "cagr_pct": 10.78,
+       "max_dd_pct": -25.27,
+       "sharpe": 0.62,
+       "vol_pct": 13.94,
+       "calmar": 0.43,
+       "avg_exposure_pct": 91.38,
+       "changes_per_year": 5.5
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -16.4,
+        "dd_bh": -19.0,
+        "ret": 12.6,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -30.1,
+        "dd_bh": -47.5,
+        "ret": -21.6,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -30.1,
+        "dd_bh": -55.2,
+        "ret": -17.1,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.1,
+        "dd_bh": -15.7,
+        "ret": -1.0,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -13.6,
+        "dd_bh": -18.6,
+        "ret": -3.8,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -12.3,
+        "dd_bh": -13.0,
+        "ret": -3.3,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -13.5,
+        "dd_bh": -19.3,
+        "ret": -3.2,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -25.3,
+        "dd_bh": -33.7,
+        "ret": -7.8,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -16.9,
+        "dd_bh": -24.5,
+        "ret": -12.6,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -15.2,
+        "dd_bh": -18.8,
+        "ret": -0.6,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5 + R5 降到 60%",
+      "1993 年起": {
+       "cagr_pct": 9.96,
+       "max_dd_pct": -41.22,
+       "sharpe": 0.54,
+       "vol_pct": 15.04,
+       "calmar": 0.24,
+       "avg_exposure_pct": 93.39,
+       "changes_per_year": 3.4
+      },
+      "1993–2007": {
+       "cagr_pct": 10.56,
+       "max_dd_pct": -40.12,
+       "sharpe": 0.5,
+       "vol_pct": 14.65,
+       "calmar": 0.26,
+       "avg_exposure_pct": 93.98,
+       "changes_per_year": 1.4
+      },
+      "2008 年起": {
+       "cagr_pct": 9.49,
+       "max_dd_pct": -36.58,
+       "sharpe": 0.57,
+       "vol_pct": 15.34,
+       "calmar": 0.26,
+       "avg_exposure_pct": 92.92,
+       "changes_per_year": 5.0
+      },
+      "2008–2016": {
+       "cagr_pct": 7.42,
+       "max_dd_pct": -36.58,
+       "sharpe": 0.51,
+       "vol_pct": 16.08,
+       "calmar": 0.2,
+       "avg_exposure_pct": 91.77,
+       "changes_per_year": 5.3
+      },
+      "2017 年以后": {
+       "cagr_pct": 11.39,
+       "max_dd_pct": -26.27,
+       "sharpe": 0.64,
+       "vol_pct": 14.64,
+       "calmar": 0.43,
+       "avg_exposure_pct": 93.95,
+       "changes_per_year": 4.7
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -15.6,
+        "dd_bh": -19.0,
+        "ret": 13.7,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -40.1,
+        "dd_bh": -47.5,
+        "ret": -29.0,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -41.2,
+        "dd_bh": -55.2,
+        "ret": -25.9,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -14.2,
+        "dd_bh": -15.7,
+        "ret": -0.7,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -14.9,
+        "dd_bh": -18.6,
+        "ret": -1.1,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -12.0,
+        "dd_bh": -13.0,
+        "ret": -1.1,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -16.1,
+        "dd_bh": -19.3,
+        "ret": -3.5,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -26.3,
+        "dd_bh": -33.7,
+        "ret": -4.3,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -21.2,
+        "dd_bh": -24.5,
+        "ret": -14.8,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -16.1,
+        "dd_bh": -18.8,
+        "ret": 1.0,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "v0.5 + R5 降到 40%",
+      "1993 年起": {
+       "cagr_pct": 9.72,
+       "max_dd_pct": -36.46,
+       "sharpe": 0.56,
+       "vol_pct": 13.83,
+       "calmar": 0.27,
+       "avg_exposure_pct": 90.0,
+       "changes_per_year": 3.7
+      },
+      "1993–2007": {
+       "cagr_pct": 10.65,
+       "max_dd_pct": -36.46,
+       "sharpe": 0.52,
+       "vol_pct": 13.88,
+       "calmar": 0.29,
+       "avg_exposure_pct": 91.04,
+       "changes_per_year": 1.4
+      },
+      "2008 年起": {
+       "cagr_pct": 8.99,
+       "max_dd_pct": -29.24,
+       "sharpe": 0.59,
+       "vol_pct": 13.8,
+       "calmar": 0.31,
+       "avg_exposure_pct": 89.18,
+       "changes_per_year": 5.5
+      },
+      "2008–2016": {
+       "cagr_pct": 7.41,
+       "max_dd_pct": -29.24,
+       "sharpe": 0.56,
+       "vol_pct": 14.2,
+       "calmar": 0.25,
+       "avg_exposure_pct": 87.44,
+       "changes_per_year": 5.8
+      },
+      "2017 年以后": {
+       "cagr_pct": 10.43,
+       "max_dd_pct": -22.23,
+       "sharpe": 0.62,
+       "vol_pct": 13.43,
+       "calmar": 0.47,
+       "avg_exposure_pct": 90.76,
+       "changes_per_year": 5.3
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -13.8,
+        "dd_bh": -19.0,
+        "ret": 13.7,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -36.5,
+        "dd_bh": -47.5,
+        "ret": -26.4,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -34.4,
+        "dd_bh": -55.2,
+        "ret": -20.6,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -15.1,
+        "dd_bh": -15.7,
+        "ret": -1.8,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -13.5,
+        "dd_bh": -18.6,
+        "ret": -3.0,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -12.7,
+        "dd_bh": -13.0,
+        "ret": -3.8,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -14.8,
+        "dd_bh": -19.3,
+        "ret": -4.6,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -22.0,
+        "dd_bh": -33.7,
+        "ret": -3.7,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -20.6,
+        "dd_bh": -24.5,
+        "ret": -17.4,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -9.0,
+        "dd_bh": -8.4,
+        "ret": 10.9,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -14.8,
+        "dd_bh": -18.8,
+        "ret": 0.1,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "对照：只看 200 日线",
+      "1993 年起": {
+       "cagr_pct": 8.15,
+       "max_dd_pct": -22.15,
+       "sharpe": 0.51,
+       "vol_pct": 11.86,
+       "calmar": 0.37,
+       "avg_exposure_pct": 75.61,
+       "changes_per_year": 6.8
+      },
+      "1993–2007": {
+       "cagr_pct": 8.08,
+       "max_dd_pct": -22.15,
+       "sharpe": 0.38,
+       "vol_pct": 12.36,
+       "calmar": 0.36,
+       "avg_exposure_pct": 74.27,
+       "changes_per_year": 8.0
+      },
+      "2008 年起": {
+       "cagr_pct": 8.21,
+       "max_dd_pct": -19.35,
+       "sharpe": 0.62,
+       "vol_pct": 11.46,
+       "calmar": 0.42,
+       "avg_exposure_pct": 76.67,
+       "changes_per_year": 5.9
+      },
+      "2008–2016": {
+       "cagr_pct": 6.6,
+       "max_dd_pct": -16.25,
+       "sharpe": 0.62,
+       "vol_pct": 10.87,
+       "calmar": 0.41,
+       "avg_exposure_pct": 71.06,
+       "changes_per_year": 5.7
+      },
+      "2017 年以后": {
+       "cagr_pct": 9.67,
+       "max_dd_pct": -19.35,
+       "sharpe": 0.62,
+       "vol_pct": 11.96,
+       "calmar": 0.5,
+       "avg_exposure_pct": 81.73,
+       "changes_per_year": 6.1
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -16.0,
+        "dd_bh": -19.0,
+        "ret": 2.9,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -17.7,
+        "dd_bh": -47.5,
+        "ret": -8.1,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -12.1,
+        "dd_bh": -55.2,
+        "ret": -7.6,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -16.2,
+        "dd_bh": -15.7,
+        "ret": -7.8,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -15.1,
+        "dd_bh": -18.6,
+        "ret": -10.0,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -13.2,
+        "dd_bh": -13.0,
+        "ret": -7.8,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -14.5,
+        "dd_bh": -19.3,
+        "ret": -10.3,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -19.4,
+        "dd_bh": -33.7,
+        "ret": -13.5,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -16.3,
+        "dd_bh": -24.5,
+        "ret": -13.5,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -8.4,
+        "dd_bh": -8.4,
+        "ret": 11.1,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -9.6,
+        "dd_bh": -18.8,
+        "ret": 0.8,
+        "ret_bh": 5.7
+       }
+      ]
+     },
+     {
+      "name": "对照：买入持有",
+      "1993 年起": {
+       "cagr_pct": 10.61,
+       "max_dd_pct": -55.19,
+       "sharpe": 0.5,
+       "vol_pct": 18.56,
+       "calmar": 0.19,
+       "avg_exposure_pct": 100.0,
+       "changes_per_year": 0.0
+      },
+      "1993–2007": {
+       "cagr_pct": 10.31,
+       "max_dd_pct": -47.52,
+       "sharpe": 0.44,
+       "vol_pct": 16.91,
+       "calmar": 0.22,
+       "avg_exposure_pct": 100.0,
+       "changes_per_year": 0.0
+      },
+      "2008 年起": {
+       "cagr_pct": 10.84,
+       "max_dd_pct": -51.87,
+       "sharpe": 0.55,
+       "vol_pct": 19.76,
+       "calmar": 0.21,
+       "avg_exposure_pct": 100.0,
+       "changes_per_year": 0.0
+      },
+      "2008–2016": {
+       "cagr_pct": 7.07,
+       "max_dd_pct": -51.87,
+       "sharpe": 0.41,
+       "vol_pct": 21.32,
+       "calmar": 0.14,
+       "avg_exposure_pct": 100.0,
+       "changes_per_year": 0.0
+      },
+      "2017 年以后": {
+       "cagr_pct": 14.37,
+       "max_dd_pct": -33.72,
+       "sharpe": 0.69,
+       "vol_pct": 18.24,
+       "calmar": 0.43,
+       "avg_exposure_pct": 100.0,
+       "changes_per_year": 0.0
+      },
+      "crises": [
+       {
+        "name": "俄罗斯违约、LTCM",
+        "dd": -19.0,
+        "dd_bh": -19.0,
+        "ret": 13.4,
+        "ret_bh": 13.4
+       },
+       {
+        "name": "互联网泡沫破裂",
+        "dd": -47.5,
+        "dd_bh": -47.5,
+        "ret": -34.9,
+        "ret_bh": -34.9
+       },
+       {
+        "name": "金融危机",
+        "dd": -55.2,
+        "dd_bh": -55.2,
+        "ret": -36.9,
+        "ret_bh": -36.9
+       },
+       {
+        "name": "欧债危机、闪崩",
+        "dd": -15.7,
+        "dd_bh": -15.7,
+        "ret": 2.3,
+        "ret_bh": 2.3
+       },
+       {
+        "name": "美债降级",
+        "dd": -18.6,
+        "dd_bh": -18.6,
+        "ret": 0.7,
+        "ret_bh": 0.7
+       },
+       {
+        "name": "油价暴跌、人民币贬值",
+        "dd": -13.0,
+        "dd_bh": -13.0,
+        "ret": 2.8,
+        "ret_bh": 2.8
+       },
+       {
+        "name": "加息与贸易摩擦",
+        "dd": -19.3,
+        "dd_bh": -19.3,
+        "ret": -0.0,
+        "ret_bh": -0.0
+       },
+       {
+        "name": "新冠疫情",
+        "dd": -33.7,
+        "dd_bh": -33.7,
+        "ret": -2.5,
+        "ret_bh": -2.5
+       },
+       {
+        "name": "加息熊市",
+        "dd": -24.5,
+        "dd_bh": -24.5,
+        "ret": -13.0,
+        "ret_bh": -13.0
+       },
+       {
+        "name": "日元套息交易平仓",
+        "dd": -8.4,
+        "dd_bh": -8.4,
+        "ret": 11.1,
+        "ret_bh": 11.1
+       },
+       {
+        "name": "关税冲击",
+        "dd": -18.8,
+        "dd_bh": -18.8,
+        "ret": 5.7,
+        "ret_bh": 5.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "selfcheck": {
+   "v05_proxy": {
+    "cagr_pct": 9.92,
+    "max_dd_pct": -47.52,
+    "sharpe": 0.5
+   },
+   "run8": {
+    "cagr_pct": 10.17,
+    "max_dd_pct": -37.66,
+    "sharpe": 0.55
+   },
+   "same": false
+  },
+  "seconds": 14.3
+ },
+ "group13": {
+  "definition": {
+   "names": {
+    "现行": "不改，看 60 分",
+    "甲": "计分不改，50 分记“初步确认”",
+    "乙": "恐慌取近 20 天最高分，宽度回升放宽到 40 天，封顶的日子不算",
+    "丙": "宽度推力起点 15% 改成 25%"
+   },
+   "before": 21,
+   "after": 63,
+   "hits_min": 7,
+   "win_min": 90.0,
+   "newlow_max": {
+    "甲": 35.0,
+    "乙": 20.0,
+    "丙": 20.0
+   },
+   "early_days": 21,
+   "early_slack": {
+    "甲": 2,
+    "乙": 0,
+    "丙": 0
+   },
+   "dims": {
+    "panic": "恐慌与超卖",
+    "divergence": "背离与止跌",
+    "thrust": "宽度推力",
+    "credit_confirm": "信用与流动性确认",
+    "repair": "趋势修复"
+   },
+   "has_proxy": false,
+   "vix30_win6_pct": 80.03
+  },
+  "why": [
+   {
+    "name": "海湾战争",
+    "trough": "1990-10-11",
+    "depth_pct": -19.92,
+    "note": "覆盖率不足，没有数"
+   },
+   {
+    "name": "俄罗斯违约、LTCM",
+    "trough": "1998-08-31",
+    "depth_pct": -19.34,
+    "best": {
+     "score": 10.6,
+     "vs_trough": -19,
+     "dims": {
+      "panic": 37.0,
+      "divergence": 0.0,
+      "thrust": 0.0,
+      "credit_confirm": 6.8,
+      "repair": 0.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 40.6,
+      "vs_trough": -12
+     },
+     "divergence": {
+      "max": 0.0,
+      "vs_trough": -21
+     },
+     "thrust": {
+      "max": 0.0,
+      "vs_trough": -21
+     },
+     "credit_confirm": {
+      "max": 6.8,
+      "vs_trough": -21
+     },
+     "repair": {
+      "max": 0.0,
+      "vs_trough": -21
+     }
+    },
+    "if_same_day": 11.5,
+    "above50_min_pct": null,
+    "days_from_first_below15_to_50": null,
+    "days_from_last_below15_to_50": null
+   },
+   {
+    "name": "互联网泡沫破裂",
+    "trough": "2002-10-09",
+    "depth_pct": -49.15,
+    "best": {
+     "score": 61.8,
+     "vs_trough": 19,
+     "dims": {
+      "panic": 40.9,
+      "divergence": 50.0,
+      "thrust": 100.0,
+      "credit_confirm": 52.8,
+      "repair": 60.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 93.1,
+      "vs_trough": 1
+     },
+     "divergence": {
+      "max": 50.0,
+      "vs_trough": -3
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 4
+     },
+     "credit_confirm": {
+      "max": 76.5,
+      "vs_trough": 36
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 31
+     }
+    },
+    "if_same_day": 83.6,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 18,
+    "days_from_last_below15_to_50": 1
+   },
+   {
+    "name": "金融危机",
+    "trough": "2009-03-09",
+    "depth_pct": -56.78,
+    "best": {
+     "score": 76.1,
+     "vs_trough": 13,
+     "dims": {
+      "panic": 60.3,
+      "divergence": 50.0,
+      "thrust": 100.0,
+      "credit_confirm": 100.0,
+      "repair": 60.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 100.0,
+      "vs_trough": -2
+     },
+     "divergence": {
+      "max": 50.0,
+      "vs_trough": -12
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": -20
+     },
+     "credit_confirm": {
+      "max": 100.0,
+      "vs_trough": -21
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 26
+     }
+    },
+    "if_same_day": 90.0,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 24,
+    "days_from_last_below15_to_50": 4
+   },
+   {
+    "name": "欧债危机、闪崩",
+    "trough": "2010-07-02",
+    "depth_pct": -15.99,
+    "best": {
+     "score": 59.2,
+     "vs_trough": 17,
+     "dims": {
+      "panic": 26.2,
+      "divergence": 50.0,
+      "thrust": 100.0,
+      "credit_confirm": 58.4,
+      "repair": 60.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 70.5,
+      "vs_trough": -19
+     },
+     "divergence": {
+      "max": 50.0,
+      "vs_trough": -19
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 6
+     },
+     "credit_confirm": {
+      "max": 72.5,
+      "vs_trough": 57
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 24
+     }
+    },
+    "if_same_day": 77.1,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 27,
+    "days_from_last_below15_to_50": 4
+   },
+   {
+    "name": "美债降级",
+    "trough": "2011-10-03",
+    "depth_pct": -19.39,
+    "best": {
+     "score": 78.2,
+     "vs_trough": 16,
+     "dims": {
+      "panic": 36.0,
+      "divergence": 100.0,
+      "thrust": 100.0,
+      "credit_confirm": 71.1,
+      "repair": 100.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 83.0,
+      "vs_trough": 0
+     },
+     "divergence": {
+      "max": 100.0,
+      "vs_trough": 0
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": -11
+     },
+     "credit_confirm": {
+      "max": 78.7,
+      "vs_trough": 23
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 14
+     }
+    },
+    "if_same_day": 91.5,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 9,
+    "days_from_last_below15_to_50": 2
+   },
+   {
+    "name": "油价暴跌、人民币贬值",
+    "trough": "2016-02-11",
+    "depth_pct": -14.16,
+    "best": {
+     "score": 53.2,
+     "vs_trough": -2,
+     "dims": {
+      "panic": 47.1,
+      "divergence": 100.0,
+      "thrust": 50.0,
+      "credit_confirm": 44.4,
+      "repair": 0.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 67.8,
+      "vs_trough": 0
+     },
+     "divergence": {
+      "max": 100.0,
+      "vs_trough": -2
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 6
+     },
+     "credit_confirm": {
+      "max": 89.5,
+      "vs_trough": 53
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 27
+     }
+    },
+    "if_same_day": 89.8,
+    "above50_min_pct": 10.0,
+    "days_from_first_below15_to_50": 26,
+    "days_from_last_below15_to_50": 6
+   },
+   {
+    "name": "加息与贸易摩擦",
+    "trough": "2018-12-24",
+    "depth_pct": -19.78,
+    "best": {
+     "score": 51.2,
+     "vs_trough": 18,
+     "dims": {
+      "panic": 27.5,
+      "divergence": 0.0,
+      "thrust": 100.0,
+      "credit_confirm": 66.9,
+      "repair": 60.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 88.0,
+      "vs_trough": 0
+     },
+     "divergence": {
+      "max": 100.0,
+      "vs_trough": -20
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 16
+     },
+     "credit_confirm": {
+      "max": 87.8,
+      "vs_trough": 49
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 31
+     }
+    },
+    "if_same_day": 94.6,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 21,
+    "days_from_last_below15_to_50": 8
+   },
+   {
+    "name": "新冠疫情",
+    "trough": "2020-03-23",
+    "depth_pct": -33.92,
+    "best": {
+     "score": 54.3,
+     "vs_trough": 56,
+     "dims": {
+      "panic": 47.3,
+      "divergence": 0.0,
+      "thrust": 50.0,
+      "credit_confirm": 100.0,
+      "repair": 100.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 94.7,
+      "vs_trough": 3
+     },
+     "divergence": {
+      "max": 50.0,
+      "vs_trough": 13
+     },
+     "thrust": {
+      "max": 50.0,
+      "vs_trough": 23
+     },
+     "credit_confirm": {
+      "max": 100.0,
+      "vs_trough": 13
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": -21
+     }
+    },
+    "if_same_day": 76.2,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 40,
+    "days_from_last_below15_to_50": 3
+   },
+   {
+    "name": "加息熊市",
+    "trough": "2022-10-12",
+    "depth_pct": -25.43,
+    "best": {
+     "score": 63.8,
+     "vs_trough": 14,
+     "dims": {
+      "panic": 44.6,
+      "divergence": 50.0,
+      "thrust": 100.0,
+      "credit_confirm": 58.1,
+      "repair": 60.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 84.8,
+      "vs_trough": -11
+     },
+     "divergence": {
+      "max": 50.0,
+      "vs_trough": -15
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 9
+     },
+     "credit_confirm": {
+      "max": 78.3,
+      "vs_trough": -14
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 31
+     }
+    },
+    "if_same_day": 81.9,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 24,
+    "days_from_last_below15_to_50": 3
+   },
+   {
+    "name": "关税冲击",
+    "trough": "2025-04-08",
+    "depth_pct": -18.9,
+    "best": {
+     "score": 63.7,
+     "vs_trough": 30,
+     "dims": {
+      "panic": 19.4,
+      "divergence": 33.3,
+      "thrust": 100.0,
+      "credit_confirm": 86.1,
+      "repair": 100.0
+     }
+    },
+    "peaks": {
+     "panic": {
+      "max": 98.9,
+      "vs_trough": 0
+     },
+     "divergence": {
+      "max": 33.3,
+      "vs_trough": 10
+     },
+     "thrust": {
+      "max": 100.0,
+      "vs_trough": 15
+     },
+     "credit_confirm": {
+      "max": 97.8,
+      "vs_trough": 63
+     },
+     "repair": {
+      "max": 100.0,
+      "vs_trough": 29
+     }
+    },
+    "if_same_day": 86.0,
+    "above50_min_pct": 0.0,
+    "days_from_first_below15_to_50": 34,
+    "days_from_last_below15_to_50": 2
+   }
+  ],
+  "rows": [
+   {
+    "code": "现行",
+    "name": "不改，看 60 分",
+    "line": 60,
+    "hits": {
+     "n": 11,
+     "hits": 5,
+     "too_early": 1,
+     "rows": [
+      {
+       "name": "海湾战争",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "俄罗斯违约、LTCM",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "互联网泡沫破裂",
+       "hit": true,
+       "vs_trough": 18
+      },
+      {
+       "name": "金融危机",
+       "hit": true,
+       "vs_trough": -46
+      },
+      {
+       "name": "欧债危机、闪崩",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "美债降级",
+       "hit": true,
+       "vs_trough": 7
+      },
+      {
+       "name": "油价暴跌、人民币贬值",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "加息与贸易摩擦",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "新冠疫情",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "加息熊市",
+       "hit": true,
+       "vs_trough": 14
+      },
+      {
+       "name": "关税冲击",
+       "hit": true,
+       "vs_trough": 18
+      }
+     ]
+    },
+    "official": {
+     "全部": {
+      "valid_days": 8779,
+      "days": 68,
+      "ctrl_win6_pct": 55.73,
+      "ctrl_newlow_pct": 56.05,
+      "clusters": 6,
+      "win6_pct": 91.18,
+      "mean6_pct": 17.71,
+      "win12_pct": 100.0,
+      "newlow_pct": 23.53
+     },
+     "1990–2007": {
+      "valid_days": 4126,
+      "days": 16,
+      "ctrl_win6_pct": 35.7,
+      "ctrl_newlow_pct": 59.81,
+      "clusters": 2,
+      "win6_pct": 100.0,
+      "mean6_pct": 15.02,
+      "win12_pct": 100.0,
+      "newlow_pct": 0.0
+     },
+     "2008–2016": {
+      "valid_days": 2267,
+      "days": 45,
+      "ctrl_win6_pct": 63.33,
+      "ctrl_newlow_pct": 60.7,
+      "clusters": 2,
+      "win6_pct": 86.67,
+      "mean6_pct": 18.93,
+      "win12_pct": 100.0,
+      "newlow_pct": 35.56
+     },
+     "2017 年以后": {
+      "valid_days": 2386,
+      "days": 7,
+      "ctrl_win6_pct": 79.56,
+      "ctrl_newlow_pct": 41.99,
+      "clusters": 2,
+      "win6_pct": 100.0,
+      "mean6_pct": 16.0,
+      "win12_pct": 100.0,
+      "newlow_pct": 0.0
+     }
+    },
+    "proxy": null,
+    "passed": false
+   },
+   {
+    "code": "甲",
+    "name": "计分不改，50 分记“初步确认”",
+    "line": 50,
+    "hits": {
+     "n": 11,
+     "hits": 9,
+     "too_early": 4,
+     "rows": [
+      {
+       "name": "海湾战争",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "俄罗斯违约、LTCM",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "互联网泡沫破裂",
+       "hit": true,
+       "vs_trough": -397
+      },
+      {
+       "name": "金融危机",
+       "hit": true,
+       "vs_trough": -84
+      },
+      {
+       "name": "欧债危机、闪崩",
+       "hit": true,
+       "vs_trough": 13
+      },
+      {
+       "name": "美债降级",
+       "hit": true,
+       "vs_trough": -17
+      },
+      {
+       "name": "油价暴跌、人民币贬值",
+       "hit": true,
+       "vs_trough": -81
+      },
+      {
+       "name": "加息与贸易摩擦",
+       "hit": true,
+       "vs_trough": 18
+      },
+      {
+       "name": "新冠疫情",
+       "hit": true,
+       "vs_trough": 14
+      },
+      {
+       "name": "加息熊市",
+       "hit": true,
+       "vs_trough": -141
+      },
+      {
+       "name": "关税冲击",
+       "hit": true,
+       "vs_trough": 15
+      }
+     ]
+    },
+    "official": {
+     "全部": {
+      "valid_days": 8779,
+      "days": 302,
+      "ctrl_win6_pct": 55.73,
+      "ctrl_newlow_pct": 56.05,
+      "clusters": 23,
+      "win6_pct": 88.08,
+      "mean6_pct": 13.46,
+      "win12_pct": 96.03,
+      "newlow_pct": 44.7
+     },
+     "1990–2007": {
+      "valid_days": 4126,
+      "days": 38,
+      "ctrl_win6_pct": 35.7,
+      "ctrl_newlow_pct": 59.81,
+      "clusters": 8,
+      "win6_pct": 76.32,
+      "mean6_pct": 7.13,
+      "win12_pct": 84.21,
+      "newlow_pct": 34.21
+     },
+     "2008–2016": {
+      "valid_days": 2267,
+      "days": 185,
+      "ctrl_win6_pct": 63.33,
+      "ctrl_newlow_pct": 60.7,
+      "clusters": 7,
+      "win6_pct": 93.51,
+      "mean6_pct": 16.3,
+      "win12_pct": 100.0,
+      "newlow_pct": 54.59
+     },
+     "2017 年以后": {
+      "valid_days": 2386,
+      "days": 79,
+      "ctrl_win6_pct": 79.56,
+      "ctrl_newlow_pct": 41.99,
+      "clusters": 8,
+      "win6_pct": 81.01,
+      "mean6_pct": 9.88,
+      "win12_pct": 92.41,
+      "newlow_pct": 26.58
+     }
+    },
+    "proxy": null,
+    "robust": [
+     {
+      "name": "45 分",
+      "hits": 9,
+      "too_early": 4,
+      "days": 470,
+      "clusters": 28,
+      "win6_pct": 84.89,
+      "newlow_pct": 37.02,
+      "c2": false,
+      "c3": false,
+      "ok": false
+     },
+     {
+      "name": "55 分",
+      "hits": 6,
+      "too_early": 3,
+      "days": 133,
+      "clusters": 12,
+      "win6_pct": 91.73,
+      "newlow_pct": 29.32,
+      "c2": false,
+      "c3": true,
+      "ok": false
+     }
+    ],
+    "checks": {
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": false,
+     "c2_parts": {
+      "win90": false,
+      "three_periods": true,
+      "proxy": false,
+      "vs_vix30": true,
+      "ok": false
+     },
+     "c3_parts": {
+      "newlow": false,
+      "not_too_early": false,
+      "ok": false
+     }
+    },
+    "passed": false,
+    "positions": {
+     "official": [
+      {
+       "name": "v0.5 现行做法",
+       "add_days_pct": 0.0,
+       "1993 年起": {
+        "cagr_pct": 9.92,
+        "max_dd_pct": -47.52,
+        "sharpe": 0.5,
+        "vol_pct": 16.55,
+        "calmar": 0.21,
+        "avg_exposure_pct": 97.66,
+        "changes_per_year": 2.5
+       },
+       "2008–2016": {
+        "cagr_pct": 7.62,
+        "max_dd_pct": -39.7,
+        "sharpe": 0.5,
+        "vol_pct": 16.89,
+        "calmar": 0.19,
+        "avg_exposure_pct": 94.89,
+        "changes_per_year": 4.1
+       },
+       "2017 年以后": {
+        "cagr_pct": 11.53,
+        "max_dd_pct": -28.98,
+        "sharpe": 0.61,
+        "vol_pct": 15.72,
+        "calmar": 0.4,
+        "avg_exposure_pct": 96.87,
+        "changes_per_year": 4.5
+       },
+       "crises": [
+        {
+         "name": "俄罗斯违约、LTCM",
+         "dd": -19.0,
+         "dd_bh": -19.0,
+         "ret": 13.4,
+         "ret_bh": 13.4
+        },
+        {
+         "name": "互联网泡沫破裂",
+         "dd": -47.5,
+         "dd_bh": -47.5,
+         "ret": -34.9,
+         "ret_bh": -34.9
+        },
+        {
+         "name": "金融危机",
+         "dd": -44.1,
+         "dd_bh": -55.2,
+         "ret": -28.6,
+         "ret_bh": -36.9
+        },
+        {
+         "name": "欧债危机、闪崩",
+         "dd": -14.9,
+         "dd_bh": -15.7,
+         "ret": 0.3,
+         "ret_bh": 2.3
+        },
+        {
+         "name": "美债降级",
+         "dd": -15.5,
+         "dd_bh": -18.6,
+         "ret": 0.6,
+         "ret_bh": 0.7
+        },
+        {
+         "name": "油价暴跌、人民币贬值",
+         "dd": -10.6,
+         "dd_bh": -13.0,
+         "ret": 1.3,
+         "ret_bh": 2.8
+        },
+        {
+         "name": "加息与贸易摩擦",
+         "dd": -17.5,
+         "dd_bh": -19.3,
+         "ret": -4.3,
+         "ret_bh": -0.0
+        },
+        {
+         "name": "新冠疫情",
+         "dd": -29.0,
+         "dd_bh": -33.7,
+         "ret": -7.8,
+         "ret_bh": -2.5
+        },
+        {
+         "name": "加息熊市",
+         "dd": -22.9,
+         "dd_bh": -24.5,
+         "ret": -14.2,
+         "ret_bh": -13.0
+        },
+        {
+         "name": "日元套息交易平仓",
+         "dd": -9.0,
+         "dd_bh": -8.4,
+         "ret": 10.9,
+         "ret_bh": 11.1
+        },
+        {
+         "name": "关税冲击",
+         "dd": -17.4,
+         "dd_bh": -18.8,
+         "ret": 1.7,
+         "ret_bh": 5.7
+        }
+       ]
+      },
+      {
+       "name": "初步确认时上限加 10 个百分点（最多到 100%）",
+       "add_days_pct": 11.46,
+       "1993 年起": {
+        "cagr_pct": 9.97,
+        "max_dd_pct": -47.52,
+        "sharpe": 0.5,
+        "vol_pct": 16.79,
+        "calmar": 0.21,
+        "avg_exposure_pct": 98.4,
+        "changes_per_year": 3.0
+       },
+       "2008–2016": {
+        "cagr_pct": 7.54,
+        "max_dd_pct": -42.05,
+        "sharpe": 0.49,
+        "vol_pct": 17.54,
+        "calmar": 0.18,
+        "avg_exposure_pct": 96.35,
+        "changes_per_year": 5.0
+       },
+       "2017 年以后": {
+        "cagr_pct": 11.77,
+        "max_dd_pct": -28.98,
+        "sharpe": 0.62,
+        "vol_pct": 15.93,
+        "calmar": 0.41,
+        "avg_exposure_pct": 98.08,
+        "changes_per_year": 5.4
+       },
+       "crises": [
+        {
+         "name": "俄罗斯违约、LTCM",
+         "dd": -19.0,
+         "dd_bh": -19.0,
+         "ret": 13.4,
+         "ret_bh": 13.4
+        },
+        {
+         "name": "互联网泡沫破裂",
+         "dd": -47.5,
+         "dd_bh": -47.5,
+         "ret": -34.9,
+         "ret_bh": -34.9
+        },
+        {
+         "name": "金融危机",
+         "dd": -46.3,
+         "dd_bh": -55.2,
+         "ret": -29.3,
+         "ret_bh": -36.9
+        },
+        {
+         "name": "欧债危机、闪崩",
+         "dd": -14.9,
+         "dd_bh": -15.7,
+         "ret": 0.2,
+         "ret_bh": 2.3
+        },
+        {
+         "name": "美债降级",
+         "dd": -15.5,
+         "dd_bh": -18.6,
+         "ret": 1.4,
+         "ret_bh": 0.7
+        },
+        {
+         "name": "油价暴跌、人民币贬值",
+         "dd": -10.6,
+         "dd_bh": -13.0,
+         "ret": 0.6,
+         "ret_bh": 2.8
+        },
+        {
+         "name": "加息与贸易摩擦",
+         "dd": -17.5,
+         "dd_bh": -19.3,
+         "ret": -3.5,
+         "ret_bh": -0.0
+        },
+        {
+         "name": "新冠疫情",
+         "dd": -29.0,
+         "dd_bh": -33.7,
+         "ret": -6.7,
+         "ret_bh": -2.5
+        },
+        {
+         "name": "加息熊市",
+         "dd": -24.4,
+         "dd_bh": -24.5,
+         "ret": -15.6,
+         "ret_bh": -13.0
+        },
+        {
+         "name": "日元套息交易平仓",
+         "dd": -9.0,
+         "dd_bh": -8.4,
+         "ret": 10.9,
+         "ret_bh": 11.1
+        },
+        {
+         "name": "关税冲击",
+         "dd": -17.4,
+         "dd_bh": -18.8,
+         "ret": 2.7,
+         "ret_bh": 5.7
+        }
+       ]
+      },
+      {
+       "name": "初步确认时上限加 20 个百分点（最多到 100%）",
+       "add_days_pct": 11.46,
+       "1993 年起": {
+        "cagr_pct": 10.01,
+        "max_dd_pct": -48.42,
+        "sharpe": 0.5,
+        "vol_pct": 17.06,
+        "calmar": 0.21,
+        "avg_exposure_pct": 99.15,
+        "changes_per_year": 2.7
+       },
+       "2008–2016": {
+        "cagr_pct": 7.45,
+        "max_dd_pct": -44.35,
+        "sharpe": 0.47,
+        "vol_pct": 18.26,
+        "calmar": 0.17,
+        "avg_exposure_pct": 97.81,
+        "changes_per_year": 4.6
+       },
+       "2017 年以后": {
+        "cagr_pct": 12.0,
+        "max_dd_pct": -28.98,
+        "sharpe": 0.63,
+        "vol_pct": 16.17,
+        "calmar": 0.41,
+        "avg_exposure_pct": 99.29,
+        "changes_per_year": 5.1
+       },
+       "crises": [
+        {
+         "name": "俄罗斯违约、LTCM",
+         "dd": -19.0,
+         "dd_bh": -19.0,
+         "ret": 13.4,
+         "ret_bh": 13.4
+        },
+        {
+         "name": "互联网泡沫破裂",
+         "dd": -47.5,
+         "dd_bh": -47.5,
+         "ret": -34.9,
+         "ret_bh": -34.9
+        },
+        {
+         "name": "金融危机",
+         "dd": -48.4,
+         "dd_bh": -55.2,
+         "ret": -30.1,
+         "ret_bh": -36.9
+        },
+        {
+         "name": "欧债危机、闪崩",
+         "dd": -14.9,
+         "dd_bh": -15.7,
+         "ret": 0.1,
+         "ret_bh": 2.3
+        },
+        {
+         "name": "美债降级",
+         "dd": -16.1,
+         "dd_bh": -18.6,
+         "ret": 2.2,
+         "ret_bh": 0.7
+        },
+        {
+         "name": "油价暴跌、人民币贬值",
+         "dd": -11.4,
+         "dd_bh": -13.0,
+         "ret": -0.0,
+         "ret_bh": 2.8
+        },
+        {
+         "name": "加息与贸易摩擦",
+         "dd": -17.5,
+         "dd_bh": -19.3,
+         "ret": -2.7,
+         "ret_bh": -0.0
+        },
+        {
+         "name": "新冠疫情",
+         "dd": -29.0,
+         "dd_bh": -33.7,
+         "ret": -5.5,
+         "ret_bh": -2.5
+        },
+        {
+         "name": "加息熊市",
+         "dd": -25.9,
+         "dd_bh": -24.5,
+         "ret": -17.1,
+         "ret_bh": -13.0
+        },
+        {
+         "name": "日元套息交易平仓",
+         "dd": -9.0,
+         "dd_bh": -8.4,
+         "ret": 10.9,
+         "ret_bh": 11.1
+        },
+        {
+         "name": "关税冲击",
+         "dd": -17.4,
+         "dd_bh": -18.8,
+         "ret": 3.7,
+         "ret_bh": 5.7
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "乙",
+    "name": "恐慌取近 20 天最高分，宽度回升放宽到 40 天，封顶的日子不算",
+    "line": 60,
+    "hits": {
+     "n": 11,
+     "hits": 9,
+     "too_early": 4,
+     "rows": [
+      {
+       "name": "海湾战争",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "俄罗斯违约、LTCM",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "互联网泡沫破裂",
+       "hit": true,
+       "vs_trough": -245
+      },
+      {
+       "name": "金融危机",
+       "hit": true,
+       "vs_trough": -234
+      },
+      {
+       "name": "欧债危机、闪崩",
+       "hit": true,
+       "vs_trough": 8
+      },
+      {
+       "name": "美债降级",
+       "hit": true,
+       "vs_trough": -11
+      },
+      {
+       "name": "油价暴跌、人民币贬值",
+       "hit": true,
+       "vs_trough": -81
+      },
+      {
+       "name": "加息与贸易摩擦",
+       "hit": true,
+       "vs_trough": 16
+      },
+      {
+       "name": "新冠疫情",
+       "hit": true,
+       "vs_trough": 25
+      },
+      {
+       "name": "加息熊市",
+       "hit": true,
+       "vs_trough": -141
+      },
+      {
+       "name": "关税冲击",
+       "hit": true,
+       "vs_trough": 15
+      }
+     ]
+    },
+    "official": {
+     "全部": {
+      "valid_days": 8779,
+      "days": 260,
+      "ctrl_win6_pct": 55.73,
+      "ctrl_newlow_pct": 56.05,
+      "clusters": 20,
+      "win6_pct": 85.38,
+      "mean6_pct": 10.81,
+      "win12_pct": 93.08,
+      "newlow_pct": 28.08
+     },
+     "1990–2007": {
+      "valid_days": 4126,
+      "days": 42,
+      "ctrl_win6_pct": 35.7,
+      "ctrl_newlow_pct": 59.81,
+      "clusters": 6,
+      "win6_pct": 88.1,
+      "mean6_pct": 7.83,
+      "win12_pct": 95.24,
+      "newlow_pct": 11.9
+     },
+     "2008–2016": {
+      "valid_days": 2267,
+      "days": 120,
+      "ctrl_win6_pct": 63.33,
+      "ctrl_newlow_pct": 60.7,
+      "clusters": 7,
+      "win6_pct": 94.17,
+      "mean6_pct": 15.2,
+      "win12_pct": 98.33,
+      "newlow_pct": 32.5
+     },
+     "2017 年以后": {
+      "valid_days": 2386,
+      "days": 98,
+      "ctrl_win6_pct": 79.56,
+      "ctrl_newlow_pct": 41.99,
+      "clusters": 7,
+      "win6_pct": 73.47,
+      "mean6_pct": 6.7,
+      "win12_pct": 85.71,
+      "newlow_pct": 29.59
+     }
+    },
+    "proxy": null,
+    "robust": [
+     {
+      "name": "恐慌取近 10 天",
+      "hits": 7,
+      "too_early": 3,
+      "days": 159,
+      "clusters": 11,
+      "win6_pct": 88.68,
+      "newlow_pct": 24.53,
+      "c2": false,
+      "c3": false,
+      "ok": false
+     },
+     {
+      "name": "恐慌取近 30 天",
+      "hits": 9,
+      "too_early": 4,
+      "days": 358,
+      "clusters": 20,
+      "win6_pct": 86.31,
+      "newlow_pct": 24.02,
+      "c2": false,
+      "c3": false,
+      "ok": false
+     }
+    ],
+    "checks": {
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": false,
+     "c2_parts": {
+      "win90": false,
+      "three_periods": false,
+      "proxy": false,
+      "vs_vix30": true,
+      "ok": false
+     },
+     "c3_parts": {
+      "newlow": false,
+      "not_too_early": false,
+      "ok": false
+     }
+    },
+    "passed": false
+   },
+   {
+    "code": "丙",
+    "name": "宽度推力起点 15% 改成 25%",
+    "line": 60,
+    "hits": {
+     "n": 11,
+     "hits": 5,
+     "too_early": 2,
+     "rows": [
+      {
+       "name": "海湾战争",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "俄罗斯违约、LTCM",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "互联网泡沫破裂",
+       "hit": true,
+       "vs_trough": 18
+      },
+      {
+       "name": "金融危机",
+       "hit": true,
+       "vs_trough": -46
+      },
+      {
+       "name": "欧债危机、闪崩",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "美债降级",
+       "hit": true,
+       "vs_trough": 7
+      },
+      {
+       "name": "油价暴跌、人民币贬值",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "加息与贸易摩擦",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "新冠疫情",
+       "hit": false,
+       "vs_trough": null
+      },
+      {
+       "name": "加息熊市",
+       "hit": true,
+       "vs_trough": -130
+      },
+      {
+       "name": "关税冲击",
+       "hit": true,
+       "vs_trough": 18
+      }
+     ]
+    },
+    "official": {
+     "全部": {
+      "valid_days": 8779,
+      "days": 77,
+      "ctrl_win6_pct": 55.73,
+      "ctrl_newlow_pct": 56.05,
+      "clusters": 8,
+      "win6_pct": 88.31,
+      "mean6_pct": 15.88,
+      "win12_pct": 96.1,
+      "newlow_pct": 29.87
+     },
+     "1990–2007": {
+      "valid_days": 4126,
+      "days": 20,
+      "ctrl_win6_pct": 35.7,
+      "ctrl_newlow_pct": 59.81,
+      "clusters": 3,
+      "win6_pct": 100.0,
+      "mean6_pct": 13.53,
+      "win12_pct": 100.0,
+      "newlow_pct": 20.0
+     },
+     "2008–2016": {
+      "valid_days": 2267,
+      "days": 47,
+      "ctrl_win6_pct": 63.33,
+      "ctrl_newlow_pct": 60.7,
+      "clusters": 2,
+      "win6_pct": 87.23,
+      "mean6_pct": 19.05,
+      "win12_pct": 100.0,
+      "newlow_pct": 34.04
+     },
+     "2017 年以后": {
+      "valid_days": 2386,
+      "days": 10,
+      "ctrl_win6_pct": 79.56,
+      "ctrl_newlow_pct": 41.99,
+      "clusters": 3,
+      "win6_pct": 70.0,
+      "mean6_pct": 5.69,
+      "win12_pct": 70.0,
+      "newlow_pct": 30.0
+     }
+    },
+    "proxy": null,
+    "robust": [
+     {
+      "name": "起点 20%",
+      "hits": 5,
+      "too_early": 2,
+      "days": 70,
+      "clusters": 7,
+      "win6_pct": 87.14,
+      "newlow_pct": 27.14,
+      "c2": false,
+      "c3": false,
+      "ok": false
+     },
+     {
+      "name": "起点 30%",
+      "hits": 5,
+      "too_early": 2,
+      "days": 77,
+      "clusters": 8,
+      "win6_pct": 88.31,
+      "newlow_pct": 29.87,
+      "c2": false,
+      "c3": false,
+      "ok": false
+     }
+    ],
+    "checks": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false,
+     "c2_parts": {
+      "win90": false,
+      "three_periods": false,
+      "proxy": false,
+      "vs_vix30": true,
+      "ok": false
+     },
+     "c3_parts": {
+      "newlow": false,
+      "not_too_early": false,
+      "ok": false
+     }
+    },
+    "passed": false
+   }
+  ],
+  "chosen": null,
+  "selfcheck": {
+   "bottom_days": 9317,
+   "bottom_diff": 0,
+   "thrust_diff": 0,
+   "run8_summary": {
+    "days": 68,
+    "clusters": 6,
+    "win6_pct": 91.18,
+    "newlow_pct": 23.53
+   },
+   "run8_summary_same": false,
+   "ok": true
+  },
+  "seconds": 3.2
+ },
+ "cftc": {
+  "weeks": 1061,
+  "from": "2006-09-05",
+  "last_date": "2026-12-28",
+  "net_contracts": 939191,
+  "old_pct": 50.1,
+  "new_pct": 47.3,
+  "roll": {
+   "from": "2006-12-15",
+   "to": "2026-09-18",
+   "rolls": 80,
+   "spikes": 78,
+   "spike_pct": 97.5,
+   "median_oi_rise_pct": 20.4,
+   "median_old_change_pp": -5.86,
+   "median_new_change_pp": -0.58,
+   "old_drop_share_pct": 98.8,
+   "median_abs_old_pp": 5.86,
+   "median_abs_new_pp": 1.54,
+   "median_net_change_pct": -2.3,
+   "recent": [
+    {
+     "expiry": "2024-12-20",
+     "oi_rise_pct": 23.3,
+     "old_pp": -7.6,
+     "new_pp": 1.6
+    },
+    {
+     "expiry": "2025-03-21",
+     "oi_rise_pct": 20.2,
+     "old_pp": -8.6,
+     "new_pp": -1.6
+    },
+    {
+     "expiry": "2025-06-20",
+     "oi_rise_pct": 20.9,
+     "old_pp": -8.3,
+     "new_pp": -0.8
+    },
+    {
+     "expiry": "2025-09-19",
+     "oi_rise_pct": 25.5,
+     "old_pp": -9.2,
+     "new_pp": 0.2
+    },
+    {
+     "expiry": "2025-12-19",
+     "oi_rise_pct": 26.4,
+     "old_pp": -6.9,
+     "new_pp": 3.1
+    },
+    {
+     "expiry": "2026-03-20",
+     "oi_rise_pct": 18.9,
+     "old_pp": -11.9,
+     "new_pp": -4.8
+    },
+    {
+     "expiry": "2026-06-19",
+     "oi_rise_pct": 29.9,
+     "old_pp": -10.4,
+     "new_pp": -0.2
+    },
+    {
+     "expiry": "2026-09-18",
+     "oi_rise_pct": 22.3,
+     "old_pp": -9.6,
+     "new_pp": -1.1
+    }
+   ]
+  }
+ },
+ "generated_utc": "2026-12-31 11:52 UTC",
+ "total_seconds": 21
+}

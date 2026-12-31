@@ -116,12 +116,12 @@
    ],
    "official": {
     "from": "2008-01-02",
-    "days": 4762,
+    "days": 4779,
     "bear_days": 482,
     "bear_near_high_pct": 3.11,
     "new_high_bear_pct": 0.0,
     "new_high_bull_pct": 95.2,
-    "changes_per_year": 3.6,
+    "changes_per_year": 3.59,
     "bear_periods": 8,
     "bear_max_run": 119,
     "median_further_fall_pct": -6.79,
@@ -149,11 +149,11 @@
      },
      "趋势转换": {
       "segments": 35,
-      "avg_days": 32.9
+      "avg_days": 33.4
      },
      "全部": {
       "segments": 69,
-      "avg_days": 69.0
+      "avg_days": 69.3
      }
     },
     "bull_segments": 16,
@@ -221,12 +221,12 @@
    "name": "连续 15 个交易日",
    "official": {
     "from": "2008-01-02",
-    "days": 4762,
+    "days": 4779,
     "bear_days": 574,
     "bear_near_high_pct": 6.27,
     "new_high_bear_pct": 0.0,
     "new_high_bull_pct": 97.52,
-    "changes_per_year": 3.39,
+    "changes_per_year": 3.37,
     "bear_periods": 8,
     "bear_max_run": 139,
     "median_further_fall_pct": -5.96,
@@ -254,11 +254,11 @@
      },
      "趋势转换": {
       "segments": 33,
-      "avg_days": 30.7
+      "avg_days": 31.2
      },
      "全部": {
       "segments": 65,
-      "avg_days": 73.3
+      "avg_days": 73.5
      }
     },
     "bull_segments": 16,
@@ -328,12 +328,12 @@
    "name": "连续 10 个交易日",
    "official": {
     "from": "2008-01-02",
-    "days": 4762,
+    "days": 4779,
     "bear_days": 550,
     "bear_near_high_pct": 5.09,
     "new_high_bear_pct": 0.0,
     "new_high_bull_pct": 98.51,
-    "changes_per_year": 3.39,
+    "changes_per_year": 3.37,
     "bear_periods": 8,
     "bear_max_run": 138,
     "median_further_fall_pct": -4.99,
@@ -361,11 +361,11 @@
      },
      "趋势转换": {
       "segments": 33,
-      "avg_days": 29.6
+      "avg_days": 30.1
      },
      "全部": {
       "segments": 65,
-      "avg_days": 73.3
+      "avg_days": 73.5
      }
     },
     "bull_segments": 17,
@@ -436,12 +436,12 @@
    "name": "近 20 个交易日里至少 17 天满足，其余离门槛不超过 5 分",
    "official": {
     "from": "2008-01-02",
-    "days": 4762,
+    "days": 4779,
     "bear_days": 466,
     "bear_near_high_pct": 1.29,
     "new_high_bear_pct": 0.0,
     "new_high_bull_pct": 96.69,
-    "changes_per_year": 3.6,
+    "changes_per_year": 3.59,
     "bear_periods": 8,
     "bear_max_run": 119,
     "median_further_fall_pct": -6.79,
@@ -469,11 +469,11 @@
      },
      "趋势转换": {
       "segments": 35,
-      "avg_days": 33.0
+      "avg_days": 33.5
      },
      "全部": {
       "segments": 69,
-      "avg_days": 69.0
+      "avg_days": 69.3
      }
     },
     "bull_segments": 17,
@@ -542,12 +542,12 @@
    "name": "只把现行熊市入口改成连续 10 个交易日",
    "official": {
     "from": "2008-01-02",
-    "days": 4762,
+    "days": 4779,
     "bear_days": 579,
     "bear_near_high_pct": 5.01,
     "new_high_bear_pct": 0.0,
     "new_high_bull_pct": 95.2,
-    "changes_per_year": 3.39,
+    "changes_per_year": 3.37,
     "bear_periods": 8,
     "bear_max_run": 148,
     "median_further_fall_pct": -4.99,
@@ -575,11 +575,11 @@
      },
      "趋势转换": {
       "segments": 33,
-      "avg_days": 32.5
+      "avg_days": 33.0
      },
      "全部": {
       "segments": 65,
-      "avg_days": 73.3
+      "avg_days": 73.5
      }
     },
     "bull_segments": 16,
@@ -837,14 +837,14 @@
     {
      "name": "新表 + W20",
      "1993 年起": {
-      "cagr_pct": 9.93,
+      "cagr_pct": 9.92,
       "max_dd_pct": -47.52,
       "sharpe": 0.5,
-      "vol_pct": 16.54,
+      "vol_pct": 16.55,
       "calmar": 0.21,
-      "avg_exposure_pct": 97.69,
+      "avg_exposure_pct": 97.66,
       "changes_per_year": 2.5,
-      "margin_days_pct": 28.77
+      "margin_days_pct": 28.71
      },
      "2008–2016": {
       "cagr_pct": 7.62,
@@ -857,14 +857,14 @@
       "margin_days_pct": 47.68
      },
      "2017 年以后": {
-      "cagr_pct": 11.55,
+      "cagr_pct": 11.53,
       "max_dd_pct": -28.98,
-      "sharpe": 0.62,
-      "vol_pct": 15.71,
+      "sharpe": 0.61,
+      "vol_pct": 15.72,
       "calmar": 0.4,
-      "avg_exposure_pct": 96.99,
+      "avg_exposure_pct": 96.87,
       "changes_per_year": 4.5,
-      "margin_days_pct": 54.91
+      "margin_days_pct": 54.54
      }
     },
     {
@@ -875,9 +875,9 @@
       "sharpe": 0.51,
       "vol_pct": 16.52,
       "calmar": 0.21,
-      "avg_exposure_pct": 97.67,
+      "avg_exposure_pct": 97.64,
       "changes_per_year": 2.4,
-      "margin_days_pct": 29.45
+      "margin_days_pct": 29.39
      },
      "2008–2016": {
       "cagr_pct": 7.57,
@@ -890,14 +890,14 @@
       "margin_days_pct": 48.57
      },
      "2017 年以后": {
-      "cagr_pct": 11.86,
+      "cagr_pct": 11.83,
       "max_dd_pct": -28.98,
       "sharpe": 0.63,
-      "vol_pct": 15.73,
+      "vol_pct": 15.74,
       "calmar": 0.41,
-      "avg_exposure_pct": 97.52,
+      "avg_exposure_pct": 97.4,
       "changes_per_year": 4.5,
-      "margin_days_pct": 56.43
+      "margin_days_pct": 56.05
      }
     },
     {
@@ -908,9 +908,9 @@
       "sharpe": 0.51,
       "vol_pct": 16.51,
       "calmar": 0.21,
-      "avg_exposure_pct": 97.92,
+      "avg_exposure_pct": 97.89,
       "changes_per_year": 2.5,
-      "margin_days_pct": 30.45
+      "margin_days_pct": 30.39
      },
      "2008–2016": {
       "cagr_pct": 7.81,
@@ -923,14 +923,14 @@
       "margin_days_pct": 50.29
      },
      "2017 年以后": {
-      "cagr_pct": 11.9,
+      "cagr_pct": 11.88,
       "max_dd_pct": -28.98,
       "sharpe": 0.63,
-      "vol_pct": 15.75,
+      "vol_pct": 15.76,
       "calmar": 0.41,
-      "avg_exposure_pct": 98.26,
+      "avg_exposure_pct": 98.14,
       "changes_per_year": 4.6,
-      "margin_days_pct": 58.28
+      "margin_days_pct": 57.88
      }
     },
     {
@@ -938,12 +938,12 @@
      "1993 年起": {
       "cagr_pct": 9.95,
       "max_dd_pct": -47.52,
-      "sharpe": 0.51,
+      "sharpe": 0.5,
       "vol_pct": 16.55,
       "calmar": 0.21,
-      "avg_exposure_pct": 97.85,
+      "avg_exposure_pct": 97.81,
       "changes_per_year": 2.5,
-      "margin_days_pct": 29.08
+      "margin_days_pct": 29.03
      },
      "2008–2016": {
       "cagr_pct": 7.62,
@@ -956,27 +956,27 @@
       "margin_days_pct": 47.82
      },
      "2017 年以后": {
-      "cagr_pct": 11.65,
+      "cagr_pct": 11.63,
       "max_dd_pct": -28.98,
       "sharpe": 0.62,
-      "vol_pct": 15.74,
+      "vol_pct": 15.75,
       "calmar": 0.4,
-      "avg_exposure_pct": 97.49,
+      "avg_exposure_pct": 97.37,
       "changes_per_year": 4.6,
-      "margin_days_pct": 55.87
+      "margin_days_pct": 55.49
      }
     },
     {
      "name": "新表 + A10",
      "1993 年起": {
-      "cagr_pct": 9.83,
+      "cagr_pct": 9.82,
       "max_dd_pct": -47.52,
       "sharpe": 0.5,
       "vol_pct": 16.5,
       "calmar": 0.21,
-      "avg_exposure_pct": 97.44,
+      "avg_exposure_pct": 97.41,
       "changes_per_year": 2.4,
-      "margin_days_pct": 28.77
+      "margin_days_pct": 28.71
      },
      "2008–2016": {
       "cagr_pct": 7.43,
@@ -989,14 +989,14 @@
       "margin_days_pct": 47.68
      },
      "2017 年以后": {
-      "cagr_pct": 11.39,
+      "cagr_pct": 11.37,
       "max_dd_pct": -28.98,
-      "sharpe": 0.61,
-      "vol_pct": 15.67,
+      "sharpe": 0.6,
+      "vol_pct": 15.68,
       "calmar": 0.39,
-      "avg_exposure_pct": 97.05,
+      "avg_exposure_pct": 96.93,
       "changes_per_year": 4.5,
-      "margin_days_pct": 54.91
+      "margin_days_pct": 54.54
      }
     },
     {
@@ -1005,7 +1005,7 @@
       "cagr_pct": 10.61,
       "max_dd_pct": -55.19,
       "sharpe": 0.5,
-      "vol_pct": 18.55,
+      "vol_pct": 18.56,
       "calmar": 0.19,
       "avg_exposure_pct": 100.0,
       "changes_per_year": 0.0,
@@ -1022,10 +1022,10 @@
       "margin_days_pct": 0.0
      },
      "2017 年以后": {
-      "cagr_pct": 14.41,
+      "cagr_pct": 14.37,
       "max_dd_pct": -33.72,
       "sharpe": 0.69,
-      "vol_pct": 18.22,
+      "vol_pct": 18.24,
       "calmar": 0.43,
       "avg_exposure_pct": 100.0,
       "changes_per_year": 0.0,
@@ -1035,7 +1035,7 @@
    ]
   }
  },
- "seconds": 11.7,
- "generated_utc": "2026-12-08 04:54 UTC",
- "total_seconds": 13
+ "seconds": 15.2,
+ "generated_utc": "2026-12-31 11:51 UTC",
+ "total_seconds": 17
 }
