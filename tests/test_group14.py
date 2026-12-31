@@ -181,6 +181,40 @@ def test_judge_each_condition():
     fails("c5", random={"n": 1000, "share_as_good_pct": 1.7})
 
 
+def test_no_proxy_never_passes():
+    """没有代理版时第 4、5 条没法检验：数字再好也不能写成"过关"。"""
+    r = _row()
+    G14.judge(r, has_proxy=False)
+    assert not r["passed"] and not r["checks"]["c4"] and not r["checks"]["c5"]
+    assert r["checks"]["c1"] and r["checks"]["c2"] and r["checks"]["c3"]
+    assert G14.choose([r, {**r, "code": "乙"}, {**r, "code": "丙"}]) is None
+
+    full = {"episodes": 40, "deep": 9, "base_pct": 20.0, "deep_early_l4_pct": 90.0}
+    lv = {"fired": 8, "fired_early": 7, "deep_early": 6, "p_deep_early_pct": 85.0, "median_at_pct": 9.0, "median_further_pct": 5.0,
+          "p_further5_pct": 70.0, "p_further10_pct": 40.0}
+    ev = {k: {**full, "l4": lv, "l5": lv} for k in ("1990 年以来", "1990–2007", "2008 年以后", "1928–1949")}
+    rows = [{**r, "code": c, "name": G14.NAMES[c], "events": ev, "robust": []} for c in G14.CODES]
+    q = {"date": "1937-09-07", "at_pct": 14.0, "further_pct": 40.0}
+    rows[0]["table"] = [{"peak": "1990-07-16", "depth_pct": 19.9, "ended": True, "deep": True, "l4": q, "l5": None}]
+    rows[0]["table_unseen"] = [{"peak": "1937-03-10", "depth_pct": 50.0, "ended": True, "deep": True, "l4": q, "l5": None}]
+    d = {"early_min": 80.0, "p5_min": 60.0, "further_min": 60.0, "unseen_min_l5": 5, "unseen_further_min": 50.0, "random_max_pct": 1.67}
+    for px in (False, True):
+        t = "\n".join(report14.render({"rows": rows, "chosen": None, "definition": {**d, "has_proxy": px}}))
+        assert ("不下结论" in t) is (not px) and ("没法检验 | 没法检验" in t) is (not px)
+        assert ("按写定的规矩不改" in t) is px and "1937-09-07" in t and "五条都过。" not in t
+
+
+def test_table_rows_deep_but_never_fired():
+    d = pd.Timestamp
+    q = {"date": d("1930-05-01"), "at": 0.1, "further": 0.2}
+    rows = [{"start": d("1930-04-20"), "peak": d("1930-04-10"), "depth": 0.3, "ended": True, "deep": True, "l4": q, "l5": None},
+            {"start": d("1934-02-20"), "peak": d("1934-02-06"), "depth": 0.2, "ended": True, "deep": True, "l4": None, "l5": None},
+            {"start": d("1943-08-01"), "peak": d("1943-07-14"), "depth": 0.1, "ended": True, "deep": False, "l4": None, "l5": None},
+            {"start": d("1990-08-06"), "peak": d("1990-07-16"), "depth": 0.2, "ended": True, "deep": True, "l4": q, "l5": None}]
+    assert [x["peak"] for x in G14.table_rows(rows, *G14.UNSEEN, deep_too=True)] == ["1930-04-10", "1934-02-06"]
+    assert [x["peak"] for x in G14.table_rows(rows)] == ["1990-07-16"]
+
+
 def test_crit4_margins():
     b = {"1993 年起": {"max_dd_pct": -37.66, "sharpe": 0.55, "cagr_pct": 10.17}, "1993–2007": {"sharpe": 0.5}, "2008 年起": {"sharpe": 0.6}}
     bo = {"2008 年起": {"max_dd_pct": -31.0, "sharpe": 0.58, "cagr_pct": 9.8}}

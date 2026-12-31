@@ -54,19 +54,22 @@ def render(g: dict) -> list:
 
     L.append("### 14.1 结论\n")
     ch = g.get("chosen")
-    if ch:
+    px = bool(d.get("has_proxy"))
+    if not px:
+        L.append("- **没有代理版，④、⑤ 没法检验，这次不下结论。**①、②、③ 只用公开的标普收盘，不受影响（乙、丙的 ①、② 还要用到计分，也只供参考）。")
+    elif ch:
         L.append(f"- **{ch}（{NAMES[ch]}）五条都过，按写定的选法选中它。** 改不改每日管线，由你决定。")
     else:
         L.append("- **没有过关，按写定的规矩不改：L4、L5 保持现行，R5 照旧只作提示。**")
     for r in rows:
         ck = r.get("checks") or {}
-        miss = [n for k, n in CRIT if not ck.get(k)]
-        L.append(f"- {r['code']}（{r['name']}）：" + ("五条都过。" if not miss else f"没过 {'、'.join(miss)}。")
+        crit = CRIT if px else CRIT[:3]
+        miss = [n for k, n in crit if not ck.get(k)]
+        L.append(f"- {r['code']}（{r['name']}）：" + (("五条都过。" if px else "①、②、③ 都过。") if not miss else f"没过 {'、'.join(miss)}。")
                  + ("" if ck.get("c3_testable") else "其中 ③ 是没法检验（没有 1928–1949 年的数据，或 L5 亮过不到 5 次），按没过算。"))
-    if not d.get("has_proxy"):
-        L.append("- 注意：代理版没有算出来，④、⑤ 用的是正式版的数字，不能当结论。")
     v, r8 = sc.get("v05_proxy") or {}, sc.get("run8") or {}
-    L.append(f"- 自检：v0.5 现行做法代理版 1993 年起 年化 {_pc(v.get('cagr_pct'))}、最大回撤 {_pc(v.get('max_dd_pct'))}、夏普 "
+    if px:
+        L.append(f"- 自检：v0.5 现行做法代理版 1993 年起 年化 {_pc(v.get('cagr_pct'))}、最大回撤 {_pc(v.get('max_dd_pct'))}、夏普 "
              f"{v.get('sharpe')}；第 8 次运行是 {_pc(r8.get('cagr_pct'))}、{_pc(r8.get('max_dd_pct'))}、{r8.get('sharpe')}。"
              + ("一致。" if sc.get("same") else "**不一致。**如果这次的数据比第 8 次多了几周，小数点后有点差别是正常的；差得多就先不看这一组。"))
     cur = (by.get("甲") or {}).get("current") or {}
@@ -75,9 +78,10 @@ def render(g: dict) -> list:
     L.append("")
 
     L.append("### 14.2 五条标准逐条看\n")
-    L.append(_t(["候选"] + [n for _k, n in CRIT], [[f"{r['code']} {r['name']}"] + [_ok((r.get("checks") or {}).get(k)) for k, _n in CRIT]
-                                                  for r in rows]))
-    L.append("")
+    L.append(_t(["候选"] + [n for _k, n in CRIT],
+                [[f"{r['code']} {r['name']}"] + [_ok((r.get("checks") or {}).get(k)) if px or k in ("c1", "c2", "c3") else "没法检验" for k, _n in CRIT]
+                 for r in rows]))
+    L.append("" if px else "\n下面 ④、⑤ 两行是拿正式版的数字算的，只用来检查程序。\n")
     for r in rows:
         ck, ev = r.get("checks") or {}, r.get("events") or {}
         al, un = ev.get("1990 年以来") or {}, ev.get("1928–1949")
@@ -114,12 +118,18 @@ def render(g: dict) -> list:
     L.append(f"\n1990 年以来，甲的 L4 或 L5 平均每年亮 {sg.get('per_year')} 次、每次约 {sg.get('avg_days')} 个交易日，占全部日子的 {_pc(sg.get('l4_or_5_pct'))}"
              f"（其中 L5 占 {_pc(sg.get('l5_pct'))}）。\n")
 
-    L.append("### 14.4 1990 年以来每次亮的时候（甲）\n")
-    L.append("只列标普自己的日期和涨跌。“还跌”= 从那天收盘到这次回调最低收盘。\n")
+    L.append("### 14.4 每次亮的时候（甲）\n")
+    L.append("只列标普自己的日期和涨跌。“还跌”= 从那天收盘到这次回调最低收盘。1990 年以来：\n")
     cell = lambda q: "没亮" if not q else f"{q['date']}，已跌 {_pc(q['at_pct'])}，还跌 {_pc(q['further_pct'])}"  # noqa: E731
-    L.append(_t(["前高", "最终跌幅", "L4", "L5"],
-                [[x["peak"], _pc(x["depth_pct"]) + ("" if x["ended"] else "（还没结束）"), cell(x["l4"]), cell(x["l5"])]
-                 for x in a.get("table") or []]))
+    lst = lambda xs: _t(["前高", "最终跌幅", "L4", "L5"],  # noqa: E731
+                        [[x["peak"], _pc(x["depth_pct"]) + ("" if x["ended"] else "（还没结束）"), cell(x["l4"]), cell(x["l5"])] for x in xs])
+    L.append(lst(a.get("table") or []))
+    un = a.get("table_unseen") or []
+    if un:
+        ue = (a.get("events") or {}).get("1928–1949") or {}
+        L.append(f"\n没看过的 1928–1949 年（亮过 L4 的，加上跌深但没亮的）。{ue.get('deep')} 次跌深里，L4 在跌到 15% 之前亮的有 "
+                 f"{(ue.get('l4') or {}).get('deep_early')} 次、L5 有 {(ue.get('l5') or {}).get('deep_early')} 次，样本很小：\n")
+        L.append(lst(un))
     df = a.get("diffs") or {}
     dp, sh = df.get("deep") or {}, df.get("shallow") or {}
     L.append(f"\n从前高到回调结束，甲比 v0.5 现行做法：跌深的 {dp.get('n')} 次平均{_more(dp.get('mean_pp'))}；没跌深的 {sh.get('n')} 次平均{_more(sh.get('mean_pp'))}。")

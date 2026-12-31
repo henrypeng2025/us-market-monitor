@@ -284,11 +284,13 @@ def episode_diffs(rows: list[dict], e: pd.Series, base: pd.Series, c: M.Ctx, sta
             for k, v in out.items()}
 
 
-def table_rows(rows: list[dict], start="1990-01-02") -> list[dict]:
-    """1990 年以来亮过 L4 的回调逐次列出，只有标普自己的日期和涨跌。"""
+def table_rows(rows: list[dict], start="1990-01-02", end=None, deep_too: bool = False) -> list[dict]:
+    """亮过 L4 的回调逐次列出（默认 1990 年以来），只有标普自己的日期和涨跌。deep_too：没亮但跌深的也列。"""
     out = []
     for r in rows:
-        if r["start"] < pd.Timestamp(start) or not r["l4"]:
+        if r["start"] < pd.Timestamp(start) or (end is not None and r["start"] > pd.Timestamp(end)):
+            continue
+        if not r["l4"] and not (deep_too and r["deep"]):
             continue
         d = {"peak": str(r["peak"].date()), "depth_pct": _p(r["depth"]), "ended": r["ended"], "deep": r["deep"]}
         for k in ("l4", "l5"):
@@ -340,8 +342,8 @@ def _levels(code: str, spx: pd.Series, df: pd.DataFrame, **kw) -> pd.Series:
     return price_levels(spx, b60=_b60(df) if code == "乙" else None, stress=_stress(df) if code == "丙" else None, **kw)
 
 
-def judge(r: dict) -> None:
-    """按写定的五条判过关，原地写入 r["checks"]、r["passed"]。"""
+def judge(r: dict, has_proxy: bool = True) -> None:
+    """按写定的五条判过关，原地写入 r["checks"]、r["passed"]。没有代理版时第 4、5 条没法检验，按没过算。"""
     ev = r["events"]
     al, h1, h2, un = ev["1990 年以来"], ev["1990–2007"], ev["2008 年以后"], ev.get("1928–1949")
     c1 = _ge(al["deep_early_l4_pct"], EARLY_MIN)
@@ -349,12 +351,12 @@ def judge(r: dict) -> None:
           and ordered(h1, False) and ordered(h2, False))
     testable = bool(un) and un["l5"]["fired"] >= UNSEEN_MIN_L5
     c3 = testable and ordered(un, False) and _ge(un["l5"]["p_further5_pct"], UNSEEN_FURTHER_MIN)
-    c4 = bool((r.get("crit4") or {}).get("ok"))
+    c4 = has_proxy and bool((r.get("crit4") or {}).get("ok"))
     rb, loo, rnd = r.get("robust") or [], r.get("loo") or {}, r.get("random") or {}
     c5a = bool(rb) and all(x["ok"] for x in rb)
     c5b = loo.get("n", 0) > 0 and loo["ok_n"] == loo["n"]
     c5c = rnd.get("n", 0) > 0 and rnd["share_as_good_pct"] < RANDOM_MAX
-    r["checks"] = {"c1": c1, "c2": c2, "c3": c3, "c3_testable": testable, "c4": c4, "c5": c5a and c5b and c5c,
+    r["checks"] = {"c1": c1, "c2": c2, "c3": c3, "c3_testable": testable, "c4": c4, "c5": has_proxy and c5a and c5b and c5c,
                    "c5_robust": c5a, "c5_loo": c5b, "c5_random": c5c}
     r["passed"] = all((c1, c2, c3, c4, r["checks"]["c5"]))
 
@@ -424,9 +426,10 @@ def run(cap, base: pd.DataFrame, c: M.Ctx, pcap=None, pbase=None, spx_long: pd.S
         r["boot"] = sharpe_diff_boot(G8._exp_frame(e_p), G8._exp_frame(v05_pro), c, "1993-02-01", None, boot, rng) if boot else {}
         if code == "甲":
             r["table"] = table_rows(er)
+            r["table_unseen"] = table_rows(er, *UNSEEN, deep_too=True) if "1928–1949" in ev else []
             r["current"] = current(lv_p)
             r["r5_overlap"] = r5_overlap(cap, off, c, lv_o)
-        judge(r)
+        judge(r, has_proxy)
         rows.append(r)
 
     # 仓位做法对照（只列出）

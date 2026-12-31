@@ -30,14 +30,17 @@ def render(g: dict) -> list:
 
     L.append("### 13.1 结论\n")
     ch = g.get("chosen")
-    L.append(f"- **{ch}（{NAMES[ch]}）过关，按写定的选法选它。** 改不改由你决定。" if ch else "- **三种改法都没过，底部形成的规则不改。**")
+    if not d.get("has_proxy"):
+        L.append("- **没有代理版，第 ② 条里和代理版比的那一项没法检验，这次不下结论。** 下面的数字只供参考。")
+    elif ch:
+        L.append(f"- **{ch}（{NAMES[ch]}）过关，按写定的选法选它。** 改不改由你决定。")
+    else:
+        L.append("- **三种改法都没过，底部形成的规则不改。**")
     for r in rows:
         if r["code"] == "现行":
             continue
         miss = [n for k, n in CRIT if not (r.get("checks") or {}).get(k)]
         L.append(f"- {r['code']}（{r['name']}）：" + ("四条都过。" if not miss else f"没过 {'、'.join(miss)}。"))
-    if not d.get("has_proxy"):
-        L.append("- 注意：代理版没有算出来，第 ② 条里和代理版比的那一项没法检验，所以都不能算过。")
     s = f"- 自检：重新算的现行底部形成和管线计分比，{ck0.get('bottom_days')} 天里 {ck0.get('bottom_diff')} 天不同；宽度推力重算 {ck0.get('thrust_diff')} 天不同"
     if "run8_days" in ck0:
         s += (f"；和第 8 次运行留下的逐日结果比，{ck0['run8_days']} 天里 {ck0['run8_diff']} 天不同"
@@ -131,7 +134,7 @@ def render_cftc(c: dict, g6: dict, info: dict) -> list:
                  + ("**两段都更好**，但还要看第六节的完整采用条件。" if row.get("better_both") else "**没有两段都更好，继续只记录、不计分。**")
                  + (f"（锚点 {a['anchors']}，从 {a['first']} 起有数。）" if a else ""))
     else:
-        L.append("- 数据不够，没能和第六组一起比。")
+        L.append("- 这次试跑不跑第六组，值不值得计分看你电脑上的结果。" if g6 is None else "- 数据不够，没能和第六组一起比。")
     if r.get("recent"):
         L.append("\n最近几次换月：\n")
         L.append(_t(["到期日", "总持仓比平时", "旧占比变化（百分点）", "新占比变化（百分点）"],

@@ -63,7 +63,7 @@ def main(argv=None) -> int:
             "> 宽度用行业 SPDR 粗略代理（1999 年以前没有），高收益利差 2023 年以前没有，也没有代理版，所以第十三组整组、"
             "第十四组第 ④、⑤ 条的数字不作数，过没过关以你电脑上的 Norgate 版为准。第十四组的逐次统计（第 ①、②、③ 条，含 1928–1949 年）"
             f"和 CFTC 换月核对只用公开数据，和 Norgate 版相同。生成于 {res['generated_utc']}，用时 {res['total_seconds']} 秒。\n"]
-    text = head + report14.render(res["group14"]) + report13.render(res["group13"]) + report13.render_cftc(res["cftc"], {}, {})
+    text = head + report14.render(res["group14"]) + report13.render(res["group13"]) + report13.render_cftc(res["cftc"], None, None)
     (OUT / "报告.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print(f"[try14] 完成，写入 {OUT}", flush=True)
     return 0
