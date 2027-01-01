@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2027-01-01T03:09:01Z",
+ "generated_utc": "2027-01-01T15:49:14Z",
  "asof": "2026-12-31",
  "run": {
   "event": "schedule",
-  "slot": "evening",
-  "started_utc": "2027-01-01T03:07:53Z",
-  "finished_utc": "2027-01-01T03:09:01Z",
-  "started_et": "2026-12-31 22:07",
+  "slot": "midday",
+  "started_utc": "2027-01-01T15:48:19Z",
+  "finished_utc": "2027-01-01T15:49:14Z",
+  "started_et": "2027-01-01 10:48",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -440,8 +440,8 @@
    "log_text": "下跌 −0.67%（0.6σ）",
    "close_location": 0.456,
    "close_strength": "中",
-   "volume_vs_prev": 0.519,
-   "distribution_day": false,
+   "volume_vs_prev": 1.048,
+   "distribution_day": true,
    "note": "当日对账用开盘到收盘的涨跌；σ 用前一交易日 VIX 收盘"
   },
   "next_session": {
@@ -565,13 +565,13 @@
    "change_pct": -0.898,
    "open_to_close_pct": -0.667,
    "close_location": 0.456,
-   "volume_vs_prev": 0.519,
+   "volume_vs_prev": 1.048,
    "sma20": 7239.48,
    "sma50": 7377.74,
    "sma200": 7404.78,
    "high_52w": 7818.93,
    "prev_close": 7331.44,
-   "distribution_day": false
+   "distribution_day": true
   },
   "^NDX": {
    "date": "2026-12-31",
@@ -582,7 +582,7 @@
    "change_pct": -1.055,
    "open_to_close_pct": -0.934,
    "close_location": 0.465,
-   "volume_vs_prev": 0.133,
+   "volume_vs_prev": 0.877,
    "sma20": 27087.89,
    "sma50": 27501.12,
    "sma200": 28359.43,
@@ -2623,7 +2623,7 @@
     ]
    ],
    "source_type": "pipeline",
-   "value": 100.2939,
+   "value": 100.29,
    "fixed_score": null,
    "data_date": "2026-12-31",
    "source": "Yahoo ^MOVE",
@@ -3450,7 +3450,7 @@
    "spx_o2c_pct": -0.667,
    "sigma_session_pct": 1.058,
    "rules_version": "v0.5",
-   "run_utc": "2027-01-01T03:07:53Z",
+   "run_utc": "2027-01-01T15:48:19Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3604,7 +3604,7 @@
   {
    "source": "Cboe 认沽/认购比",
    "ok": true,
-   "detail": "缓存 193 天，本次新增 1，错误 0",
+   "detail": "缓存 193 天，本次新增 0，错误 0",
    "last_date": "2026-12-31"
   },
   {
