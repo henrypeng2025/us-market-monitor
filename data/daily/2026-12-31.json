@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2027-01-01T15:49:14Z",
+ "generated_utc": "2027-01-01T22:21:30Z",
  "asof": "2026-12-31",
  "run": {
   "event": "schedule",
-  "slot": "midday",
-  "started_utc": "2027-01-01T15:48:19Z",
-  "finished_utc": "2027-01-01T15:49:14Z",
-  "started_et": "2027-01-01 10:48",
+  "slot": "evening",
+  "started_utc": "2027-01-01T22:20:18Z",
+  "finished_utc": "2027-01-01T22:21:30Z",
+  "started_et": "2027-01-01 17:20",
   "complete": true,
   "issues": [],
   "warnings": []
@@ -914,12 +914,12 @@
  "observations": {
   "note": "观察数据，只记录、不计分；第三期回测检验后才决定是否纳入评分（设计说明书第 12 节）。日元：美元兑日元下跌即日元升值，yen_chg_* 为正表示日元升值。CFTC：资管机构净多头 ÷ 未平仓合约，报告日为周二，通常周五公布。",
   "jpy": {
-   "usd_jpy": 162.427,
-   "data_date": "2026-12-31",
-   "usdjpy_chg_5d_pct": 0.51,
-   "usdjpy_chg_21d_pct": 1.76,
-   "yen_chg_5d_pct": -0.5,
-   "yen_chg_21d_pct": -1.73,
+   "usd_jpy": 162.55,
+   "data_date": "2027-01-01",
+   "usdjpy_chg_5d_pct": 0.46,
+   "usdjpy_chg_21d_pct": 1.14,
+   "yen_chg_5d_pct": -0.46,
+   "yen_chg_21d_pct": -1.13,
    "source": "Yahoo JPY=X",
    "stale": false
   },
@@ -3450,7 +3450,7 @@
    "spx_o2c_pct": -0.667,
    "sigma_session_pct": 1.058,
    "rules_version": "v0.5",
-   "run_utc": "2027-01-01T15:48:19Z",
+   "run_utc": "2027-01-01T22:20:18Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
@@ -3634,8 +3634,8 @@
   {
    "source": "观察 美元兑日元（Yahoo JPY=X）",
    "ok": true,
-   "detail": "162.427",
-   "last_date": "2026-12-31"
+   "detail": "162.55",
+   "last_date": "2027-01-01"
   },
   {
    "source": "观察 CFTC 资管机构标普 500 期货持仓（TFF）",
