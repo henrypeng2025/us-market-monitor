@@ -1,13 +1,13 @@
 {
  "rules_version": "v0.5",
- "generated_utc": "2027-01-01T01:03:50Z",
+ "generated_utc": "2027-01-01T02:08:30Z",
  "asof": "2026-12-31",
  "run": {
   "event": "schedule",
   "slot": "evening",
-  "started_utc": "2027-01-01T01:00:18Z",
-  "finished_utc": "2027-01-01T01:03:50Z",
-  "started_et": "2026-12-31 20:00",
+  "started_utc": "2027-01-01T02:05:42Z",
+  "finished_utc": "2027-01-01T02:08:30Z",
+  "started_et": "2026-12-31 21:05",
   "complete": false,
   "issues": [
    "VIX 只更新到 2026-12-30，不是 2026-12-31",
@@ -3456,7 +3456,7 @@
    "spx_o2c_pct": -0.667,
    "sigma_session_pct": 1.058,
    "rules_version": "v0.5",
-   "run_utc": "2027-01-01T01:00:18Z",
+   "run_utc": "2027-01-01T02:05:42Z",
    "bear_low": null,
    "bear_lock": null,
    "r5_on": 1
