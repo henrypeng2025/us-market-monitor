@@ -1,347 +1,129 @@
 {
  "kind": "intraday_snapshot",
  "version": 1,
- "generated_utc": "2026-12-31T16:40:01Z",
- "generated_et": "2026-12-31 11:40",
- "et_date": "2026-12-31",
+ "generated_utc": "2027-01-01T15:49:43Z",
+ "generated_et": "2027-01-01 10:49",
+ "et_date": "2027-01-01",
  "source": "Yahoo，经 GitHub Actions 取数",
  "notes": [],
  "opening_range": {
-  "ok": true,
-  "open": 7314.3701171875,
-  "open_bar": "09:30",
-  "last": 7244.5,
-  "last_bar": "11:39",
-  "day_high": 7322.60009765625,
-  "day_low": 7238.52978515625,
-  "day_high_time": "09:30",
-  "day_low_time": "11:30",
-  "or30": {
-   "high": 7322.60009765625,
-   "low": 7280.2998046875,
-   "high_time": "09:30",
-   "low_time": "09:45",
-   "complete": true,
-   "bars": 30,
-   "expected_bars": 30,
-   "now_vs": "下方"
-  },
-  "or60": {
-   "high": 7322.60009765625,
-   "low": 7276.81005859375,
-   "high_time": "09:30",
-   "low_time": "10:24",
-   "complete": true,
-   "bars": 60,
-   "expected_bars": 60,
-   "now_vs": "下方"
-  },
-  "bars": 130,
-  "after_or60": {
-   "high": 7284.22998046875,
-   "low": 7238.52978515625,
-   "broke_up": false,
-   "broke_down": true
-  },
-  "prev_close": 7331.43994140625,
-  "pct_vs_prev": -1.185850830138202,
-  "pct_vs_open": -0.9552444854180608,
-  "daily_open": 7314.3701171875
+  "ok": false,
+  "reason": "今天还没有分钟线（未开盘或非交易日）"
  },
  "quotes": {
   "^GSPC": {
-   "prev_close": 7331.43994140625,
-   "last": 7244.43994140625,
-   "pct": -1.1866700224691829,
-   "volume": 527433883.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "RSP": {
-   "prev_close": 215.3800048828125,
-   "last": 212.9897003173828,
-   "pct": -1.1098080189617665,
-   "volume": 1704241.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "SPY": {
-   "prev_close": 729.6099853515625,
-   "last": 721.4400024414062,
-   "pct": -1.1197739990112088,
-   "volume": 14147206.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "HYG": {
-   "prev_close": 76.08000183105469,
-   "last": 75.76499938964844,
-   "pct": -0.4140410539234085,
-   "volume": 13310775.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "IWM": {
-   "prev_close": 262.45001220703125,
-   "last": 259.1400146484375,
-   "pct": -1.2611916192187822,
-   "volume": 7498901.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "QQQ": {
-   "prev_close": 669.6300048828125,
-   "last": 659.6199951171875,
-   "pct": -1.4948568153508535,
-   "volume": 13146724.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "^VIX": {
-   "prev_close": 16.81999969482422,
-   "last": 18.690000534057617,
-   "pct": 11.117722194779978,
-   "volume": 0.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:24",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "^VIX3M": {
-   "prev_close": 19.1200008392334,
-   "last": 20.200000762939453,
-   "pct": 5.64853491789572,
-   "volume": 0.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:25",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "^TNX": {
-   "prev_close": 5.056000232696533,
-   "last": 5.184999942779541,
-   "pct": 2.5514181990891283,
-   "volume": 0.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:24",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "DX-Y.NYB": {
-   "prev_close": 107.0,
-   "last": 107.30999755859375,
-   "pct": 0.28971734448013375,
-   "volume": 0.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:29",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLK": {
-   "prev_close": 165.25,
-   "last": 162.6199951171875,
-   "pct": -1.5915309427004587,
-   "volume": 2025907.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLF": {
-   "prev_close": 55.43000030517578,
-   "last": 54.92940139770508,
-   "pct": -0.9031190776016662,
-   "volume": 6111460.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLV": {
-   "prev_close": 180.6999969482422,
-   "last": 179.25999450683594,
-   "pct": -0.7969023053269408,
-   "volume": 2267956.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLY": {
-   "prev_close": 117.68000030517578,
-   "last": 116.19000244140625,
-   "pct": -1.2661436606947407,
-   "volume": 1213956.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLP": {
-   "prev_close": 88.0999984741211,
-   "last": 87.70999908447266,
-   "pct": -0.4426780889933868,
-   "volume": 2217303.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLE": {
-   "prev_close": 62.66999816894531,
-   "last": 62.61989974975586,
-   "pct": -0.07994003614679723,
-   "volume": 8881462.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLI": {
-   "prev_close": 167.88999938964844,
-   "last": 165.15499877929688,
-   "pct": -1.6290431951244577,
-   "volume": 1916427.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLB": {
-   "prev_close": 49.130001068115234,
-   "last": 49.02000045776367,
-   "pct": -0.22389702414020718,
-   "volume": 4363899.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:40",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLU": {
-   "prev_close": 43.0,
-   "last": 42.6599006652832,
-   "pct": -0.7909286853879038,
-   "volume": 3672376.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLRE": {
-   "prev_close": 44.290000915527344,
-   "last": 43.839900970458984,
-   "pct": -1.0162563462728702,
-   "volume": 1833464.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   },
   "XLC": {
-   "prev_close": 114.5,
-   "last": 113.22000122070312,
-   "pct": -1.1179028640147415,
-   "volume": 1482302.0,
-   "prev_date": "2026-12-30",
-   "last_bar": "11:39",
-   "ok": true
+   "ok": false,
+   "reason": "没有今天的日线"
   }
  },
  "breadth": {
   "n_list": 503,
-  "n_used": 503,
-  "advancers": 28,
-  "decliners": 474,
-  "unchanged": 1,
-  "up_volume_share": 8.686792193037219,
-  "eq_weight_avg_pct": -1.137458101538336,
-  "median_pct": -1.063016588860477,
-  "missing_sample": []
+  "n_used": 0,
+  "advancers": 0,
+  "decliners": 0,
+  "unchanged": 0,
+  "up_volume_share": null,
+  "eq_weight_avg_pct": null,
+  "median_pct": null,
+  "missing_sample": [
+   "MMM",
+   "AOS",
+   "ABT",
+   "ABBV",
+   "ACN",
+   "ADBE",
+   "AMD",
+   "AFL",
+   "A",
+   "APD",
+   "ABNB",
+   "AKAM",
+   "ALB",
+   "ALGN",
+   "ALLE"
+  ],
+  "warning": "只取到 0/503 只成分股的今日数据，宽度读数可信度低"
  },
- "confirmations": [
-  {
-   "item": "涨跌家数",
-   "reading": "上涨 28 / 下跌 474 / 持平 1（标普 500 成分股，取到 503/503 只）",
-   "verdict": "同向"
-  },
-  {
-   "item": "上涨成交量占比",
-   "reading": "8.7%（成分股）",
-   "verdict": "同向"
-  },
-  {
-   "item": "等权标普 RSP 相对标普",
-   "reading": "RSP -1.11%，11:39，相对标普 +0.08 个百分点；成分股等权平均 -1.14%",
-   "verdict": "同向"
-  },
-  {
-   "item": "VIX",
-   "reading": "18.69（+1.87，11:24）；VIX/VIX3M 0.925（VIX3M 为 11:25）",
-   "verdict": "同向"
-  },
-  {
-   "item": "高收益债 ETF HYG",
-   "reading": "75.76（-0.41%，11:39）",
-   "verdict": "同向"
-  },
-  {
-   "item": "10 年美债收益率",
-   "reading": "5.185%（+12.9bp，11:24）",
-   "verdict": "只列数值"
-  },
-  {
-   "item": "美元指数",
-   "reading": "107.31（+0.29%，11:29）",
-   "verdict": "只列数值"
-  }
- ],
- "sectors": [
-  {
-   "etf": "XLE",
-   "name": "能源",
-   "pct": -0.07994003614679723
-  },
-  {
-   "etf": "XLB",
-   "name": "材料",
-   "pct": -0.22389702414020718
-  },
-  {
-   "etf": "XLP",
-   "name": "必需消费",
-   "pct": -0.4426780889933868
-  },
-  {
-   "etf": "XLU",
-   "name": "公用事业",
-   "pct": -0.7909286853879038
-  },
-  {
-   "etf": "XLV",
-   "name": "医疗保健",
-   "pct": -0.7969023053269408
-  },
-  {
-   "etf": "XLF",
-   "name": "金融",
-   "pct": -0.9031190776016662
-  },
-  {
-   "etf": "XLRE",
-   "name": "房地产",
-   "pct": -1.0162563462728702
-  },
-  {
-   "etf": "XLC",
-   "name": "通信服务",
-   "pct": -1.1179028640147415
-  },
-  {
-   "etf": "XLY",
-   "name": "可选消费",
-   "pct": -1.2661436606947407
-  },
-  {
-   "etf": "XLK",
-   "name": "信息技术",
-   "pct": -1.5915309427004587
-  },
-  {
-   "etf": "XLI",
-   "name": "工业",
-   "pct": -1.6290431951244577
-  }
- ]
+ "confirmations": [],
+ "sectors": []
 }
